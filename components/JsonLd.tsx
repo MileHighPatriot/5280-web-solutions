@@ -61,11 +61,10 @@ export function businessJsonLd() {
         })),
         {
           "@type": "Offer",
-          name: "Flat-fee website build",
+          name: "Custom website build (pay once)",
           priceSpecification: {
             "@type": "PriceSpecification",
-            minPrice: flatFee.buildMin,
-            maxPrice: flatFee.buildMax,
+            minPrice: flatFee.buildFrom,
             priceCurrency: "USD",
           },
         },

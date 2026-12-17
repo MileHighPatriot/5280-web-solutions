@@ -23,12 +23,12 @@ export const services: Service[] = [
     id: "redesigns",
     title: "Website redesigns",
     short: "Already have a site that looks dated, loads slowly, or breaks on phones? We rebuild it so it works as hard as you do.",
-    body: "A dated website quietly costs you jobs. People bounce when a page is slow or hard to use on a phone. We keep what's working (your domain, your content, your Google ranking) and fix what isn't.",
+    body: "A dated website quietly costs you jobs. People bounce when a page is slow or hard to use on a phone. We plan the redesign around your existing domain, important URLs, and search signals to minimize disruption, and fix what isn't working. Search rankings can change, and we don't guarantee them.",
     points: [
-      "Keep your domain and existing Google rankings",
+      "Keep your domain and plan around the pages that already bring you visitors",
       "Rewrite unclear copy in plain English",
       "Replace slow page builders with a fast, modern build",
-      "Redirect old links so nothing breaks",
+      "Keep old page addresses where possible, and map redirects where your hosting supports them",
     ],
   },
   {
@@ -40,7 +40,7 @@ export const services: Service[] = [
       "Fast, secure hosting with SSL included",
       "Domain renewals handled so it never lapses",
       "Uptime monitoring: if the site goes down, we know first",
-      "Edits and updates on Growth and Premium plans",
+      "Content edit time included every month on both plans",
     ],
   },
   {
@@ -49,7 +49,7 @@ export const services: Service[] = [
     short: "Show up when locals search for what you do, on Google Maps and in AI answers. We set up the basics that put you on the map.",
     body: "For a local business, Google Maps and your Business Profile often matter as much as the website. More people now ask Google's AI answers or ChatGPT for a recommendation, too. We set everything up so search engines and AI tools can tell exactly what you do and where, and send calls your way.",
     points: [
-      "Google Business Profile setup (included on Growth and Premium)",
+      "Google Business Profile setup (included on Growth, subject to Google's eligibility and verification)",
       "Local SEO basics: titles, descriptions, and service areas",
       "Business info that matches everywhere it's listed",
       "Business details marked up in the format Google and AI tools read",
@@ -77,6 +77,6 @@ export const steps = [
   {
     step: "04",
     title: "Launch & care",
-    body: "Your site goes live. On a monthly plan we keep it running and updated. On a flat-fee build you own it outright.",
+    body: "Your site goes live. On a monthly plan we keep it running and updated. On a custom build, the agreed deliverables transfer to you once it's paid in full.",
   },
 ];

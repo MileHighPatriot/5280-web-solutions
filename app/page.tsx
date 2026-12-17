@@ -17,14 +17,14 @@ import Button from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/Section";
 import { featuredProject, listedProjects } from "@/data/projects";
 import { site } from "@/data/site";
+import { money, startingMonthly } from "@/data/pricing";
 import { pageMeta } from "@/lib/meta";
 
 export const metadata: Metadata = pageMeta({
   title: {
     absolute: "Denver Web Design for Small Businesses | 5280 Web Solutions",
   },
-  description:
-    "Websites for Denver and Front Range small businesses, built and looked after by a local developer. Plans from $75/mo or a one-time build you own outright.",
+  description: `Websites for Denver and Front Range small businesses, built and looked after by a local developer. Plans from ${money(startingMonthly)}/mo or a one-time custom build.`,
   path: "/",
 });
 
@@ -146,7 +146,7 @@ export default function Home() {
                 <span className="text-orange">finally shows it.</span>
               </>
             }
-            lede="Drag the handle to compare. A redesign keeps your name, domain, and Google rankings, and fixes everything else."
+            lede="Drag the handle to compare. A redesign keeps your name and domain, and is planned around your important pages and search signals to keep disruption low. Rankings can change, and no one can guarantee them."
           />
           <div className="reveal mt-12">
             <BeforeAfterSlider />

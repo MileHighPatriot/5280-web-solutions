@@ -1,26 +1,24 @@
 import Link from "next/link";
 import { Arrow, Check, Dash } from "@/components/ui/Button";
 import {
-  alternativeColumns,
-  alternatives,
+  addOnPrice,
+  commitmentCost,
   comparison,
   everyBuild,
-  addOnPrice,
-  editPrice,
   extraPagePrice,
+  firstYearCost,
   flatFee,
-  launchOffer,
+  foundingOffer,
+  hourlyRate,
   money,
-  moneyRange,
   monthlyTerms,
   tiers,
-  yearOne,
   type Tier,
 } from "@/data/pricing";
 
 /**
  * The two ways to work together, kept visually separate: the recommended
- * monthly plans first, then the flat-fee build as a lighter alternative.
+ * monthly plans first, then the pay-once custom build as a lighter alternative.
  * Pure markup, no client JavaScript.
  */
 export default function Pricing({
@@ -68,7 +66,7 @@ export default function Pricing({
               href="#flat-fee"
               className="inline-flex items-center justify-center rounded-full border-2 border-cream/15 px-5 py-3 text-sm font-bold transition-colors hover:border-cream/40"
             >
-              One-time flat-fee build
+              Pay once: custom build
             </a>
           </nav>
           <p className="mt-5 text-sm text-stone">
@@ -111,38 +109,78 @@ export default function Pricing({
             <ul className="grid shrink-0 gap-2 text-[0.95rem] text-stone lg:max-w-sm lg:text-right">
               <li>
                 <strong className="text-cream">
-                  Right now: month-to-month from day one.
+                  {monthlyTerms.commitmentMonths}-month initial commitment,
                 </strong>{" "}
-                Limited-time offer. Cancel with 30 days&rsquo; notice.
+                then month-to-month.
               </li>
               <li>
-                When the offer ends, monthly plans have a{" "}
-                {monthlyTerms.minimumMonths}-month minimum, then go
-                month-to-month.
+                After that, cancel with {monthlyTerms.cancellationNoticeDays}{" "}
+                days&rsquo; notice.
               </li>
-              <li>Buy your site outright any time</li>
+              <li>You always own your domain and business content.</li>
             </ul>
           </div>
 
-          <p className="mx-2 mt-6 rounded-xl bg-navy px-5 py-4 text-[0.95rem] text-cream">
-            <strong className="text-orange">{launchOffer.label}:</strong> new
-            clients go month-to-month from day one, with no{" "}
-            {monthlyTerms.minimumMonths}-month minimum. Leave in the first year
-            and you can keep your site with a buyout, which gets smaller every
-            month you stay.
-          </p>
+          {foundingOffer.enabled ? (
+            <p className="mx-2 mt-6 rounded-xl bg-navy px-5 py-4 text-[0.95rem] text-cream">
+              <strong className="text-orange">{foundingOffer.label}:</strong>{" "}
+              $0 setup for our first {foundingOfferCount} eligible monthly-plan
+              clients. Regular monthly rates and the{" "}
+              {monthlyTerms.commitmentMonths}-month initial commitment apply.{" "}
+              <Link
+                href="/contact/?plan=not-sure"
+                className="font-bold underline underline-offset-4"
+              >
+                Ask whether a spot is available
+              </Link>
+              .
+            </p>
+          ) : null}
 
-          <div className="mt-8 grid gap-4 lg:grid-cols-3 lg:gap-5">
+          <div className="mt-8 grid gap-4 lg:grid-cols-2 lg:gap-5">
             {tiers.map((tier) => (
               <TierCard key={tier.id} tier={tier} heading={tierHeading} />
             ))}
           </div>
 
-          <p className="mt-5 px-2 text-center text-sm text-stone">
-            The setup fee is a one-time payment made upfront, separate from your
-            monthly price. Prices shown are starting rates for the page count on
-            each plan. Need more? Extra pages are {addOnPrice(extraPagePrice)}.
-          </p>
+          <div className="mt-6 grid gap-3 px-2 text-sm leading-relaxed text-stone">
+            <p>
+              Prices are starting rates for the scope on each plan. They
+              don&rsquo;t include optional add-ons, applicable taxes, or
+              third-party charges, which are always disclosed separately. The
+              setup fee is a one-time payment, separate from your monthly
+              price. Need more pages? Extra pages start at{" "}
+              {addOnPrice(extraPagePrice)}.
+            </p>
+            <p>
+              <strong className="text-cream">Content edits</strong> are things
+              like replacing text or photos you send, updating hours, or
+              changing a menu item or prices. The minutes are a total for the
+              billing month. Unused minutes don&rsquo;t roll over or earn a
+              credit. New pages, new layouts, custom features, and large
+              rewrites are quoted separately, and work past your minutes is{" "}
+              {money(hourlyRate)}/hour, approved by you before it starts.
+              Routine hosting and security work never counts against your
+              minutes.
+            </p>
+            <p>
+              <strong className="text-cream">The terms:</strong> monthly plans
+              have an initial {monthlyTerms.commitmentMonths}-month commitment,
+              then continue month-to-month with{" "}
+              {monthlyTerms.cancellationNoticeDays} days&rsquo; notice to
+              cancel. You always own your domain and business content.
+              Monthly-plan website ownership, early cancellation, and the
+              optional buyout are set out in your written agreement before work
+              begins. Third-party services and additional work are quoted
+              separately.
+            </p>
+            <p>
+              Google Business Profile and directory listings depend on each
+              platform&rsquo;s eligibility and verification rules and on access
+              to your accounts. Search rankings can change, and no one can
+              guarantee them.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -174,23 +212,25 @@ export default function Pricing({
           <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-12">
             <div>
               <span className="t-mono text-stone">
-                Option 2 · Flat-fee build
+                Option 2 · Pay once · Custom build
               </span>
               <Sub id="flat-fee-title" className="t-h3 mt-3 text-balance">
-                Prefer to pay once and own it outright?
+                Prefer to pay once for a custom build?
               </Sub>
               <p className="mt-5 flex flex-wrap items-baseline gap-x-2">
+                <span className="text-stone">from</span>
                 <span className="text-4xl font-extrabold tracking-tight">
-                  {moneyRange(flatFee.buildMin, flatFee.buildMax)}
+                  {money(flatFee.buildFrom)}
                 </span>
-                <span className="text-stone">one-time build</span>
+                <span className="text-stone">one-time</span>
               </p>
               <p className="mt-2 text-[0.95rem] text-stone">
-                then{" "}
+                Every build is scoped and quoted individually. Optional hosting
+                and maintenance from{" "}
                 <strong className="text-cream">
-                  {moneyRange(flatFee.hostingMin, flatFee.hostingMax)}/mo
-                </strong>{" "}
-                hosting after launch
+                  {money(flatFee.careFrom)}/mo
+                </strong>
+                , or host it wherever you like.
               </p>
               <Link
                 href="/contact/?plan=flat-fee"
@@ -210,8 +250,12 @@ export default function Pricing({
                 ))}
               </ul>
               <p className="mt-5 rounded-xl bg-sand/70 px-4 py-3 text-sm text-stone">
-                Hosting on the flat-fee plan doesn&rsquo;t include edits.
-                Changes are billed à la carte at {addOnPrice(editPrice)}.
+                Edits are quoted and billed separately unless your maintenance
+                agreement specifically includes them. Third-party charges are
+                disclosed in your quote.
+                {foundingOffer.enabled
+                  ? " The founding client offer applies to monthly plans only."
+                  : ""}
               </p>
             </div>
           </div>
@@ -220,6 +264,11 @@ export default function Pricing({
     </div>
   );
 }
+
+/** "three" for the founding offer copy, straight from the configured limit. */
+const foundingOfferCount =
+  ["zero", "one", "two", "three", "four", "five"][foundingOffer.clientLimit] ??
+  String(foundingOffer.clientLimit);
 
 /** Feature rows shown on a plan card before the rest fold under "more features". */
 const visibleFeatures = 5;
@@ -284,7 +333,7 @@ function TierCard({
         {tier.name}
       </TierHeading>
       <p
-        className={`mt-2 text-[0.95rem] leading-snug lg:min-h-[4.1rem] ${featured ? "text-mist" : "text-stone"}`}
+        className={`mt-2 text-[0.95rem] leading-snug lg:min-h-[2.8rem] ${featured ? "text-mist" : "text-stone"}`}
       >
         {tier.summary}
       </p>
@@ -306,21 +355,38 @@ function TierCard({
         <span
           className={`text-xs font-semibold ${featured ? "text-orange-soft" : "text-ember"}`}
         >
-          One-time, paid upfront
+          One-time
         </span>
       </p>
-      <p
-        className={`mt-2 px-1 text-sm ${featured ? "text-mist" : "text-stone"}`}
+      <dl
+        className={`mt-3 grid gap-1 px-1 text-sm ${featured ? "text-mist" : "text-stone"}`}
       >
-        A full first year:{" "}
-        <strong className={featured ? "text-cream" : "text-cream"}>
-          {money(yearOne(tier))}
-        </strong>
-        <span className="block text-xs">
-          {money(tier.setupFee)} setup + {monthlyTerms.minimumMonths} months
-          at {money(tier.monthly)}
-        </span>
-      </p>
+        <div className="flex flex-wrap justify-between gap-x-3">
+          <dt>
+            First {monthlyTerms.commitmentMonths} months (the initial
+            commitment), with setup
+          </dt>
+          <dd className="font-bold text-cream">
+            {money(commitmentCost(tier))}
+          </dd>
+        </div>
+        <div className="flex flex-wrap justify-between gap-x-3">
+          <dt>First 12 months, with setup</dt>
+          <dd className="font-bold text-cream">
+            {money(firstYearCost(tier))}
+          </dd>
+        </div>
+        {foundingOffer.enabled ? (
+          <div className="mt-1 text-xs">
+            <dt className="inline">Eligible founding clients ($0 setup): </dt>
+            <dd className="inline">
+              {money(commitmentCost(tier, { setupWaived: true }))} for six
+              months, {money(firstYearCost(tier, { setupWaived: true }))} for
+              12.
+            </dd>
+          </div>
+        ) : null}
+      </dl>
 
       <div className="mt-6 flex-1 text-[0.95rem]">
         <ul className="grid gap-3">
@@ -436,7 +502,7 @@ export function ComparisonTable() {
           </span>
         </summary>
         <div className="mt-3 grid gap-3">
-          <div className="sticky top-16 z-10 grid grid-cols-3 gap-2 rounded-xl bg-navy p-3 text-center text-cream">
+          <div className="sticky top-16 z-10 grid grid-cols-2 gap-2 rounded-xl bg-navy p-3 text-center text-cream">
             {tiers.map((tier) => (
               <p key={tier.id}>
                 <span className="block font-extrabold">{tier.name}</span>
@@ -452,7 +518,7 @@ export function ComparisonTable() {
               className="rounded-xl bg-paper p-4 ring-1 ring-cream/10"
             >
               <p className="text-sm font-bold">{row.label}</p>
-              <dl className="mt-3 grid grid-cols-3 gap-2 text-center text-sm">
+              <dl className="mt-3 grid grid-cols-2 gap-2 text-center text-sm">
                 {tiers.map((tier) => (
                   <div key={tier.id}>
                     <dt className="sr-only">{tier.name}</dt>
@@ -466,95 +532,6 @@ export function ComparisonTable() {
           ))}
         </div>
       </details>
-    </>
-  );
-}
-
-/** A Growth plan next to doing it yourself and hiring a Denver agency (see `alternatives`). */
-export function AlternativesTable() {
-  return (
-    <>
-      <div className="overflow-hidden rounded-2xl bg-paper ring-1 ring-cream/10 max-md:hidden">
-        <table className="w-full table-fixed border-collapse text-left text-[0.95rem]">
-          <caption className="sr-only">
-            Our Growth plan compared with doing it yourself and hiring an agency
-          </caption>
-          <thead>
-            <tr className="border-b border-cream/10">
-              <th
-                scope="col"
-                className="w-[26%] p-5 font-mono text-xs font-medium uppercase tracking-widest text-stone"
-              >
-                Your options
-              </th>
-              {alternativeColumns.map((column) => (
-                <th
-                  key={column.id}
-                  scope="col"
-                  className={`p-5 text-center ${column.id === "us" ? "bg-navy text-cream" : ""}`}
-                >
-                  <span className="block text-lg font-extrabold">
-                    {column.name}
-                  </span>
-                  <span
-                    className={`block text-sm font-normal ${column.id === "us" ? "text-mist" : "text-stone"}`}
-                  >
-                    {column.detail}
-                  </span>
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {alternatives.map((row) => (
-              <tr
-                key={row.label}
-                className="border-b border-cream/10 last:border-0"
-              >
-                <th scope="row" className="px-5 py-4 font-medium">
-                  {row.label}
-                </th>
-                {alternativeColumns.map((column) => (
-                  <td
-                    key={column.id}
-                    className={`px-5 py-4 text-center ${column.id === "us" ? "bg-cream/[0.04] font-semibold" : "text-stone"}`}
-                  >
-                    <CellValue value={row.values[column.id]} />
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-      <div className="grid gap-3 md:hidden">
-        {alternatives.map((row) => (
-          <div
-            key={row.label}
-            className="rounded-xl bg-paper p-4 ring-1 ring-cream/10"
-          >
-            <p className="text-sm font-bold">{row.label}</p>
-            <dl className="mt-3 grid gap-2 text-sm">
-              {alternativeColumns.map((column) => (
-                <div
-                  key={column.id}
-                  className={`flex items-center justify-between gap-4 rounded-lg px-3 py-2 ${column.id === "us" ? "bg-navy text-cream" : "bg-sand/50"}`}
-                >
-                  <dt
-                    className={`shrink-0 whitespace-nowrap ${column.id === "us" ? "font-bold" : "text-stone"}`}
-                  >
-                    {column.name}
-                  </dt>
-                  <dd className="text-right">
-                    <CellValue value={row.values[column.id]} />
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        ))}
-      </div>
     </>
   );
 }
