@@ -271,7 +271,7 @@ const foundingOfferCount =
   String(foundingOffer.clientLimit);
 
 /** Feature rows shown on a plan card before the rest fold under "more features". */
-const visibleFeatures = 5;
+const visibleFeatures = 7;
 
 type Row = { text: string; bold?: boolean; excluded?: boolean };
 
@@ -366,13 +366,13 @@ function TierCard({
             First {monthlyTerms.commitmentMonths} months (the initial
             commitment), with setup
           </dt>
-          <dd className="font-bold text-cream">
+          <dd className="ml-auto font-bold text-cream">
             {money(commitmentCost(tier))}
           </dd>
         </div>
         <div className="flex flex-wrap justify-between gap-x-3">
           <dt>First 12 months, with setup</dt>
-          <dd className="font-bold text-cream">
+          <dd className="ml-auto font-bold text-cream">
             {money(firstYearCost(tier))}
           </dd>
         </div>

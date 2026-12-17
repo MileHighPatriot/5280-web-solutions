@@ -172,9 +172,8 @@ export default function LeadForm({ variant = "contact" }: { variant?: Variant })
     }
   }
 
-  if (sent) {
-    const viaMail = sent.via === "mailto";
-    return (
+  const viaMail = sent?.via === "mailto";
+  const confirmation = sent ? (
       <div
         ref={sentRef}
         tabIndex={-1}
@@ -212,16 +211,19 @@ export default function LeadForm({ variant = "contact" }: { variant?: Variant })
           {viaMail ? "Back to the form" : "Send another"}
         </button>
       </div>
-    );
-  }
+  ) : null;
 
   return (
-    <form
-      ref={formRef}
-      onSubmit={handleSubmit}
-      noValidate
-      className="grid gap-5 rounded-2xl bg-paper p-6 ring-1 ring-cream/10 sm:p-8"
-    >
+    <>
+      {confirmation}
+      {/* Hidden, not unmounted, behind the confirmation: a mailto draft keeps what was typed. */}
+      <form
+        ref={formRef}
+        onSubmit={handleSubmit}
+        noValidate
+        hidden={Boolean(sent)}
+        className="grid gap-5 rounded-2xl bg-paper p-6 ring-1 ring-cream/10 sm:p-8 [&[hidden]]:hidden"
+      >
       <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" />
 
       {blueprint ? (
@@ -371,7 +373,8 @@ export default function LeadForm({ variant = "contact" }: { variant?: Variant })
           .
         </p>
       ) : null}
-    </form>
+      </form>
+    </>
   );
 }
 
