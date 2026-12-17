@@ -1,8 +1,12 @@
 import {
   addOnPrice,
-  editPrice,
+  extraPagePrice,
+  flatFee,
+  foundingOffer,
+  hourlyRate,
   monthlyTerms,
   money,
+  tierById,
   tiers,
 } from "@/data/pricing";
 
@@ -10,20 +14,31 @@ export type FaqItem = { question: string; answer: string };
 
 const lowestSetup = Math.min(...tiers.map((tier) => tier.setupFee));
 const highestSetup = Math.max(...tiers.map((tier) => tier.setupFee));
+const basic = tierById("basic");
+const growth = tierById("growth");
+const { commitmentMonths, cancellationNoticeDays } = monthlyTerms;
 
 export const pricingFaq: FaqItem[] = [
   {
     question: "What's the setup fee for?",
-    answer: `The one-time setup fee (${money(lowestSetup)}–${money(highestSetup)}, depending on the plan) is paid upfront, before we start building. It covers the early design work and gets your project on the calendar. It's separate from your monthly price and never hidden inside it.`,
+    answer: `The one-time setup fee (${money(lowestSetup)} on ${basic.name}, ${money(highestSetup)} on ${growth.name}) is due when you sign your agreement, before we start building. It covers the early design work and gets your project on the calendar. It's separate from your monthly price and never hidden inside it.`,
   },
   {
     question: "Is there a minimum term?",
-    answer: `Right now, no. For a limited time, new clients go month-to-month from day one and can cancel with 30 days' notice. When the offer ends, monthly plans will have a ${monthlyTerms.minimumMonths}-month minimum. That's because a monthly plan spreads the cost of designing and building your site across the first year instead of charging it all upfront. After those ${monthlyTerms.minimumMonths} months it goes month-to-month, and you can cancel with 30 days' notice. Either way, if you leave in the first ${monthlyTerms.minimumMonths} months, you can keep the site by buying it out, and that price goes down every month you stay.`,
+    answer: `Yes. Monthly plans start with a ${commitmentMonths}-month initial commitment, because a monthly plan spreads the cost of designing and building your site over time instead of charging it all upfront. Monthly billing and the ${commitmentMonths} months start when your site launches. After that the plan continues month-to-month, and you can cancel with ${cancellationNoticeDays} days' notice. What happens if you need to end early is set out in your written agreement before any work begins.`,
   },
+  ...(foundingOffer.enabled
+    ? [
+        {
+          question: "What is the founding client offer?",
+          answer: `Our first ${foundingOffer.clientLimit} eligible monthly-plan clients pay $0 setup. Only the setup fee is waived: the regular monthly rate and the ${commitmentMonths}-month initial commitment still apply, and it isn't available on custom builds. A spot is yours once your agreement is signed and your first payment is made, not when you send a message, so ask whether one is still open. I'll ask founding clients for honest feedback. A review or testimonial is always your choice and never a condition of the offer.`,
+        },
+      ]
+    : []),
   {
-    question: "Can I buy my site outright later?",
+    question: "Who owns the website on a monthly plan? Can I buy it outright?",
     answer:
-      "Yes. You can buy your site outright at any time, and we'll hand over the files and help you move it wherever you like. The buyout price depends on how far into your term you are. Just ask and we'll give you a number.",
+      "Your domain, your logo and content, and your business accounts are yours from day one. Ownership of the website itself on a monthly plan, and the option to buy it out and take it with you, are set out in your written agreement before work begins. If you'd like a buyout price at any point, ask and I'll quote it in writing.",
   },
   {
     question: "Who owns my domain name?",
@@ -31,23 +46,26 @@ export const pricingFaq: FaqItem[] = [
       "You do, always. Your domain (like yourbusiness.com) is registered in your name. We manage the renewals and settings for you, but it's yours whatever plan you choose and whether or not you stay with us.",
   },
   {
-    question: 'What counts as a "small edit" or a "reasonable edit"?',
-    answer:
-      'A small edit is something like updating hours, swapping photos, changing prices, adding a menu item, or posting a seasonal promo. Anything that takes under about 30 minutes. "Unlimited reasonable edits" on Premium means all of those, as often as you need. Building a brand-new section or page is a separate project, and we\'ll quote it upfront.',
+    question: "What counts as a content edit?",
+    answer: `A content edit is a change to what's already on your site: replacing text or photos you send, updating your hours, or changing a menu item or prices. ${basic.name} includes ${basic.editMinutes} minutes a month and ${growth.name} includes ${growth.editMinutes} minutes a month in total. The minutes are counted across the billing month, and unused minutes don't roll over or earn a credit. New pages, new layouts, custom features, and large rewrites are separate projects that we quote upfront. Work past your minutes is ${money(hourlyRate)} an hour, and you approve it before it starts. Routine hosting and security work never counts against your minutes.`,
   },
   {
-    question: "What if I need changes on the flat-fee build?",
-    answer: `Flat-fee sites don't include edits, so changes are billed à la carte at ${addOnPrice(editPrice)}. If you find yourself needing regular changes, you can switch to a Growth or Premium plan any time.`,
+    question: "What does the one standard feature on Growth cover?",
+    answer: `It covers connecting one service you already use, like a booking app, a calendar, or a newsletter tool, so it works from your site. Building something from scratch, such as a custom booking system, an online store, customer logins, or a calculator, is a separate project with its own quote. Any fees those services charge are theirs, and I'll point them out before you commit. Extra pages start at ${addOnPrice(extraPagePrice)}.`,
+  },
+  {
+    question: "How does the pay-once custom build work?",
+    answer: `Custom builds start at ${money(flatFee.buildFrom)} and are scoped and quoted individually, so your price depends on what you need. Once the build is paid in full, the agreed deliverables transfer to you, subject to your signed agreement and any third-party licenses. You can host it wherever you like, or add optional hosting and maintenance from ${money(flatFee.careFrom)} a month. Edits are quoted and billed separately unless your maintenance agreement specifically includes them.`,
   },
   {
     question: "How do I pay?",
     answer:
-      "The setup fee (or the flat-fee build) is invoiced upfront. Monthly plans bill automatically each month to a card or bank account. No paperwork to chase.",
+      "The setup fee, or a custom build, is invoiced when you sign. Monthly plans are invoiced each month once your site launches. Your agreement lists the amounts and due dates before any work begins.",
   },
   {
     question: "Why aren't these prices higher (or lower) than other agencies'?",
     answer:
-      "Most small businesses don't need a $10,000 agency site, and a $10/month drag-and-drop builder usually looks like one. These plans sit in the middle: a custom, professional site built by a real person, at a price a small business can budget for. Extras like online booking, giving pages, or a small online store have set prices on the add-on list, and anything bigger gets a custom quote upfront.",
+      "Most small businesses don't need a large agency project, and a do-it-yourself builder takes time most owners don't have. These plans sit in the middle: a custom, professional site built by a real person, at a price a small business can budget for. Common extras have starting prices on the add-on list, and anything bigger gets a custom quote upfront.",
   },
 ];
 
@@ -70,13 +88,13 @@ export const generalFaq: FaqItem[] = [
   {
     question: "Will my site show up on Google?",
     answer:
-      "Every site is built with the SEO basics Google looks for. Your Google Business Profile, which often puts a local business on the map, is set up for you on Growth and Premium plans, or as a one-time add-on. No honest developer can guarantee a #1 ranking, but we'll give you a strong, clean foundation.",
+      "Every site is built with the SEO basics Google looks for. Your Google Business Profile, which often puts a local business on the map, is set up for you on the Growth plan, or as a one-time add-on, as long as your business is eligible and you can verify it with Google. No honest developer can guarantee a ranking, but we'll give you a strong, clean foundation.",
   },
   {
     question:
       "Will my business show up in AI answers, like ChatGPT or Google's AI Overviews?",
     answer:
-      "No one can promise that, so be wary of anyone who does. Those tools lean on the same foundation we build into every site: clear pages that say what you do and where, business details marked up in a format machines can read, a complete Google Business Profile, and the same name, address, and phone everywhere you're listed. That gives your business its best shot at being the one they recommend.",
+      "No one can promise that, so be wary of anyone who does. Those tools lean on the same foundation we build into every site: clear pages that say what you do and where, business details marked up in a format machines can read, a complete Google Business Profile, and the same name, address, and phone everywhere you're listed. That's the groundwork, and it's no guarantee of a recommendation.",
   },
   {
     question: "What kinds of businesses do you work with?",
@@ -86,7 +104,7 @@ export const generalFaq: FaqItem[] = [
   {
     question: "Can you redo my existing website?",
     answer:
-      "Yes. Redesigns are a big part of what we do. We'll keep your domain and anything that's working for you, and rebuild the rest so it's faster, clearer, and works on phones.",
+      "Yes. Redesigns are a big part of what we do. We'll keep your domain, plan around the pages and search signals that already work for you, and rebuild the rest so it's faster, clearer, and works on phones. Search rankings can shift after any redesign, and we don't guarantee them.",
   },
   {
     question: "Do you only work in Denver?",
@@ -96,6 +114,6 @@ export const generalFaq: FaqItem[] = [
   {
     question: "How many changes do I get?",
     answer:
-      "You get three rounds of changes before launch: first the homepage look, then the full site, then a final polish. Anything past that is billed as a small edit, $25 to $40 each, and I'll quote it before I do it.",
+      `You get two rounds of changes before launch: one on the design and one on the full site. Anything past that is quoted at ${money(hourlyRate)} an hour, and you approve it before I do it.`,
   },
 ];

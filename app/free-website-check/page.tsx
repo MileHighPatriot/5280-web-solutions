@@ -10,7 +10,7 @@ import { pageMeta } from "@/lib/meta";
 export const metadata: Metadata = pageMeta({
   title: "Free Full Website Report",
   description:
-    "A free full website report on your business site. Graded A to F on speed, Google basics, phones, and trust, then a quick 15-20 minute call to go over it.",
+    "A free report on your business website, graded A to F on speed, Google basics, phones, and trust. No website yet? Get a free first-website report instead.",
   path: "/free-website-check/",
 });
 
@@ -36,7 +36,7 @@ export default function FreeWebsiteCheckPage() {
         visual={<ReportSheet />}
         eyebrow="Free full website report · No obligation"
         title="Is your website costing you customers?"
-        lede="Send me your site and I'll put together a free full website report on it. It's graded A to F, in plain English: what's working, what isn't, and what to fix first. Then we go over it on a quick 15-20 minute call."
+        lede="Send me your site and I'll put together a free full website report on it. It's graded A to F, in plain English: what's working, what isn't, and what to fix first. Then we go over it on a quick 15-20 minute call. No website yet? I'll review how customers find you today and show you what a first website could do for your business. Same free report, no obligation."
         actions={
           <>
             <Button href="#request" variant="dark">
@@ -56,7 +56,7 @@ export default function FreeWebsiteCheckPage() {
               What&rsquo;s in your report
             </h2>
             <p className="mt-6 text-stone">
-              Every report gets an overall grade from A to F, plus a grade on each of these:
+              If you have a website, your report gets an overall grade from A to F, plus a grade on each of these:
             </p>
             <ul className="mt-5 grid gap-5">
               {checks.map((item) => (
@@ -87,8 +87,9 @@ export default function FreeWebsiteCheckPage() {
                 <li className="flex gap-2.5">
                   <span className="font-bold text-orange">2.</span>
                   <span>
-                    I build the report myself and send it to you. No robot score, no form letter. I&rsquo;ll
-                    get it to you by email.
+                    I build the report myself. No robot score, no form letter. If you gave an email, I&rsquo;ll
+                    send it there. If you only gave a phone number, I&rsquo;ll call or text to go over it and
+                    sort out the best way to get it to you.
                   </span>
                 </li>
                 <li className="flex gap-2.5">
@@ -106,8 +107,10 @@ export default function FreeWebsiteCheckPage() {
             <div className="mt-4 rounded-2xl bg-sand/70 p-6">
               <p className="font-bold">No website yet?</p>
               <p className="mt-2 text-stone">
-                Leave the website field blank and tell me about your business. I&rsquo;ll tell you what a
-                first site should have and what it would cost.
+                Pick &ldquo;No website yet&rdquo; on the form. I&rsquo;ll look at how customers find you
+                today: your Google listing, directories, and social pages, and how easy it is to reach you.
+                Then I&rsquo;ll recommend what a first site should include. Speed and other website grades
+                are marked N/A, since there&rsquo;s no site to grade.
               </p>
             </div>
             <TalkLine className="mt-6" />

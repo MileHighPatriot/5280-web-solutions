@@ -11,10 +11,17 @@ export default function AddOns() {
             Need a little extra? Add it to any plan.
           </h2>
         </div>
-        <p className="text-sm text-stone">Available on every monthly plan and flat-fee build.</p>
+        <p className="text-sm text-stone">Available on either monthly plan or a custom build.</p>
       </div>
 
-      <div className="mt-8 border-t border-cream/15">
+      <p className="reveal mt-4 max-w-3xl text-sm leading-relaxed text-stone">
+        These are starting prices for connecting a service you already use, like a booking app, a calendar, or a
+        newsletter tool. Building something from scratch, such as a custom booking system, a larger store, customer
+        logins, or a calculator, is quoted on its own. Fees charged by those services are theirs, and I&rsquo;ll point
+        them out before you commit.
+      </p>
+
+      <div className="mt-6 border-t border-cream/15">
         {addOnGroups.map((group) => {
           const items = addOns.filter((addOn) => addOn.group === group.id);
           const from = Math.min(...items.map((addOn) => addOn.min));

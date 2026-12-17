@@ -11,7 +11,11 @@ import {
   TradeSteps,
 } from "@/components/TradePage";
 import Blueprint from "@/components/ui/Blueprint";
+import { flatFee, money, monthlyTerms, tierById } from "@/data/pricing";
 import { pageMeta } from "@/lib/meta";
+
+const basic = tierById("basic");
+const growth = tierById("growth");
 
 // Not in data/industries.ts on purpose: this page is reachable by URL and the sitemap only.
 
@@ -36,7 +40,7 @@ const footerShot = {
 };
 
 const costAnswer =
-  "Monthly plans start at $250 to set up and $75 a month, with hosting, security, and updates included. Growth is $350 to set up and $125 a month, and Premium is $500 and $200 a month. If you'd rather own it outright, it's $1,800 to $2,500 to build, then $25 to $35 a month for hosting. Full details are on the pricing page.";
+  `Monthly plans start at ${money(basic.monthly)} a month plus a ${money(basic.setupFee)} setup fee, with hosting, security, and updates included. Growth is ${money(growth.monthly)} a month plus ${money(growth.setupFee)} setup. If you'd rather pay once, custom builds start at ${money(flatFee.buildFrom)}, with optional hosting and maintenance from ${money(flatFee.careFrom)} a month. Full details are on the pricing page.`;
 
 export default function RoofingPage() {
   return (
@@ -160,7 +164,7 @@ export default function RoofingPage() {
           {
             question: "Am I locked into a contract?",
             answer:
-              "Right now, monthly plans are month-to-month, and you can cancel with 30 days' notice. That's a limited-time offer. When it ends, monthly plans have a 12-month minimum, then go month-to-month.",
+              `Monthly plans have a ${monthlyTerms.commitmentMonths}-month initial commitment, then go month-to-month, and you can cancel with ${monthlyTerms.cancellationNoticeDays} days' notice. The full terms are in your written agreement before any work begins.`,
           },
         ]}
       />

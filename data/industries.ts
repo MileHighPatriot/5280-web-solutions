@@ -1,4 +1,7 @@
-import type { TierId } from "@/data/pricing";
+import { money, startingMonthly, type TierId } from "@/data/pricing";
+
+/** "$149/mo", from the lowest plan in data/pricing.ts, for the meta descriptions below. */
+const fromPrice = `${money(startingMonthly)}/mo`;
 
 export type Industry = {
   slug: string;
@@ -29,7 +32,7 @@ export const industries: Industry[] = [
   {
     slug: "contractors",
     metaDescription:
-      "Websites for Front Range contractors and trades, built by a local guy who framed houses. Tap-to-call on every screen and a page for each service. From $75/mo.",
+      `Websites for Front Range contractors and trades, built by a local guy who framed houses. Tap-to-call on every screen and a page for each service. From ${fromPrice}.`,
     label: "Contractors & trades",
     audience: "contractors & trades",
     title: "Websites that get contractors the call.",
@@ -73,7 +76,7 @@ export const industries: Industry[] = [
   {
     slug: "restaurants",
     metaDescription:
-      "Websites for Front Range restaurants and cafés, built by a local developer. Menu, hours, and directions easy to find on a phone, plus ordering links. $75/mo.",
+      `Websites for Front Range restaurants and cafés, built by a local developer. Menu, hours, and directions easy to find on a phone, plus ordering links. ${fromPrice}.`,
     label: "Restaurants & cafés",
     audience: "restaurants & cafés",
     title: "Restaurant websites people actually use.",
@@ -115,7 +118,7 @@ export const industries: Industry[] = [
   {
     slug: "salons-barbers",
     metaDescription:
-      "Websites for Front Range salons and barbershops, built by a local developer. A gallery of your work, your price list, and a Book Now button. From $75/mo.",
+      `Websites for Front Range salons and barbershops, built by a local developer. A gallery of your work, your price list, and a Book Now button. From ${fromPrice}.`,
     label: "Salons & barbers",
     audience: "salons & barbershops",
     title: "Websites for salons and barbers that fill the book.",
@@ -157,7 +160,7 @@ export const industries: Industry[] = [
   {
     slug: "auto-shops",
     metaDescription:
-      "Websites for Front Range car washes and auto shops, built by a local developer. Prices, hours, and one-tap directions that load fast on a phone. From $75/mo.",
+      `Websites for Front Range car washes and auto shops, built by a local developer. Prices, hours, and one-tap directions that load fast on a phone. From ${fromPrice}.`,
     label: "Car washes & auto shops",
     audience: "car washes & auto shops",
     title: "Websites for car washes and auto shops.",
@@ -239,7 +242,7 @@ export const industries: Industry[] = [
   {
     slug: "cleaning",
     metaDescription:
-      "Websites for Front Range cleaning services, built by a local developer. Show you're insured and reliable, list what's included, and make booking easy. $75/mo.",
+      `Websites for Front Range cleaning services, built by a local developer. Show you're insured and reliable, list what's included, and make booking easy. ${fromPrice}.`,
     label: "Cleaning services",
     audience: "cleaning services",
     title: "Websites for cleaning services people trust.",
@@ -281,7 +284,7 @@ export const industries: Industry[] = [
   {
     slug: "churches",
     metaDescription:
-      "Websites for Front Range churches and ministries, built by a local developer. Service times, directions, and what to expect, easy to find on a phone. $75/mo.",
+      `Websites for Front Range churches and ministries, built by a local developer. Service times, directions, and what to expect, easy to find on a phone. ${fromPrice}.`,
     label: "Churches & ministries",
     audience: "churches & ministries",
     title: "Church websites that welcome people in.",
@@ -326,7 +329,7 @@ export const industries: Industry[] = [
   {
     slug: "nonprofits",
     metaDescription:
-      "Websites for Front Range nonprofits and community groups, built by a local developer. Donate button on every page, volunteer sign-ups, and events. $75/mo.",
+      `Websites for Front Range nonprofits and community groups, built by a local developer. Donate button on every page, volunteer sign-ups, and events. ${fromPrice}.`,
     label: "Nonprofits & community groups",
     audience: "nonprofits & community groups",
     title: "Nonprofit websites that turn visitors into supporters.",
@@ -369,7 +372,7 @@ export const industries: Industry[] = [
   {
     slug: "fitness",
     metaDescription:
-      "Websites for Front Range gyms and fitness studios, built by a local developer. Class schedule, membership prices, and an intro-class sign-up. From $75/mo.",
+      `Websites for Front Range gyms and fitness studios, built by a local developer. Class schedule, membership prices, and an intro-class sign-up. From ${fromPrice}.`,
     label: "Gyms & fitness studios",
     audience: "gyms & fitness studios",
     title: "Websites for gyms and studios that fill classes.",
@@ -411,7 +414,7 @@ export const industries: Industry[] = [
   {
     slug: "health-wellness",
     metaDescription:
-      "Websites for Front Range chiropractors, therapists, and wellness practices. Service pages, insurance details, and a Book Now button for new patients. $75/mo.",
+      `Websites for Front Range chiropractors, therapists, and wellness practices. Service pages, insurance details, and a Book Now button for new patients. ${fromPrice}.`,
     label: "Health & wellness practices",
     audience: "health & wellness practices",
     title: "Websites for chiropractors, therapists, and wellness practices.",
@@ -453,7 +456,7 @@ export const industries: Industry[] = [
   {
     slug: "retail",
     metaDescription:
-      "Websites for Front Range retail and local shops, built by a local developer. Show what you carry, your hours and directions, and this week's sales. $75/mo.",
+      `Websites for Front Range retail and local shops, built by a local developer. Show what you carry, your hours and directions, and this week's sales. ${fromPrice}.`,
     label: "Retail & local shops",
     audience: "retail & local shops",
     title: "Websites for local shops that bring people through the door.",
@@ -655,8 +658,8 @@ export const industries: Industry[] = [
       "Rental listings are out of date",
     ],
     fit: {
-      tier: "premium",
-      reason: "Market updates and neighborhood posts keep you showing up in searches, and Premium includes a monthly post and unlimited edits.",
+      tier: "growth",
+      reason: "Neighborhood pages and listings change often. Growth gives you up to 10 pages and 90 minutes of edits a month, and regular posts can be quoted on top.",
     },
     projects: [],
   },
@@ -705,7 +708,7 @@ export const industries: Industry[] = [
   {
     slug: "breweries-bars",
     metaDescription:
-      "Websites for Front Range breweries, wineries, and bars, built by a local developer. Tap list, events and food trucks, and patio details in one look. $75/mo.",
+      `Websites for Front Range breweries, wineries, and bars, built by a local developer. Tap list, events and food trucks, and patio details in one look. ${fromPrice}.`,
     label: "Breweries, wineries & bars",
     audience: "breweries, wineries & bars",
     title: "Websites for breweries, wineries, and bars.",
@@ -747,7 +750,7 @@ export const industries: Industry[] = [
   {
     slug: "outdoor-recreation",
     metaDescription:
-      "Websites for Colorado outfitters, guides, and rental shops, built by a local developer. Trips with prices and skill levels, plus online booking. From $75/mo.",
+      `Websites for Colorado outfitters, guides, and rental shops, built by a local developer. Trips with prices and skill levels, plus online booking. From ${fromPrice}.`,
     label: "Outdoor outfitters & recreation",
     audience: "outfitters, guides & rental shops",
     title: "Websites for outfitters, guides, and rental shops.",

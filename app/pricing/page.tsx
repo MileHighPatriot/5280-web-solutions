@@ -4,19 +4,19 @@ import AddOns from "@/components/AddOns";
 import Faq, { faqJsonLd } from "@/components/Faq";
 import JsonLd from "@/components/JsonLd";
 import PlanFinder from "@/components/PlanFinder";
-import Pricing, { AlternativesTable, ComparisonTable } from "@/components/Pricing";
+import Pricing, { ComparisonTable } from "@/components/Pricing";
 import PriceTag from "@/components/PriceTag";
 import Button from "@/components/ui/Button";
 import PageHeader from "@/components/ui/PageHeader";
 import { SectionHeading } from "@/components/ui/Section";
 import { pricingFaq } from "@/data/faq";
-import { alternativesCheckedOn, money, tiers } from "@/data/pricing";
+import { flatFee, money, monthlyTerms, startingMonthly } from "@/data/pricing";
 import { site } from "@/data/site";
 import { pageMeta } from "@/lib/meta";
 
 export const metadata: Metadata = pageMeta({
   title: "Pricing",
-  description: `Website plans from ${money(tiers[0].monthly)}/month with a small setup fee, or a one-time flat-fee build you own outright. Clear pricing for Front Range small businesses.`,
+  description: `Website plans from ${money(startingMonthly)}/month plus setup, or a one-time custom build from ${money(flatFee.buildFrom)}. Clear pricing for Front Range small businesses.`,
   path: "/pricing/",
 });
 
@@ -32,7 +32,7 @@ export default function PricingPage() {
         title="Two ways to work with us."
         lede={
           <>
-            Spread the cost with a monthly plan, or pay once and own your site outright. Either way you get a custom
+            Spread the cost with a monthly plan, or pay once for a custom build. Either way you get a custom
             site built by a real person on the Front Range. Not sure which fits?{" "}
             <Link href="/pricing/#plan-finder" className="font-bold underline underline-offset-4">
               Try the 30-second plan finder
@@ -46,7 +46,7 @@ export default function PricingPage() {
               Monthly plans
             </Button>
             <Button href="#flat-fee" variant="outline-ink">
-              One-time flat-fee build
+              Pay once: custom build
             </Button>
           </>
         }
@@ -65,27 +65,11 @@ export default function PricingPage() {
           id="finder"
           eyebrow="Plan finder"
           title="Not sure which plan? Answer three questions."
-          lede="Your recommendation and a cost comparison update as you choose. No email required."
+          lede="Your recommendation and a cost estimate update as you choose. No email required."
         />
         <div className="mt-10">
           <PlanFinder />
         </div>
-      </section>
-
-      <section aria-labelledby="alternatives" className="container-x pb-16 sm:pb-24">
-        <SectionHeading
-          id="alternatives"
-          eyebrow="Your other options"
-          title="How a plan stacks up against doing it yourself, or hiring an agency."
-          lede="A website builder is cheap until you count your weekends. An agency does great work at agency prices. A plan sits in between: custom work, a real person, one monthly price."
-        />
-        <div className="mt-10">
-          <AlternativesTable />
-        </div>
-        <p className="mt-4 text-xs leading-relaxed text-stone">
-          Do it yourself: Wix and Squarespace plans a small business would typically use, billed yearly. Agency: starting
-          prices published by Denver web design firms. Both checked {alternativesCheckedOn}.
-        </p>
       </section>
 
       <section aria-labelledby="compare" className="border-t border-cream/10 bg-paper/60">
@@ -93,8 +77,8 @@ export default function PricingPage() {
           <SectionHeading
             id="compare"
             eyebrow="Compare monthly plans"
-            title="Every plan side by side"
-            lede="All three monthly plans include your custom website build. What changes as you go up is how much ongoing help you get."
+            title="Both plans side by side"
+            lede={`Both monthly plans include your custom website build and a ${monthlyTerms.commitmentMonths}-month initial commitment. Growth adds more pages, more edit time, and the setup work that helps locals find you.`}
           />
           <div className="mt-10">
             <ComparisonTable />
@@ -133,7 +117,8 @@ export default function PricingPage() {
       <section aria-label="Custom projects" className="border-t border-cream/10">
         <div className="container-x py-12 text-center">
           <p className="text-lg text-stone">
-            Need something more custom, like online booking, e-commerce, or ad management?{" "}
+            Need something built from scratch, like a custom booking system, online store, customer logins, or a
+            calculator? Those are quoted on their own, with any third-party charges spelled out.{" "}
             <Link href="/contact/" className="font-bold text-ember underline underline-offset-4">
               Let&rsquo;s talk about your specific business.
             </Link>

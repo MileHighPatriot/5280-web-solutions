@@ -3,7 +3,7 @@
  * pricing page, home page preview, and comparison table all update.
  */
 
-export type TierId = "basic" | "growth" | "premium";
+export type TierId = "basic" | "growth";
 
 export type Tier = {
   id: TierId;
@@ -11,19 +11,39 @@ export type Tier = {
   monthly: number;
   setupFee: number;
   summary: string;
+  /** Pages included at launch. */
+  pages: number;
+  /** Content-edit minutes included per billing month. A total, not added to a lower plan's. */
+  editMinutes: number;
   features: string[];
   /** Short label for the tier this one builds on, e.g. "Everything in Basic". */
   includesPrevious?: string;
   highlight?: string;
 };
 
+/**
+ * Monthly plans start with a six-month commitment, then run month-to-month.
+ * This is the commitment only. Year totals always use 12 or 24 months (see `costOverMonths`).
+ */
 export const monthlyTerms = {
-  minimumMonths: 12,
-  buyout: true,
+  commitmentMonths: 6,
+  cancellationNoticeDays: 30,
 };
 
-/** Limited-time offer: new clients skip the minimum and go month-to-month from day one. */
-export const launchOffer = { label: "Limited-time offer" };
+/**
+ * Founding client offer: $0 setup for the first few eligible monthly-plan clients.
+ * Who qualifies is tracked by hand, off the site (signed agreement + first payment).
+ * Set `enabled` to false once `clientLimit` clients have qualified; every mention on
+ * the site disappears and only standard pricing shows.
+ */
+export const foundingOffer = {
+  enabled: true,
+  clientLimit: 3,
+  label: "Founding client offer",
+};
+
+/** Hourly rate for work outside a plan's scope. Always approved by the client first. */
+export const hourlyRate = 75;
 
 export const money = (value: number) => `$${value.toLocaleString("en-US")}`;
 export const moneyRange = (min: number, max: number) =>
@@ -36,7 +56,7 @@ export type AddOn = {
   name: string;
   min: number;
   max?: number;
-  unit: "one-time" | "each" | "/mo";
+  unit: "one-time" | "each" | "/mo" | "/hr";
   group: AddOnGroup;
   description: string;
 };
@@ -48,7 +68,7 @@ export const addOnGroups: { id: AddOnGroup; title: string }[] = [
   { id: "ongoing", title: "Ongoing help" },
 ];
 
-/** À la carte add-ons, available on any plan or a flat-fee build. */
+/** À la carte add-ons, available on either plan or a custom build. */
 export const addOns: AddOn[] = [
   {
     id: "google-business-profile",
@@ -98,7 +118,7 @@ export const addOns: AddOn[] = [
   {
     id: "extra-page",
     name: "Extra page",
-    min: 100,
+    min: 150,
     unit: "each",
     group: "features",
     description:
@@ -197,13 +217,13 @@ export const addOns: AddOn[] = [
     description: "A short, local-SEO-friendly post written for your site.",
   },
   {
-    id: "extra-edits",
-    name: "Extra content edits",
-    min: 25,
-    max: 40,
-    unit: "each",
+    id: "extra-work",
+    name: "Extra edits & out-of-scope work",
+    min: hourlyRate,
+    unit: "/hr",
     group: "ongoing",
-    description: "Changes beyond your plan's limit, or on a flat-fee site.",
+    description:
+      "Edits beyond your plan's monthly minutes, or changes on a custom build. Quoted and approved by you before any work starts.",
   },
   {
     id: "review-management",
@@ -225,93 +245,105 @@ export const addOns: AddOn[] = [
   },
 ];
 
-/** Price of a single content edit, used wherever à la carte edits are mentioned. */
-export const editPrice = addOns.find((addOn) => addOn.id === "extra-edits")!;
 /** Price of one page beyond a plan's page count. */
 export const extraPagePrice = addOns.find(
   (addOn) => addOn.id === "extra-page",
 )!;
 
-/** Site features Growth and Premium set up for free (normally à la carte). */
-const includedFeatures =
-  "online booking, events calendar, giving page, newsletter, or custom form";
-
 export const tiers: Tier[] = [
   {
     id: "basic",
     name: "Basic",
-    monthly: 75,
-    setupFee: 250,
+    monthly: 149,
+    setupFee: 299,
+    pages: 5,
+    editMinutes: 30,
     summary:
       "A professional site, kept online and secure. Best if your info rarely changes.",
     features: [
       "Custom website, designed and built for you",
       "Up to 5 pages at launch",
-      "Hosting & domain management",
-      "Security & software updates",
-      "Uptime monitoring",
-      `Content edits whenever you need them, ${moneyRange(editPrice.min, editPrice.max!)} each`,
+      "30 minutes of content edits a month",
+      "Hosting, SSL & domain management",
+      "Security updates & uptime monitoring",
+      "Basic on-page SEO",
     ],
   },
   {
     id: "growth",
     name: "Growth",
-    monthly: 125,
-    setupFee: 350,
+    monthly: 249,
+    setupFee: 499,
+    pages: 10,
+    editMinutes: 90,
     summary:
-      "For businesses that update hours, menus, photos, or promos now and then.",
+      "For businesses that update hours, menus, photos, or promos, and want to be found locally.",
     includesPrevious: "Everything in Basic",
     features: [
-      "Up to 8 pages at launch",
-      "2 small content edits per month",
-      `1 site feature set up free: ${includedFeatures}`,
-      "Google Business Profile setup, included when you sign up",
-      "Listed on Apple Maps, Bing, Yelp, and more, with matching info",
-      "Monthly analytics & traffic summary",
+      "Up to 10 pages at launch",
+      "90 minutes of content edits a month",
+      "One standard feature set up: connect a booking service, calendar, or newsletter you already use",
+      "Google Business Profile and core directory listings set up once",
+      "Expanded local SEO setup at launch",
+      "Monthly traffic & analytics summary",
     ],
-    highlight: "Most popular",
-  },
-  {
-    id: "premium",
-    name: "Premium",
-    monthly: 200,
-    setupFee: 500,
-    summary:
-      "Your own web person on call. Changes happen fast, and we check in every month.",
-    includesPrevious: "Everything in Growth",
-    features: [
-      "Up to 12 pages at launch",
-      "Unlimited reasonable edits",
-      "Priority turnaround: your requests go to the front of the line",
-      "3 site features set up free instead of 1",
-      "Logo cleanup, business email, and social media profiles set up at no charge",
-      "Local SEO boost: a monthly Google Business Profile post and search report",
-      "Monthly check-in call",
-      "One extra deliverable a month, your choice: a social media graphic, a blog post, or a review-request campaign",
-    ],
+    highlight: "Recommended",
   },
 ];
 
+export const tierById = (id: TierId) => tiers.find((tier) => tier.id === id)!;
+/** The lowest monthly price, for "Plans from $X/mo" in metadata and share copy. */
+export const startingMonthly = Math.min(...tiers.map((tier) => tier.monthly));
+
+/**
+ * What a monthly plan costs over a number of months at standard rates: setup plus
+ * the monthly payments. `setupWaived` is the founding client offer ($0 setup).
+ * Excludes add-ons, extra work, taxes, and third-party charges.
+ */
+export const costOverMonths = (
+  tier: Pick<Tier, "monthly" | "setupFee">,
+  months: number,
+  { setupWaived = false }: { setupWaived?: boolean } = {},
+) => (setupWaived ? 0 : tier.setupFee) + tier.monthly * months;
+
+/** Setup plus the six monthly payments of the initial commitment. */
+export const commitmentCost = (
+  tier: Tier,
+  options?: { setupWaived?: boolean },
+) => costOverMonths(tier, monthlyTerms.commitmentMonths, options);
+
+/** Setup plus the first 12 monthly payments. */
+export const firstYearCost = (tier: Tier, options?: { setupWaived?: boolean }) =>
+  costOverMonths(tier, 12, options);
+
+/**
+ * Pay once / custom build. Every build is quoted individually, so only starting
+ * prices are shown. Hosting and maintenance is optional: the client can host anywhere.
+ * (The plan ID in links and the contact form stays "flat-fee".)
+ */
 export const flatFee = {
-  buildMin: 1800,
-  buildMax: 2500,
-  hostingMin: 25,
-  hostingMax: 35,
+  buildFrom: 1995,
+  careFrom: 49,
   features: [
     "Custom website, designed and built for you",
-    "You own the site outright",
+    "Scoped and quoted individually before any work starts",
+    "The agreed deliverables transfer to you once the build is paid in full, subject to your signed agreement and any third-party licenses",
     "Basic SEO setup at launch: meta tags + Google Search Console",
-    "Hosting after launch, with no edits included",
-    "Changes billed à la carte when you need them",
-    "Upgrade to a monthly plan any time",
+    "Host it wherever you like, or add optional hosting and maintenance",
   ],
 };
 
+/** Starting cost of a custom build over a number of months, with or without optional care. */
+export const customBuildCost = (
+  months: number,
+  { care = false }: { care?: boolean } = {},
+) => flatFee.buildFrom + (care ? flatFee.careFrom * months : 0);
+
 /** What every build includes, whichever path the client picks. */
 export const everyBuild = [
-  "Up to 5 pages designed around your business (8 on Growth, 12 on Premium)",
+  "Custom design around your business",
   "Looks right on phones, tablets, and desktops",
-  "Contact form and click-to-call",
+  "Contact or quote form and click-to-call",
   "Basic on-page SEO so Google can find you",
 ];
 
@@ -321,190 +353,73 @@ export const comparison: {
   values: Record<TierId, boolean | string>;
 }[] = [
   {
-    label: "Custom website build",
-    values: { basic: true, growth: true, premium: true },
+    label: "Custom website design and build",
+    values: { basic: true, growth: true },
   },
   {
     label: "Pages at launch",
-    values: { basic: "Up to 5", growth: "Up to 8", premium: "Up to 12" },
+    values: { basic: "Up to 5", growth: "Up to 10" },
+  },
+  {
+    label: "Mobile-friendly, click-to-call, contact or quote form",
+    values: { basic: true, growth: true },
   },
   {
     label: "Hosting & domain management",
-    values: { basic: true, growth: true, premium: true },
+    values: { basic: true, growth: true },
   },
   {
     label: "SSL certificate (the padlock)",
-    values: { basic: true, growth: true, premium: true },
+    values: { basic: true, growth: true },
   },
   {
-    label: "Security & software updates",
-    values: { basic: true, growth: true, premium: true },
+    label: "Security updates & uptime monitoring",
+    values: { basic: true, growth: true },
   },
   {
-    label: "Uptime monitoring",
-    values: { basic: true, growth: true, premium: true },
+    label: "Basic on-page SEO",
+    values: { basic: true, growth: true },
   },
   {
-    label: "Content edits",
-    values: {
-      basic: "À la carte",
-      growth: "2 small / month",
-      premium: "Unlimited reasonable",
-    },
+    label: "Content edits included each month",
+    values: { basic: "30 minutes", growth: "90 minutes" },
   },
   {
-    label: "Turnaround on requests",
-    values: {
-      basic: "Standard",
-      growth: "Standard",
-      premium: "Priority",
-    },
+    label: "One standard feature set up (booking, calendar, or newsletter you already use)",
+    values: { basic: false, growth: "Included" },
   },
   {
-    label: "Site features set up free (booking, calendar, giving, and more)",
-    values: { basic: false, growth: "1", premium: "3" },
+    label: "Google Business Profile & core directory listings",
+    values: { basic: false, growth: "Included, one-time" },
   },
   {
-    label: "Google Business Profile setup",
-    values: {
-      basic: false,
-      growth: "Included, one-time",
-      premium: "Included, one-time",
-    },
+    label: "Expanded local SEO setup",
+    values: { basic: false, growth: "At launch" },
   },
   {
-    label: "Apple Maps, Bing & Yelp listings",
-    values: {
-      basic: false,
-      growth: "Included, one-time",
-      premium: "Included, one-time",
-    },
+    label: "Traffic & analytics summary",
+    values: { basic: false, growth: "Monthly" },
   },
   {
-    label: "Analytics & traffic summary",
-    values: { basic: false, growth: "Monthly", premium: "Monthly" },
+    label: "First six months, with setup",
+    values: Object.fromEntries(
+      tiers.map((tier) => [tier.id, money(commitmentCost(tier))]),
+    ) as Record<TierId, string>,
   },
   {
-    label: "Logo cleanup, business email & social profiles",
-    values: { basic: false, growth: false, premium: "Included, one-time" },
-  },
-  {
-    label: "Local SEO boost (Google post + search report)",
-    values: { basic: false, growth: false, premium: "Monthly" },
-  },
-  {
-    label: "Monthly check-in call",
-    values: { basic: false, growth: false, premium: true },
-  },
-  {
-    label: "Bonus deliverable (graphic, blog post, or review campaign)",
-    values: { basic: false, growth: false, premium: "1 / month" },
+    label: "First 12 months, with setup",
+    values: Object.fromEntries(
+      tiers.map((tier) => [tier.id, money(firstYearCost(tier))]),
+    ) as Record<TierId, string>,
   },
 ];
 
-/** "$150 one-time", "$25–$40 each", "$75/mo". */
+/** "$150 one-time", "$150 each", "$75/mo", "$75/hr". */
 export const addOnPrice = (addOn: AddOn) => {
   const amount = addOn.max
     ? moneyRange(addOn.min, addOn.max)
     : money(addOn.min);
-  return addOn.unit === "/mo" ? `${amount}/mo` : `${amount} ${addOn.unit}`;
+  return addOn.unit === "/mo" || addOn.unit === "/hr"
+    ? `${amount}${addOn.unit}`
+    : `${amount} ${addOn.unit}`;
 };
-
-/** Setup fee plus the first 12 months, so the year-one cost is never a surprise. */
-export const yearOne = (tier: Tier) =>
-  tier.setupFee + tier.monthly * monthlyTerms.minimumMonths;
-
-/**
- * "Your other options" table on the pricing page: a Growth plan next to doing it yourself and
- * hiring a Denver agency. DIY is the Wix and Squarespace plans a small business would actually
- * use, billed yearly (Squarespace $16–$39, Wix $17–$39). Agency is starting prices published by
- * Denver web design firms: custom builds from about $5,000, care plans about $99–$760/mo.
- * Recheck these about once a year and update `alternativesCheckedOn`.
- */
-export const alternativesCheckedOn = "September 2026";
-const diy = { monthlyMin: 16, monthlyMax: 39 };
-const agency = { buildMin: 5000, buildMax: 10000, careMin: 100, careMax: 350 };
-const growth = tiers.find((tier) => tier.id === "growth")!;
-
-export type AlternativeId = "diy" | "us" | "agency";
-
-export const alternativeColumns: {
-  id: AlternativeId;
-  name: string;
-  detail: string;
-}[] = [
-  { id: "diy", name: "Do it yourself", detail: "Wix, Squarespace & similar" },
-  {
-    id: "us",
-    name: `Our ${growth.name} plan`,
-    detail: `${money(growth.monthly)}/mo + ${money(growth.setupFee)} setup`,
-  },
-  { id: "agency", name: "Denver agency", detail: "Typical custom build" },
-];
-
-export const alternatives: {
-  label: string;
-  values: Record<AlternativeId, boolean | string>;
-}[] = [
-  {
-    label: "Upfront cost",
-    values: {
-      diy: "$0, plus your time",
-      us: `${money(growth.setupFee)} setup`,
-      agency: `${moneyRange(agency.buildMin, agency.buildMax)}+`,
-    },
-  },
-  {
-    label: "Monthly cost",
-    values: {
-      diy: `${moneyRange(diy.monthlyMin, diy.monthlyMax)} for the builder`,
-      us: `${money(growth.monthly)}, all in`,
-      agency: `${moneyRange(agency.careMin, agency.careMax)}+ for a care plan`,
-    },
-  },
-  {
-    label: "A full first year, all in",
-    values: {
-      diy: `About ${moneyRange(diy.monthlyMin * 12, diy.monthlyMax * 12)}, plus your weekends`,
-      us: money(yearOne(growth)),
-      agency: `About ${moneyRange(agency.buildMin + agency.careMin * 12, agency.buildMax + agency.careMax * 12)}+`,
-    },
-  },
-  {
-    label: "Who designs & builds it",
-    values: {
-      diy: "You, from a template",
-      us: "A local developer, custom for you",
-      agency: "An agency team",
-    },
-  },
-  // Matches the Growth plan's "2 small content edits per month" in `tiers`.
-  {
-    label: "Who makes changes",
-    values: {
-      diy: "You",
-      us: "We do, 2 small edits a month included",
-      agency: "Their team, often billed by the hour",
-    },
-  },
-  {
-    label: "Google Business Profile & listings set up",
-    values: { diy: false, us: true, agency: "Usually extra" },
-  },
-  {
-    label: "Hosting, security & updates",
-    values: { diy: true, us: true, agency: "With a care plan" },
-  },
-  {
-    label: "Hand-built to load fast on phones",
-    values: { diy: "Depends on the template", us: true, agency: true },
-  },
-  {
-    label: "Who you talk to",
-    values: {
-      diy: "A support chat",
-      us: "Your developer, directly",
-      agency: "Usually an account manager",
-    },
-  },
-];

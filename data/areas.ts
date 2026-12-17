@@ -76,7 +76,7 @@ export const areas: Area[] = [
     intro:
       "Colorado Springs is growing fast, and new residents look for every business (plumbers, restaurants, auto shops) on their phones first.",
     local:
-      "From Old Colorado City to the new neighborhoods on the east side, Springs businesses need to be easy to find and easy to contact. We build sites that load fast, rank for local searches, and make calling you the obvious next step.",
+      "From Old Colorado City to the new neighborhoods on the east side, Springs businesses need to be easy to find and easy to contact. We build sites that load fast, are set up for local search, and make calling you the obvious next step.",
     industries: ["Home services & trades", "Auto shops & car washes", "Restaurants", "Landscaping & snow removal", "Churches & ministries"],
   },
 ];
