@@ -35,7 +35,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHeader
-        tone="orange"
+        tone="bold"
         visual={<FounderPortrait />}
         eyebrow="About · Front Range, Colorado"
         title="Hi, I'm Kohlton."

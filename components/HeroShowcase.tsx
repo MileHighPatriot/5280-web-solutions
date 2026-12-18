@@ -64,10 +64,10 @@ export default function HeroShowcase({ projects }: { projects: Project[] }) {
       aria-label="Concept sites we've built"
       className="showcase group/showcase relative"
     >
-      {/* Warm light behind the devices */}
+      {/* Moonlight pooling behind the devices */}
       <div
         aria-hidden="true"
-        className="absolute -inset-x-10 -top-6 bottom-10 -z-10 bg-[radial-gradient(closest-side,rgba(251,79,20,0.34),transparent)]"
+        className="absolute -inset-x-10 -top-6 bottom-10 -z-10 bg-[radial-gradient(closest-side,rgba(243,214,164,0.2),transparent)]"
       />
       <div className="relative pr-[7%] pb-[5%]">
         {/* Laptop */}
@@ -91,7 +91,7 @@ export default function HeroShowcase({ projects }: { projects: Project[] }) {
         </div>
       </div>
 
-      <div className="mt-5 rounded-2xl bg-cream/[0.06] px-4 pt-3.5 pb-3 ring-1 ring-orange/25 backdrop-blur-md">
+      <div className="mt-5 rounded-2xl bg-navy-ink/60 px-4 pt-3.5 pb-3 ring-1 ring-cream/15 backdrop-blur-md">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
             <p className="t-mono truncate text-[0.62rem] text-mist">

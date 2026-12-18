@@ -1,29 +1,25 @@
 import Link from "next/link";
-import CityLights from "@/components/CityLights";
 import Logo from "@/components/Logo";
-import Image from "next/image";
 import Button from "@/components/ui/Button";
+import { Lake, Mist, Moon, Range, Stars, Treeline } from "@/components/ui/Scenery";
 import { footerNav, legalNav } from "@/data/nav";
-import { footerPhoto, heroPhoto, photoCredit, site } from "@/data/site";
+import { site } from "@/data/site";
 
 export default function Footer() {
   return (
     <footer className="bg-navy text-cream">
-      <div className="relative isolate overflow-hidden">
-        <Image
-          src={footerPhoto.src}
-          alt=""
-          fill
-          sizes={footerPhoto.sizes}
-          className="-z-20 object-cover object-bottom"
-        />
-        {/* Phones: navy holds the stacked copy and clears at the bottom for the stadium. Desktop: navy
-            holds the left for the copy and clears to the right, where the peaks and stadium sit. */}
-        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-navy/95 via-navy/85 via-55% to-navy/5 lg:hidden" />
-        <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-navy/95 via-navy/70 via-40% to-navy/0 lg:block" />
-        <div className="absolute inset-x-0 top-0 -z-10 hidden h-40 bg-gradient-to-b from-navy to-transparent lg:block" />
-        <CityLights className="-z-10" />
-        <div className="container-x relative z-10 pt-20 pb-64 sm:pt-28 sm:pb-72 lg:pb-80">
+      {/* Closing scene: the same night as the hero, drawn rather than photographed. The moon sits
+          over the peak's right shoulder and lays its path on the lake; the copy keeps the left. */}
+      <div className="sky relative isolate overflow-hidden">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+          <Stars className="h-[62%]" />
+          <Moon className="right-[12%] bottom-[14rem] text-[4rem] lg:top-[13%] lg:bottom-auto lg:text-[7rem]" />
+          <Range className="!bottom-24 sm:!bottom-32" />
+          <Mist className="bottom-24 h-28 sm:bottom-32 sm:h-40" />
+          <Treeline far className="!bottom-24 h-11 bg-[#051423] sm:!bottom-32 sm:h-16" />
+          <Lake className="h-24 sm:h-32" moonAt="right-[calc(12%-1.5rem)] lg:right-[12%]" />
+        </div>
+        <div className="container-x relative z-10 pt-20 pb-[19rem] sm:pt-28 sm:pb-[22rem] lg:pb-96">
           <p className="t-mono text-mist">Ready when you are</p>
           <h2 className="t-display mt-5 max-w-[14ch] text-balance">
             Let&rsquo;s get your business <span className="text-orange">online right.</span>
@@ -104,27 +100,7 @@ export default function Footer() {
         <div className="container-x">
           <div className="flex flex-col gap-3 border-t border-cream/10 pt-6 pb-24 text-sm text-mist sm:flex-row sm:items-center sm:justify-between sm:pb-6">
             <p>
-              &copy; {new Date().getFullYear()} {site.name}. Built in Colorado. Photos:{" "}
-              <a href={photoCredit.source} className="underline underline-offset-2 hover:text-cream">
-                {photoCredit.author}
-              </a>
-              ,{" "}
-              <a href={photoCredit.licenseUrl} className="underline underline-offset-2 hover:text-cream">
-                {photoCredit.license}
-              </a>
-              ;{" "}
-              <a href={heroPhoto.source} className="underline underline-offset-2 hover:text-cream">
-                {heroPhoto.author}
-              </a>
-              ;{" "}
-              <a href={footerPhoto.source} className="underline underline-offset-2 hover:text-cream">
-                {footerPhoto.author}
-              </a>
-              ,{" "}
-              <a href={footerPhoto.licenseUrl} className="underline underline-offset-2 hover:text-cream">
-                {footerPhoto.license}
-              </a>
-              , edited.
+              &copy; {new Date().getFullYear()} {site.name}. Built in Colorado.
             </p>
             <ul className="flex items-center gap-5">
               {legalNav.map((link) => (

@@ -22,7 +22,8 @@ const QUALITY = 76;
 // Per-photo WebP settings, keyed by path under /public. Anything not listed uses QUALITY.
 // After changing one, delete that photo's copies in public/_img so they get rebuilt.
 const OVERRIDES = {
-  "/denver-stadium-aerial.jpg": { quality: 60, effort: 6 },
+  // The hero photo is dark and smooth, so it holds up at a lower quality than the screenshots.
+  "/moonlit-peak.jpg": { quality: 68, effort: 6 },
 };
 
 async function* photos(dir) {

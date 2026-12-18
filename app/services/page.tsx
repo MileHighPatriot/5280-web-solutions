@@ -25,17 +25,17 @@ export default function ServicesPage() {
   return (
     <>
       <PageHeader
-        tone="orange"
+        tone="bold"
         visual={<HeaderDevices laptop={featuredProject} phone={headgate} />}
         eyebrow="Services · Four ways we help"
         title="Built, hosted, and found."
         lede="New sites, redesigns, hosting, and getting found on Google, all handled by one local developer who explains things in plain English."
         actions={
           <>
-            <Button href="/free-website-check/" variant="dark">
+            <Button href="/free-website-check/">
               Get a free full website report
             </Button>
-            <Button href="/pricing/" variant="outline-ink">
+            <Button href="/pricing/" variant="outline-light">
               See pricing
             </Button>
           </>

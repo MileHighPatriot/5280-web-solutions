@@ -1,32 +1,39 @@
 @import "tailwindcss";
 
-/* Brand tokens, "Night" scheme: a near-black navy with bright orange as the light source, and a
-   warm off-white for text. The navy names are kept from the earlier, bluer palette (#002244).
-   Bright orange is for fills, large text, and accents; small orange text on light
-   backgrounds uses ember, which passes WCAG AA contrast. */
+/* Brand tokens, "Moonlight" scheme, taken from the hero photo: a deep teal-navy night sky, snow
+   white for text, pine green for the tree line, pale moon gold as the light source, and the brand
+   orange for actions (it is the colour the moon throws on the lake). The navy and cream names are
+   kept from the earlier palettes so every component follows along.
+   Bright orange is for fills, large text, and accents; small orange text uses ember. */
 @theme inline {
-  --color-navy: #050c18;
-  --color-navy-2: #0a1424;
-  --color-navy-3: #121f35;
-  --color-navy-ink: #03080f;
-  --color-slate: #1c2b44;
-  --color-glow: #ffb07a;
-  --color-mist: #a9bad2;
+  --color-navy: #06121f;
+  --color-navy-2: #0a1b2d;
+  --color-navy-3: #12283f;
+  /* Lake water at night: the darkest surface. */
+  --color-navy-ink: #030b14;
+  --color-slate: #1b3350;
+  /* Moonlight. */
+  --color-glow: #f3d6a4;
+  --color-moon: #f3d6a4;
+  --color-mist: #a9bcd0;
   --color-orange: #fb4f14;
   --color-orange-soft: #ff7a45;
-  /* Small orange text. On the old light pages this was a darker orange; on Night it is a lighter one. */
+  /* Small orange text on dark. */
   --color-ember: #ff8a55;
-  /* The darker orange, for small text on the few light surfaces left (cream cards and pills). */
+  /* The darker orange, for small text on the few light surfaces left (snow cards and pills). */
   --color-rust: #b83d0e;
-  --color-cream: #f5f3ee;
+  /* Snow: the main text colour. */
+  --color-cream: #f1f4f7;
   /* Card surface, one step up from the page. */
-  --color-paper: #0c1627;
-  --color-sand: #16233a;
-  --color-line: #1f2c44;
+  --color-paper: #0a1a2b;
+  --color-sand: #14293f;
+  --color-line: #1c3249;
   /* Secondary text on dark. */
-  --color-stone: #9fb0c8;
+  --color-stone: #9db1c6;
   /* Secondary text on the few light surfaces left. */
   --color-slate-ink: #475569;
+  /* Pine green, for the far row of trees. */
+  --color-pine: #143629;
 
   --font-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, "SF Mono", Menlo, monospace;
@@ -628,7 +635,7 @@ details[open] .faq-icon-v {
   opacity: 1;
 }
 
-/* A soft orange light that follows the cursor across a card. --glow-a sets its strength. */
+/* A soft moonlight that follows the cursor across a card. --glow-a sets its strength. */
 .glow-card {
   isolation: isolate;
 }
@@ -641,7 +648,7 @@ details[open] .faq-icon-v {
   border-radius: inherit;
   background: radial-gradient(
     380px circle at var(--mx, 50%) var(--my, 50%),
-    rgb(251 79 20 / var(--glow-a, 0.09)),
+    rgb(243 214 164 / var(--glow-a, 0.08)),
     transparent 65%
   );
   opacity: 0;
@@ -718,19 +725,28 @@ details[open] .faq-icon-v {
   }
 }
 
-/* Homepage hero headline: sized so "the phone ring." stays on one line down to 340px phones. */
+/* Homepage hero headline: the slogan, set over the photo. The soft dark halo keeps it readable
+   wherever a bright patch of the picture (snow, cloud, moonlit water) ends up behind a letter. */
 .hero-title {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(1.7rem, 8vw, 3.2rem);
+  /* Sized so the longest line, "Websites that", stays on one line down to 340px phones. */
+  font-size: clamp(1.7rem, 8vw, 3.4rem);
   line-height: 0.98;
   letter-spacing: -0.035em;
+  filter: drop-shadow(0 2px 18px rgb(3 11 20 / 0.75));
 }
 
 @media (min-width: 1024px) {
   .hero-title {
-    font-size: clamp(2.2rem, 3.6vw, 3.1rem);
+    font-size: clamp(2.3rem, 3.55vw, 3.6rem);
   }
+}
+
+/* Outline buttons over the photo get a dark glass backing, so their label never sits on bare sky. */
+.hero-ghost {
+  background: rgb(3 11 20 / 0.45);
+  backdrop-filter: blur(6px);
 }
 
 /* ---------- Service demos (components/ServicePanels.tsx) ----------
@@ -867,13 +883,193 @@ details[open] .faq-icon-v {
   }
 }
 
-/* ---------- Night sections: a soft orange light in one top corner, so dark bands read as lit ---------- */
+/* ---------- Night sections: moonlight falling from one top corner, so dark bands read as lit.
+   A small warm core (the moon) inside a wide cool haze (the sky around it). ---------- */
 @utility lit-left {
-  background-image: radial-gradient(55% 60% at 8% 0%, rgb(251 79 20 / 0.16), transparent 65%);
+  background-image:
+    radial-gradient(34% 38% at 6% 0%, rgb(243 214 164 / 0.1), transparent 70%),
+    radial-gradient(70% 75% at 6% 0%, rgb(86 140 196 / 0.16), transparent 70%);
 }
 
 @utility lit-right {
-  background-image: radial-gradient(55% 60% at 92% 0%, rgb(251 79 20 / 0.16), transparent 65%);
+  background-image:
+    radial-gradient(34% 38% at 94% 0%, rgb(243 214 164 / 0.1), transparent 70%),
+    radial-gradient(70% 75% at 94% 0%, rgb(86 140 196 / 0.16), transparent 70%);
+}
+
+/* ====================================================================================
+   Scenery (components/ui/Scenery.tsx): the moonlit-mountain pieces shared by the hero,
+   page headers, section edges, the footer and the 404 page. Everything here is a still
+   picture first; the motion is added further down, only when the visitor allows it.
+   ==================================================================================== */
+
+/* Night sky, lighter toward the horizon the way haze catches moonlight. */
+@utility sky {
+  background-image: linear-gradient(180deg, #030b14 0%, #06182b 48%, #0c2741 100%);
+}
+
+/* Stars: three tiled layers of dots, thinning out toward the horizon. The ::after layer is the
+   one that twinkles. */
+.stars,
+.stars::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.stars {
+  background-image:
+    radial-gradient(1px 1px at 22px 34px, rgb(255 255 255 / 0.9) 50%, transparent 51%),
+    radial-gradient(1px 1px at 141px 92px, rgb(255 255 255 / 0.7) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 198px 171px, rgb(214 230 255 / 0.85) 50%, transparent 51%),
+    radial-gradient(1px 1px at 76px 203px, rgb(255 255 255 / 0.55) 50%, transparent 51%),
+    radial-gradient(1px 1px at 251px 21px, rgb(255 244 222 / 0.75) 50%, transparent 51%),
+    radial-gradient(1px 1px at 301px 132px, rgb(255 255 255 / 0.5) 50%, transparent 51%);
+  background-size: 331px 257px;
+  mask-image: linear-gradient(180deg, #000 0%, #000 35%, transparent 88%);
+}
+
+.stars::after {
+  content: "";
+  background-image:
+    radial-gradient(1.5px 1.5px at 61px 47px, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 233px 149px, rgb(255 244 222 / 0.95) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 377px 88px, rgb(214 230 255 / 0.95) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 149px 263px, #fff 50%, transparent 51%);
+  background-size: 463px 311px;
+  opacity: 0.75;
+}
+
+/* The moon: a pale gold disc with soft maria and a halo. `font-size` sets its size (1em across). */
+.moon {
+  position: absolute;
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 34% 38%, rgb(150 124 92 / 0.34) 0 9%, transparent 16%),
+    radial-gradient(circle at 60% 62%, rgb(150 124 92 / 0.28) 0 11%, transparent 19%),
+    radial-gradient(circle at 66% 30%, rgb(150 124 92 / 0.2) 0 6%, transparent 12%),
+    radial-gradient(circle at 42% 40%, #fdf3df 0%, #f3d6a4 58%, #dcb37e 100%);
+  box-shadow:
+    0 0 0.12em rgb(253 243 223 / 0.9),
+    0 0 0.6em rgb(243 214 164 / 0.45);
+}
+
+.moon::before {
+  content: "";
+  position: absolute;
+  inset: -1.6em;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(243 214 164 / 0.22), rgb(120 160 210 / 0.1) 45%, transparent 72%);
+}
+
+/* Mist: two soft bands lying across the tree line. */
+.mist {
+  position: absolute;
+  inset-inline: -25%;
+  pointer-events: none;
+  background:
+    radial-gradient(36% 46% at 22% 52%, rgb(190 212 236 / 0.2), transparent 100%),
+    radial-gradient(40% 42% at 66% 46%, rgb(190 212 236 / 0.15), transparent 100%),
+    radial-gradient(28% 38% at 90% 56%, rgb(190 212 236 / 0.13), transparent 100%);
+}
+
+/* Pine tree line: a repeating silhouette used as a mask, so its colour comes from a bg-* class.
+   Sits along the bottom edge of a section, in the colour of whatever comes next. */
+.treeline {
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  pointer-events: none;
+  --pines: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='100' viewBox='0 0 640 100'%3E%3Cpath d='M0 100L22 63L45 100ZM5 83L22 46L39 83ZM11 66L22 27L34 66ZM25 100L43 72L61 100ZM29 87L43 59L56 87ZM34 74L43 44L52 74ZM51 100L72 65L94 100ZM56 84L72 48L89 84ZM61 67L72 30L84 67ZM74 100L101 54L128 100ZM81 79L101 33L121 79ZM87 57L101 9L115 57ZM117 100L137 67L157 100ZM122 85L137 52L152 85ZM126 70L137 35L147 70ZM143 100L168 57L194 100ZM149 80L168 37L187 80ZM155 60L168 14L181 60ZM185 100L200 77L216 100ZM189 89L200 66L212 89ZM192 78L200 54L209 78ZM208 100L226 72L244 100ZM212 87L226 60L239 87ZM217 74L226 45L235 74ZM238 100L255 75L271 100ZM242 88L255 63L267 88ZM246 76L255 49L263 76ZM264 100L285 65L307 100ZM269 84L285 49L302 84ZM274 68L285 31L296 68ZM289 100L304 78L319 100ZM293 90L304 67L316 90ZM296 79L304 55L312 79ZM319 100L347 52L375 100ZM325 78L347 29L368 78ZM332 55L347 4L361 55ZM350 100L371 67L391 100ZM355 84L371 51L386 84ZM360 69L371 33L382 69ZM391 100L408 74L425 100ZM395 88L408 61L421 88ZM399 75L408 47L417 75ZM415 100L437 64L459 100ZM420 83L437 47L454 83ZM426 66L437 27L449 66ZM452 100L470 71L489 100ZM456 87L470 58L484 87ZM461 73L470 42L480 73ZM474 100L502 51L530 100ZM480 77L502 29L523 77ZM487 55L502 3L517 55ZM514 100L532 72L550 100ZM519 87L532 60L546 87ZM523 74L532 45L541 74ZM542 100L561 70L580 100ZM547 86L561 56L576 86ZM551 72L561 39L571 72ZM564 100L589 57L615 100ZM570 80L589 37L609 80ZM576 60L589 15L603 60ZM598 100L618 69L637 100ZM603 86L618 55L632 86ZM608 71L618 38L628 71ZM619 100L630 53L640 100ZM622 78L630 31L638 78ZM624 56L630 6L635 56Z'/%3E%3Cpath d='M0 97H640V100H0Z'/%3E%3C/svg%3E");
+  -webkit-mask: var(--pines) repeat-x left bottom / auto 100%;
+  mask: var(--pines) repeat-x left bottom / auto 100%;
+}
+
+/* A second row behind the first, shifted so the two don't line up. */
+.treeline-far {
+  -webkit-mask-position: -11rem bottom;
+  mask-position: -11rem bottom;
+}
+
+/* Lake: still water that picks up the sky, with the moon's path of light laid across it. */
+@utility lake {
+  background-image: linear-gradient(180deg, #0a2038 0%, #061525 45%, var(--color-navy-ink) 100%);
+}
+
+.moonpath {
+  position: absolute;
+  inset-block: 0;
+  width: 7rem;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(180deg, rgb(251 79 20 / 0.6) 0 2px, transparent 2px 9px),
+    repeating-linear-gradient(180deg, rgb(243 214 164 / 0.8) 0 1px, transparent 1px 5px);
+  background-size:
+    100% 27px,
+    100% 20px;
+  mask-image:
+    radial-gradient(50% 100% at 50% 0%, #000 0%, transparent 100%), linear-gradient(180deg, #000, transparent 92%);
+  mask-composite: intersect;
+  opacity: 0.9;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 0.2;
+  }
+}
+
+@keyframes mist-drift {
+  from {
+    translate: -6% 0;
+  }
+  to {
+    translate: 6% 0;
+  }
+}
+
+@keyframes moon-breathe {
+  from {
+    opacity: 0.7;
+    scale: 0.96;
+  }
+  to {
+    opacity: 1;
+    scale: 1.05;
+  }
+}
+
+@keyframes moonpath-ripple {
+  to {
+    background-position:
+      0 27px,
+      0 -20px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stars::after {
+    animation: twinkle 7s ease-in-out infinite;
+  }
+
+  .mist {
+    animation: mist-drift 46s ease-in-out infinite alternate;
+  }
+
+  .moon::before {
+    animation: moon-breathe 9s ease-in-out infinite alternate;
+  }
+
+  .moonpath {
+    animation: moonpath-ripple 5s linear infinite;
+  }
 }
 
 /* ====================================================================================

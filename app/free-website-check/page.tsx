@@ -31,7 +31,7 @@ export default function FreeWebsiteCheckPage() {
   return (
     <>
       <PageHeader
-        tone="orange"
+        tone="bold"
         long
         visual={<ReportSheet />}
         eyebrow="Free full website report · No obligation"
@@ -39,10 +39,10 @@ export default function FreeWebsiteCheckPage() {
         lede="Send me your site and I'll put together a free full website report on it. It's graded A to F, in plain English: what's working, what isn't, and what to fix first. Then we go over it on a quick 15-20 minute call."
         actions={
           <>
-            <Button href="#request" variant="dark">
+            <Button href="#request">
               Request your free report
             </Button>
-            <Button href={site.phoneHref} variant="outline-ink" arrow={false}>
+            <Button href={site.phoneHref} variant="outline-light" arrow={false}>
               Call {site.phoneDisplay}
             </Button>
           </>

@@ -24,7 +24,7 @@ export default function IndustriesPage() {
   return (
     <>
       <PageHeader
-        tone="orange"
+        tone="bold"
         long
         visual={<IndustryCount />}
         eyebrow="Who we help · Front Range"

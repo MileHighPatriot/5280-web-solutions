@@ -17,7 +17,7 @@ export default function WorkPage() {
   return (
     <>
       <PageHeader
-        tone="orange"
+        tone="bold"
         visual={<PhoneFan projects={listedProjects} />}
         eyebrow={`Work · ${listedProjects.length} concept projects`}
         title="The work, up close."

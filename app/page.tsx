@@ -14,6 +14,7 @@ import WorkReel from "@/components/WorkReel";
 import Backdrop from "@/components/ui/Backdrop";
 import Blueprint from "@/components/ui/Blueprint";
 import Button from "@/components/ui/Button";
+import { Treeline } from "@/components/ui/Scenery";
 import { SectionHeading } from "@/components/ui/Section";
 import { featuredProject, listedProjects } from "@/data/projects";
 import { site } from "@/data/site";
@@ -127,6 +128,8 @@ export default function Home() {
             <ServicePanels />
           </div>
         </div>
+        {/* Pines in the next section's colour, so the dark band ends in a tree line. */}
+        <Treeline className="h-10 bg-navy sm:h-14" />
       </section>
 
       {/* Before / after */}
@@ -211,6 +214,7 @@ export default function Home() {
             </div>
           </div>
         </div>
+        <Treeline className="h-10 bg-navy sm:h-14" />
       </section>
 
       {/* About */}

@@ -26,7 +26,7 @@ export default function PricingPage() {
       <JsonLd data={faqJsonLd(pricingFaq)} />
 
       <PageHeader
-        tone="orange"
+        tone="bold"
         visual={<PriceTag />}
         eyebrow="Pricing · Simple and upfront"
         title="Two ways to work with us."
@@ -42,10 +42,10 @@ export default function PricingPage() {
         }
         actions={
           <>
-            <Button href="#monthly" variant="dark">
+            <Button href="#monthly">
               Monthly plans
             </Button>
-            <Button href="#flat-fee" variant="outline-ink">
+            <Button href="#flat-fee" variant="outline-light">
               One-time flat-fee build
             </Button>
           </>

@@ -16,7 +16,7 @@ export default function ContactPage() {
   return (
     <>
       <PageHeader
-        tone="orange"
+        tone="bold"
         visual={<CallCard />}
         eyebrow="Contact · Talk to the developer"
         title="Let's talk about your website."
