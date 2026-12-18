@@ -1,5 +1,5 @@
 {
-  "/denver-front-range-sunset.jpg": [
+  "/headers/about.webp": [
     256,
     384,
     640,
@@ -7,10 +7,9 @@
     828,
     1080,
     1200,
-    1920,
-    3008
+    1774
   ],
-  "/denver-stadium-aerial.jpg": [
+  "/headers/areas-aurora.webp": [
     256,
     384,
     640,
@@ -19,7 +18,382 @@
     1080,
     1200,
     1920,
-    2560
+    1921
+  ],
+  "/headers/areas-boulder.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1913
+  ],
+  "/headers/areas-colorado-springs.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1774
+  ],
+  "/headers/areas-denver.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1912
+  ],
+  "/headers/areas-fort-collins.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1672
+  ],
+  "/headers/areas-lakewood.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1774
+  ],
+  "/headers/areas.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1860
+  ],
+  "/headers/blueprint.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1860
+  ],
+  "/headers/contact.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1774
+  ],
+  "/headers/faq.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1672
+  ],
+  "/headers/free-website-check.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1914
+  ],
+  "/headers/industries-auto-shops.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1860
+  ],
+  "/headers/industries-breweries-bars.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1672
+  ],
+  "/headers/industries-childcare-education.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1914
+  ],
+  "/headers/industries-churches.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1774
+  ],
+  "/headers/industries-cleaning.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1913
+  ],
+  "/headers/industries-contractors.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1920,
+    1923
+  ],
+  "/headers/industries-fitness.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1672
+  ],
+  "/headers/industries-health-wellness.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1914
+  ],
+  "/headers/industries-hvac.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1672
+  ],
+  "/headers/industries-landscaping.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1672
+  ],
+  "/headers/industries-nonprofits.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1774
+  ],
+  "/headers/industries-outdoor-recreation.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1920,
+    1923
+  ],
+  "/headers/industries-pet-services.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1920,
+    1921
+  ],
+  "/headers/industries-photographers-events.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1860
+  ],
+  "/headers/industries-professional-services.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1672
+  ],
+  "/headers/industries-real-estate.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1774
+  ],
+  "/headers/industries-restaurants.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1774
+  ],
+  "/headers/industries-retail.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1860
+  ],
+  "/headers/industries-roofing.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1914
+  ],
+  "/headers/industries-salons-barbers.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1672
+  ],
+  "/headers/industries.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1859
+  ],
+  "/headers/not-found.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1672
+  ],
+  "/headers/pricing.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1774
+  ],
+  "/headers/privacy.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1774
+  ],
+  "/headers/services.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1914
+  ],
+  "/headers/terms.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1920,
+    1921
+  ],
+  "/headers/work.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1920,
+    1923
   ],
   "/kohlton-luper.jpg": [
     256,
@@ -27,7 +401,7 @@
     640,
     724
   ],
-  "/mile-high-front-range.jpg": [
+  "/moonlit-peak.jpg": [
     256,
     384,
     640,
@@ -35,8 +409,7 @@
     828,
     1080,
     1200,
-    1920,
-    2560
+    1672
   ],
   "/work/ditch-rider-brewing-desktop.jpg": [
     256,

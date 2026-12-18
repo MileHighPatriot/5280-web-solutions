@@ -10,7 +10,7 @@ export default function Faq({ items }: { items: FaqItem[] }) {
             <h3 className="t-h3">{item.question}</h3>
             <span
               aria-hidden="true"
-              className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-cream/15 transition-colors group-open:border-orange group-open:bg-orange"
+              className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-cream/15 transition-colors group-open:border-ice group-open:bg-gold"
             >
               <span className="absolute h-0.5 w-3.5 rounded bg-current" />
               <span className="faq-icon-v absolute h-3.5 w-0.5 rounded bg-current transition-transform duration-300" />

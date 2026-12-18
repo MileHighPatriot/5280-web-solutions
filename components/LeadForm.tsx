@@ -112,7 +112,7 @@ export default function LeadForm({ variant = "contact" }: { variant?: Variant })
   if (status === "sent") {
     return (
       <div role="status" className="rounded-2xl bg-navy p-8 text-cream sm:p-10">
-        <p className="t-mono text-ember">{isCheck ? "Request received" : "Message received"}</p>
+        <p className="t-mono text-ice">{isCheck ? "Request received" : "Message received"}</p>
         <p className="t-h2 mt-4">Thanks, talk soon.</p>
         <p className="t-lede mt-4 text-mist">
           {accessKey
@@ -138,7 +138,7 @@ export default function LeadForm({ variant = "contact" }: { variant?: Variant })
 
       {blueprint ? (
         <div className="rounded-xl bg-navy p-5 text-cream">
-          <p className="t-mono text-orange-soft">Your blueprint is attached</p>
+          <p className="t-mono text-ice">Your blueprint is attached</p>
           <p className="mt-2 font-bold">
             {[blueprint.industry && `${/^[aeiou]/i.test(blueprint.industry) ? "An" : "A"} ${blueprint.industry} site`, blueprint.town].filter(Boolean).join(" in ")} ·{" "}
             {blueprint.features.length} features
@@ -172,7 +172,7 @@ export default function LeadForm({ variant = "contact" }: { variant?: Variant })
       </div>
 
       {noContact ? (
-        <p role="alert" className="-mt-1 rounded-lg bg-ember/10 px-4 py-3 text-sm text-ember">
+        <p role="alert" className="-mt-1 rounded-lg bg-ice/10 px-4 py-3 text-sm text-ice">
           Add a phone number or an email so I can reach you.
         </p>
       ) : null}
@@ -220,7 +220,7 @@ export default function LeadForm({ variant = "contact" }: { variant?: Variant })
         <button
           type="submit"
           disabled={status === "sending"}
-          className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-orange px-7 py-4 font-bold text-navy transition-colors hover:bg-orange-soft disabled:opacity-60"
+          className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-gold px-7 py-4 font-bold text-navy transition-colors hover:bg-gold-soft disabled:opacity-60"
         >
           {status === "sending" ? "Sending…" : isCheck ? "Get my free report" : "Send message"}
           <Arrow className="transition-transform duration-300 group-hover:translate-x-0.5" />
@@ -231,7 +231,7 @@ export default function LeadForm({ variant = "contact" }: { variant?: Variant })
       </div>
 
       {status === "error" ? (
-        <p role="alert" className="rounded-lg bg-ember/10 px-4 py-3 text-sm text-ember">
+        <p role="alert" className="rounded-lg bg-ice/10 px-4 py-3 text-sm text-ice">
           Something went wrong sending your message. Please try again, or call or text{" "}
           <a href={site.phoneHref} className="font-semibold underline">
             {site.phoneDisplay}
@@ -244,7 +244,7 @@ export default function LeadForm({ variant = "contact" }: { variant?: Variant })
 }
 
 const inputClass =
-  "mt-2 block w-full rounded-xl border-0 bg-navy-ink px-4 py-3.5 text-base text-cream ring-1 ring-cream/15 placeholder:text-stone/70 transition-shadow focus:ring-2 focus:ring-orange focus:outline-none";
+  "mt-2 block w-full rounded-xl border-0 bg-navy-ink px-4 py-3.5 text-base text-cream ring-1 ring-cream/15 placeholder:text-stone/70 transition-shadow focus:ring-2 focus:ring-ice focus:outline-none";
 
 function Field({
   label,

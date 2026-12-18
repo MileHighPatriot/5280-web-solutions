@@ -53,12 +53,12 @@ export default function BuildStory() {
           <div className="lg:col-span-5">
             <Eyebrow className="text-mist">How a site comes together</Eyebrow>
             <h2 id="build-story" className="t-h2 mt-5 text-balance">
-              Watch a site <span className="text-orange">get built.</span>
+              Watch a site <span className="text-ice">get built.</span>
             </h2>
             <ol className="build-steps mt-7 grid gap-6 sm:grid-cols-2 lg:mt-9">
               {steps.map(([title, body], i) => (
                 <li key={title} className={`build-step build-step-${i + 1}`}>
-                  <span className="t-mono text-orange-soft">Step 0{i + 1}</span>
+                  <span className="t-mono text-ice">Step 0{i + 1}</span>
                   <span className="t-h3 mt-1.5 block">{title}</span>
                   <span className="mt-2 block max-w-md text-mist">{body}</span>
                 </li>
@@ -68,13 +68,13 @@ export default function BuildStory() {
               aria-hidden="true"
               className="build-rail mt-7 h-0.5 overflow-hidden rounded-full bg-cream/15"
             >
-              <span className="build-rail-fill block h-full origin-left bg-orange" />
+              <span className="build-rail-fill block h-full origin-left bg-gold" />
             </div>
           </div>
 
           <div aria-hidden="true" className="lg:col-span-7">
             <div className="relative mx-auto max-w-xl pr-[9%] pb-[7%] lg:max-w-none">
-              <div className="overflow-hidden rounded-2xl bg-navy-2 shadow-[0_40px_90px_-30px_rgba(251,79,20,0.35)] ring-1 ring-cream/15">
+              <div className="overflow-hidden rounded-2xl bg-navy-2 shadow-[0_40px_90px_-30px_rgba(227,197,144,0.35)] ring-1 ring-cream/15">
                 <div className="flex items-center gap-3 px-4 py-2.5">
                   <span className="flex gap-1.5">
                     <span className="h-2 w-2 rounded-full bg-cream/25" />

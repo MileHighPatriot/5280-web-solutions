@@ -14,9 +14,9 @@ const updated = "September 24, 2026";
 export default function TermsPage() {
   return (
     <>
-      <PageHeader eyebrow="Legal" title="Terms of use" lede={`Last updated ${updated}.`} />
+      <PageHeader route="/terms/" eyebrow="Legal" title="Terms of use" lede={`Last updated ${updated}.`} />
       <div className="container-x section-y">
-        <div className="t-body grid max-w-3xl gap-6 text-stone [&_h2]:mt-6 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-navy">
+        <div className="t-body grid max-w-3xl gap-6 text-stone [&_h2]:mt-6 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-cream">
           <p>
             By using {site.domain}, you agree to these terms. If you don&rsquo;t agree, please don&rsquo;t
             use the site.

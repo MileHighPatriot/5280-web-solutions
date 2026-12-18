@@ -16,7 +16,8 @@ export default function ContactPage() {
   return (
     <>
       <PageHeader
-        tone="orange"
+        route="/contact/"
+        tone="bold"
         visual={<CallCard />}
         eyebrow="Contact · Talk to the developer"
         title="Let's talk about your website."
@@ -46,15 +47,15 @@ export default function ContactPage() {
               <p className="t-mono text-mist">What happens next</p>
               <ol className="mt-4 grid gap-3">
                 <li>
-                  <span className="font-bold text-orange">1.</span> We read your message and look at your
+                  <span className="font-bold text-ice">1.</span> We read your message and look at your
                   current site, if you have one.
                 </li>
                 <li>
-                  <span className="font-bold text-orange">2.</span> We set up a quick 15-20 minute call at a
+                  <span className="font-bold text-ice">2.</span> We set up a quick 15-20 minute call at a
                   time that works for you.
                 </li>
                 <li>
-                  <span className="font-bold text-orange">3.</span> You get a clear plan and price, with
+                  <span className="font-bold text-ice">3.</span> You get a clear plan and price, with
                   no pressure to sign.
                 </li>
               </ol>
@@ -70,10 +71,10 @@ function ContactCard({ label, value, href }: { label: string; value: string; hre
   return (
     <a
       href={href}
-      className="group rounded-2xl bg-paper p-6 ring-1 ring-cream/10 transition-shadow hover:ring-2 hover:ring-orange"
+      className="group rounded-2xl bg-paper p-6 ring-1 ring-cream/10 transition-shadow hover:ring-2 hover:ring-ice"
     >
       <p className="t-mono text-stone">{label}</p>
-      <p className="mt-2 text-xl font-bold break-words group-hover:text-ember sm:text-2xl">{value}</p>
+      <p className="mt-2 text-xl font-bold break-words group-hover:text-ice sm:text-2xl">{value}</p>
     </a>
   );
 }

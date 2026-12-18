@@ -1,4 +1,4 @@
-// Pre-builds resized WebP copies of every photo in /public, because static hosting
+// Pre-builds resized WebP copies of every photo in /public (JPEG, PNG or WebP originals), because static hosting
 // (GitHub Pages) has no image resizer. lib/image-loader.ts then serves the smallest
 // copy that covers the width the browser asks for.
 //
@@ -22,7 +22,8 @@ const QUALITY = 76;
 // Per-photo WebP settings, keyed by path under /public. Anything not listed uses QUALITY.
 // After changing one, delete that photo's copies in public/_img so they get rebuilt.
 const OVERRIDES = {
-  "/denver-stadium-aerial.jpg": { quality: 60, effort: 6 },
+  // The hero photo is dark and smooth, so it holds up at a lower quality than the screenshots.
+  "/moonlit-peak.jpg": { quality: 68, effort: 6 },
 };
 
 async function* photos(dir) {
@@ -30,7 +31,7 @@ async function* photos(dir) {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
       if (full !== outDir) yield* photos(full);
-    } else if (/\.(jpe?g|png)$/i.test(entry.name) && entry.name !== "logo.png") {
+    } else if (/\.(jpe?g|png|webp)$/i.test(entry.name) && entry.name !== "logo.png") {
       yield full;
     }
   }
@@ -57,7 +58,9 @@ for await (const file of photos(publicDir)) {
   for (const width of widths) {
     const target = `${base}-${width}.webp`;
     if ((await mtime(target)) > sourceTime) continue;
-    await sharp(file).resize({ width }).webp({ quality: QUALITY, ...OVERRIDES[rel] }).toFile(target);
+    // Page-header landscapes are dark and sit under a scrim, so they take a lower quality well.
+    const settings = rel.startsWith("/headers/") ? { quality: 62, effort: 6 } : OVERRIDES[rel];
+    await sharp(file).resize({ width }).webp({ quality: QUALITY, ...settings }).toFile(target);
     made++;
   }
 }

@@ -59,7 +59,7 @@ export default function Header() {
                 key={link.href}
                 href={link.href}
                 aria-current={isActive(link.href) ? "page" : undefined}
-                className={`relative py-2 text-[0.95rem] font-medium transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-orange after:transition-transform after:duration-300 ${
+                className={`relative py-2 text-[0.95rem] font-medium transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-gold after:transition-transform after:duration-300 ${
                   isActive(link.href)
                     ? "text-cream after:scale-x-100"
                     : "text-cream/75 after:scale-x-0 hover:text-cream hover:after:scale-x-100"
@@ -80,7 +80,7 @@ export default function Header() {
           </a>
           <Link
             href="/free-website-check/"
-            className="hidden rounded-full bg-orange px-5 py-2.5 text-sm font-bold text-navy shadow-[0_6px_20px_-10px_rgba(251,79,20,0.8)] transition-[background-color,box-shadow] hover:bg-orange-soft hover:shadow-[0_10px_28px_-8px_rgba(251,79,20,0.8)] sm:inline-flex"
+            className="hidden rounded-full bg-gold px-5 py-2.5 text-sm font-bold text-navy shadow-[0_6px_20px_-10px_rgba(227,197,144,0.8)] transition-[background-color,box-shadow] hover:bg-gold-soft hover:shadow-[0_10px_28px_-8px_rgba(227,197,144,0.8)] sm:inline-flex"
           >
             Get my free website report
           </Link>
@@ -120,7 +120,7 @@ export default function Header() {
         </div>
       </div>
 
-      <div aria-hidden="true" className="scroll-progress absolute inset-x-0 bottom-0 h-0.5 origin-left bg-orange" />
+      <div aria-hidden="true" className="scroll-progress absolute inset-x-0 bottom-0 h-0.5 origin-left bg-gold" />
       <div
         id="mobile-menu"
         hidden={!open}
@@ -140,7 +140,7 @@ export default function Header() {
                   className="flex items-center justify-between py-4 text-2xl font-bold tracking-tight"
                 >
                   {link.label}
-                  <span aria-hidden="true" className="text-orange">
+                  <span aria-hidden="true" className="text-ice">
                     →
                   </span>
                 </Link>
@@ -150,18 +150,18 @@ export default function Header() {
                     <ul className="mt-1 grid text-[0.95rem] text-cream/80">
                       {menuIndustries.map((industry) => (
                         <li key={industry.slug}>
-                          <Link href={`/industries/${industry.slug}/`} className="flex min-h-11 items-center hover:text-orange">
+                          <Link href={`/industries/${industry.slug}/`} className="flex min-h-11 items-center hover:text-ice">
                             {industry.label}
                           </Link>
                         </li>
                       ))}
                       <li>
-                        <Link href="/industries/" className="flex min-h-11 items-center font-semibold text-orange hover:text-cream">
+                        <Link href="/industries/" className="flex min-h-11 items-center font-semibold text-ice hover:text-cream">
                           All industries →
                         </Link>
                       </li>
                       <li>
-                        <Link href="/areas/" className="flex min-h-11 items-center hover:text-orange">
+                        <Link href="/areas/" className="flex min-h-11 items-center hover:text-ice">
                           Service areas
                         </Link>
                       </li>
@@ -174,7 +174,7 @@ export default function Header() {
           <div className="mt-auto grid gap-3 pt-8">
             <Link
               href="/free-website-check/"
-              className="rounded-full bg-orange px-6 py-4 text-center font-bold text-navy"
+              className="rounded-full bg-gold px-6 py-4 text-center font-bold text-navy"
             >
               Get a free full website report
             </Link>

@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { Project } from "@/data/projects";
 
 /**
- * Tilted laptop and phone for an orange page header: one project's desktop screenshot on
+ * Tilted laptop and phone for a page header: one project's desktop screenshot on
  * the laptop, another's full home page looping on the phone (the shared .screen-loop, so no
  * client JavaScript).
  */

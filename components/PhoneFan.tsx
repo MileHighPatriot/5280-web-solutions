@@ -8,7 +8,7 @@ const fan = [
   { rotate: "10deg", y: "1.75rem", z: 2 },
 ];
 
-/** The listed concept sites as a fanned hand of phones for the orange Work header. */
+/** The listed concept sites as a fanned hand of phones for the Work header. */
 export default function PhoneFan({ projects }: { projects: Project[] }) {
   return (
     <div className="mx-auto flex w-full max-w-[34rem] items-center justify-center py-6" aria-hidden="true">

@@ -10,7 +10,7 @@ import {
   TradeIncludes,
   TradeSteps,
 } from "@/components/TradePage";
-import Blueprint from "@/components/ui/Blueprint";
+import HeaderArt from "@/components/ui/HeaderArt";
 import { pageMeta } from "@/lib/meta";
 
 // Not in data/industries.ts on purpose: this page is reachable by URL and the sitemap only.
@@ -41,8 +41,8 @@ const costAnswer =
 export default function RoofingPage() {
   return (
     <>
-      <section data-glow className="relative isolate overflow-hidden bg-navy text-cream">
-        <Blueprint className="opacity-70" />
+      <section className="relative isolate overflow-hidden bg-navy text-cream">
+        <HeaderArt route="/industries/roofing/" />
         <div className="container-x grid items-center gap-12 pt-14 pb-20 sm:pt-20 sm:pb-24 lg:grid-cols-12 lg:gap-10">
           <div className="min-w-0 lg:col-span-7">
             <h1 className="t-h1 fade-up max-w-[16ch] text-balance">Is Google skipping your roofing site?</h1>

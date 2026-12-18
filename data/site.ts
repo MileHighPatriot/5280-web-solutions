@@ -4,7 +4,10 @@ export const site = {
   url: "https://5280webs.com",
   domain: "5280webs.com",
   locale: "en_US",
-  tagline: "Websites for small businesses.",
+  // The slogan. It is the homepage headline (live text over the hero photo, one entry per line)
+  // and the line under the logo in the footer. Change it here and both follow.
+  tagline: "Websites that elevate your business.",
+  taglineLines: ["Websites that", "elevate", "your business."],
   description:
     "Professional websites for Front Range small businesses, designed, built, and looked after by a local developer. Monthly plans or a one-time build, from Fort Collins to Colorado Springs.",
   founder: "Kohlton Luper",
@@ -74,47 +77,13 @@ export const openGraphBase = {
 };
 
 /**
- * Homepage hero: aerial looking west over downtown, with the Broncos stadium just past the towers
- * and the Front Range behind. Public domain (Library of Congress), credited anyway.
- * Cropped to 2:1 at 2560px from the 3840px Commons copy. The left side sits under the navy
- * overlay, so it's pre-softened there: city detail is what makes the file heavy.
+ * Homepage hero, 404 page and share image: a moonlit peak over a pine-ringed lake. Supplied by
+ * Kohlton (1672 × 941). The headline is live text laid over it, never part of the picture.
  */
 export const heroPhoto = {
-  src: "/denver-stadium-aerial.jpg",
-  author: "Carol M. Highsmith, Library of Congress",
-  license: "public domain",
-  source: "https://www.loc.gov/item/2017689056/",
-  // A tall phone hero renders this ~1,500 CSS px wide, but nearly all of it sits under the navy
-  // overlay. Asking for 600px puts most phones on the 1080 copy (~95 KB) or 1200 copy (~115 KB)
-  // instead of the 1920 one (~255 KB), which cost about 10 points of mobile PageSpeed.
-  sizes: "(min-width: 1024px) 100vw, 600px",
-};
-
-/**
- * Footer call-to-action on every page: the Broncos stadium with the snowy Front Range behind.
- * CC BY 3.0 requires credit and a note that it was changed: cropped, color-adjusted, sharpened,
- * and the old "Invesco Field" name and logo painted out of the sign panel. The top half sits
- * under the navy overlay, so it's pre-softened there to keep the file light.
- */
-export const footerPhoto = {
-  src: "/mile-high-front-range.jpg",
-  author: "David Shankbone",
-  license: "CC BY 3.0",
-  licenseUrl: "https://creativecommons.org/licenses/by/3.0/",
-  source: "https://commons.wikimedia.org/wiki/File:Invesco_Field_at_Mile_High.jpg",
-  // Phones render the ~1.6:1 photo about twice the screen width in the tall footer.
-  sizes: "(min-width: 1024px) 100vw, 200vw",
-};
-
-/** The Front Range sunset photo used on the 404 page and link previews (CC BY 4.0 requires this credit). */
-export const photoCredit = {
-  src: "/denver-front-range-sunset.jpg",
-  author: "DarlArthurS",
-  license: "CC BY 4.0",
-  licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
-  source: "https://commons.wikimedia.org/wiki/File:Downtown_Denver_Skyline_at_Sunset.jpg",
-  // The photo is about 3:1, so object-cover in a tall phone section renders it ~2,200px wide
-  // (height × 2.93), far wider than the screen. "100vw" made phones fetch the 1200px copy and
-  // blow it up ~5x. Below lg, ask for the full-size copy (54 KB) instead.
-  sizes: "(min-width: 1024px) 100vw, 2440px",
+  src: "/moonlit-peak.jpg",
+  alt: "A snow-capped Colorado peak under a full moon, with pine forest running down to a still lake",
+  // Desktop fills the hero. Phones show a band about 480px tall cropped from the 16:9 photo,
+  // which is roughly 850 CSS px of picture, so ask for that rather than the screen width.
+  sizes: "(min-width: 1024px) 100vw, 850px",
 };

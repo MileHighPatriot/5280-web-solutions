@@ -36,6 +36,7 @@ export default async function AreaPage({ params }: PageProps<"/areas/[slug]">) {
   return (
     <>
       <PageHeader
+        route={`/areas/${area.slug}/`}
         eyebrow={`${area.region} · Colorado`}
         title={`Web design for ${area.city} small businesses.`}
         lede={area.intro}
@@ -58,7 +59,7 @@ export default async function AreaPage({ params }: PageProps<"/areas/[slug]">) {
             <ul className="mt-5 grid gap-4 sm:grid-cols-2">
               {services.map((service) => (
                 <li key={service.id} className="rounded-2xl bg-paper p-5 ring-1 ring-cream/10">
-                  <Link href={`/services/#${service.id}`} className="font-bold hover:text-ember">
+                  <Link href={`/services/#${service.id}`} className="font-bold hover:text-ice">
                     {service.title}
                   </Link>
                   <p className="mt-1.5 text-sm leading-relaxed text-stone">{service.short}</p>
@@ -72,7 +73,7 @@ export default async function AreaPage({ params }: PageProps<"/areas/[slug]">) {
               <ul className="mt-4 grid gap-2.5">
                 {area.industries.map((item) => (
                   <li key={item} className="flex gap-2.5">
-                    <Check className="mt-0.5 text-orange" />
+                    <Check className="mt-0.5 text-ice" />
                     {item}
                   </li>
                 ))}
@@ -99,7 +100,7 @@ export default async function AreaPage({ params }: PageProps<"/areas/[slug]">) {
             <li key={item.slug}>
               <Link
                 href={`/areas/${item.slug}/`}
-                className="inline-flex rounded-full bg-paper px-4 py-2 text-sm font-semibold ring-1 ring-cream/10 hover:ring-orange"
+                className="inline-flex rounded-full bg-paper px-4 py-2 text-sm font-semibold ring-1 ring-cream/10 hover:ring-ice"
               >
                 {item.city}
               </Link>

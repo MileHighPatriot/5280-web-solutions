@@ -14,9 +14,9 @@ const updated = "September 30, 2026";
 export default function PrivacyPage() {
   return (
     <>
-      <PageHeader eyebrow="Legal" title="Privacy policy" lede={`Last updated ${updated}.`} />
+      <PageHeader route="/privacy/" eyebrow="Legal" title="Privacy policy" lede={`Last updated ${updated}.`} />
       <div className="container-x section-y">
-        <div className="t-body grid max-w-3xl gap-6 text-stone [&_h2]:mt-6 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-navy">
+        <div className="t-body grid max-w-3xl gap-6 text-stone [&_h2]:mt-6 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-cream">
           <p>
             {site.name} (&ldquo;we,&rdquo; &ldquo;us&rdquo;) respects your privacy. This policy explains
             what information this website collects and how it&rsquo;s used.

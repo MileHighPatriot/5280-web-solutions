@@ -26,7 +26,8 @@ export default function PricingPage() {
       <JsonLd data={faqJsonLd(pricingFaq)} />
 
       <PageHeader
-        tone="orange"
+        route="/pricing/"
+        tone="bold"
         visual={<PriceTag />}
         eyebrow="Pricing · Simple and upfront"
         title="Two ways to work with us."
@@ -42,10 +43,10 @@ export default function PricingPage() {
         }
         actions={
           <>
-            <Button href="#monthly" variant="dark">
+            <Button href="#monthly">
               Monthly plans
             </Button>
-            <Button href="#flat-fee" variant="outline-ink">
+            <Button href="#flat-fee" variant="outline-light">
               One-time flat-fee build
             </Button>
           </>
@@ -134,7 +135,7 @@ export default function PricingPage() {
         <div className="container-x py-12 text-center">
           <p className="text-lg text-stone">
             Need something more custom, like online booking, e-commerce, or ad management?{" "}
-            <Link href="/contact/" className="font-bold text-ember underline underline-offset-4">
+            <Link href="/contact/" className="font-bold text-ice underline underline-offset-4">
               Let&rsquo;s talk about your specific business.
             </Link>
           </p>

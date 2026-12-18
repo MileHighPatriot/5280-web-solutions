@@ -14,6 +14,7 @@ import WorkReel from "@/components/WorkReel";
 import Backdrop from "@/components/ui/Backdrop";
 import Blueprint from "@/components/ui/Blueprint";
 import Button from "@/components/ui/Button";
+import { Treeline } from "@/components/ui/Scenery";
 import { SectionHeading } from "@/components/ui/Section";
 import { featuredProject, listedProjects } from "@/data/projects";
 import { site } from "@/data/site";
@@ -43,7 +44,7 @@ export default function Home() {
           Curious what your site would need?{" "}
           <Link
             href="/blueprint/"
-            className="group inline-flex min-h-11 items-center gap-1 font-bold text-orange-soft"
+            className="group inline-flex min-h-11 items-center gap-1 font-bold text-ice"
           >
             <span>
               Try the <span className="whitespace-nowrap">10-second</span>{" "}
@@ -74,7 +75,7 @@ export default function Home() {
               title={
                 <>
                   Every business is different.
-                  <span className="block text-orange">So is every site.</span>
+                  <span className="block text-ice">So is every site.</span>
                 </>
               }
               lede="Each one is designed from scratch for a different kind of local business, and every one loads fast on a phone."
@@ -109,13 +110,13 @@ export default function Home() {
               <p className="t-mono flex items-center gap-3 text-mist">
                 <span
                   aria-hidden="true"
-                  className="h-0.5 w-6 rounded-full bg-orange"
+                  className="h-0.5 w-6 rounded-full bg-gold"
                 />
                 What we do
               </p>
               <h2 id="services" className="t-h2 mt-5 text-balance">
                 Everything your business needs{" "}
-                <span className="text-orange">online.</span>
+                <span className="text-ice">online.</span>
               </h2>
             </div>
             <p className="t-lede text-pretty text-mist lg:col-span-5">
@@ -127,6 +128,8 @@ export default function Home() {
             <ServicePanels />
           </div>
         </div>
+        {/* Pines in the next section's colour, so the dark band ends in a tree line. */}
+        <Treeline className="h-10 bg-navy sm:h-14" />
       </section>
 
       {/* Before / after */}
@@ -143,7 +146,7 @@ export default function Home() {
             title={
               <>
                 Same business. A website that{" "}
-                <span className="text-orange">finally shows it.</span>
+                <span className="text-ice">finally shows it.</span>
               </>
             }
             lede="Drag the handle to compare. A redesign keeps your name, domain, and Google rankings, and fixes everything else."
@@ -155,7 +158,7 @@ export default function Home() {
             {/* A plain link: the demo is a static page outside the app, so it needs a full page load. */}
             <a
               href="/joes-carwash/"
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-cream/[0.08] px-5 py-2.5 text-sm font-semibold text-cream ring-1 ring-cream/20 transition hover:bg-orange hover:text-navy hover:ring-orange"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-cream/[0.08] px-5 py-2.5 text-sm font-semibold text-cream ring-1 ring-cream/20 transition hover:bg-gold hover:text-navy hover:ring-ice"
             >
               See the full Joe&rsquo;s CarWash page{" "}
               <span aria-hidden="true">→</span>
@@ -192,7 +195,7 @@ export default function Home() {
           >
             <h3 className="t-h3 text-balance lg:col-span-5">
               Send someone my way, and{" "}
-              <span className="text-orange">your next month&apos;s on me.</span>
+              <span className="text-ice">your next month&apos;s on me.</span>
             </h3>
             <div className="lg:col-span-7">
               <p className="text-mist">
@@ -211,6 +214,7 @@ export default function Home() {
             </div>
           </div>
         </div>
+        <Treeline className="h-10 bg-navy sm:h-14" />
       </section>
 
       {/* About */}
@@ -229,12 +233,12 @@ export default function Home() {
                 title={
                   <>
                     One local developer,{" "}
-                    <span className="text-orange">start to finish.</span>
+                    <span className="text-ice">start to finish.</span>
                   </>
                 }
                 lede="No account managers, no offshore handoffs, no call centers. When you work with 5280 Web Solutions, you work directly with the developer who builds your site, from the first call to every update after launch."
               />
-              <figure className="reveal mt-6 max-w-2xl border-l-2 border-orange pl-5">
+              <figure className="reveal mt-6 max-w-2xl border-l-2 border-ice pl-5">
                 <blockquote className="text-lg leading-relaxed text-cream">
                   &ldquo;I&rsquo;ve been framing houses around Denver for about
                   12 years, and I ran my own crew for a couple of those, so I

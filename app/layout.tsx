@@ -33,7 +33,7 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#050c18",
+  themeColor: "#06121f",
 };
 
 export const metadata: Metadata = {

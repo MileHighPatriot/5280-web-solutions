@@ -81,7 +81,7 @@ export default function BeforeAfterSlider() {
         <span className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-[#b3261e] px-2.5 py-1 font-mono text-[0.65rem] font-medium uppercase tracking-widest text-white sm:text-xs">
           Before
         </span>
-        <span className="pointer-events-none absolute right-3 bottom-3 rounded-full bg-orange px-2.5 py-1 font-mono text-[0.65rem] font-medium uppercase tracking-widest text-navy sm:text-xs">
+        <span className="pointer-events-none absolute right-3 bottom-3 rounded-full bg-gold px-2.5 py-1 font-mono text-[0.65rem] font-medium uppercase tracking-widest text-navy sm:text-xs">
           After
         </span>
 
@@ -90,7 +90,7 @@ export default function BeforeAfterSlider() {
           className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-cream shadow-[0_0_0_1px_rgba(20,32,43,0.25)]"
           style={{ left: `${position}%` }}
         >
-          <span className="absolute top-1/2 left-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-cream text-navy shadow-lg ring-2 ring-orange">
+          <span className="absolute top-1/2 left-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-cream text-navy shadow-lg ring-2 ring-ice">
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none">
               <path
                 d="m9 6-6 6 6 6M15 6l6 6-6 6"

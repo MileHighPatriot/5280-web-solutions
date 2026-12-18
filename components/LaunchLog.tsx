@@ -78,7 +78,7 @@ export default function LaunchLog() {
 
       <div aria-hidden="true" className="min-h-[19rem] p-5 sm:p-6">
         <p>
-          <span className="text-orange">~</span> <span className="text-mist">$</span> {COMMAND.slice(0, typed)}
+          <span className="text-ice">~</span> <span className="text-mist">$</span> {COMMAND.slice(0, typed)}
           {!commandDone ? <span className="terminal-caret" /> : null}
         </p>
         <ul className="mt-3 grid gap-1.5">
@@ -88,7 +88,7 @@ export default function LaunchLog() {
                 {i <= done ? (
                   <span className="text-[#4ade80]">✓</span>
                 ) : (
-                  <span className="terminal-spin text-orange">◐</span>
+                  <span className="terminal-spin text-ice">◐</span>
                 )}
                 <span className={i <= done ? "text-cream" : "text-mist"}>{check}</span>
               </li>

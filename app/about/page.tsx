@@ -35,7 +35,8 @@ export default function AboutPage() {
   return (
     <>
       <PageHeader
-        tone="orange"
+        route="/about/"
+        tone="bold"
         visual={<FounderPortrait />}
         eyebrow="About · Front Range, Colorado"
         title="Hi, I'm Kohlton."
@@ -45,7 +46,7 @@ export default function AboutPage() {
       <section aria-labelledby="story" className="bg-navy text-cream">
         <div className="container-x section-y grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
-            <p className="t-display text-[clamp(7rem,16vw,12rem)] leading-[0.8] text-orange">12</p>
+            <p className="t-display text-[clamp(7rem,16vw,12rem)] leading-[0.8] text-ice">12</p>
             <p className="t-mono mt-5 max-w-[16rem] text-mist">Years framing houses around Denver</p>
           </div>
           <div className="lg:col-span-8">
@@ -75,12 +76,12 @@ export default function AboutPage() {
             </div>
             <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-2 font-mono text-sm">
               <li>
-                <a href={site.phoneHref} className="hover:text-orange">
+                <a href={site.phoneHref} className="hover:text-ice">
                   {site.phoneDisplay}
                 </a>
               </li>
               <li>
-                <a href={site.emailHref} className="hover:text-orange">
+                <a href={site.emailHref} className="hover:text-ice">
                   {site.email}
                 </a>
               </li>
@@ -94,7 +95,7 @@ export default function AboutPage() {
         <div className="reveal max-w-3xl">
           <Eyebrow className="text-stone">The short version</Eyebrow>
           <h2 id="promises" className="t-h2 mt-5 text-balance">
-            What you can <span className="text-orange">count on.</span>
+            What you can <span className="text-ice">count on.</span>
           </h2>
         </div>
         <ol className="mt-14 grid gap-x-12 gap-y-12 sm:grid-cols-2">

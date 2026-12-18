@@ -27,7 +27,7 @@ function Row({
             className="flex items-center gap-7 pr-7 whitespace-nowrap"
           >
             {item}
-            <span className="h-1 w-1 rounded-full bg-orange" />
+            <span className="h-1 w-1 rounded-full bg-gold" />
           </li>
         ))}
       </ul>

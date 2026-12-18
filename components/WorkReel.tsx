@@ -39,7 +39,7 @@ export default function WorkReel({ projects }: { projects: Project[] }) {
                 share="morph"
                 default="none"
               >
-                <span className="relative block aspect-[16/10] overflow-hidden rounded-2xl bg-navy-3 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9)] ring-1 ring-cream/10 transition-[box-shadow] duration-300 group-hover:ring-orange/70 group-hover:shadow-[0_30px_70px_-28px_rgba(251,79,20,0.55)]">
+                <span className="relative block aspect-[16/10] overflow-hidden rounded-2xl bg-navy-3 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9)] ring-1 ring-cream/10 transition-[box-shadow] duration-300 group-hover:ring-ice/70 group-hover:shadow-[0_30px_70px_-28px_rgba(227,197,144,0.55)]">
                   <Image
                     src={project.images.desktop}
                     alt={`${project.name} homepage`}
@@ -51,14 +51,14 @@ export default function WorkReel({ projects }: { projects: Project[] }) {
               </ViewTransition>
               <span className="t-mono mt-5 flex items-center justify-between gap-3 text-[0.65rem] text-mist">
                 <span className="truncate">
-                  <span className="text-orange-soft">
+                  <span className="text-ice">
                     {String(i + 1).padStart(2, "0")}
                   </span>{" "}
                   · {project.industry}
                 </span>
                 <span
                   aria-hidden="true"
-                  className="text-base text-orange transition-transform duration-300 group-hover:translate-x-1"
+                  className="text-base text-ice transition-transform duration-300 group-hover:translate-x-1"
                 >
                   →
                 </span>
@@ -84,7 +84,7 @@ export default function WorkReel({ projects }: { projects: Project[] }) {
               aria-label={
                 direction === 1 ? "Next projects" : "Previous projects"
               }
-              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-cream ring-1 ring-cream/25 transition-colors hover:bg-orange hover:text-navy hover:ring-orange"
+              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-cream ring-1 ring-cream/25 transition-colors hover:bg-gold hover:text-navy hover:ring-ice"
             >
               <svg
                 viewBox="0 0 16 16"

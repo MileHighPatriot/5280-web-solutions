@@ -64,10 +64,10 @@ export default function HeroShowcase({ projects }: { projects: Project[] }) {
       aria-label="Concept sites we've built"
       className="showcase group/showcase relative"
     >
-      {/* Warm light behind the devices */}
+      {/* Moonlight pooling behind the devices */}
       <div
         aria-hidden="true"
-        className="absolute -inset-x-10 -top-6 bottom-10 -z-10 bg-[radial-gradient(closest-side,rgba(251,79,20,0.34),transparent)]"
+        className="absolute -inset-x-10 -top-6 bottom-10 -z-10 bg-[radial-gradient(closest-side,rgba(243,214,164,0.2),transparent)]"
       />
       <div className="relative pr-[7%] pb-[5%]">
         {/* Laptop */}
@@ -91,13 +91,13 @@ export default function HeroShowcase({ projects }: { projects: Project[] }) {
         </div>
       </div>
 
-      <div className="mt-5 rounded-2xl bg-cream/[0.06] px-4 pt-3.5 pb-3 ring-1 ring-orange/25 backdrop-blur-md">
+      <div className="mt-5 rounded-2xl bg-navy-ink/60 px-4 pt-3.5 pb-3 ring-1 ring-cream/15 backdrop-blur-md">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
             <p className="t-mono truncate text-[0.62rem] text-mist">
               <span
                 aria-hidden="true"
-                className="mr-2 inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-orange align-middle"
+                className="mr-2 inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-gold align-middle"
               />
               Concept project · {project.industry}
             </p>
@@ -107,7 +107,7 @@ export default function HeroShowcase({ projects }: { projects: Project[] }) {
             href={project.url}
             target="_blank"
             rel="noopener"
-            className="shrink-0 rounded-full px-3 py-1.5 text-sm font-bold text-orange ring-1 ring-orange/40 transition-colors hover:bg-orange hover:text-navy"
+            className="shrink-0 rounded-full px-3 py-1.5 text-sm font-bold text-ice ring-1 ring-ice/40 transition-colors hover:bg-gold hover:text-navy"
           >
             View live <span aria-hidden="true">↗</span>
             <span className="sr-only">
@@ -133,7 +133,7 @@ export default function HeroShowcase({ projects }: { projects: Project[] }) {
                   <span
                     key={active}
                     onAnimationEnd={next}
-                    className="showcase-progress absolute inset-0 origin-left rounded-full bg-orange"
+                    className="showcase-progress absolute inset-0 origin-left rounded-full bg-gold"
                   />
                 ) : null}
               </span>

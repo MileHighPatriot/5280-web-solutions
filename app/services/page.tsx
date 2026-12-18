@@ -25,17 +25,18 @@ export default function ServicesPage() {
   return (
     <>
       <PageHeader
-        tone="orange"
+        route="/services/"
+        tone="bold"
         visual={<HeaderDevices laptop={featuredProject} phone={headgate} />}
         eyebrow="Services · Four ways we help"
         title="Built, hosted, and found."
         lede="New sites, redesigns, hosting, and getting found on Google, all handled by one local developer who explains things in plain English."
         actions={
           <>
-            <Button href="/free-website-check/" variant="dark">
+            <Button href="/free-website-check/">
               Get a free full website report
             </Button>
-            <Button href="/pricing/" variant="outline-ink">
+            <Button href="/pricing/" variant="outline-light">
               See pricing
             </Button>
           </>
@@ -55,7 +56,7 @@ export default function ServicesPage() {
               <p
                 aria-hidden="true"
                 className={`t-display text-[clamp(4.5rem,8vw,7rem)] leading-[0.8] lg:col-span-3 ${
-                  dark ? "text-orange" : "text-transparent [-webkit-text-stroke:2px_var(--color-cream)]"
+                  dark ? "text-ice" : "text-transparent [-webkit-text-stroke:2px_var(--color-cream)]"
                 }`}
               >
                 0{index + 1}
@@ -71,7 +72,7 @@ export default function ServicesPage() {
                 <ul className="mt-8 grid gap-4">
                   {service.points.map((point) => (
                     <li key={point} className="flex gap-3.5">
-                      <span aria-hidden="true" className="mt-2 h-2 w-2 shrink-0 bg-orange" />
+                      <span aria-hidden="true" className="mt-2 h-2 w-2 shrink-0 bg-gold" />
                       {point}
                     </li>
                   ))}
@@ -94,7 +95,7 @@ export default function ServicesPage() {
           <ul className="grid content-center gap-4">
             {everyBuild.map((item) => (
               <li key={item} className="flex gap-3 text-lg">
-                <Check className="mt-1 text-orange" />
+                <Check className="mt-1 text-ice" />
                 {item}
               </li>
             ))}
@@ -109,8 +110,8 @@ export default function ServicesPage() {
           <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
             {steps.map((step) => (
               <li key={step.step} className="relative border-t-2 border-cream/40 pt-6">
-                <span className="absolute -top-[7px] left-0 h-3 w-3 rounded-full bg-orange" aria-hidden="true" />
-                <p className="font-mono text-sm font-medium text-ember">Step {step.step}</p>
+                <span className="absolute -top-[7px] left-0 h-3 w-3 rounded-full bg-gold" aria-hidden="true" />
+                <p className="font-mono text-sm font-medium text-ice">Step {step.step}</p>
                 <h3 className="t-h3 mt-2">{step.title}</h3>
                 <p className="mt-3 leading-relaxed text-stone">{step.body}</p>
               </li>
@@ -121,7 +122,7 @@ export default function ServicesPage() {
             <div className="lg:col-span-5">
               <Eyebrow className="text-stone">Launch day</Eyebrow>
               <h2 className="t-h2 mt-5 text-balance">
-                Nothing goes live <span className="text-orange">unchecked.</span>
+                Nothing goes live <span className="text-ice">unchecked.</span>
               </h2>
               <p className="t-lede mt-5 text-pretty text-stone">
                 Before your site launches, we run the same checklist every time, so the first customer who finds you gets
@@ -140,10 +141,10 @@ export default function ServicesPage() {
                 <li key={industry.slug}>
                   <Link
                     href={`/industries/${industry.slug}/`}
-                    className="group inline-flex gap-1.5 rounded-full bg-cream/[0.06] px-4 py-2 text-sm font-semibold ring-1 ring-cream/10 transition-shadow hover:ring-2 hover:ring-orange"
+                    className="group inline-flex gap-1.5 rounded-full bg-cream/[0.06] px-4 py-2 text-sm font-semibold ring-1 ring-cream/10 transition-shadow hover:ring-2 hover:ring-ice"
                   >
                     {industry.label}
-                    <span aria-hidden="true" className="text-orange transition-transform group-hover:translate-x-0.5">
+                    <span aria-hidden="true" className="text-ice transition-transform group-hover:translate-x-0.5">
                       →
                     </span>
                   </Link>

@@ -56,12 +56,12 @@ function Cell({ reading, phase }: { reading: Reading; phase: Phase }) {
   return (
     <div className="border-cream/10 py-6 lg:border-l lg:px-8 lg:first:border-l-0 lg:first:pl-0">
       <p className="t-mono flex items-center gap-2 text-mist">
-        <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-orange" />
+        <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-gold" />
         {reading.label}
       </p>
       <p className="mt-2 font-mono text-2xl font-medium tracking-tight text-cream tabular-nums sm:text-4xl">
         {value.toLocaleString("en-US", { minimumFractionDigits: reading.decimals ?? 0 })}
-        <span className="ml-1.5 text-sm text-orange sm:text-base">{reading.unit}</span>
+        <span className="ml-1.5 text-sm text-ice sm:text-base">{reading.unit}</span>
       </p>
       <p className="mt-1 text-sm text-mist">{reading.note}</p>
     </div>
