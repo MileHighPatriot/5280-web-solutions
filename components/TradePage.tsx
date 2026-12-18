@@ -51,7 +51,7 @@ export function TradeCards({
           key={card.title}
           className={`reveal rounded-2xl p-7 ${dark ? "bg-navy-2 ring-1 ring-cream/10" : "bg-paper ring-1 ring-cream/10"}`}
         >
-          {numbered ? <p className="font-mono text-sm font-medium text-ember">0{i + 1}</p> : null}
+          {numbered ? <p className="font-mono text-sm font-medium text-ice">0{i + 1}</p> : null}
           <h3 className={`t-h3 ${numbered ? "mt-3" : ""}`}>{card.title}</h3>
           <p className={`mt-3 leading-relaxed ${dark ? "text-mist" : "text-stone"}`}>{card.body}</p>
         </li>
@@ -120,7 +120,7 @@ export function TradeFaq({ items }: { items: TradeFaqItem[] }) {
         <>
           {before}
           {/* Vertical padding on an inline link grows its tap area to 44px without moving the lines. */}
-          <Link href={link.href} className="py-3 font-semibold text-ember underline underline-offset-2 hover:text-navy">
+          <Link href={link.href} className="py-3 font-semibold text-ice underline underline-offset-2 hover:text-navy">
             {link.text}
           </Link>
           {after}
@@ -170,7 +170,7 @@ export function TradeCallBar() {
     >
       <a
         href={site.phoneHref}
-        className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-orange px-3 text-[0.95rem] font-bold whitespace-nowrap text-navy max-[359px]:px-2.5 max-[359px]:text-[0.8125rem]"
+        className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-gold px-3 text-[0.95rem] font-bold whitespace-nowrap text-navy max-[359px]:px-2.5 max-[359px]:text-[0.8125rem]"
       >
         <PhoneIcon />
         {`Tap to call ${site.phoneDisplay}`}

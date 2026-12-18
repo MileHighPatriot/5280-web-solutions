@@ -24,6 +24,7 @@ export default function IndustriesPage() {
   return (
     <>
       <PageHeader
+        route="/industries/"
         tone="bold"
         long
         visual={<IndustryCount />}
@@ -47,7 +48,7 @@ export default function IndustriesPage() {
                 <p
                   aria-hidden="true"
                   className={`t-display text-[clamp(4.5rem,8vw,7rem)] leading-[0.8] ${
-                    dark ? "text-orange" : "text-transparent [-webkit-text-stroke:2px_var(--color-cream)]"
+                    dark ? "text-ice" : "text-transparent [-webkit-text-stroke:2px_var(--color-cream)]"
                   }`}
                 >
                   0{g + 1}
@@ -66,8 +67,8 @@ export default function IndustriesPage() {
                         data-glow
                         className={`glow-card group relative flex h-full flex-col overflow-hidden rounded-2xl p-7 transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-xl ${
                           dark
-                            ? "bg-navy-2 ring-1 ring-cream/10 hover:shadow-black/30 hover:ring-orange/60"
-                            : "bg-paper ring-1 ring-cream/10 hover:shadow-navy/10 hover:ring-orange/60"
+                            ? "bg-navy-2 ring-1 ring-cream/10 hover:shadow-black/30 hover:ring-ice/60"
+                            : "bg-paper ring-1 ring-cream/10 hover:shadow-navy/10 hover:ring-ice/60"
                         }`}
                       >
                         <h3 className="t-h3">{industry.label}</h3>
@@ -76,7 +77,7 @@ export default function IndustriesPage() {
                         </p>
                         <p
                           className={`mt-6 flex items-center gap-1.5 text-sm font-bold ${
-                            dark ? "text-orange-soft" : "text-ember"
+                            dark ? "text-ice" : "text-ice"
                           }`}
                         >
                           Websites for {industry.audience}

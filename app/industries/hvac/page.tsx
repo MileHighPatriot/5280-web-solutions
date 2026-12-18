@@ -12,6 +12,7 @@ import {
 } from "@/components/TradePage";
 import Blueprint from "@/components/ui/Blueprint";
 import Button from "@/components/ui/Button";
+import HeaderArt from "@/components/ui/HeaderArt";
 import { pageMeta } from "@/lib/meta";
 
 // Not in data/industries.ts on purpose: this page is reachable by URL and the sitemap only.
@@ -33,8 +34,8 @@ const phoneShot = {
 export default function HvacPage() {
   return (
     <>
-      <section data-glow className="relative isolate overflow-hidden bg-navy text-cream">
-        <Blueprint className="opacity-70" />
+      <section className="relative isolate overflow-hidden bg-navy text-cream">
+        <HeaderArt route="/industries/hvac/" />
         <div className="container-x grid items-center gap-12 pt-14 pb-20 sm:pt-20 sm:pb-24 lg:grid-cols-12 lg:gap-10">
           <div className="min-w-0 lg:col-span-7">
             <h1 className="t-h1 fade-up max-w-[16ch] text-balance">Can a customer call you with one tap?</h1>
@@ -57,7 +58,7 @@ export default function HvacPage() {
         </div>
       </section>
 
-      <section aria-labelledby="no-heat" className="bg-orange text-navy-ink">
+      <section aria-labelledby="no-heat" className="moonlit text-cream">
         <div className="container-x py-16 sm:py-20">
           <h2 id="no-heat" className="t-h2 text-balance">
             Built for the no-heat call.
@@ -110,7 +111,7 @@ export default function HvacPage() {
             <PhoneFrame />
           </div>
           <div className="min-w-0 lg:col-span-7">
-            <ConceptBadge className="!bg-orange !px-3 !text-xs !text-navy" />
+            <ConceptBadge className="!bg-gold !px-3 !text-xs !text-navy" />
             <h2 id="concept" className="t-h2 mt-5 text-balance">
               Quality Air Heating &amp; Cooling
             </h2>

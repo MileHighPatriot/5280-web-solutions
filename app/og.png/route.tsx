@@ -56,15 +56,15 @@ export async function GET() {
 
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
           <svg width="84" height="74" viewBox="92 112 170 150" fill="none" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M104 219 149 167 178 202" stroke="#fb4f14" strokeWidth="13" />
+            <path d="M104 219 149 167 178 202" stroke="#e3c590" strokeWidth="13" />
             <path d="M143 219 192 142 242 219" stroke="#f1f4f7" strokeWidth="13" />
             <path d="M175 176 186 168 193 177 201 168 210 176" stroke="#f1f4f7" strokeWidth="8" />
-            <circle cx="226" cy="133" r="12.5" fill="#fb4f14" />
-            <path d="M212 246h33" stroke="#fb4f14" strokeWidth="13" />
+            <circle cx="226" cy="133" r="12.5" fill="#e3c590" />
+            <path d="M212 246h33" stroke="#e3c590" strokeWidth="13" />
           </svg>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontSize: 52, fontWeight: 900, letterSpacing: -2, lineHeight: 1 }}>5280</div>
-            <div style={{ fontSize: 15, letterSpacing: 6, color: "#fb4f14", marginTop: 6, fontFamily: "IBM Plex Mono" }}>WEB SOLUTIONS</div>
+            <div style={{ fontSize: 15, letterSpacing: 6, color: "#e3c590", marginTop: 6, fontFamily: "IBM Plex Mono" }}>WEB SOLUTIONS</div>
           </div>
         </div>
 

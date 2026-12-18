@@ -139,7 +139,7 @@ function Ridge({ dark }: { dark: boolean }) {
         />
       </svg>
       {/* Summit marker, placed in HTML so it doesn't stretch with the ridge */}
-      <span className="bd-pop absolute top-[10%] left-[68.05%] h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-orange" />
+      <span className="bd-pop absolute top-[10%] left-[68.05%] h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold" />
       <span className="bd-fade absolute top-[10%] right-[31.95%] mr-3 -translate-y-1/2 font-mono text-[0.62rem] tracking-[0.25em] whitespace-nowrap opacity-60">
         ELEV. 5,280 FT
       </span>

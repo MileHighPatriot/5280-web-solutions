@@ -48,7 +48,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
             <Eyebrow className="text-mist">
               {project.industry} · {project.location}
             </Eyebrow>
-            <ConceptBadge className="!bg-orange !text-navy" />
+            <ConceptBadge className="!bg-gold !text-navy" />
           </div>
           <h1 className="t-h1 mt-5 max-w-[18ch] text-balance">{project.name}</h1>
           <p className="t-lede mt-6 max-w-2xl text-mist">{project.summary}</p>
@@ -96,7 +96,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
             <ul className="mt-5 grid gap-3">
               {project.features.map((feature) => (
                 <li key={feature} className="flex gap-2.5">
-                  <Check className="mt-0.5 text-orange" />
+                  <Check className="mt-0.5 text-ice" />
                   {feature}
                 </li>
               ))}
@@ -113,7 +113,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
         <div className="container-x flex flex-col items-start justify-between gap-6 py-14 sm:flex-row sm:items-center">
           <div>
             <p className="t-mono text-stone">Next project</p>
-            <Link href={`/work/${next.slug}/`} className="t-h2 mt-2 block hover:text-ember">
+            <Link href={`/work/${next.slug}/`} className="t-h2 mt-2 block hover:text-ice">
               {next.name} →
             </Link>
           </div>

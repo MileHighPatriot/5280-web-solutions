@@ -1,10 +1,12 @@
 @import "tailwindcss";
 
 /* Brand tokens, "Moonlight" scheme, taken from the hero photo: a deep teal-navy night sky, snow
-   white for text, pine green for the tree line, pale moon gold as the light source, and the brand
-   orange for actions (it is the colour the moon throws on the lake). The navy and cream names are
-   kept from the earlier palettes so every component follows along.
-   Bright orange is for fills, large text, and accents; small orange text uses ember. */
+   white for text, pine green for the tree line, and two quiet accents.
+   - Moon gold is the action colour: buttons, badges, progress and the logo's moon. Dark text on it.
+   - Icy blue is the reading accent: links, highlighted words, small labels, outlines, focus rings.
+   Both pass WCAG AA on every dark surface here (gold 11:1 and ice 12:1 on navy). On the few light
+   surfaces left, small accent text uses ice-deep instead.
+   The navy and cream names are kept from the earlier palettes so every component follows along. */
 @theme inline {
   --color-navy: #06121f;
   --color-navy-2: #0a1b2d;
@@ -12,16 +14,17 @@
   /* Lake water at night: the darkest surface. */
   --color-navy-ink: #030b14;
   --color-slate: #1b3350;
-  /* Moonlight. */
+  /* Moonlight at full strength, for glows and the moon itself. */
   --color-glow: #f3d6a4;
   --color-moon: #f3d6a4;
   --color-mist: #a9bcd0;
-  --color-orange: #fb4f14;
-  --color-orange-soft: #ff7a45;
-  /* Small orange text on dark. */
-  --color-ember: #ff8a55;
-  /* The darker orange, for small text on the few light surfaces left (snow cards and pills). */
-  --color-rust: #b83d0e;
+  /* Muted moon gold, and its brighter hover step. */
+  --color-gold: #e3c590;
+  --color-gold-soft: #f2ddb6;
+  /* Icy blue, its brighter hover step, and the deep version for small text on light surfaces. */
+  --color-ice: #a9d6f2;
+  --color-ice-soft: #d3ebfa;
+  --color-ice-deep: #1c5a85;
   /* Snow: the main text colour. */
   --color-cream: #f1f4f7;
   /* Card surface, one step up from the page. */
@@ -65,14 +68,14 @@
   mask-image: radial-gradient(ellipse 80% 70% at 70% 35%, black 25%, transparent 80%);
 }
 
-/* Orange copy of the blueprint grid that only shows in a circle around the cursor
+/* Icy-blue copy of the blueprint grid that only shows in a circle around the cursor
    (see components/ui/Blueprint.tsx and PointerGlow.tsx). */
 @utility blueprint-spot {
   background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--color-orange) 55%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--color-orange) 55%, transparent) 1px, transparent 1px),
-    linear-gradient(to right, color-mix(in srgb, var(--color-orange) 26%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--color-orange) 26%, transparent) 1px, transparent 1px);
+    linear-gradient(to right, color-mix(in srgb, var(--color-ice) 45%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-ice) 45%, transparent) 1px, transparent 1px),
+    linear-gradient(to right, color-mix(in srgb, var(--color-ice) 20%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-ice) 20%, transparent) 1px, transparent 1px);
   background-size:
     192px 192px,
     192px 192px,
@@ -163,17 +166,17 @@ body {
 }
 
 ::selection {
-  background: var(--color-orange);
+  background: var(--color-gold);
   color: var(--color-navy);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-orange);
+  outline: 2px solid var(--color-ice);
   outline-offset: 3px;
 }
 
-/* An orange ring disappears on orange panels. */
-.bg-orange :focus-visible {
+/* On a gold fill the ring goes dark, so it stays visible against the light surface. */
+.bg-gold :focus-visible {
   outline-color: var(--color-navy-ink);
 }
 
@@ -182,7 +185,7 @@ body {
   left: 1rem;
   top: -100px;
   z-index: 100;
-  background: var(--color-orange);
+  background: var(--color-gold);
   color: var(--color-navy);
   padding: 0.65rem 1rem;
   font-size: 0.875rem;
@@ -276,7 +279,7 @@ body {
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  background: var(--color-orange);
+  background: var(--color-gold);
   color: var(--color-navy-ink);
   font: 700 0.7rem/1 var(--font-mono);
 }
@@ -292,7 +295,7 @@ body {
 .bp-dim {
   position: relative;
   height: 1px;
-  background: var(--color-orange-soft);
+  background: var(--color-ice);
 }
 
 .bp-dim::before,
@@ -302,7 +305,7 @@ body {
   top: -4px;
   width: 1px;
   height: 9px;
-  background: var(--color-orange-soft);
+  background: var(--color-ice);
 }
 
 .bp-dim::before {
@@ -313,7 +316,7 @@ body {
   right: 0;
 }
 
-/* Sections draw in left to right when a blueprint is drawn; a new one flashes orange. */
+/* Sections draw in left to right when a blueprint is drawn; a new one flashes icy blue. */
 .bp-draw {
   animation: bp-draw 0.55s var(--ease-out-expo) both;
 }
@@ -333,7 +336,7 @@ body {
 
 @keyframes bp-new {
   from {
-    box-shadow: 0 0 0 2px var(--color-orange-soft);
+    box-shadow: 0 0 0 2px var(--color-ice);
   }
   to {
     box-shadow: 0 0 0 2px transparent;
@@ -610,7 +613,7 @@ details[open] .faq-icon-v {
   }
 }
 
-/* ---------- Reading progress: a thin orange line along the bottom of the header ---------- */
+/* ---------- Reading progress: a thin gold line along the bottom of the header ---------- */
 .scroll-progress {
   scale: 0 1;
 }
@@ -673,7 +676,7 @@ details[open] .faq-icon-v {
   height: 1.1em;
   margin-left: 0.15em;
   vertical-align: text-bottom;
-  background: var(--color-orange);
+  background: var(--color-ice);
   animation: caret-blink 1s steps(1) infinite;
 }
 
@@ -994,6 +997,33 @@ details[open] .faq-icon-v {
   mask-position: -11rem bottom;
 }
 
+/* A lit band for the one section per page that should stand apart (featured work, a key promise):
+   lake blue with moonlight coming in from the top right, in place of a flat colour fill. */
+@utility moonlit {
+  background-color: #0d2238;
+  background-image:
+    radial-gradient(38% 60% at 88% 0%, rgb(243 214 164 / 0.16), transparent 70%),
+    linear-gradient(160deg, #15324f 0%, #0d2238 48%, #081828 100%);
+}
+
+/* Scrim over a page-header photo (components/ui/HeaderArt.tsx). Phones: the copy runs the full
+   width, so the whole photo is dimmed, most at the bottom. Desktop: night holds the left, where
+   the copy sits, and the right stays clear for the landscape. Both fade into the page below. */
+.header-scrim {
+  background:
+    linear-gradient(0deg, var(--color-navy) 0%, rgb(6 18 31 / 0.72) 16%, rgb(6 18 31 / 0) 46%),
+    linear-gradient(180deg, rgb(3 11 20 / 0.74), rgb(3 11 20 / 0.68));
+}
+
+@media (min-width: 1024px) {
+  .header-scrim {
+    background:
+      linear-gradient(0deg, var(--color-navy) 0%, rgb(6 18 31 / 0.6) 14%, rgb(6 18 31 / 0) 40%),
+      linear-gradient(90deg, rgb(3 11 20 / 0.9) 0%, rgb(3 11 20 / 0.78) 30%, rgb(3 11 20 / 0.4) 55%, rgb(3 11 20 / 0.12) 78%, rgb(3 11 20 / 0.12) 100%),
+      linear-gradient(180deg, rgb(3 11 20 / 0.5) 0%, rgb(3 11 20 / 0) 22%);
+  }
+}
+
 /* Lake: still water that picks up the sky, with the moon's path of light laid across it. */
 @utility lake {
   background-image: linear-gradient(180deg, #0a2038 0%, #061525 45%, var(--color-navy-ink) 100%);
@@ -1005,7 +1035,7 @@ details[open] .faq-icon-v {
   width: 7rem;
   pointer-events: none;
   background:
-    repeating-linear-gradient(180deg, rgb(251 79 20 / 0.6) 0 2px, transparent 2px 9px),
+    repeating-linear-gradient(180deg, rgb(227 197 144 / 0.45) 0 2px, transparent 2px 9px),
     repeating-linear-gradient(180deg, rgb(243 214 164 / 0.8) 0 1px, transparent 1px 5px);
   background-size:
     100% 27px,
@@ -1167,7 +1197,7 @@ details[open] .faq-icon-v {
   background: conic-gradient(
     from var(--orbit),
     transparent 0 64%,
-    var(--color-orange) 84%,
+    var(--color-ice) 84%,
     var(--color-glow) 93%,
     transparent 100%
   );
@@ -1186,7 +1216,7 @@ details[open] .faq-icon-v {
   }
 }
 
-/* ---------- Footer numerals: "5280" fills with orange as the page reaches the bottom ---------- */
+/* ---------- Footer numerals: "5280" fills with moon gold as the page reaches the bottom ---------- */
 @property --fill {
   syntax: "<percentage>";
   inherits: false;
@@ -1196,7 +1226,7 @@ details[open] .faq-icon-v {
 .footer-5280 {
   color: transparent;
   -webkit-text-stroke: 1px rgb(245 243 238 / 0.2);
-  background: linear-gradient(0deg, var(--color-orange) var(--fill), transparent var(--fill));
+  background: linear-gradient(0deg, var(--color-gold) var(--fill), transparent var(--fill));
   -webkit-background-clip: text;
   background-clip: text;
 }

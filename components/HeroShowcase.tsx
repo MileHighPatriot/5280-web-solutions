@@ -97,7 +97,7 @@ export default function HeroShowcase({ projects }: { projects: Project[] }) {
             <p className="t-mono truncate text-[0.62rem] text-mist">
               <span
                 aria-hidden="true"
-                className="mr-2 inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-orange align-middle"
+                className="mr-2 inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-gold align-middle"
               />
               Concept project · {project.industry}
             </p>
@@ -107,7 +107,7 @@ export default function HeroShowcase({ projects }: { projects: Project[] }) {
             href={project.url}
             target="_blank"
             rel="noopener"
-            className="shrink-0 rounded-full px-3 py-1.5 text-sm font-bold text-orange ring-1 ring-orange/40 transition-colors hover:bg-orange hover:text-navy"
+            className="shrink-0 rounded-full px-3 py-1.5 text-sm font-bold text-ice ring-1 ring-ice/40 transition-colors hover:bg-gold hover:text-navy"
           >
             View live <span aria-hidden="true">↗</span>
             <span className="sr-only">
@@ -133,7 +133,7 @@ export default function HeroShowcase({ projects }: { projects: Project[] }) {
                   <span
                     key={active}
                     onAnimationEnd={next}
-                    className="showcase-progress absolute inset-0 origin-left rounded-full bg-orange"
+                    className="showcase-progress absolute inset-0 origin-left rounded-full bg-gold"
                   />
                 ) : null}
               </span>

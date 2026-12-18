@@ -54,6 +54,7 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
   return (
     <>
       <PageHeader
+        route={`/industries/${industry.slug}/`}
         backdrop={art.backdrop}
         seed={art.seed}
         eyebrow={`Websites for ${industry.audience}`}
@@ -90,7 +91,7 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
         <ol className="mt-12 grid gap-6 md:grid-cols-3">
           {industry.customerNeeds.map((need, i) => (
             <li key={need.title} className="reveal rounded-2xl bg-paper p-7 ring-1 ring-cream/10">
-              <p className="font-mono text-sm font-medium text-ember">0{i + 1}</p>
+              <p className="font-mono text-sm font-medium text-ice">0{i + 1}</p>
               <h3 className="t-h3 mt-3">{need.title}</h3>
               <p className="mt-3 leading-relaxed text-stone">{need.body}</p>
             </li>
@@ -109,7 +110,7 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
               <ul className="mt-6 grid gap-3.5 sm:grid-cols-2">
                 {industry.mustHaves.map((item) => (
                   <li key={item} className="flex gap-2.5">
-                    <Check className="mt-0.5 text-orange" />
+                    <Check className="mt-0.5 text-ice" />
                     {item}
                   </li>
                 ))}
@@ -124,7 +125,7 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
               <ul className="mt-6 grid gap-4">
                 {industry.problems.map((item) => (
                   <li key={item} className="flex gap-3">
-                    <Dash className="mt-0.5 text-ember" />
+                    <Dash className="mt-0.5 text-ice" />
                     <span className="text-stone">{item}</span>
                   </li>
                 ))}
@@ -137,7 +138,7 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
                 <p className="mt-1 text-stone">{industry.fit.reason}</p>
                 <Link
                   href="/pricing/"
-                  className="group mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-ember"
+                  className="group mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-ice"
                 >
                   Compare plans
                   <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">
@@ -179,7 +180,7 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
             <li key={item.slug}>
               <Link
                 href={`/industries/${item.slug}/`}
-                className="inline-flex rounded-full bg-paper px-4 py-2 text-sm font-semibold ring-1 ring-cream/10 transition-shadow hover:ring-orange"
+                className="inline-flex rounded-full bg-paper px-4 py-2 text-sm font-semibold ring-1 ring-cream/10 transition-shadow hover:ring-ice"
               >
                 {item.label}
               </Link>

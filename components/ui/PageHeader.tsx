@@ -1,11 +1,13 @@
 import type { ReactNode } from "react";
 import Backdrop, { type BackdropVariant } from "@/components/ui/Backdrop";
 import Blueprint from "@/components/ui/Blueprint";
+import HeaderArt, { hasHeaderArt } from "@/components/ui/HeaderArt";
 import { Mist, Moon, Range, Stars, Treeline } from "@/components/ui/Scenery";
 import { Eyebrow } from "@/components/ui/Section";
 
 /**
- * Page intro under the site header: a night sky with the range along the bottom and a row of
+ * Page intro under the site header. With a `route` that has a photo in data/pageArt.ts, that
+ * landscape is the background. Otherwise it is the drawn scene: a night sky with the range along the bottom and a row of
  * pines where the page begins. "navy" is the quiet version; "bold" is the big one (display type
  * and a visual on the right) used by the main pages.
  */
@@ -19,6 +21,7 @@ export default function PageHeader({
   tone = "navy",
   visual,
   long = false,
+  route,
 }: {
   eyebrow: string;
   title: ReactNode;
@@ -32,11 +35,14 @@ export default function PageHeader({
   visual?: ReactNode;
   /** A smaller bold headline for titles longer than a few words. */
   long?: boolean;
+  /** This page's path, e.g. "/pricing/". If data/pageArt.ts has a photo for it, the photo replaces the drawn scene. */
+  route?: string;
 }) {
+  const photo = hasHeaderArt(route);
   if (tone === "bold") {
     return (
       <header className="sky relative isolate overflow-hidden text-cream">
-        <Scene moon="top-10 right-[7%] text-[5.5rem] max-lg:hidden" />
+        {photo ? <HeaderArt route={route!} /> : <Scene moon="top-10 right-[7%] text-[5.5rem] max-lg:hidden" />}
         <div className="container-x relative grid items-center gap-12 pt-14 pb-36 sm:pt-20 sm:pb-48 lg:grid-cols-12 lg:gap-8">
           <div className="min-w-0 lg:col-span-7">
             <p className="t-mono fade-up flex items-center gap-3 text-mist">
@@ -74,9 +80,15 @@ export default function PageHeader({
 
   return (
     <header data-glow className="sky relative isolate overflow-hidden text-cream">
-      <Scene moon="top-9 right-[11%] text-[4.25rem] max-md:hidden" />
-      <Blueprint className="opacity-50" />
-      {backdrop ? <Backdrop variant={backdrop} seed={seed} dark animate="load" /> : null}
+      {photo ? (
+        <HeaderArt route={route!} />
+      ) : (
+        <>
+          <Scene moon="top-9 right-[11%] text-[4.25rem] max-md:hidden" />
+          <Blueprint className="opacity-50" />
+          {backdrop ? <Backdrop variant={backdrop} seed={seed} dark animate="load" /> : null}
+        </>
+      )}
       <div className="container-x relative z-10 pt-14 pb-40 sm:pt-20 sm:pb-44">
         <Eyebrow className="fade-up text-mist">{eyebrow}</Eyebrow>
         <h1 className="t-h1 fade-up mt-5 max-w-[18ch] text-balance" style={{ animationDelay: "60ms" }}>

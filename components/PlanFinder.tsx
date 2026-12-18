@@ -71,13 +71,13 @@ export default function PlanFinder() {
         <Question legend="3. How would you rather pay?" options={payOptions} value={pay} onChange={setPay} />
       </div>
 
-      <div aria-live="polite" className="flex flex-col rounded-2xl bg-navy-2 p-6 text-cream ring-1 ring-orange/40 sm:p-8">
+      <div aria-live="polite" className="flex flex-col rounded-2xl bg-navy-2 p-6 text-cream ring-1 ring-ice/40 sm:p-8">
         <p className="t-mono text-stone">Your best fit</p>
         <p className="mt-2 text-4xl font-extrabold tracking-tight">{planName}</p>
         <ul className="mt-5 grid gap-2.5">
           {reasons.map((reason) => (
             <li key={reason} className="flex gap-2.5">
-              <Check className="mt-0.5 text-ember" />
+              <Check className="mt-0.5 text-ice" />
               {reason}
             </li>
           ))}
@@ -110,7 +110,7 @@ export default function PlanFinder() {
 
         <Link
           href={`/contact/?plan=${planId}`}
-          className="group mt-7 inline-flex items-center justify-center gap-2.5 rounded-full bg-orange px-6 py-4 font-bold text-navy transition-colors hover:bg-orange-soft"
+          className="group mt-7 inline-flex items-center justify-center gap-2.5 rounded-full bg-gold px-6 py-4 font-bold text-navy transition-colors hover:bg-gold-soft"
         >
           Get started with {recommendFlat ? "a flat-fee build" : tier.name}
           <Arrow className="transition-transform duration-300 group-hover:translate-x-0.5" />
@@ -146,7 +146,7 @@ function Question<T extends string>({
               onChange={() => onChange(option.value)}
               className="peer sr-only"
             />
-            <span className="block h-full rounded-xl border-2 border-cream/15 p-3.5 transition-colors peer-checked:border-orange peer-checked:bg-orange/10 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-orange hover:border-cream/40">
+            <span className="block h-full rounded-xl border-2 border-cream/15 p-3.5 transition-colors peer-checked:border-ice peer-checked:bg-gold/10 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ice hover:border-cream/40">
               <span className="block font-semibold">{option.label}</span>
               <span className="mt-1 block text-sm text-mist">{option.hint}</span>
             </span>
@@ -163,7 +163,7 @@ function Bar({ label, value, max, highlight }: { label: string; value: number; m
       <span className={highlight ? "font-bold" : "text-stone"}>{label}</span>
       <span className="flex items-center gap-2">
         <span
-          className={`h-2.5 rounded-full transition-[width] duration-500 ${highlight ? "bg-orange" : "bg-cream/20"}`}
+          className={`h-2.5 rounded-full transition-[width] duration-500 ${highlight ? "bg-gold" : "bg-cream/20"}`}
           style={{ width: `${Math.max(6, (value / max) * 78)}%` }}
         />
         <span className={highlight ? "font-bold" : "text-stone"}>{money(value)}</span>

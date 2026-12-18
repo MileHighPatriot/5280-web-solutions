@@ -18,7 +18,7 @@ export default function ReportSheet() {
         {sections.map((title, index) => (
           <li key={title}>
             <p className="flex items-baseline gap-3">
-              <span className="t-display text-2xl text-ember">0{index + 1}</span>
+              <span className="t-display text-2xl text-ice">0{index + 1}</span>
               <span className="font-bold">{title}</span>
             </p>
             <div className="mt-2.5 ml-10 grid gap-1.5">
@@ -29,7 +29,7 @@ export default function ReportSheet() {
         ))}
       </ol>
       <p className="mt-7 inline-flex items-center gap-2 rounded-full bg-navy px-4 py-2 text-sm font-bold text-cream">
-        <Check className="h-4 w-4 text-orange" />
+        <Check className="h-4 w-4 text-ice" />
         No sales pitch
       </p>
     </div>

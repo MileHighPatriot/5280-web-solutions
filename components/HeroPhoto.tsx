@@ -29,7 +29,7 @@ function HeroCopy() {
             <span
               className={`line-rise whitespace-nowrap ${
                 i === site.taglineLines.length - 1
-                  ? "bg-gradient-to-r from-cream via-glow to-orange-soft bg-clip-text text-transparent"
+                  ? "bg-gradient-to-r from-ice-soft via-cream to-glow bg-clip-text text-transparent"
                   : ""
               }`}
               style={{ "--d": `${120 + i * 100}ms` } as CSSProperties}
@@ -123,7 +123,7 @@ export default function HeroPhoto() {
           DENVER, CO · 39.7392° N, 104.9903° W
         </span>
         <span className="flex items-center gap-2">
-          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-orange" />
+          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-gold" />
           ELEV. 5,280 FT
         </span>
       </div>

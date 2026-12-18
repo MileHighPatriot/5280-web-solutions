@@ -46,7 +46,7 @@ export default function AreaMap({ className = "" }: { className?: string }) {
       <path
         d="M70 0 L58 40 L74 80 L60 130 L78 170 L62 214 L70 250 L56 300 L84 340 L76 380 L96 420 L82 470 L110 520 L98 570 L150 620 L140 660"
         fill="none"
-        className="stroke-orange"
+        className="stroke-gold"
         strokeWidth="2"
         strokeLinejoin="round"
       />
@@ -70,8 +70,8 @@ export default function AreaMap({ className = "" }: { className?: string }) {
         const anchor = city.label === "left" ? "end" : city.label === "below" ? "middle" : "start";
         return (
           <g key={city.name}>
-            {city.major ? <circle cx={city.x} cy={city.y} r="14" className="fill-orange" opacity="0.18" /> : null}
-            <circle cx={city.x} cy={city.y} r={r} className={city.major ? "fill-orange" : "fill-[#c6cfd9]"} />
+            {city.major ? <circle cx={city.x} cy={city.y} r="14" className="fill-gold" opacity="0.18" /> : null}
+            <circle cx={city.x} cy={city.y} r={r} className={city.major ? "fill-gold" : "fill-[#c6cfd9]"} />
             {city.major ? (
               <text
                 x={labelX}

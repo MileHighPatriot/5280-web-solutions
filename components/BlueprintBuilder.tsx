@@ -311,7 +311,7 @@ export default function BlueprintBuilder() {
             maxLength={40}
             autoComplete="organization"
             placeholder={`e.g. ${preset.example}`}
-            className="mt-3 w-full rounded-xl bg-navy-2 px-4 py-3.5 text-lg text-cream ring-1 ring-cream/20 placeholder:text-mist/70 focus:ring-2 focus:ring-orange focus:outline-none"
+            className="mt-3 w-full rounded-xl bg-navy-2 px-4 py-3.5 text-lg text-cream ring-1 ring-cream/20 placeholder:text-mist/70 focus:ring-2 focus:ring-ice focus:outline-none"
           />
         </div>
 
@@ -328,7 +328,7 @@ export default function BlueprintBuilder() {
                   onChange={() => draw(p.slug)}
                   className="peer sr-only"
                 />
-                <span className="inline-flex min-h-11 items-center rounded-full px-4 py-2 text-sm font-bold ring-1 ring-cream/25 transition-colors peer-checked:bg-orange peer-checked:text-navy peer-checked:ring-orange peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-orange hover:ring-cream/60">
+                <span className="inline-flex min-h-11 items-center rounded-full px-4 py-2 text-sm font-bold ring-1 ring-cream/25 transition-colors peer-checked:bg-gold peer-checked:text-navy peer-checked:ring-ice peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ice hover:ring-cream/60">
                   {p.chip}
                 </span>
               </label>
@@ -344,7 +344,7 @@ export default function BlueprintBuilder() {
             id="bp-town"
             value={town}
             onChange={(event) => setTown(event.target.value)}
-            className="mt-3 w-full rounded-xl bg-navy-2 px-4 py-3.5 text-cream ring-1 ring-cream/20 focus:ring-2 focus:ring-orange focus:outline-none"
+            className="mt-3 w-full rounded-xl bg-navy-2 px-4 py-3.5 text-cream ring-1 ring-cream/20 focus:ring-2 focus:ring-ice focus:outline-none"
           >
             {towns.map((t) => (
               <option key={t}>{t}</option>
@@ -355,7 +355,7 @@ export default function BlueprintBuilder() {
         <div>
           <button
             type="submit"
-            className="inline-flex items-center gap-2.5 rounded-full bg-orange px-6 py-3.5 text-[0.95rem] font-bold text-navy shadow-[0_8px_24px_-12px_rgba(251,79,20,0.7)] transition-colors hover:bg-orange-soft"
+            className="inline-flex items-center gap-2.5 rounded-full bg-gold px-6 py-3.5 text-[0.95rem] font-bold text-navy shadow-[0_8px_24px_-12px_rgba(227,197,144,0.7)] transition-colors hover:bg-gold-soft"
           >
             Draw my blueprint
           </button>
@@ -390,7 +390,7 @@ export default function BlueprintBuilder() {
 
           <div className="relative flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0">
-              <p className="bp-tag text-orange-soft">Site plan · Home page</p>
+              <p className="bp-tag text-ice">Site plan · Home page</p>
               <p className="t-h3 mt-1 truncate">{domain(display)}</p>
             </div>
             <Dimension label="Desktop · 1440 px" className="hidden w-44 sm:flex" />
@@ -426,9 +426,9 @@ export default function BlueprintBuilder() {
                     onPointerUp={onUp}
                     onPointerCancel={onUp}
                     onKeyDown={(event) => onKey(event, id)}
-                    className={`${anim ? anim.name : ""} group absolute cursor-grab touch-none overflow-hidden rounded-[5px] border-[1.5px] select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange ${
+                    className={`${anim ? anim.name : ""} group absolute cursor-grab touch-none overflow-hidden rounded-[5px] border-[1.5px] select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ice ${
                       moving
-                        ? "cursor-grabbing border-solid border-orange-soft bg-[#0f4278] shadow-[0_18px_40px_-12px_rgba(0,0,0,0.6)]"
+                        ? "cursor-grabbing border-solid border-ice bg-[#0f4278] shadow-[0_18px_40px_-12px_rgba(0,0,0,0.6)]"
                         : `transition-[left,top,width,height] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                             id === "nav" || id === "footer" ? "border-cream/60" : "border-dashed border-cream/55"
                           } bg-[#0b3563] hover:border-cream/90`
@@ -479,7 +479,7 @@ export default function BlueprintBuilder() {
                       onPointerMove={onMove}
                       onPointerUp={onUp}
                       onPointerCancel={onUp}
-                      className="absolute right-0 bottom-0 flex h-6 w-6 cursor-nwse-resize items-end justify-end p-1 text-cream/55 group-hover:text-orange-soft"
+                      className="absolute right-0 bottom-0 flex h-6 w-6 cursor-nwse-resize items-end justify-end p-1 text-cream/55 group-hover:text-ice"
                     >
                       <svg viewBox="0 0 10 10" className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth="1.5">
                         <path d="M9 1 1 9M9 5 5 9" />
@@ -562,11 +562,11 @@ export default function BlueprintBuilder() {
                   </span>
                 ))}
               </div>
-              <p className="bp-tag mt-2 text-orange-soft">Phone-first</p>
+              <p className="bp-tag mt-2 text-ice">Phone-first</p>
             </div>
 
             <div>
-              <p className="bp-tag text-orange-soft">Sitemap · {pages.length} pages</p>
+              <p className="bp-tag text-ice">Sitemap · {pages.length} pages</p>
               <ul className="mt-3 grid gap-1 font-mono text-xs">
                 {pages.map((page, i) => (
                   <li key={page}>
@@ -634,7 +634,7 @@ export default function BlueprintBuilder() {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder={`Search ${all.length} features`}
-              className="w-full rounded-full bg-navy-2 px-4 py-2.5 text-sm text-cream ring-1 ring-cream/20 placeholder:text-mist/70 focus:ring-2 focus:ring-orange focus:outline-none sm:w-64"
+              className="w-full rounded-full bg-navy-2 px-4 py-2.5 text-sm text-cream ring-1 ring-cream/20 placeholder:text-mist/70 focus:ring-2 focus:ring-ice focus:outline-none sm:w-64"
             />
             <p className="text-sm text-mist">
               <span className="font-bold text-cream">{sections.length}</span> on your blueprint · {all.length - sections.length} more
@@ -682,14 +682,14 @@ export default function BlueprintBuilder() {
                       onClick={() => (added ? remove(block.id) : add(block.id))}
                       className={`group/f flex h-full w-full items-start gap-3 rounded-xl px-3.5 py-3 text-left transition-colors ${
                         added
-                          ? "border-[1.5px] border-orange bg-orange/15"
+                          ? "border-[1.5px] border-ice bg-gold/15"
                           : "border-[1.5px] border-dashed border-cream/25 hover:border-cream/60 hover:bg-cream/5"
                       }`}
                     >
                       <span
                         aria-hidden="true"
                         className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
-                          added ? "bg-orange text-navy" : "text-orange-soft ring-[1.5px] ring-orange-soft/70"
+                          added ? "bg-gold text-navy" : "text-ice ring-[1.5px] ring-ice/70"
                         }`}
                       >
                         {added ? "✓" : "+"}
@@ -723,7 +723,7 @@ export default function BlueprintBuilder() {
               {placed.length ? <>The design comes next, drawn from scratch with you. </> : null}
               <Link
                 href={project ? `/work/${project.slug}/` : "/work/"}
-                className="font-semibold text-cream underline underline-offset-4 hover:text-orange-soft"
+                className="font-semibold text-cream underline underline-offset-4 hover:text-ice"
               >
                 {project ? `See ${/^[aeiou]/.test(preset.noun) ? "an" : "a"} ${preset.noun} concept we built` : "See the sites we've built"}
               </Link>
@@ -743,7 +743,7 @@ export default function BlueprintBuilder() {
 function Hint({ mark, children }: { mark: string; children: ReactNode }) {
   return (
     <li className="flex gap-2.5">
-      <span aria-hidden="true" className="w-4 shrink-0 text-center font-bold text-orange-soft">
+      <span aria-hidden="true" className="w-4 shrink-0 text-center font-bold text-ice">
         {mark}
       </span>
       <span>{children}</span>
@@ -819,7 +819,7 @@ function RowButton({
 
 function Dimension({ label, className = "" }: { label: string; className?: string }) {
   return (
-    <span className={`items-center gap-2 font-mono text-[0.62rem] tracking-[0.06em] text-orange-soft uppercase ${className}`}>
+    <span className={`items-center gap-2 font-mono text-[0.62rem] tracking-[0.06em] text-ice uppercase ${className}`}>
       <span className="bp-dim flex-1" />
       <span className="shrink-0">{label}</span>
       <span className="bp-dim flex-1" />

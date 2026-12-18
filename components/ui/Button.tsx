@@ -3,15 +3,17 @@ import type { ReactNode } from "react";
 
 type Variant = "primary" | "dark" | "outline" | "outline-light" | "outline-ink";
 
+/* Every variant has four clear states: rest, hover (brighter or filled), pressed (settles back and
+   dips 1px), and keyboard focus (the icy-blue ring from globals.css, dark on gold fills). */
 const variants: Record<Variant, string> = {
   primary:
-    "bg-orange text-navy shadow-[0_8px_24px_-12px_rgba(251,79,20,0.7)] hover:bg-orange-soft hover:shadow-[0_14px_34px_-10px_rgba(251,79,20,0.75)]",
-  /* Reads on both orange panels and dark pages: the ring keeps its edge on near-black. */
-  dark: "bg-navy text-cream ring-1 ring-cream/20 hover:bg-navy-3 hover:ring-cream/40",
-  outline: "border-2 border-cream/20 text-cream hover:border-cream/40",
-  "outline-light": "border-2 border-cream/30 text-cream hover:border-cream",
-  /** For orange panels. */
-  "outline-ink": "border-2 border-navy-ink text-navy-ink hover:bg-navy-ink hover:text-orange",
+    "bg-gold text-navy-ink shadow-[0_8px_24px_-12px_rgba(227,197,144,0.55)] hover:bg-gold-soft hover:shadow-[0_14px_34px_-10px_rgba(227,197,144,0.6)] active:bg-gold active:shadow-none",
+  /* A quiet filled button for secondary actions on dark pages. */
+  dark: "bg-navy-3 text-cream ring-1 ring-ice/30 hover:bg-slate hover:ring-ice/70 active:bg-navy-3",
+  outline: "border-2 border-cream/20 text-cream hover:border-ice hover:text-ice-soft active:bg-cream/5",
+  "outline-light": "border-2 border-cream/30 text-cream hover:border-ice hover:bg-ice/10 active:bg-ice/20",
+  /** For light (gold) panels. */
+  "outline-ink": "border-2 border-navy-ink text-navy-ink hover:bg-navy-ink hover:text-ice active:bg-navy",
 };
 
 type ButtonProps = {
@@ -23,7 +25,7 @@ type ButtonProps = {
 };
 
 export default function Button({ href, children, variant = "primary", className = "", arrow = true }: ButtonProps) {
-  const classes = `group inline-flex items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-[0.95rem] font-bold transition-[background-color,border-color,color,box-shadow] duration-200 ${variants[variant]} ${className}`;
+  const classes = `group inline-flex items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-[0.95rem] font-bold transition-[background-color,border-color,color,box-shadow] duration-200 active:translate-y-px ${variants[variant]} ${className}`;
   // Primary buttons lean toward the cursor (components/Magnetic.tsx).
   const magnet = variant === "primary" ? true : undefined;
   const content = (

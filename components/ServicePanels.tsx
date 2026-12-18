@@ -12,7 +12,7 @@ const demos: Record<string, ReactNode> = {
   "new-websites": (
     <span className="svc-build absolute inset-0">
       <i className="top-[12%] left-[8%] h-[9%] w-[84%] bg-cream/25" />
-      <i className="top-[28%] left-[8%] h-[44%] w-[48%] bg-orange" />
+      <i className="top-[28%] left-[8%] h-[44%] w-[48%] bg-gold" />
       <i className="top-[28%] left-[60%] h-[20%] w-[32%] bg-cream/25" />
       <i className="top-[52%] left-[60%] h-[20%] w-[32%] bg-cream/25" />
       <i className="top-[79%] left-[8%] h-[10%] w-[84%] bg-cream/15" />
@@ -30,7 +30,7 @@ const demos: Record<string, ReactNode> = {
       </span>
       <span className="svc-handle absolute inset-y-0 left-0 w-full">
         <span className="absolute inset-y-0 left-0 w-0.5 -translate-x-1/2 bg-cream" />
-        <span className="absolute top-1/2 left-0 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cream ring-2 ring-orange" />
+        <span className="absolute top-1/2 left-0 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cream ring-2 ring-ice" />
       </span>
     </span>
   ),
@@ -72,10 +72,10 @@ const demos: Record<string, ReactNode> = {
   ),
   "get-found": (
     <span className="absolute inset-0 bg-[linear-gradient(rgba(245,243,238,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(245,243,238,0.08)_1px,transparent_1px)] bg-[size:1.4rem_1.4rem]">
-      <span className="svc-pin absolute top-[18%] left-[18%] h-5 w-5 rotate-[-45deg] rounded-[50%_50%_50%_0] bg-orange shadow-[0_0_18px_rgba(251,79,20,0.9)]" />
+      <span className="svc-pin absolute top-[18%] left-[18%] h-5 w-5 rotate-[-45deg] rounded-[50%_50%_50%_0] bg-gold shadow-[0_0_18px_rgba(227,197,144,0.9)]" />
       <span className="svc-listing absolute right-[7%] bottom-[12%] left-[36%] rounded-md bg-cream px-2 py-1.5 text-[0.62rem] leading-tight font-bold text-navy">
         Your business
-        <span className="block font-semibold text-rust">★★★★★ · Open now</span>
+        <span className="block font-semibold text-ice-deep">★★★★★ · Open now</span>
       </span>
     </span>
   ),
@@ -89,7 +89,7 @@ export default function ServicePanels() {
           key={service.id}
           href={`/services/#${service.id}`}
           data-glow
-          className="glow-card reveal group relative grid grid-cols-[6.5rem_1fr] items-start gap-x-4 rounded-2xl bg-cream/[0.05] p-4 [--glow-a:0.16] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] ring-1 ring-orange/20 backdrop-blur-sm transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:ring-orange/70 hover:shadow-[0_18px_40px_-18px_rgba(251,79,20,0.55)] sm:flex sm:flex-col sm:p-5"
+          className="glow-card reveal group relative grid grid-cols-[6.5rem_1fr] items-start gap-x-4 rounded-2xl bg-cream/[0.05] p-4 [--glow-a:0.16] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] ring-1 ring-ice/20 backdrop-blur-sm transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:ring-ice/70 hover:shadow-[0_18px_40px_-18px_rgba(227,197,144,0.55)] sm:flex sm:flex-col sm:p-5"
         >
           <span
             aria-hidden="true"
@@ -102,7 +102,7 @@ export default function ServicePanels() {
             <span className="mt-2 line-clamp-3 text-[0.95rem] leading-relaxed text-mist sm:mt-3 sm:line-clamp-none sm:text-base">
               {service.short}
             </span>
-            <span className="mt-auto block pt-3 text-sm font-bold text-orange-soft sm:pt-5">
+            <span className="mt-auto block pt-3 text-sm font-bold text-ice sm:pt-5">
               Learn more{" "}
               <span
                 aria-hidden="true"

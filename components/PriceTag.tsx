@@ -1,6 +1,6 @@
 import { money, tiers, yearOne } from "@/data/pricing";
 
-/** The most popular plan as a tilted price card for the orange Pricing header. */
+/** The most popular plan as a tilted price card for the Pricing header. */
 export default function PriceTag() {
   const tier = tiers.find((t) => t.highlight) ?? tiers[1];
   const highlights = [tier.features[0], tier.features[1], tier.features[3]].filter(Boolean);
@@ -13,7 +13,7 @@ export default function PriceTag() {
       <div className="flex items-center justify-between gap-4">
         <span className="t-mono whitespace-nowrap text-mist">{tier.name} plan</span>
         {tier.highlight ? (
-          <span className="whitespace-nowrap rounded-full bg-orange px-3 py-1 text-xs font-bold tracking-wide text-navy uppercase">
+          <span className="whitespace-nowrap rounded-full bg-gold px-3 py-1 text-xs font-bold tracking-wide text-navy uppercase">
             {tier.highlight}
           </span>
         ) : null}
@@ -29,7 +29,7 @@ export default function PriceTag() {
       <ul className="grid gap-3 text-[0.95rem]">
         {highlights.map((feature) => (
           <li key={feature} className="flex gap-3">
-            <span className="mt-2 h-2 w-2 shrink-0 bg-orange" />
+            <span className="mt-2 h-2 w-2 shrink-0 bg-gold" />
             {feature}
           </li>
         ))}

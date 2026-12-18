@@ -41,7 +41,7 @@ export default function MobileBar() {
         <TextIcon />
         Text
       </a>
-      <Link href="/free-website-check/" className={`${item} shrink-0 bg-orange px-3.5 whitespace-nowrap text-navy`}>
+      <Link href="/free-website-check/" className={`${item} shrink-0 bg-gold px-3.5 whitespace-nowrap text-navy`}>
         Free full website report
       </Link>
     </nav>

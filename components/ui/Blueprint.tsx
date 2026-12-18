@@ -1,5 +1,5 @@
 /**
- * Blueprint grid for navy areas, plus an orange "spotlight" copy of the grid that
+ * Blueprint grid for navy areas, plus an icy-blue "spotlight" copy of the grid that
  * lights up around the cursor. The parent needs `relative isolate` and `data-glow`
  * (PointerGlow feeds it the cursor position). Styles: .blueprint / .blueprint-spot
  * in globals.css. `className` adjusts the base grid (opacity, mask).

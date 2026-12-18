@@ -19,6 +19,7 @@ export default function FaqPage() {
     <>
       <JsonLd data={faqJsonLd([...generalFaq, ...pricingFaq])} />
       <PageHeader
+        route="/faq/"
         backdrop="numerals"
         eyebrow="FAQ"
         title="Questions, answered."

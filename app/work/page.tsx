@@ -17,6 +17,7 @@ export default function WorkPage() {
   return (
     <>
       <PageHeader
+        route="/work/"
         tone="bold"
         visual={<PhoneFan projects={listedProjects} />}
         eyebrow={`Work · ${listedProjects.length} concept projects`}
@@ -42,7 +43,7 @@ export default function WorkPage() {
           <div className="lg:col-span-8">
             <p className="t-mono text-stone">Now booking new projects</p>
             <p className="t-h2 mt-4 max-w-[20ch] text-balance">
-              Your business could be <span className="text-orange">project {String(listedProjects.length + 1).padStart(2, "0")}.</span>
+              Your business could be <span className="text-ice">project {String(listedProjects.length + 1).padStart(2, "0")}.</span>
             </p>
             <div className="mt-8">
               <Button href="/free-website-check/">Get a free full website report</Button>

@@ -31,6 +31,7 @@ export default function FreeWebsiteCheckPage() {
   return (
     <>
       <PageHeader
+        route="/free-website-check/"
         tone="bold"
         long
         visual={<ReportSheet />}
@@ -61,7 +62,7 @@ export default function FreeWebsiteCheckPage() {
             <ul className="mt-5 grid gap-5">
               {checks.map((item) => (
                 <li key={item.title} className="flex gap-3">
-                  <Check className="mt-0.5 text-ember" />
+                  <Check className="mt-0.5 text-ice" />
                   <span>
                     <span className="font-bold">{item.title}.</span>{" "}
                     <span className="text-stone">{item.body}</span>
@@ -74,25 +75,25 @@ export default function FreeWebsiteCheckPage() {
               whether or not we work together.
             </p>
             <div className="mt-10 rounded-2xl bg-navy p-6 text-cream">
-              <p className="t-mono text-orange-soft">What you get</p>
+              <p className="t-mono text-ice">What you get</p>
               <p className="mt-3 text-lg font-bold">How it works</p>
               <ol className="mt-4 grid gap-2.5 text-mist">
                 <li className="flex gap-2.5">
-                  <span className="font-bold text-orange">1.</span>
+                  <span className="font-bold text-ice">1.</span>
                   <span>
                     Tell me about your business and your site. Fill out the form, or call or text me at{" "}
                     {site.phoneDisplay}.
                   </span>
                 </li>
                 <li className="flex gap-2.5">
-                  <span className="font-bold text-orange">2.</span>
+                  <span className="font-bold text-ice">2.</span>
                   <span>
                     I build the report myself and send it to you. No robot score, no form letter. I&rsquo;ll
                     get it to you by email.
                   </span>
                 </li>
                 <li className="flex gap-2.5">
-                  <span className="font-bold text-orange">3.</span>
+                  <span className="font-bold text-ice">3.</span>
                   <span>
                     We go over it on a quick 15-20 minute call. I walk you through the grades and what I&rsquo;d
                     fix first.

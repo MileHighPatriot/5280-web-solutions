@@ -9,7 +9,7 @@ export default function PricingPreview() {
       <div className="reveal lg:col-span-5">
         <p className="t-mono text-mist">Pricing</p>
         <h2 id="pricing-preview" className="t-h2 mt-5 text-balance">
-          Clear prices. <span className="text-orange">No surprises.</span>
+          Clear prices. <span className="text-ice">No surprises.</span>
         </h2>
         <p className="t-lede mt-5 text-mist">
           A professional site built for a small setup fee, then one low monthly price. Or pay once and
@@ -35,7 +35,7 @@ export default function PricingPreview() {
             <span className="flex items-center gap-3">
               <span className="text-xl font-extrabold tracking-tight">{tier.name}</span>
               {tier.highlight ? (
-                <span className="rounded-full bg-orange px-2.5 py-0.5 text-[0.7rem] font-bold uppercase tracking-wide text-navy">
+                <span className="rounded-full bg-gold px-2.5 py-0.5 text-[0.7rem] font-bold uppercase tracking-wide text-navy">
                   {tier.highlight}
                 </span>
               ) : null}

@@ -59,7 +59,7 @@ export default function Pricing({
               href="#monthly"
               className="inline-flex items-center justify-center gap-2 rounded-full bg-navy px-5 py-3 text-sm font-bold text-cream"
             >
-              <span className="rounded-full bg-orange px-2 py-0.5 text-[0.7rem] font-bold uppercase tracking-wide text-navy">
+              <span className="rounded-full bg-gold px-2 py-0.5 text-[0.7rem] font-bold uppercase tracking-wide text-navy">
                 Recommended
               </span>
               Monthly plans
@@ -75,7 +75,7 @@ export default function Pricing({
             Not sure which fits?{" "}
             <Link
               href="/pricing/#plan-finder"
-              className="font-bold text-ember underline underline-offset-4"
+              className="font-bold text-ice underline underline-offset-4"
             >
               Try the 30-second plan finder
             </Link>
@@ -96,7 +96,7 @@ export default function Pricing({
                 <span className="t-mono text-stone">
                   Option 1 · Monthly plan
                 </span>
-                <span className="rounded-full bg-orange px-3 py-1 text-xs font-bold uppercase tracking-wide text-navy">
+                <span className="rounded-full bg-gold px-3 py-1 text-xs font-bold uppercase tracking-wide text-navy">
                   Recommended
                 </span>
               </div>
@@ -125,7 +125,7 @@ export default function Pricing({
           </div>
 
           <p className="mx-2 mt-6 rounded-xl bg-navy px-5 py-4 text-[0.95rem] text-cream">
-            <strong className="text-orange">{launchOffer.label}:</strong> new
+            <strong className="text-ice">{launchOffer.label}:</strong> new
             clients go month-to-month from day one, with no{" "}
             {monthlyTerms.minimumMonths}-month minimum. Leave in the first year
             and you can keep your site with a buyout, which gets smaller every
@@ -157,7 +157,7 @@ export default function Pricing({
         <ul className="mt-6 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
           {everyBuild.map((item) => (
             <li key={item} className="flex gap-2.5 text-[0.975rem]">
-              <Check className="mt-0.5 text-ember" />
+              <Check className="mt-0.5 text-ice" />
               {item}
             </li>
           ))}
@@ -204,7 +204,7 @@ export default function Pricing({
               <ul className="grid gap-3">
                 {flatFee.features.map((item) => (
                   <li key={item} className="flex gap-2.5">
-                    <Check className="mt-0.5 text-ember" />
+                    <Check className="mt-0.5 text-ice" />
                     {item}
                   </li>
                 ))}
@@ -234,7 +234,7 @@ function FeatureRow({ row, featured }: { row: Row; featured: boolean }) {
       {row.excluded ? (
         <Dash className="opacity-70" />
       ) : (
-        <Check className={featured ? "text-orange" : "text-ember"} />
+        <Check className={featured ? "text-ice" : "text-ice"} />
       )}
       {row.text}
     </li>
@@ -267,12 +267,12 @@ function TierCard({
       aria-labelledby={`tier-${tier.id}`}
       className={`relative flex flex-col rounded-2xl p-6 transition-[translate,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-xl hover:shadow-navy/15 sm:p-7 ${
         featured
-          ? "orbit bg-navy text-cream shadow-xl shadow-navy/20 ring-2 ring-orange"
+          ? "orbit bg-navy text-cream shadow-xl shadow-navy/20 ring-2 ring-ice"
           : "bg-paper ring-1 ring-cream/10"
       }`}
     >
       {tier.highlight ? (
-        <p className="absolute -top-3 left-6 rounded-full bg-orange px-3 py-1 text-xs font-bold uppercase tracking-wide text-navy">
+        <p className="absolute -top-3 left-6 rounded-full bg-gold px-3 py-1 text-xs font-bold uppercase tracking-wide text-navy">
           {tier.highlight}
         </p>
       ) : null}
@@ -304,7 +304,7 @@ function TierCard({
       >
         <span className="font-bold">+ {money(tier.setupFee)} setup fee</span>
         <span
-          className={`text-xs font-semibold ${featured ? "text-orange-soft" : "text-ember"}`}
+          className={`text-xs font-semibold ${featured ? "text-ice" : "text-ice"}`}
         >
           One-time, paid upfront
         </span>
@@ -332,7 +332,7 @@ function TierCard({
           // Flex column + order-last puts "Show fewer" under the extra rows where browsers allow styling <details>.
           <details className="group mt-3 flex flex-col">
             <summary
-              className={`order-last inline-flex cursor-pointer items-center gap-2 self-start rounded-full py-1 text-sm font-bold group-open:mt-3 ${featured ? "text-orange" : "text-ember"}`}
+              className={`order-last inline-flex cursor-pointer items-center gap-2 self-start rounded-full py-1 text-sm font-bold group-open:mt-3 ${featured ? "text-ice" : "text-ice"}`}
             >
               <span className="group-open:hidden">
                 + {rows.length - shown} more features
@@ -353,7 +353,7 @@ function TierCard({
         aria-label={`Get started with the ${tier.name} plan`}
         className={`group mt-8 inline-flex items-center justify-center gap-2.5 rounded-full px-6 py-3.5 font-bold transition-colors ${
           featured
-            ? "bg-orange text-navy hover:bg-orange-soft"
+            ? "bg-gold text-navy hover:bg-gold-soft"
             : "bg-navy text-cream hover:bg-navy-3"
         }`}
       >
@@ -429,7 +429,7 @@ export function ComparisonTable() {
           <span className="hidden group-open:inline">Hide the comparison</span>
           <span
             aria-hidden="true"
-            className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-cream/15 transition-colors group-open:border-orange group-open:bg-orange"
+            className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-cream/15 transition-colors group-open:border-ice group-open:bg-gold"
           >
             <span className="absolute h-0.5 w-3 rounded bg-current" />
             <span className="faq-icon-v absolute h-3 w-0.5 rounded bg-current transition-transform duration-300" />
@@ -563,7 +563,7 @@ function CellValue({ value }: { value: boolean | string }) {
   if (value === true) {
     return (
       <>
-        <Check className="mx-auto text-ember" />
+        <Check className="mx-auto text-ice" />
         <span className="sr-only">Included</span>
       </>
     );

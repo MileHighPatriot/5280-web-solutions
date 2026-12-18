@@ -12,7 +12,7 @@ export function BookCallCard() {
       href={bookingUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className="group rounded-2xl bg-orange p-6 text-navy transition-colors hover:bg-orange-soft"
+      className="group rounded-2xl bg-gold p-6 text-navy transition-colors hover:bg-gold-soft"
     >
       <p className="t-mono text-navy/70">Skip the back-and-forth</p>
       <p className="mt-2 flex items-center gap-2.5 text-xl font-bold sm:text-2xl">

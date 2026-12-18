@@ -2,7 +2,7 @@ import Image from "next/image";
 import { LogoMark } from "@/components/Logo";
 import { site } from "@/data/site";
 
-/** Kohlton's photo in a tilted frame for the orange About header; straightens on hover. */
+/** Kohlton's photo in a tilted frame for the About header; straightens on hover. */
 export default function FounderPortrait() {
   return (
     <figure className="relative mx-auto w-[min(22rem,82%)] rotate-[4deg] overflow-hidden rounded-[1.75rem] bg-navy text-cream shadow-[0_50px_90px_-30px_rgba(0,24,51,0.75)] ring-1 ring-white/15 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:rotate-0">

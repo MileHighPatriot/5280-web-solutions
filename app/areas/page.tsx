@@ -17,6 +17,7 @@ export default function AreasPage() {
   return (
     <>
       <PageHeader
+        route="/areas/"
         backdrop="topo"
         seed={7}
         eyebrow="Service areas"
@@ -33,12 +34,12 @@ export default function AreasPage() {
                 <li key={area.slug}>
                   <Link
                     href={`/areas/${area.slug}/`}
-                    className="group block h-full rounded-2xl bg-paper p-6 ring-1 ring-cream/10 transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:ring-2 hover:ring-orange"
+                    className="group block h-full rounded-2xl bg-paper p-6 ring-1 ring-cream/10 transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:ring-2 hover:ring-ice"
                   >
                     <p className="t-mono text-stone">{area.region}</p>
                     <p className="t-h3 mt-2 flex items-center justify-between">
                       {area.city}
-                      <span aria-hidden="true" className="text-ember transition-transform group-hover:translate-x-1">
+                      <span aria-hidden="true" className="text-ice transition-transform group-hover:translate-x-1">
                         →
                       </span>
                     </p>

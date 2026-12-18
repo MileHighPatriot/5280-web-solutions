@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import BlueprintBuilder from "@/components/BlueprintBuilder";
-import Blueprint from "@/components/ui/Blueprint";
+import HeaderArt from "@/components/ui/HeaderArt";
 import Button from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/Section";
 import { openGraphBase, site } from "@/data/site";
@@ -31,7 +31,7 @@ export default function BlueprintPage() {
     <>
       {/* Website blueprint builder */}
       <section aria-labelledby="blueprint-title" className="relative isolate overflow-clip bg-navy text-cream">
-        <Blueprint />
+        <HeaderArt route="/blueprint/" band />
         <div className="container-x section-y relative">
           <SectionHeading
             id="blueprint-title"
@@ -41,7 +41,7 @@ export default function BlueprintPage() {
             eyebrow="Try it · Your website blueprint"
             title={
               <>
-                See the plan for your site <span className="text-orange">in ten seconds.</span>
+                See the plan for your site <span className="text-ice">in ten seconds.</span>
               </>
             }
             lede="Pick what you do and we'll draw up the pages and features your customers look for, the same plan we start every build with. Then add, remove, and rearrange until it fits."

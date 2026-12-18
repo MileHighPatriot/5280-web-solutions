@@ -81,7 +81,7 @@ export default function ServicesMenu({ active }: { active: boolean }) {
         aria-expanded={open}
         aria-controls="services-menu"
         onClick={toggle}
-        className={`relative flex items-center gap-1.5 py-2 text-[0.95rem] font-medium transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-orange after:transition-transform after:duration-300 ${
+        className={`relative flex items-center gap-1.5 py-2 text-[0.95rem] font-medium transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-gold after:transition-transform after:duration-300 ${
           active || open
             ? "text-cream after:scale-x-100"
             : "text-cream/75 after:scale-x-0 hover:text-cream hover:after:scale-x-100"
@@ -122,7 +122,7 @@ export default function ServicesMenu({ active }: { active: boolean }) {
                       href={`/services/#${service.id}`}
                       className="group flex items-center gap-3 rounded-xl p-2.5 transition-colors hover:bg-cream/[0.06]"
                     >
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-navy ring-1 ring-cream/10 transition-colors group-hover:ring-orange/60">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-navy ring-1 ring-cream/10 transition-colors group-hover:ring-ice/60">
                         <ServiceIcon id={service.id} className="h-6 w-6 text-cream" />
                       </span>
                       <span className="font-semibold">{service.title}</span>
@@ -143,7 +143,7 @@ export default function ServicesMenu({ active }: { active: boolean }) {
                       {industry.label}
                       <span
                         aria-hidden="true"
-                        className="text-orange opacity-0 transition-[opacity,translate] group-hover:translate-x-0.5 group-hover:opacity-100"
+                        className="text-ice opacity-0 transition-[opacity,translate] group-hover:translate-x-0.5 group-hover:opacity-100"
                       >
                         →
                       </span>
@@ -154,14 +154,14 @@ export default function ServicesMenu({ active }: { active: boolean }) {
             </div>
           </div>
           <div className="flex items-center justify-between gap-4 border-t border-cream/10 bg-navy/60 px-6 py-3.5 text-sm">
-            <Link href="/services/" className="font-bold hover:text-orange">
+            <Link href="/services/" className="font-bold hover:text-ice">
               All services →
             </Link>
             <div className="flex gap-5">
-              <Link href="/industries/" className="text-cream/80 hover:text-orange">
+              <Link href="/industries/" className="text-cream/80 hover:text-ice">
                 All {industries.length} industries
               </Link>
-              <Link href="/areas/" className="text-cream/80 hover:text-orange">
+              <Link href="/areas/" className="text-cream/80 hover:text-ice">
                 Service areas
               </Link>
             </div>

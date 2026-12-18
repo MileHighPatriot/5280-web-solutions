@@ -8,7 +8,7 @@ import { site } from "@/data/site";
  */
 export default function FounderCard({ showRegion = false, photo = true }: { showRegion?: boolean; photo?: boolean }) {
   return (
-    <figure className="relative overflow-hidden rounded-3xl bg-navy-2 text-cream shadow-[0_40px_80px_-40px_rgba(251,79,20,0.45)] ring-1 ring-cream/10">
+    <figure className="relative overflow-hidden rounded-3xl bg-navy-2 text-cream shadow-[0_40px_80px_-40px_rgba(227,197,144,0.45)] ring-1 ring-cream/10">
       {photo ? (
         <div className="relative">
           <Image
@@ -29,7 +29,7 @@ export default function FounderCard({ showRegion = false, photo = true }: { show
           <LogoMark className="pointer-events-none absolute -right-10 -top-6 h-56 w-auto opacity-[0.07]" />
           <LogoMark className="h-14 w-auto" />
           <p className="mt-5 text-4xl font-black tracking-[-0.03em]">5280</p>
-          <p className="mt-1 font-mono text-xs font-medium tracking-[0.3em] text-orange">WEB SOLUTIONS</p>
+          <p className="mt-1 font-mono text-xs font-medium tracking-[0.3em] text-ice">WEB SOLUTIONS</p>
           <div className="mt-8 h-px bg-cream/10" aria-hidden="true" />
         </div>
       )}
@@ -37,15 +37,15 @@ export default function FounderCard({ showRegion = false, photo = true }: { show
         {photo ? <LogoMark className="absolute -top-7 right-7 h-12 w-auto sm:right-9" /> : null}
         <p className="text-3xl font-extrabold tracking-tight">{site.founder}</p>
         <p className="mt-1 text-mist">{site.founderTitle}</p>
-        <div className="mt-5 h-1 w-12 rounded-full bg-orange" aria-hidden="true" />
+        <div className="mt-5 h-1 w-12 rounded-full bg-gold" aria-hidden="true" />
         <ul className="mt-5 grid gap-2 font-mono text-sm">
           <li>
-            <a href={site.phoneHref} className="hover:text-orange">
+            <a href={site.phoneHref} className="hover:text-ice">
               {site.phoneDisplay}
             </a>
           </li>
           <li>
-            <a href={site.emailHref} className="hover:text-orange">
+            <a href={site.emailHref} className="hover:text-ice">
               {site.email}
             </a>
           </li>

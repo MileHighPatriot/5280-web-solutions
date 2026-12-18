@@ -22,7 +22,7 @@ export default function Footer() {
         <div className="container-x relative z-10 pt-20 pb-[19rem] sm:pt-28 sm:pb-[22rem] lg:pb-96">
           <p className="t-mono text-mist">Ready when you are</p>
           <h2 className="t-display mt-5 max-w-[14ch] text-balance">
-            Let&rsquo;s get your business <span className="text-orange">online right.</span>
+            Let&rsquo;s get your business <span className="text-ice">online right.</span>
           </h2>
           <p className="t-lede mt-6 max-w-xl text-mist">
             Start with a free full website report. We&rsquo;ll look at what you have (or don&rsquo;t) and
@@ -51,7 +51,7 @@ export default function Footer() {
             <ul className="mt-4 grid grid-cols-2 gap-x-6 sm:grid-cols-1 sm:gap-y-2.5">
               {footerNav.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="flex min-h-11 items-center sm:inline sm:min-h-0 text-cream/80 transition-colors hover:text-orange">
+                  <Link href={link.href} className="flex min-h-11 items-center sm:inline sm:min-h-0 text-cream/80 transition-colors hover:text-ice">
                     {link.label}
                   </Link>
                 </li>
@@ -63,19 +63,19 @@ export default function Footer() {
             <p className="t-mono text-mist">Contact</p>
             <ul className="mt-4 text-cream/80 sm:space-y-2.5">
               <li>
-                <a href={site.phoneHref} className="flex min-h-11 items-center sm:inline sm:min-h-0 transition-colors hover:text-orange">
+                <a href={site.phoneHref} className="flex min-h-11 items-center sm:inline sm:min-h-0 transition-colors hover:text-ice">
                   {site.phoneDisplay}
                 </a>
               </li>
               <li>
-                <a href={site.footerEmailHref} className="flex min-h-11 items-center sm:inline sm:min-h-0 transition-colors hover:text-orange">
+                <a href={site.footerEmailHref} className="flex min-h-11 items-center sm:inline sm:min-h-0 transition-colors hover:text-ice">
                   {site.footerEmail}
                 </a>
               </li>
               <li className="text-mist">{site.hours}</li>
               {site.googleReviewUrl && (
                 <li>
-                  <a href={site.googleReviewUrl} className="flex min-h-11 items-center sm:inline sm:min-h-0 transition-colors hover:text-orange">
+                  <a href={site.googleReviewUrl} className="flex min-h-11 items-center sm:inline sm:min-h-0 transition-colors hover:text-ice">
                     Review us on Google
                   </a>
                 </li>
@@ -89,7 +89,7 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Fills with orange from the bottom up as the page reaches its end: a mile high. */}
+        {/* Fills with moon gold from the bottom up as the page reaches its end: a mile high. */}
         <p
           aria-hidden="true"
           className="footer-5280 t-display container-x pointer-events-none pb-6 text-[clamp(4rem,19vw,17rem)] leading-[0.8] select-none"

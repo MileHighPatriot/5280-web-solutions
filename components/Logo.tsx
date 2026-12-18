@@ -22,11 +22,11 @@ export function LogoMark({
       strokeLinejoin="round"
     >
       {tile ? <rect x="60" y="60" width="240" height="240" rx="52" className="fill-navy" /> : null}
-      <path {...len} className={`${drawn}stroke-orange`} d="M104 219 149 167 178 202" strokeWidth="13" />
+      <path {...len} className={`${drawn}stroke-gold`} d="M104 219 149 167 178 202" strokeWidth="13" />
       <path {...len} className={drawn} d="M143 219 192 142 242 219" stroke="currentColor" strokeWidth="13" />
       <path {...len} className={drawn} d="M175 176 186 168 193 177 201 168 210 176" stroke="currentColor" strokeWidth="8" />
-      <circle className={`${draw ? "bd-fade " : ""}fill-orange`} cx="226" cy="133" r="12.5" />
-      <path {...len} className={`${drawn}stroke-orange`} d="M212 246h33" strokeWidth="13" />
+      <circle className={`${draw ? "bd-fade " : ""}fill-gold`} cx="226" cy="133" r="12.5" />
+      <path {...len} className={`${drawn}stroke-gold`} d="M212 246h33" strokeWidth="13" />
     </svg>
   );
 }
@@ -37,7 +37,7 @@ export default function Logo({ className = "" }: { className?: string }) {
       <LogoMark className="h-9 w-auto sm:h-10" />
       <span className="flex flex-col leading-none">
         <span className="text-[1.45rem] font-black tracking-[-0.03em] sm:text-[1.6rem]">5280</span>{" "}
-        <span className="mt-1 font-mono text-[0.56rem] font-medium tracking-[0.3em] text-orange sm:text-[0.6rem]">
+        <span className="mt-1 font-mono text-[0.56rem] font-medium tracking-[0.3em] text-ice sm:text-[0.6rem]">
           WEB SOLUTIONS
         </span>
       </span>

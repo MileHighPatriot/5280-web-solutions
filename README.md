@@ -65,11 +65,12 @@ Each of these is empty in `data/site.ts` (marked `TODO(Kohlton)`). Until it's fi
 
 The site is themed on the homepage hero photo: a moonlit Colorado peak over a pine-ringed lake.
 
-- **Colours** are the tokens at the top of `app/globals.css` (night-sky navy, snow white, moon gold, pine green, and the brand orange for buttons). Change one there and every page follows.
+- **Colours** are the tokens at the top of `app/globals.css`: night-sky navy, snow white, pine green, and two accents. Muted moon gold (`gold`) is for buttons, badges and the logo; icy blue (`ice`) is for links, highlighted words, outlines and the keyboard focus ring. Change one there and every page follows.
 - **The slogan** ("Websites that elevate your business.") is `tagline` and `taglineLines` in `data/site.ts`. It is live text over the photo, never part of the image, and also appears under the logo in the footer.
-- **The scenery** on page headers, the footer and the 404 page (stars, moon, mountain range, pines, lake) is drawn in CSS and SVG by `components/ui/Scenery.tsx`. Its gentle motion (twinkling stars, drifting mist, the moon's glow, ripples on the lake) is switched off for visitors who ask their device to reduce motion.
+- **Page header photos** are listed in `data/pageArt.ts`, one line per page. To add one, drop a wide photo (1,600px or wider, darkest on the left where the headline sits) into `public/headers/` and add its line; `npm run images` makes the small copies. A page with no line there keeps the drawn mountain scene.
+- **The drawn scenery** (stars, moon, mountain range, pines, lake) on the footer and on pages without a photo comes from `components/ui/Scenery.tsx`. Its gentle motion is switched off for visitors who ask their device to reduce motion.
 
 ## Photo credits
 
-- **Moonlit peak** (`public/moonlit-peak.jpg`: homepage hero and share image): supplied by Kohlton. To swap it, replace that file with another wide photo (ideally 2400px or wider) and update `heroPhoto.alt` in `data/site.ts`.
+- **Moonlit peak** (`public/moonlit-peak.jpg`: homepage hero and share image) and the **page header landscapes** in `public/headers/`: supplied by Kohlton.
 - **Car wash tunnel** (before/after slider and the Joe's CarWash concept page at `/joes-carwash/`): 4300streetcar, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lincoln_MKZ_at_a_car_wash_in_New_York_City_June_2026.jpg). Recoloured blue and the licence plate removed. Credit is under the slider and in the concept page footer.
