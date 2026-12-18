@@ -33,6 +33,17 @@ export const pageArt: Record<string, PageArt> = {
   "/industries/cleaning/": { src: "/headers/industries-cleaning.webp", focus: "80% 50%" }, // forest spring over rocks
   "/industries/landscaping/": { src: "/headers/industries-landscaping.webp", focus: "84% 40%" }, // meadow grasses and creek
   "/industries/churches/": { src: "/headers/industries-churches.webp", focus: "82% 40%" }, // misty valley, pines and moon
+  "/industries/outdoor-recreation/": { src: "/headers/industries-outdoor-recreation.webp", focus: "80% 40%" }, // moonlit ridge trail
+  "/industries/breweries-bars/": { src: "/headers/industries-breweries-bars.webp", focus: "76% 50%" }, // river winding through a valley
+  "/industries/nonprofits/": { src: "/headers/industries-nonprofits.webp", focus: "82% 40%" }, // wildflower meadow
+  "/industries/photographers-events/": { src: "/headers/industries-photographers-events.webp", focus: "74% 50%" }, // alpine basin and tarn
+  "/industries/fitness/": { src: "/headers/industries-fitness.webp", focus: "82% 40%" }, // stone steps up a ridge
+  "/industries/health-wellness/": { src: "/headers/industries-health-wellness.webp", focus: "80% 40%" }, // aspens beside a lake
+  "/industries/childcare-education/": { src: "/headers/industries-childcare-education.webp", focus: "74% 50%" }, // snowy forest glade
+  "/industries/real-estate/": { src: "/headers/industries-real-estate.webp", focus: "78% 45%" }, // foothills from a pine overlook
+  "/industries/pet-services/": { src: "/headers/industries-pet-services.webp", focus: "76% 45%" }, // lone ponderosa
+  "/industries/professional-services/": { src: "/headers/industries-professional-services.webp", focus: "68% 45%" }, // granite cliffs
+  "/industries/retail/": { src: "/headers/industries-retail.webp", focus: "76% 50%" }, // moonlit dunes
   "/areas/denver/": { src: "/headers/areas-denver.webp", focus: "84% 40%" }, // Front Range panorama and lake
   "/areas/aurora/": { src: "/headers/areas-aurora.webp", focus: "80% 45%" }, // prairie reservoir
   "/areas/lakewood/": { src: "/headers/areas-lakewood.webp", focus: "80% 40%" }, // golden cottonwoods and lake

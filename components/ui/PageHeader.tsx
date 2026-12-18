@@ -50,7 +50,7 @@ export default function PageHeader({
               {eyebrow}
             </p>
             <h1
-              className={`t-display fade-up mt-6 text-balance ${
+              className={`t-display fade-up mt-6 text-balance ${photo ? "over-photo " : ""}${
                 long ? "max-w-[16ch] text-[clamp(2.3rem,5.2vw,4.25rem)]" : "max-w-[12ch] text-[clamp(2.6rem,7vw,5.5rem)]"
               }`}
               style={{ animationDelay: "60ms" }}
@@ -91,7 +91,7 @@ export default function PageHeader({
       )}
       <div className="container-x relative z-10 pt-14 pb-40 sm:pt-20 sm:pb-44">
         <Eyebrow className="fade-up text-mist">{eyebrow}</Eyebrow>
-        <h1 className="t-h1 fade-up mt-5 max-w-[18ch] text-balance" style={{ animationDelay: "60ms" }}>
+        <h1 className={`t-h1 fade-up mt-5 max-w-[18ch] text-balance ${photo ? "over-photo" : ""}`} style={{ animationDelay: "60ms" }}>
           {title}
         </h1>
         {lede ? (

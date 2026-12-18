@@ -130,6 +130,26 @@
     1200,
     1860
   ],
+  "/headers/industries-breweries-bars.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1672
+  ],
+  "/headers/industries-childcare-education.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1914
+  ],
   "/headers/industries-churches.webp": [
     256,
     384,
@@ -161,6 +181,26 @@
     1920,
     1923
   ],
+  "/headers/industries-fitness.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1672
+  ],
+  "/headers/industries-health-wellness.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1914
+  ],
   "/headers/industries-hvac.webp": [
     256,
     384,
@@ -181,6 +221,68 @@
     1200,
     1672
   ],
+  "/headers/industries-nonprofits.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1774
+  ],
+  "/headers/industries-outdoor-recreation.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1920,
+    1923
+  ],
+  "/headers/industries-pet-services.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1920,
+    1921
+  ],
+  "/headers/industries-photographers-events.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1860
+  ],
+  "/headers/industries-professional-services.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1672
+  ],
+  "/headers/industries-real-estate.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1774
+  ],
   "/headers/industries-restaurants.webp": [
     256,
     384,
@@ -190,6 +292,16 @@
     1080,
     1200,
     1774
+  ],
+  "/headers/industries-retail.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1860
   ],
   "/headers/industries-roofing.webp": [
     256,
