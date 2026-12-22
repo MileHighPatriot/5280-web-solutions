@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Falcon 9 night landing</title>
+<link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js">
+<link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.core.min.js">
+<style>
+  :root { color-scheme: dark; --ink: #eef2f8; --dim: rgba(226, 234, 246, .66); --line: rgba(226, 234, 246, .24); }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; background: #000; overflow: hidden; }
+  body { color: var(--ink); font: 400 14px/1.3 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  #view { position: fixed; left: 0; display: block; }
+
+  /* Flight data sits in the lower letterbox bar, clear of the picture */
+  #bar { position: fixed; inset: auto 0 0; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; padding: 0 clamp(16px, 2.6vw, 44px); }
+  #phase { margin: 0; color: var(--dim); font-size: 15px; }
+  #bar dl { display: flex; gap: clamp(22px, 3vw, 52px); margin: 0; }
+  #bar dt { color: var(--dim); font-size: 13px; }
+  #bar dd { margin: 1px 0 0; font-size: clamp(20px, 1.8vw, 28px); font-weight: 300; line-height: 1.15; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  #bar dd small { font-size: 13px; font-weight: 400; color: var(--dim); }
+  #alt { min-width: 4.4em; } #spd { min-width: 5.4em; } #fuel { display: flex; align-items: center; gap: 12px; min-width: 9.2em; }
+  #fuel b { min-width: 2.9em; font-weight: inherit; }
+  #tank { flex: 1; height: 3px; border-radius: 2px; background: var(--line); overflow: hidden; }
+  #tank i { display: block; height: 100%; background: var(--ink); transform-origin: 0 50%; }
+
+  #replay { justify-self: end; display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 18px 0 14px; border: 1px solid var(--line); border-radius: 999px; background: none;
+            color: var(--ink); font: inherit; font-weight: 500; cursor: pointer; opacity: .7; transition: opacity .4s, background .3s, border-color .3s, color .3s; }
+  @media (max-width: 760px) { #bar { grid-template-columns: 1fr auto; gap: 10px 16px; } #bar dl { grid-column: 1 / -1; order: -1; justify-content: space-between; gap: 12px; } #alt, #spd, #fuel { min-width: 0; } #tank { min-width: 40px; } }
+  #replay:hover, #replay:focus-visible, #replay.done { opacity: 1; }
+  #replay:hover { background: rgba(28, 38, 58, .72); }
+  #replay.done { background: var(--ink); border-color: var(--ink); color: #0a0f1a; }
+  #replay:focus-visible { outline: 2px solid #ffb873; outline-offset: 3px; }
+  #replay svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  #curtain { position: fixed; inset: 0; display: grid; place-items: center; background: #000; }
+  #curtain.open { opacity: 0; visibility: hidden; transition: opacity .9s, visibility 0s .9s; }
+  #curtain p { max-width: 34em; margin: 0; padding: 0 24px; color: var(--dim); text-align: center; }
+  @media (prefers-reduced-motion: reduce) { #curtain.open, #replay { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <canvas id="view" role="img" aria-label="Animation: a Falcon 9 booster falls from the edge of space at night, fires a reentry burn and a landing burn, and lands upright on a drone ship at sea."></canvas>
+  <section id="bar" aria-label="Flight data">
+    <p id="phase"></p>
+    <dl>
+      <div><dt>Altitude</dt><dd id="alt"></dd></div>
+      <div><dt>Speed</dt><dd id="spd"></dd></div>
+      <div><dt>Landing fuel</dt><dd id="fuel"><b id="pct"></b><span id="tank"><i></i></span></dd></div>
+    </dl>
+    <button id="replay" type="button" title="Replay (R)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v5h5"/><path d="M4.6 10A8 8 0 1 1 4 13.5"/></svg>Replay
+    </button>
+  </section>
+</main>
+<div id="curtain"><p id="note" role="status">Preparing the landing&hellip;</p></div>
+
+<script type="module">
+/* =====================================================================
+   Falcon 9 night landing.
+   Everything on screen is a pure function of film time T (seconds), so a
+   replay is exact and any moment can be drawn on its own. World units are
+   metres, y = 0 is sea level and the drone ship sits at the origin.
+   ===================================================================== */
+
+const $ = id => document.getElementById(id);
+const stop = msg => { $('note').textContent = msg; $('curtain').classList.remove('open'); throw new Error(msg); };
+
+/* ---------- three.js from a CDN, with a second CDN as a fallback ---------- */
+let THREE;
+for (const cdn of ['https://cdn.jsdelivr.net/npm/', 'https://unpkg.com/']) {
+  try { THREE = await import(cdn + 'three@0.180.0/build/three.module.min.js'); break; } catch { /* try the next one */ }
+}
+if (!THREE) stop('Three.js could not be loaded. Check your internet connection, then reload the page.');
+const { Vector2: V2, Vector3: V3, Vector4: V4, Color } = THREE;
+
+/* ---------- small maths helpers ---------- */
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const TAU = Math.PI * 2, DEG = Math.PI / 180;
+const seeded = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const gauss = r => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(TAU * r());
+// Smooth curve through keys [[t, a, b, ...], ...]: cubic Hermite with finite-difference tangents.
+function curve(keys, t) {
+  const n = keys.length;
+  if (n === 1) return keys[0].slice(1);
+  let i = 0; while (i < n - 2 && t > keys[i + 1][0]) i++;
+  const p0 = keys[i], p1 = keys[i + 1], h = p1[0] - p0[0], u = clamp((t - p0[0]) / h);
+  const slope = (j, c) => { const a = keys[Math.max(j - 1, 0)], b = keys[Math.min(j + 1, n - 1)]; return (b[c] - a[c]) / (b[0] - a[0]); };
+  const u2 = u * u, u3 = u2 * u, out = [];
+  for (let c = 1; c < p0.length; c++)
+    out.push((2 * u3 - 3 * u2 + 1) * p0[c] + (u3 - 2 * u2 + u) * h * slope(i, c) + (3 * u2 - 2 * u3) * p1[c] + (u3 - u2) * h * slope(i + 1, c));
+  return out;
+}
+
+/* =====================================================================
+   1. FLIGHT: where the booster is and what it is doing at film time T
+   ===================================================================== */
+// Shot boundaries. The film is cut like a broadcast, so altitude jumps between shots;
+// inside a shot, altitude, speed and time agree with each other.
+const CUT = { entry: 4.4, streak: 7.1, onboard: 9.6, sea: 12.6, above: 15.4, legs: 18.5, deck: 20.9 };
+const TOUCH = 22.8, END = 31;
+const DECK_Y = 5.2;            // deck height above the mean waterline
+const FOOT = 2.42;             // leg pads sit this far below the booster's base
+const NOZZLE = 1.38;           // engine bells hang this far below the base
+const SLIDE = new V3(.93, 0, .37).normalize();   // the booster comes in offset along this direction
+
+// Landing burn: height and speed against time-to-touchdown, an ordinary braking curve.
+const fallHeight = s => 1.1 * s + 3.3 * s * s + .455 * s * s * s;
+const fallSpeed = s => 1.1 + 6.6 * s + 1.365 * s * s;
+
+function flight(T) {
+  const f = { T, alt: 0, speed: 0, fuel: 0, thrust: 0, engines: 1, vac: 0, teb: 0, lean: 0, leanDir: SLIDE, roll: 0, legs: 0, offset: 0, sink: 0, phase: '' };
+  const ignite = (t0, t1, off = .3) => smooth(t0, t0 + .28, T) * (1 - smooth(t1, t1 + off, T));
+  if (T < CUT.entry) {
+    f.alt = 74200 - 1560 * T; f.speed = 2262 + 9.2 * T; f.fuel = 1; f.lean = lerp(62, 48, smooth(0, 4.4, T)) * DEG; f.roll = 2.75 + T * .06; f.phase = 'Falling from the edge of space';
+  } else if (T < CUT.streak) {
+    const t = T - CUT.entry;
+    f.alt = 66900 - 1540 * t; f.speed = 2304 - 40 * t; f.fuel = 1 - .075 * t; f.lean = lerp(42, 38, t / 2.7) * DEG; f.roll = 2.9 + t * .03; f.vac = 1; f.engines = 3;
+    f.thrust = ignite(CUT.entry + .35, 99); f.teb = Math.exp(-Math.max(0, t - .35) * 8) * (t > .35 ? 1 : 0); f.phase = 'Reentry burn';
+  } else if (T < CUT.onboard) {
+    const t = T - CUT.streak;
+    f.alt = 47300 - 1180 * t; f.speed = 1792 - 42 * t; f.fuel = .62 - .05 * t; f.lean = lerp(35, 31, t / 2.5) * DEG; f.roll = 3.0 + t * .02; f.vac = .85; f.engines = 3;
+    f.thrust = ignite(0, CUT.onboard - .55, .22); f.phase = 'Reentry burn';
+  } else if (T < CUT.sea) {
+    const t = T - CUT.onboard;
+    f.alt = 5450 - 395 * t; f.speed = 428 - 23 * t; f.fuel = .5; f.lean = lerp(9, 6, t / 3) * DEG; f.roll = 2.79 + Math.sin(t * .9) * .05; f.phase = 'Steering with grid fins';
+  } else {
+    const s = Math.max(0, TOUCH - T);
+    f.alt = fallHeight(s); f.speed = s > 0 ? fallSpeed(s) : 0;
+    f.fuel = lerp(.06, .5, Math.pow(clamp(s / (TOUCH - CUT.sea)), 1.15));
+    f.offset = .55 * s * s; f.lean = 5.2 * DEG * smooth(.1, 2.2, s); f.roll = .35;
+    f.engines = 1 + 2 * smooth(CUT.sea + .5, CUT.sea + .9, T) * (1 - smooth(5.6, 5, s));
+    f.thrust = ignite(CUT.sea + .25, TOUCH + .1, .38); f.teb = Math.exp(-Math.max(0, T - CUT.sea - .25) * 8) * (T > CUT.sea + .25 ? 1 : 0);
+    const L = (T - CUT.legs - .4) / 1.35;                               // legs swing out, overshoot slightly and lock
+    f.legs = L <= 0 ? 0 : L >= 1 ? 1 - .018 * Math.exp(-(L - 1) * 5) * Math.sin((L - 1) * 26) : 1 - Math.pow(1 - L, 2.4) * Math.cos(L * 1.1);
+    const g = T - TOUCH; f.sink = g > 0 ? .2 * (1 - Math.exp(-g * 7) * Math.cos(g * 13)) : 0;   // legs crush, then settle
+    f.phase = T < CUT.sea + .25 ? 'Final descent' : T < TOUCH ? 'Landing burn' : T < TOUCH + 3 ? 'Touchdown' : 'Landed';
+  }
+  return f;
+}
+
+/* =====================================================================
+   2. RENDERER and procedural noise
+   ===================================================================== */
+const canvas = $('view');
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'high-performance' }); }
+catch { stop('This animation needs WebGL 2. Try a current version of Chrome, Edge, Firefox or Safari with hardware acceleration on.'); }
+if (!renderer.extensions.has('EXT_color_buffer_float') && !renderer.extensions.has('EXT_color_buffer_half_float')) stop('This graphics driver cannot draw to high-dynamic-range buffers, which the animation needs.');
+renderer.setPixelRatio(1);
+renderer.outputColorSpace = THREE.LinearSRGBColorSpace;      // the last pass does tone mapping and sRGB itself
+renderer.autoClear = false;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.autoUpdate = false;
+
+// One tiling 64^3 texture feeds every cloud, flame and smoke puff.
+// R smooth gradient noise, G inverted cell noise, B billowy mix of both, A fine gradient noise.
+function makeNoise(n = 64) {
+  const perlin = (P, seed) => {
+    const r = seeded(seed), g = new Float32Array(P * P * P * 3), out = new Float32Array(n * n * n);
+    for (let i = 0; i < g.length; i += 3) { const z = r() * 2 - 1, a = r() * TAU, s = Math.sqrt(1 - z * z); g[i] = s * Math.cos(a); g[i + 1] = s * Math.sin(a); g[i + 2] = z; }
+    const cell = new Int32Array(n), frac = new Float32Array(n), fade = new Float32Array(n);
+    for (let i = 0; i < n; i++) { const x = (i + .5) / n * P; cell[i] = Math.floor(x); const f = frac[i] = x - cell[i]; fade[i] = f * f * f * (f * (f * 6 - 15) + 10); }
+    const at = (x, y, z, dx, dy, dz) => { const i = ((z % P) * P * P + (y % P) * P + x % P) * 3; return g[i] * dx + g[i + 1] * dy + g[i + 2] * dz; };
+    for (let z = 0, o = 0; z < n; z++) for (let y = 0; y < n; y++) for (let x = 0; x < n; x++, o++) {
+      const X = cell[x], Y = cell[y], Z = cell[z], a = frac[x], b = frac[y], c = frac[z], u = fade[x], v = fade[y], w = fade[z];
+      out[o] = lerp(lerp(lerp(at(X, Y, Z, a, b, c), at(X + 1, Y, Z, a - 1, b, c), u), lerp(at(X, Y + 1, Z, a, b - 1, c), at(X + 1, Y + 1, Z, a - 1, b - 1, c), u), v),
+                    lerp(lerp(at(X, Y, Z + 1, a, b, c - 1), at(X + 1, Y, Z + 1, a - 1, b, c - 1), u), lerp(at(X, Y + 1, Z + 1, a, b - 1, c - 1), at(X + 1, Y + 1, Z + 1, a - 1, b - 1, c - 1), u), v), w);
+    }
+    return out;
+  };
+  const cells = (P, seed) => {
+    const r = seeded(seed), pt = new Float32Array(P * P * P * 3).map(() => r()), out = new Float32Array(n * n * n);
+    for (let z = 0, o = 0; z < n; z++) for (let y = 0; y < n; y++) for (let x = 0; x < n; x++, o++) {
+      const px = (x + .5) / n * P, py = (y + .5) / n * P, pz = (z + .5) / n * P, X = Math.floor(px), Y = Math.floor(py), Z = Math.floor(pz);
+      let best = 9;
+      for (let k = -1; k < 2; k++) for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++) {
+        const q = (((Z + k + P) % P) * P * P + ((Y + j + P) % P) * P + (X + i + P) % P) * 3;
+        const dx = X + i + pt[q] - px, dy = Y + j + pt[q + 1] - py, dz = Z + k + pt[q + 2] - pz, d = dx * dx + dy * dy + dz * dz;
+        if (d < best) best = d;
+      }
+      out[o] = 1 - Math.min(1, Math.sqrt(best));
+    }
+    return out;
+  };
+  const p4 = perlin(4, 1), p8 = perlin(8, 2), p16 = perlin(16, 3), p32 = perlin(32, 4), c5 = cells(5, 5), c10 = cells(10, 6), c20 = cells(20, 7);
+  const data = new Uint8Array(n * n * n * 4);
+  for (let i = 0; i < p4.length; i++) {
+    const soft = clamp(.5 + .78 * (p4[i] + .5 * p8[i] + .25 * p16[i])), cell = clamp((c5[i] * .625 + c10[i] * .25 + c20[i] * .125) * 1.25 - .12);
+    data[i * 4] = soft * 255; data[i * 4 + 1] = cell * 255;
+    data[i * 4 + 2] = clamp(soft * .52 + cell * .62 - .06) * 255;
+    data[i * 4 + 3] = clamp(.5 + .85 * (p16[i] + .55 * p32[i])) * 255;
+  }
+  const t = new THREE.Data3DTexture(data, n, n, n);
+  t.format = THREE.RGBAFormat; t.type = THREE.UnsignedByteType; t.wrapS = t.wrapT = t.wrapR = THREE.RepeatWrapping;
+  t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true;
+  return t;
+}
+
+/* ---------- uniforms shared by every custom shader ---------- */
+const MOON = new V3(-.400, .3256, -.857).normalize();          // 19 degrees up, behind the ship as seen from the camera side
+const MOONRISE = new V3(-.46, .125, -.88).normalize();         // 7 degrees up for the space shots, so moon, horizon and glitter share a frame
+const KEY = new V3(.62, .50, -.60).normalize();                // in space the booster's key light is cheated toward the lens, as a film crew would
+const KICK = new V3(.65, .35, -.80).normalize();               // and swung to its right-hand side when the moon is straight behind it
+const U = {
+  uT: { value: 0 }, uNoise: { value: makeNoise() },
+  uMoonDir: { value: MOON }, uMoonCol: { value: new V3(.60, .74, 1.0).multiplyScalar(.55) }, uMoonLum: { value: 1 },
+  uCam: { value: new V3() }, uCamRot: { value: new THREE.Matrix3() }, uTan: { value: new V2() }, uClip: { value: new V2() }, uRes: { value: new V2() },
+  uFlA: { value: new V3() }, uFlB: { value: new V3() }, uFlCol: { value: new V3() },       // the flame as a glowing line from A to B
+  uLamp: { value: [new V3(), new V3(), new V3(), new V3()] }, uLampCol: { value: new V3(1, .93, .80) },
+};
+
+const COMMON = /* glsl */`
+precision highp float; precision highp int; precision highp sampler2D; precision highp sampler3D;
+#define PI 3.14159265
+#define EARTH 6371000.
+#define sat(x) clamp(x, 0., 1.)
+uniform float uT; uniform sampler3D uNoise; uniform vec3 uMoonDir, uMoonCol, uCam;
+float ign(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(.06711056, .00583715)))); }
+float ramp(float a, float b, float x) { x = sat((x - a) / (b - a)); return x * x * (3. - 2. * x); }      // smoothstep that may also run downhill
+float hash(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+`;
+
+// The night sky without stars or moon disc: thick haze at sea level, a thin blue limb from high up.
+const SKY = /* glsl */`
+vec3 skyBase(vec3 d, float h) {
+  float air = exp(-max(h, 0.) / 9000.);
+  float e = max(asin(clamp(d.y, -1., 1.)) + sqrt(2. * max(h, 0.) / EARTH), 0.);
+  float mu = clamp(dot(d, uMoonDir), -1., 1.), toward = .5 + .5 * mu;
+  vec3 c = vec3(.0030, .0056, .0125) * air;
+  c += mix(vec3(.020, .062, .150), vec3(.0135, .0235, .0400), air) * exp(-e * mix(38., 5.2, air)) * (.45 + 1.25 * toward * toward * toward);
+  c += uMoonCol * air * (.020 * pow(toward, 14.) + .055 * pow(max(mu, 0.), 90.) + .10 * pow(max(mu, 0.), 700.));
+  float g = (e - .070) / .016; c += vec3(.0045, .0095, .0065) * exp(-g * g) * (1. - air);    // airglow layer
+  return c;
+}`;
+
+// Light mirrored toward the eye by a rough sea: how much wave surface has just the right slope?
+const GLINT = /* glsl */`
+float roughSea(float gust) { float a = .45 + 1.05 * gust; return .0043 + .0137 * a * a; }      // slope variance of all the waves together
+float glint(vec3 up, vec2 slope, float var, vec3 V, vec3 L) {
+  vec3 H = normalize(V + L); float c = dot(H, up); if (!(c > .12)) return 0.;     // no wave is that steep
+  vec2 z = -H.xz / c - slope;
+  float p = exp(-.5 * dot(z, z) / var) / (2. * PI * var), f = .02 + .98 * pow(1. - sat(dot(V, H)), 5.);
+  return f * p / (4. * c * c * c * c * (max(dot(up, V), 0.) + .10 * sqrt(var) + .012));
+}`;
+
+/* ---------- full-screen pass helper ---------- */
+const tri = new THREE.BufferGeometry();
+tri.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3));
+const quad = new THREE.Mesh(tri); quad.frustumCulled = false;
+const quadScene = new THREE.Scene(); quadScene.add(quad); quadScene.matrixWorldAutoUpdate = false;
+const quadCam = new THREE.Camera();
+function makePass(fragment, uniforms = {}, opts = {}) {
+  return new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, depthTest: false, depthWrite: false, blending: THREE.NoBlending, uniforms: { ...U, ...uniforms },
+    vertexShader: 'in vec3 position; out vec2 uv; void main() { uv = position.xy * .5 + .5; gl_Position = vec4(position.xy, 0., 1.); }',
+    fragmentShader: COMMON + 'in vec2 uv;\n' + (opts.out ?? 'layout(location = 0) out vec4 o;\n') + fragment, ...opts.material });
+}
+function draw(material, target) { quad.material = material; renderer.setRenderTarget(target); renderer.render(quadScene, quadCam); }
+
+/* =====================================================================
+   3. SKY AND EARTH: one shader that holds from 74 km down to the deck
+   ===================================================================== */
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, 2.35, .3, 60000);
+
+const backdrop = new THREE.Mesh(tri, new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, depthWrite: false, uniforms: U,
+  vertexShader: 'in vec3 position; out vec2 uv; void main() { uv = position.xy; gl_Position = vec4(position.xy, 1., 1.); }',
+  fragmentShader: COMMON + SKY + GLINT + /* glsl */`
+in vec2 uv; layout(location = 0) out vec4 o;
+uniform mat3 uCamRot; uniform vec2 uTan, uRes; uniform float uMoonLum;
+vec4 tap(vec2 km, float f, float z, float px) { return textureLod(uNoise, vec3(km * f, z), log2(max(px * f * 64., 1.))); }
+float cover(vec2 km, float px) {                              // broken cloud fields seen from space
+  const mat2 A = mat2(.80, .60, -.60, .80), B = mat2(.36, .93, -.93, .36);
+  vec2 w = km + (tap(B * km, 1. / 420., .13, px).ra - .5) * 24., s = A * w * vec2(1., 1.6);       // drawn out along the wind
+  return tap(w, 1. / 1300., .31, px).r * .42 + tap(s, 1. / 430., .52, px).r * .20 + tap(B * w, 1. / 140., .73, px).b * .17 + tap(s, 1. / 46., .17, px).b * .13 + tap(B * w, 1. / 15., .91, px).b * .08;
+}
+vec3 space(vec3 d, float h) {
+  vec3 c = skyBase(d, h);
+  // Milky Way: a soft band with a dark rift
+  vec3 G = normalize(vec3(.62, .52, .30)); float lat = dot(d, G);
+  float n1 = textureLod(uNoise, d * .9 + .3, 0.).r, n2 = textureLod(uNoise, d * 2.3 + .7, 0.).b;
+  float clear = smoothstep(.02, .45, asin(clamp(d.y, -1., 1.)) + sqrt(2. * h / EARTH)) * mix(1., .55, exp(-h / 9000.));
+  c += vec3(.0125, .0135, .0185) * exp(-lat * lat * 16.) * (n1 * n1 * 2.6) * (1. - .8 * smoothstep(.42, .66, n2) * exp(-lat * lat * 120.)) * clear * mix(1.7, 1., exp(-h / 9000.));
+  // The moon: a lit sphere with grey seas, drawn larger than life the way a long lens would show it
+  // (placed in the picture plane, so it stays round even near the edge of a wide lens)
+  const float r = .0150; vec3 mc = uMoonDir * uCamRot; vec2 q = (uv * uTan + mc.xy / mc.z) / r; float q2 = dot(q, q), edge = uTan.y * 2. / uRes.y / r;
+  if (mc.z < 0. && q2 < 1.5) {
+    vec3 n = vec3(q, sqrt(max(1. - q2, 0.)));
+    float seas = textureLod(uNoise, n * .21 + vec3(.21, .64, .1), 0.).r, fine = textureLod(uNoise, n * .9 + .4, 0.).b;
+    float lit = sat(dot(n, normalize(vec3(.12, .07, .99))) * 2.6 + .25);
+    c = mix(c, vec3(1., .95, .86) * (uMoonLum * lit * (.34 + .78 * smoothstep(.38, .60, seas)) * (.78 + .40 * fine)), 1. - smoothstep(1. - edge, 1. + edge, sqrt(q2)));
+  }
+  return c;
+}
+vec3 globe(vec3 d, float h) {
+  float c0 = h * (2. * EARTH + h), b = min((EARTH + h) * d.y, -sqrt(c0)), t = c0 / (-b + sqrt(max(b * b - c0, 0.)));     // distance to the sea along the ray, at most to the horizon
+  vec3 up = normalize(vec3(d.x * t, EARTH + h + d.y * t, d.z * t)); float cv = max(dot(up, -d), 0.);
+  vec2 km = (uCam.xz + d.xz * t) * .001; float px = t * .001 * uTan.y * 2. / uRes.y / sqrt(max(cv, .02));
+  // open water: rough mirror of the night sky plus the moon's glitter path
+  // (the same water model as the near sea, so the two join without a seam)
+  float gust = mix(.5, tap(km, 1. / 31., .4, px).r, ramp(2000., 12000., h)), var = roughSea(gust), sg = sqrt(var);
+  float F = .02 + .98 * pow(1. - sat(cv), 5. * exp(-2.69 * sg)) / (1. + 22.7 * pow(sg, 1.5));
+  vec3 R = reflect(d, up); R.y = abs(R.y) + sg * .45;
+  vec3 c = skyBase(normalize(R), 0.) * F + vec3(.0020, .0068, .0105) * (.6 + .4 * gust) * cv + vec3(.0004, .0007, .0011);
+  vec3 moonGlint = min(uMoonCol * glint(up, vec2(0.), var + .0004, -d, uMoonDir), vec3(9.));
+  if (h > 9000.) {
+    float k0 = cover(km, px), k1 = cover(km + normalize(uMoonDir.xz) * 5., px);
+    float cl = smoothstep(.500, .660, k0), relief = sat(.46 + (k0 - k1) * 6.5);
+    c += moonGlint * (1. - cl) * (1. - .55 * smoothstep(.44, .54, k0));
+    c = mix(c, uMoonCol * (.04 + .36 * relief) * vec3(1.14, 1.03, .92) * (.45 + .55 * cl), cl * .94);
+  } else c += moonGlint;
+  float q = h / 8000.; q = q < .001 ? 1. : (1. - exp(-q)) / q;
+  vec3 hz = skyBase(vec3(d.x, -sqrt(2. * h / EARTH) - .001, d.z), h);
+  return mix(c, hz, 1. - exp(-t * q / 50000.));
+}
+void main() {
+  vec3 d = normalize(uCamRot * vec3(uv * uTan, -1.)); float h = max(uCam.y, 1.);
+  float e = d.y * (1. + d.y * d.y / 6.) + sqrt(2. * h / EARTH) * (1. - .4167 * h / EARTH), px = uTan.y * 2. / uRes.y;     // angle above the horizon, exact where it matters
+  float sky = smoothstep(-px, px, e);
+  vec3 c = vec3(0.);
+  if (sky > 0.) c += space(d, h) * sky;
+  if (sky < 1.) c += globe(d, h) * (1. - sky);
+  o = vec4(c, 1.);
+}` }));
+backdrop.frustumCulled = false; backdrop.renderOrder = 10; scene.add(backdrop);
+
+/* ---------- stars ---------- */
+const starMat = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { ...U },
+  vertexShader: /* glsl */`
+precision highp float;
+in vec3 position; in vec3 tint; in float flux;
+uniform mat4 viewMatrix, projectionMatrix; uniform vec3 uCam; uniform vec2 uRes; uniform float uT;
+out vec3 vC;
+void main() {
+  vec3 d = position; float dim = 1.;
+  float dip = sqrt(2. * max(uCam.y, 0.) / 6371000.);
+  float e = asin(clamp(d.y, -1., 1.)) + dip, air = exp(-uCam.y / 9000.);
+  dim = smoothstep(.004, mix(.05, .34, air), e) * mix(1.6, .80, air);
+  dim *= 1. + air * .5 * exp(-e * 3.) * sin(uT * (7. + 9. * fract(flux * 91.7)) + flux * 400.);
+  gl_Position = projectionMatrix * vec4(mat3(viewMatrix) * d, 1.); gl_Position.z = gl_Position.w;
+  float s = uRes.y / 860.;
+  gl_PointSize = max(1.6, (1.9 + min(flux, 4.) * .75) * s);
+  vC = tint * flux * dim;
+  if (dim <= .001) gl_Position = vec4(2., 2., 2., 1.);
+}`,
+  fragmentShader: 'precision highp float; in vec3 vC; layout(location = 0) out vec4 o; void main() { vec2 q = gl_PointCoord * 2. - 1.; o = vec4(vC * exp(-dot(q, q) * 3.2), 1.); }' });
+{
+  const r = seeded(77), pos = [], tint = [], flux = [], G = new V3(.62, .52, .30).normalize(), c = new Color();
+  for (let i = 0; i < 7600; i++) {
+    const v = new V3(gauss(r), gauss(r), gauss(r)).normalize();
+    if (i % 5 < 2) v.addScaledVector(G, -v.dot(G) * (.72 + .25 * r())).normalize();             // crowd some toward the Milky Way
+    pos.push(v.x, v.y, v.z);
+    const k = r(); c.setHSL(k < .22 ? .07 : k < .4 ? .12 : .6, k < .4 ? .55 : .5, .86); tint.push(c.r, c.g, c.b);
+    flux.push(Math.min(3.8, .075 * Math.pow(1 - r(), -.78)));
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('tint', new THREE.Float32BufferAttribute(tint, 3)); g.setAttribute('flux', new THREE.Float32BufferAttribute(flux, 1));
+  const stars = new THREE.Points(g, starMat); stars.frustumCulled = false; stars.renderOrder = 11; scene.add(stars);
+}
+
+/* =====================================================================
+   4. OCEAN: wave tiles summed on the GPU, drawn on a camera-centred grid
+   ===================================================================== */
+const WAVES = 48, LA = 260, LB = 37, LC = 6.3;                  // tile sizes: swell, chop, ripples
+function pickWaves(L, short, long, wind, spread, slopeVar, shape, seed) {
+  const r = seeded(seed), w = [];
+  for (let i = 0; i < WAVES; i++) {
+    const len = short * Math.pow(long / short, (i + r()) / WAVES), a = wind + gauss(r) * spread;
+    let m = Math.round(L / len * Math.cos(a)), n = Math.round(L / len * Math.sin(a)); if (!m && !n) m = 1;
+    const k = TAU / L * Math.hypot(m, n);
+    w.push({ m, n, k, om: Math.sqrt(9.81 * k), steep: shape(TAU / k), ph: r() * TAU });
+  }
+  const norm = Math.sqrt(slopeVar / w.reduce((s, q) => s + q.steep * q.steep / 2, 0));
+  w.forEach(q => { q.amp = q.steep * norm / q.k; });
+  return w;
+}
+const WIND = 1.05;
+const swell = pickWaves(LA, 12, 170, WIND, .42, .0062, l => Math.exp(-Math.pow(l / 125, 3)) * Math.pow(l / 40, .25), 11);
+const chop = pickWaves(LB, 1.1, 13, WIND + .2, .75, .0165, () => 1, 12);
+const waveRT = () => {
+  const t = new THREE.WebGLRenderTarget(256, 256, { count: 2, type: THREE.HalfFloatType, depthBuffer: false, wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: true });
+  t.textures[0].anisotropy = 8; return t;
+};
+const wavePass = (w, L) => makePass(/* glsl */`
+uniform vec4 uW[${WAVES}]; uniform float uPh[${WAVES}];
+void main() {
+  vec2 s = vec2(0.), d = vec2(0.); float h = 0.;
+  for (int i = 0; i < ${WAVES}; i++) {
+    float a = 2. * PI * dot(uW[i].xy, uv) + uPh[i] - uW[i].w * uT; vec2 k = uW[i].xy * ${(TAU / L).toFixed(7)};
+    float sn = sin(a) * uW[i].z; h += cos(a) * uW[i].z; s -= k * sn; d -= normalize(k) * sn;
+  }
+  o = vec4(s, h, dot(s, s)); o1 = vec4(d, 0., 1.);
+}`, { uW: { value: w.map(q => new V4(q.m, q.n, q.amp, q.om)) }, uPh: { value: w.map(q => q.ph) } },
+  { out: 'layout(location = 0) out vec4 o; layout(location = 1) out vec4 o1;\n' });
+const seaA = waveRT(), seaB = waveRT(), passA = wavePass(swell, LA), passB = wavePass(chop, LB);
+const swellAt = (x, z, T) => { let h = 0; for (const q of swell) h += q.amp * Math.cos(TAU / LA * (q.m * x + q.n * z) + q.ph - q.om * T); return h; };
+
+const RINGS = 230, SECTORS = 320;
+const seaMat = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: { ...U, uA0: { value: seaA.textures[0] }, uA1: { value: seaA.textures[1] }, uB0: { value: seaB.textures[0] }, uB1: { value: seaB.textures[1] }, uSpan: { value: new V2() }, uDeckY: { value: DECK_Y }, uFill: { value: 1 } },
+  vertexShader: /* glsl */`
+precision highp float; precision highp sampler2D;
+in vec3 position; uniform mat4 viewMatrix, projectionMatrix; uniform vec3 uCam; uniform vec2 uSpan; uniform sampler2D uA0, uA1, uB0, uB1;
+out vec2 vG; out vec3 vW; out float vFar;
+void main() {
+  float k = log(1. + uSpan.y / uSpan.x), r = uSpan.x * (exp(position.z * k) - 1.);
+  vec2 g = uCam.xz + position.xy * r;
+  float gap = max((r + uSpan.x) * k / ${RINGS}., r * ${(TAU / SECTORS).toFixed(5)}), fade = 1. - smoothstep(.35, .9, position.z);
+  float la = log2(max(gap * 256. / ${LA}., 1.)), lb = log2(max(gap * 256. / ${LB}., 1.));
+  vec2 d = textureLod(uA1, g / ${LA}., la).xy + textureLod(uB1, g / ${LB}., lb).xy;
+  float h = textureLod(uA0, g / ${LA}., la).z + textureLod(uB0, g / ${LB}., lb).z;
+  vG = g; vW = vec3(g.x + d.x * fade, h * fade - r * r / 12742000., g.y + d.y * fade);
+  vFar = smoothstep(.35, .95, r / uSpan.y); gl_Position = projectionMatrix * viewMatrix * vec4(vW, 1.);
+}`,
+  fragmentShader: COMMON + SKY + GLINT + /* glsl */`
+in vec2 vG; in vec3 vW; in float vFar; layout(location = 0) out vec4 o;
+uniform sampler2D uA0, uB0; uniform vec3 uFlA, uFlB, uFlCol, uLamp[4], uLampCol; uniform float uDeckY, uFill;
+void main() {
+  vec3 V = uCam - vW; float dist = length(V); V /= dist; vec3 up = normalize(vec3((vW.x - uCam.x) / EARTH, 1., (vW.z - uCam.z) / EARTH));
+  const mat2 M = mat2(.76, .65, -.65, .76);
+  const mat2 M2 = mat2(.36, .93, -.93, .36);
+  vec2 g = vG + (texture(uNoise, vec3(vG / 210., .6)).ra - .5) * 11.;      // bend the tiles so their repeat never lines up
+  float blur = smoothstep(250., 1500., dist) * 2.5;                         // far off, the short waves melt into roughness before their tiling can show
+  vec4 a = texture(uA0, g / ${LA}.), a2 = texture(uA0, M2 * g / ${(LA * 1.37).toFixed(1)} + .3), b = texture(uB0, g / ${LB}., blur), b2 = texture(uB0, M2 * g / ${(LB * 1.83).toFixed(1)}, blur), c = texture(uB0, M * g / ${LC.toFixed(1)}, blur);
+  float gust = texture(uNoise, vec3(vG / 620., .3 + uT * .006)).r, amp = .45 + 1.05 * gust;
+  vec2 s = a.xy * .8 + (a2.xy * M2) * .6 + (b.xy * .74 + (b2.xy * M2) * .74 + (c.xy * M) * .75) * amp;
+  // Wave slopes too small to see at this distance widen the reflection instead of vanishing
+  float var = .64 * max(a.w - dot(a.xy, a.xy), 0.) + .36 * max(a2.w - dot(a2.xy, a2.xy), 0.) + (.55 * max(b.w - dot(b.xy, b.xy), 0.) + .55 * max(b2.w - dot(b2.xy, b2.xy), 0.) + .56 * max(c.w - dot(c.xy, c.xy), 0.)) * amp * amp;
+  var = mix(var * .5 + .0012, roughSea(gust), vFar); s *= 1. - vFar; float sg = sqrt(var);
+  vec3 N = normalize(vec3(-s.x, 1., -s.y)); float nv = sat(dot(N, V));
+  float F = .02 + .98 * pow(1. - nv, 5. * exp(-2.69 * sg)) / (1. + 22.7 * pow(sg, 1.5));
+  vec3 R = reflect(-V, N); R.y = abs(R.y) + sg * .45; R = normalize(R);
+  vec3 sky = skyBase(R, 0.);
+  // The hull blocks part of the reflected sky
+  vec3 ir = 1. / R, t0 = (vec3(-46., 0., -26.) - vW) * ir, t1 = (vec3(46., uDeckY, 26.) - vW) * ir, lo = min(t0, t1), hi = max(t0, t1);
+  float tn = max(max(lo.x, lo.y), lo.z), tf = min(min(hi.x, hi.y), hi.z);
+  if (tf > max(tn, 0.)) sky = mix(sky, vec3(.0012, .0016, .0022) + uFlCol * 2e-7, .9);
+  vec3 col = sky * F + vec3(.0020, .0068, .0105) * uFill * (.6 + .4 * gust) * nv * max(1. - 2.4 * dot(s, uMoonDir.xz), .1);      // light scattered back out of the water
+  col += min(uMoonCol * glint(up, s, var + .0004, V, uMoonDir), vec3(9.));
+  // Warm light from the flame, stretched along its whole length
+  float hot = uFlCol.r; vec3 body = vec3(0.);
+  if (hot > 1.) {
+    vec3 A = uFlA - vW, ab = uFlB - uFlA; float rl = dot(R, ab), k = sat((dot(R, A) * rl - dot(A, ab)) / (dot(ab, ab) - rl * rl + .001));
+    vec3 L = A + ab * k; float d2 = dot(L, L), high = sqrt(d2); L /= high; high = smoothstep(40., 160., high);
+    float sharp = glint(vec3(0., 1., 0.), s, var + 1.6 / d2 + .002, V, L), broad = glint(vec3(0., 1., 0.), s * .6, var + .022, V, L);
+    col += min(uFlCol * mix(vec3(1.), vec3(1., .74, .48), high) * mix(sharp, sharp * 1.1 + broad * 2.6, high) / d2, vec3(30.));     // seen from high up it pools into one broad glow
+    body += uFlCol * max(L.y, 0.) / (d2 + 40.);
+  }
+  for (int i = 0; i < 4; i++) {
+    vec3 L = uLamp[i] - vW; float d2 = dot(L, L); L /= sqrt(d2);
+    col += min(uLampCol * 900. * glint(vec3(0., 1., 0.), s, var + .002, V, L) / d2, vec3(6.)); body += uLampCol * 60. * max(L.y, 0.) / (d2 + 60.);
+  }
+  // Foam: a churned collar round the hull
+  vec2 hd = max(abs(vW.xz) - vec2(43.5, 15.2), 0.); float hull = length(hd);
+  float f1 = texture(uNoise, vec3(vG / 9., uT * .05)).b, f2 = texture(uNoise, vec3(vG / 2.6 + .4, uT * .09)).g;
+  float foam = smoothstep(.58, 1.10, f1 * .6 + f2 * .5 + exp(-hull * .30) * .42 - .06) * ramp(24., 3., hull) * (.35 + .65 * f2);
+  col += (vec3(.012, .022, .023) + foam * .40) * (min(body, vec3(3.)) + uMoonCol * .34 + vec3(.004, .007, .012)) / PI;
+  float tau = dist / 50000.;
+  o = vec4(mix(col, skyBase(vec3(-V.x, 0., -V.z), 0.), 1. - exp(-tau)), 1.);
+}` });
+const sea = (() => {
+  const p = new Float32Array((RINGS + 1) * SECTORS * 3), idx = new Uint32Array(RINGS * SECTORS * 6);
+  for (let i = 0, o = 0; i <= RINGS; i++) for (let j = 0; j < SECTORS; j++) { const a = j / SECTORS * TAU; p[o++] = Math.cos(a); p[o++] = Math.sin(a); p[o++] = i / RINGS; }
+  for (let i = 0, o = 0; i < RINGS; i++) for (let j = 0; j < SECTORS; j++) { const a = i * SECTORS + j, b = i * SECTORS + (j + 1) % SECTORS; idx.set([a, b, a + SECTORS, b, b + SECTORS, a + SECTORS], o); o += 6; }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setIndex(new THREE.BufferAttribute(idx, 1));
+  const m = new THREE.Mesh(g, seaMat); m.frustumCulled = false; m.renderOrder = 5; scene.add(m); return m;
+})();
+
+/* =====================================================================
+   5. MODELS: booster and drone ship, assembled from simple solids
+   ===================================================================== */
+// Collects solids into one vertex-coloured geometry, so a detailed part is still one draw call.
+class Parts {
+  constructor() { this.p = []; this.n = []; this.c = []; this.uv = []; this.i = []; }
+  add(g, m, color = '#fff') {
+    const base = this.p.length / 3, nm = new THREE.Matrix3().getNormalMatrix(m), v = new V3(), c = new Color(color), { position: P, normal: N, uv: T } = g.attributes;
+    for (let k = 0; k < P.count; k++) {
+      v.fromBufferAttribute(P, k).applyMatrix4(m); this.p.push(v.x, v.y, v.z);
+      v.fromBufferAttribute(N, k).applyMatrix3(nm).normalize(); this.n.push(v.x, v.y, v.z);
+      this.c.push(c.r, c.g, c.b); this.uv.push(T ? T.getX(k) : 0, T ? T.getY(k) : 0);
+    }
+    if (g.index) for (let k = 0; k < g.index.count; k++) this.i.push(base + g.index.getX(k)); else for (let k = 0; k < P.count; k++) this.i.push(base + k);
+    return this;
+  }
+  box(w, h, d, x, y, z, color, rx = 0, ry = 0, rz = 0) {
+    return this.add(new THREE.BoxGeometry(w, h, d), new THREE.Matrix4().compose(new V3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz)), new V3(1, 1, 1)), color);
+  }
+  rod(a, b, r0, r1, color, seg = 8, open = false) {             // a round bar from point a to point b
+    const A = new V3(...a), D = new V3(...b).sub(A), l = D.length();
+    return this.add(new THREE.CylinderGeometry(r1, r0, l, seg, 1, open), new THREE.Matrix4().compose(A.addScaledVector(D, .5), new THREE.Quaternion().setFromUnitVectors(new V3(0, 1, 0), D.normalize()), new V3(1, 1, 1)), color);
+  }
+  geometry() {
+    const g = new THREE.BufferGeometry(), f = (a, n) => new THREE.Float32BufferAttribute(a, n);
+    g.setAttribute('position', f(this.p, 3)); g.setAttribute('normal', f(this.n, 3)); g.setAttribute('color', f(this.c, 3)); g.setAttribute('uv', f(this.uv, 2)); g.setIndex(this.i);
+    return g;
+  }
+  mesh(material, cast = true, receive = true) { const m = new THREE.Mesh(this.geometry(), material); m.castShadow = cast; m.receiveShadow = receive; return m; }
+}
+const painter = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
+const texture = (c, srgb = true) => { const t = new THREE.CanvasTexture(c); t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = 8; return t; };
+const std = o => new THREE.MeshStandardMaterial(o);
+
+/* ---------- booster ---------- */
+const TANK0 = 2.2, TANK1 = 38.5, R0 = 1.83;
+function paintTank() {                                          // a flown booster: white paint under soot from earlier trips
+  const W = 1024, H = 4096, [c, g] = painter(W, H), r = seeded(5), m = H / (TANK1 - TANK0), Y = y => (TANK1 - y) * m;
+  g.fillStyle = '#e8e7e3'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#24324c'; g.font = `700 ${1.75 * m}px "Helvetica Neue", Arial, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  // The lettering keeps clear of the cable raceways; the first copy wraps round the texture's seam
+  for (const u of [.036, 1.036, .735]) { g.save(); g.translate(W * u, Y(26.5)); g.rotate(-Math.PI / 2); g.scale(1.12, 1); g.fillText('FALCON 9', 0, 0); g.restore(); }
+  const soot = g.createLinearGradient(0, 0, 0, H);
+  [[0, .34], [.10, .20], [.27, .13], [.272, .40], [.42, .34], [.55, .50], [.553, .64], [.78, .74], [1, .90]].forEach(([s, a]) => soot.addColorStop(s, `rgba(47,43,40,${a})`));
+  g.fillStyle = soot; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 3800; i++) {                              // streaks dragged upward by the airflow
+    const y = Math.pow(r(), .75) * H, l = (1 + 9 * r() * r()) * m * .6, dark = r() < .66;
+    g.fillStyle = dark ? `rgba(24,21,19,${.02 + .07 * r()})` : `rgba(236,232,224,${.015 + .045 * r()})`;
+    const x = r() * W, w = 1 + 11 * r() * r(); g.fillRect(x, y - l, w, l); if (x + w > W) g.fillRect(x - W, y - l, w, l);
+  }
+  for (let y = TANK0 + 1.2; y < TANK1; y += 1.82) { g.fillStyle = 'rgba(20,20,22,.26)'; g.fillRect(0, Y(y), W, 2); g.fillStyle = 'rgba(255,255,255,.12)'; g.fillRect(0, Y(y) + 2, W, 2); }
+  g.fillStyle = 'rgba(25,24,24,.75)'; g.fillRect(0, Y(TANK0 + .35), W, H); g.fillStyle = 'rgba(30,29,29,.6)'; g.fillRect(0, Y(28.62), W, 5);
+  return texture(c);
+}
+// Light from the plume and its smoke washing up the body. A point light on the axis cannot reach a cylinder's own wall.
+const under = { uGlow: { value: new V3() }, uReach: { value: 8 } };
+const washed = mat => {
+  mat.onBeforeCompile = s => {
+    Object.assign(s.uniforms, under);
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying float vUp;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvUp = position.y;');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vUp; uniform vec3 uGlow; uniform float uReach;')
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\nfloat up = max(vUp + 1.5, 0.) / uReach; totalEmissiveRadiance += diffuseColor.rgb * uGlow / (1. + up * up * up + up);');
+  };
+  return mat;
+};
+const mat = {
+  tank: washed(std({ map: paintTank(), roughness: .52, metalness: .04 })),
+  dark: washed(std({ vertexColors: true, roughness: .46, metalness: .22, side: THREE.DoubleSide })),
+  leg: std({ vertexColors: true, roughness: .44, metalness: .25 }),
+  fin: std({ color: '#8b8177', roughness: .42, metalness: .72 }),
+  bell: std({ color: '#5a5550', roughness: .38, metalness: .85, side: THREE.DoubleSide }),
+};
+const bellHeat = { value: new V3() };                           // glow of the centre engine, the landing pair and the other six
+mat.bell.onBeforeCompile = s => {
+  s.uniforms.uHeat = bellHeat;
+  s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 group; uniform vec3 uHeat; varying float vHeat;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvHeat = dot(group, uHeat) * (.35 + .65 * smoothstep(-1.4, -.2, position.y));');
+  s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vHeat;').replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += vec3(1., .26, .045) * vHeat;');
+};
+const rocket = new THREE.Group(), body = new THREE.Group(); rocket.add(body); scene.add(rocket);   // body carries the roll
+const legs = [], fins = [];
+{
+  const tank = new THREE.Mesh(new THREE.CylinderGeometry(R0, R0, TANK1 - TANK0, 72, 1, true), mat.tank);
+  tank.geometry.translate(0, (TANK0 + TANK1) / 2, 0); tank.castShadow = tank.receiveShadow = true; body.add(tank);
+
+  const d = new Parts(), K = '#1b1c1f', I = new THREE.Matrix4();
+  const ring = (r0, r1, y0, y1, col, seg = 64) => d.add(new THREE.CylinderGeometry(r1, r0, y1 - y0, seg, 1, true), new THREE.Matrix4().makeTranslation(0, (y0 + y1) / 2, 0), col);
+  ring(1.90, 1.88, 0, 1.9, '#232326'); ring(1.88, R0, 1.9, TANK0, '#2b2a2a');                       // engine section
+  d.add(new THREE.CircleGeometry(1.9, 48), new THREE.Matrix4().makeRotationX(Math.PI / 2).setPosition(0, .06, 0), '#151516');
+  ring(1.86, 1.86, TANK1, 45, '#17181b'); ring(1.79, 1.79, 41.4, 45, '#0d0d0f');                    // interstage, open at the top
+  d.add(new THREE.RingGeometry(1.79, 1.86, 64), new THREE.Matrix4().makeRotationX(-Math.PI / 2).setPosition(0, 45, 0), '#2a2b2f');
+  d.add(new THREE.CircleGeometry(1.79, 48), new THREE.Matrix4().makeRotationX(-Math.PI / 2).setPosition(0, 41.4, 0), '#1a1a1c');
+  d.rod([0, 41.4, 0], [0, 43.8, 0], .42, .16, '#35363a', 16);
+  for (const y of [38.55, 40.2, 43.3]) ring(1.885, 1.885, y, y + .12, '#26272b');
+  for (const a of [45, 225]) {                                                                       // cable raceway and cold-gas thruster pods
+    const q = a * DEG, s = Math.sin(q), k = Math.cos(q);
+    d.box(.34, 37.4, .20, s * 1.90, 20.4, k * 1.90, a === 45 ? '#2a2a2b' : '#3a3937', 0, q, 0);
+    d.box(.62, .95, .36, s * 1.98, 39.45, k * 1.98, '#2d2e31', 0, q, 0);
+    for (const o of [-.18, .18]) d.rod([s * 2.1 + k * o, 39.6, k * 2.1 - s * o], [s * 2.32 + k * o * 1.7, 39.62, k * 2.32 - s * o * 1.7], .05, .10, '#6b6c70', 8);
+  }
+  for (let i = 0; i < 4; i++) {                                                                      // leg hinges and piston mounts
+    const q = i * Math.PI / 2, s = Math.sin(q), k = Math.cos(q);
+    for (const o of [-.78, .78]) d.box(.26, .62, .34, s * 1.96 + k * o, .78, k * 1.96 - s * o, '#3b3b3e', 0, q, 0);
+    d.box(.46, .52, .28, s * 1.92, 6.5, k * 1.92, '#343437', 0, q, 0); d.box(.9, .7, .22, s * 1.93, 41.62, k * 1.93, '#303135', 0, q, 0);
+  }
+  body.add(d.mesh(mat.dark));
+
+  // Nine engine bells: one in the centre, eight around it
+  const profile = [[.15, 0], [.135, -.16], [.20, -.36], [.29, -.62], [.37, -.92], [.425, -1.2], [.455, -NOZZLE], [.43, -NOZZLE], [.35, -.92], [.27, -.62], [.17, -.36], [.10, -.16]].map(q => new V2(q[0], q[1]));
+  const bell = new THREE.LatheGeometry(profile, 28), e = new Parts();
+  for (let i = 0; i < 9; i++) { const a = i / 8 * TAU, q = i < 8 ? 1.24 : 0; e.add(bell, new THREE.Matrix4().makeTranslation(Math.sin(a) * q, .08, Math.cos(a) * q)); }
+  const bells = e.mesh(mat.bell), per = bell.attributes.position.count, grp = [];
+  for (let i = 0; i < 9; i++) for (let k = 0; k < per; k++) grp.push(+(i === 8), +(i === 0 || i === 4), +(i !== 8 && i % 4 !== 0));
+  bells.geometry.setAttribute('group', new THREE.Float32BufferAttribute(grp, 3)); body.add(bells);
+
+  // One landing leg, built pointing up along the body with its hinge at the origin and its outer face toward +Z
+  const LEG = 8.4, shell = new Parts(), n = 14, seg = 12, pos = [], idx = [];
+  for (let i = 0; i <= n; i++) {
+    const u = i / n, w = lerp(1.02, .36, Math.pow(u, .85)), t = lerp(.30, .20, u) * (1 - .55 * Math.pow(1 - u, 8));
+    for (let j = 0; j <= seg; j++) { const v = j / seg * 2 - 1; pos.push(v * w, u * LEG, .02 + t * Math.sqrt(Math.max(0, 1 - v * v * .92))); }
+    for (let j = 0; j <= seg; j++) { const v = 1 - j / seg * 2; pos.push(v * w * .94, u * LEG, .01 - .10 * (1 - v * v)); }
+  }
+  const row = (seg + 1) * 2;
+  for (let i = 0; i < n; i++) for (let j = 0; j < row; j++) { const a = i * row + j, b = i * row + (j + 1) % row; idx.push(a, b, a + row, b, b + row, a + row); }
+  const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); sg.setIndex(idx); sg.computeVertexNormals();
+  shell.add(sg, I, '#2c2d31');
+  for (const s of [-1, 1]) shell.rod([s * .80, .05, .02], [s * .20, LEG * .93, -.02], .085, .06, '#6e6f73', 8);
+  for (let k = 1; k < 6; k++) shell.box(lerp(1.7, .7, k / 6), .07, .10, 0, LEG * k / 6, -.05, '#4a4b4f');
+  shell.rod([0, LEG - .1, -.02], [0, LEG + .28, .05], .13, .13, '#85868a', 10);
+  const pad = new Parts(); pad.rod([0, 0, 0], [0, -.16, 0], .46, .52, '#4b4c50', 20); pad.rod([0, .22, 0], [0, 0, 0], .16, .34, '#6a6b6f', 14);
+  const legGeo = shell.geometry(), padGeo = pad.geometry(), stage = [.21, .17, .135, .10].map(r => new THREE.CylinderGeometry(r, r, 1, 14).translate(0, .5, 0));
+  const steel = std({ color: '#a9abb0', roughness: .28, metalness: .8 });
+  for (let i = 0; i < 4; i++) {
+    const root = new THREE.Group(); root.rotation.y = i * Math.PI / 2; body.add(root);
+    const hinge = new THREE.Group(); hinge.position.set(0, .75, 1.93); root.add(hinge);
+    const leg = new THREE.Mesh(legGeo, mat.leg), foot = new THREE.Mesh(padGeo, mat.leg); foot.position.set(0, LEG + .12, 0); hinge.add(leg, foot);
+    const piston = stage.map(g => { const m = new THREE.Mesh(g, steel); m.castShadow = true; root.add(m); return m; });
+    leg.castShadow = foot.castShadow = leg.receiveShadow = true;
+    legs.push({ hinge, foot, piston });
+  }
+
+  // One grid fin: a frame filled with a diagonal lattice, lying flat across the airflow
+  const f = new Parts(), W = .74, L = 2.0, D = .30;
+  f.box(.06, D, L, -W, 0, L / 2, '#fff'); f.box(.06, D, L, W, 0, L / 2, '#fff'); f.box(W * 2 + .06, D, .07, 0, 0, 0, '#fff'); f.box(W * 2 + .06, D, .06, 0, 0, L, '#fff');
+  for (const s of [1, -1]) for (let c = -W * 2 + .04; c < L + W; c += .285) {                         // slats x = s * (z - c), clipped to the frame
+    let z0 = Math.max(0, c - W), z1 = Math.min(L, c + W); if (z1 - z0 < .05) continue;
+    const zc = (z0 + z1) / 2; f.box(.022, D * .92, (z1 - z0) * Math.SQRT2, s * (zc - c), 0, zc, '#fff', 0, s * Math.PI / 4, 0);
+  }
+  f.rod([0, 0, -.32], [0, 0, .04], .17, .20, '#fff', 14); f.box(.5, .2, .24, 0, 0, -.04, '#fff');
+  const finGeo = f.geometry();
+  for (let i = 0; i < 4; i++) { const g = new THREE.Group(), m = new THREE.Mesh(finGeo, mat.fin); g.rotation.y = i * Math.PI / 2; m.position.set(0, 41.62, 2.24); m.castShadow = m.receiveShadow = true; g.add(m); body.add(g); fins.push(m); }
+}
+const MOUNT = new V3(0, 6.5, 1.98), tip = new V3(), up = new V3(0, 1, 0);
+function poseLegs(k) {                                          // k: 0 folded against the body, 1 locked out
+  const a = k * 111 * DEG;
+  for (const { hinge, foot, piston } of legs) {
+    hinge.rotation.x = a; foot.rotation.x = -a;
+    tip.set(0, .75 + Math.cos(a) * 7.3, 1.93 + Math.sin(a) * 7.3);
+    const d = tip.clone().sub(MOUNT), len = d.length(); d.normalize(); const reach = Math.min(3.05, len);
+    piston.forEach((m, i) => {                                  // nested tubes slide out one after another
+      m.position.copy(MOUNT).addScaledVector(d, (len - reach) * i / 3); m.quaternion.setFromUnitVectors(up, d); m.scale.y = reach;
+    });
+  }
+}
+
+/* ---------- drone ship ---------- */
+const ship = new THREE.Group(); scene.add(ship);
+let deckMat;
+const LAMPS = [[-41, 10.6, -12.6], [41, 10.6, -12.6], [-41, 10.6, 12.6], [41, 10.6, 12.6]].map(p => new V3(...p));
+const NAME = 'GENTLY DOES IT';
+function paintDeck() {
+  const W = 2048, H = 1158, [c, g] = painter(W, H), r = seeded(21), m = W / 92;
+  g.fillStyle = '#34383c'; g.fillRect(0, 0, W, H);
+  for (let x = 0; x < W; x += 3 * m) for (let y = 0; y < H; y += 2.36 * m) { const v = 44 + r() * 20; g.fillStyle = `rgba(${v},${v + 4},${v + 8},.85)`; g.fillRect(x + 1.5, y + 1.5, 3 * m - 3, 2.36 * m - 3); }
+  for (let i = 0; i < 900; i++) { const x = r() * W, y = r() * H, q = (.4 + 4 * r() * r()) * m, a = g.createRadialGradient(x, y, 0, x, y, q), s = r() < .6 ? '14,15,17' : '104,98,90'; a.addColorStop(0, `rgba(${s},${.04 + .10 * r()})`); a.addColorStop(1, `rgba(${s},0)`); g.fillStyle = a; g.fillRect(x - q, y - q, 2 * q, 2 * q); }
+  g.save(); g.translate(W / 2, H / 2);                          // landing mark: a ring, four pointers and a dot
+  g.strokeStyle = '#d9d5c6'; g.lineWidth = .85 * m; g.beginPath(); g.arc(0, 0, 15.2 * m, 0, TAU); g.stroke();
+  g.strokeStyle = '#d7a63a'; g.lineWidth = .30 * m; g.beginPath(); g.arc(0, 0, 13.7 * m, 0, TAU); g.stroke();
+  g.fillStyle = '#d9d5c6';
+  for (let i = 0; i < 4; i++) { g.save(); g.rotate(i * Math.PI / 2 + Math.PI / 4); g.beginPath(); g.moveTo(4.2 * m, 0); g.lineTo(8.8 * m, -1.45 * m); g.lineTo(7.7 * m, 0); g.lineTo(8.8 * m, 1.45 * m); g.closePath(); g.fill(); g.restore(); }
+  g.beginPath(); g.arc(0, 0, 1.25 * m, 0, TAU); g.fill();
+  g.restore();
+  g.font = `800 ${3.3 * m}px "Helvetica Neue", Arial, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#d9d5c6';
+  g.fillText(NAME, W / 2, H / 2 + 21.6 * m); g.save(); g.translate(W / 2, H / 2 - 21.6 * m); g.rotate(Math.PI); g.fillText(NAME, 0, 0); g.restore();
+  for (const x of [8.6, 83.4 - .5]) for (let y = 0; y < H; y += 1.4 * m) { g.fillStyle = '#c89a35'; g.beginPath(); g.moveTo(x * m - .5 * m, y); g.lineTo(x * m + .5 * m, y - .7 * m); g.lineTo(x * m + .5 * m, y); g.lineTo(x * m - .5 * m, y + .7 * m); g.fill(); }
+  for (let i = 0; i < 5200; i++) { const q = r() * r() * 9; g.fillStyle = `rgba(${40 + r() * 16},${44 + r() * 14},${48 + r() * 14},${.25 + .5 * r()})`; g.fillRect(r() * W, r() * H, q, q * (.3 + r())); }   // worn paint
+  const burn = g.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, 12 * m); burn.addColorStop(0, 'rgba(9,8,8,.78)'); burn.addColorStop(.35, 'rgba(12,11,10,.52)'); burn.addColorStop(1, 'rgba(14,13,12,0)'); g.fillStyle = burn; g.fillRect(0, 0, W, H);
+  // Roughness: damp patches shine
+  const [c2, h] = painter(1024, 579); h.fillStyle = 'rgb(0,176,0)'; h.fillRect(0, 0, 1024, 579);
+  for (let i = 0; i < 260; i++) { const x = r() * 1024, y = r() * 579, q = 6 + 58 * r() * r(), a = h.createRadialGradient(x, y, q * .2, x, y, q), s = r() < .62 ? '0,70,0' : '0,214,0'; a.addColorStop(0, `rgba(${s},.55)`); a.addColorStop(1, `rgba(${s},0)`); h.fillStyle = a; h.fillRect(x - q, y - q, 2 * q, 2 * q); }
+  // Fine grit and tread, tiled across the deck
+  const [c3, b] = painter(256, 256); b.fillStyle = '#808080'; b.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 5200; i++) { const v = r() * 255; b.fillStyle = `rgba(${v},${v},${v},.22)`; b.fillRect(r() * 256, r() * 256, 1 + r() * 3, 1 + r() * 3); }
+  b.fillStyle = '#3c3c3c'; b.fillRect(0, 0, 256, 2); b.fillRect(0, 0, 2, 256);
+  const bump = texture(c3, false); bump.wrapS = bump.wrapT = THREE.RepeatWrapping; bump.repeat.set(92 / 3, 52 / 2.36);
+  return std({ map: texture(c), roughnessMap: texture(c2, false), bumpMap: bump, bumpScale: 1.6, metalness: .18, roughness: 1 });
+}
+const lampMat = new THREE.MeshBasicMaterial({ color: new Color(9, 8.6, 7.6) });
+{
+  // Deck top: a wide centre section and narrower ends share one planar-mapped texture
+  const p = [], uv = [], nrm = [];
+  for (const [x0, x1, z] of [[-37.5, 37.5, 26], [-46, -37.5, 15.2], [37.5, 46, 15.2]]) for (const [x, k] of [[x0, z], [x1, z], [x1, -z], [x0, z], [x1, -z], [x0, -z]]) { p.push(x, 0, k); uv.push(x / 92 + .5, .5 - k / 52); nrm.push(0, 1, 0); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nrm, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  const deck = new THREE.Mesh(g, deckMat = paintDeck()); deck.receiveShadow = true; ship.add(deck);
+
+  const s = new Parts(), hull = '#1d2430', steel = '#3a3f46', dark = '#22252a', pale = '#8d9299', r = seeded(9);
+  const side = new THREE.Shape([[-46, -.02], [46, -.02], [46, -2.2], [40, -9], [-40, -9], [-46, -2.2]].map(q => new V2(...q)));
+  s.add(new THREE.ExtrudeGeometry(side, { depth: 30.4, bevelEnabled: false }), new THREE.Matrix4().makeTranslation(0, -.08, -15.2), hull);
+  s.box(75, 1.1, 52, 0, -.65, 0, '#2a2f37');
+  for (const z of [-1, 1]) {
+    s.box(75, .34, .18, 0, .12, z * 25.9, '#b48a34');                                                // low kerb along the wing
+    for (let x = -34; x <= 34; x += 6.8) { s.rod([x, -5.2, z * 15.2], [x, -1, z * 25.2], .20, .20, steel, 6); s.box(.3, 1.3, 11, x, -1.6, z * 20.4, steel); }
+    for (let x = -42; x <= 42; x += 7) s.rod([x, -2.4, z * 15.6], [x, -4.6, z * 15.6], .55, .55, '#0c0d0f', 10);   // tyre fenders
+    for (const x of [-30, 30]) { s.box(3.4, 3.2, 3.2, x, -2.4, z * 23, '#55513f'); s.rod([x, -3.6, z * 23], [x, -9, z * 23], .75, .6, dark, 12); }   // station-keeping thrusters
+  }
+  for (const e of [-1, 1]) {                                                                          // machinery at each end, behind a blast wall
+    s.box(.35, 4.4, 27, e * 38.2, 2.2, 0, '#4b5058');
+    for (let z = -13; z <= 13; z += 2.6) { s.box(.5, 4.4, .22, e * 38.45, 2.2, z, steel); s.box(1.9, .14, .16, e * 39.3, 2.0, z, steel, 0, 0, -e * .95); }
+    [[-9.3, '#6c3b2c', 2.6, 6.06], [-2.6, '#39505f', 2.6, 6.06], [4.4, '#7b8086', 2.9, 4.6], [9.6, '#4d5a49', 2.5, 3.6]].forEach(([z, col, h, l]) => {
+      s.box(2.44, h, l, e * 42.3, h / 2, z, col); for (let k = -l / 2 + .3; k < l / 2; k += .42) s.box(2.52, h * .86, .08, e * 42.3, h / 2, z + k, col);
+      s.box(1, .5, .9, e * 42.3, h + .25, z + (r() - .5) * 2, steel);
+    });
+    for (const z of [-1, 1]) {
+      const X = e * 41, Z = z * 12.6;                                                                 // floodlight mast
+      for (const [a, b] of [[-.3, -.3], [.3, -.3], [0, .34]]) s.rod([X + a, 0, Z + b], [X + a * .5, 11.2, Z + b * .5], .06, .05, pale, 6);
+      for (let y = 1; y < 11; y += 1.25) { s.rod([X - .27, y, Z - .27], [X + .26, y + .6, Z - .26], .03, .03, pale, 5); s.rod([X + .26, y + .6, Z - .26], [X, y + 1.2, Z + .3], .03, .03, pale, 5); }
+      s.box(.5, .7, 2.5, X - e * .2, 10.6, Z, dark);
+      s.rod([X, 11.2, Z], [X, 14.6, Z], .035, .02, pale, 5);
+    }
+    s.rod([e * 43.6, 0, 0], [e * 43.6, 5.2, 0], .5, .4, steel, 12);
+    s.add(new THREE.SphereGeometry(1.35, 24, 16), new THREE.Matrix4().makeTranslation(e * 43.6, 6.1, 0), '#c9ccd0');   // satellite dome
+    for (let z = -15; z <= 15; z += 2.5) s.rod([e * 45.8, 0, z], [e * 45.8, 1.1, z], .035, .035, pale, 5);
+    for (const y of [.55, 1.1]) s.rod([e * 45.8, y, -15], [e * 45.8, y, 15], .03, .03, pale, 5);
+  }
+  ship.add(s.mesh(std({ vertexColors: true, roughness: .62, metalness: .35 })));
+
+  const l = new Parts();
+  for (const q of LAMPS) for (const z of [-.8, 0, .8]) l.box(.10, .42, .56, q.x - Math.sign(q.x) * .47, q.y, q.z + z, '#fff');
+  ship.add(new THREE.Mesh(l.geometry(), lampMat));
+}
+
+/* ---------- glowing halos around lamps ---------- */
+const haloMat = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: U,
+  vertexShader: /* glsl */`
+precision highp float; in vec3 position; in vec3 tint; in vec2 spec; uniform mat4 modelViewMatrix, projectionMatrix; uniform vec2 uRes, uTan; uniform float uT; out vec3 vC;
+void main() {
+  vec4 p = modelViewMatrix * vec4(position, 1.); float d = -p.z; p.xyz *= 1. - min(.9 / d, .5);      // nudge toward the lens, clear of the lamp housing
+  float px = spec.x / (d * uTan.y) * uRes.y * .5, least = 2.2 * uRes.y / 860.;
+  vC = tint * (spec.y > 0. ? pow(max(.5 + .5 * sin(uT * 3.1 + spec.y), 0.), 12.) : 1.) * clamp(px / least, .12, 1.);
+  gl_Position = projectionMatrix * p; gl_PointSize = clamp(px, least, uRes.y * .35);
+}`,
+  fragmentShader: 'precision highp float; in vec3 vC; layout(location = 0) out vec4 o; void main() { vec2 q = gl_PointCoord * 2. - 1.; float r = dot(q, q); o = vec4(vC * (exp(-r * 40.) * 2.5 + exp(-r * 6.) * .16) * (1. - smoothstep(.6, 1., r)), 1.); }' });
+{
+  const pos = [], tint = [], spec = [], put = (x, y, z, c, size, blink = 0) => { pos.push(x, y, z); tint.push(...c); spec.push(size, blink); };
+  for (const q of LAMPS) put(q.x - Math.sign(q.x) * .6, q.y, q.z, [2.2, 2.05, 1.8], 3.4);
+  for (let x = -36; x <= 36; x += 7.2) for (const z of [-26, 26]) put(x, .42, z, [1.5, .86, .34], .85);
+  for (const x of [-37.4, 37.4]) for (const z of [-20, 20]) put(x, .42, z, [1.5, .86, .34], .85);
+  for (const x of [-41, 41]) put(x, 14.7, -12.6, [3.2, .16, .08], 1.7, 1 + (x > 0 ? 1.5 : 0));
+  put(45.9, 1.4, 15, [.10, 1.7, .5], 1); put(45.9, 1.4, -15, [1.8, .12, .08], 1);
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('tint', new THREE.Float32BufferAttribute(tint, 3)); g.setAttribute('spec', new THREE.Float32BufferAttribute(spec, 2));
+  const h = new THREE.Points(g, haloMat); h.frustumCulled = false; h.renderOrder = 12; ship.add(h);
+}
+
+/* =====================================================================
+   6. LIGHT: moon, deck floods, engine flame, faint sky fill
+   ===================================================================== */
+const moon = new THREE.DirectionalLight(new Color().setRGB(.60, .74, 1.0), .55 * Math.PI * .55); moon.castShadow = true;
+moon.shadow.mapSize.set(2048, 2048); moon.shadow.camera.near = 10; moon.shadow.camera.far = 400; moon.shadow.bias = -.0006; moon.shadow.normalBias = .04; scene.add(moon, moon.target);
+const flameLight = new THREE.PointLight(0xffffff, 0, 0, 2); scene.add(flameLight);
+const floods = LAMPS.map((p, i) => {
+  const l = new THREE.SpotLight(new Color().setRGB(1, .93, .80), 0, 0, .98, .75, 2); l.position.copy(p); ship.add(l, l.target); l.target.position.set(-p.x * .10, 7, -p.z * .25);
+  if (i % 3 === 0) { l.castShadow = true; l.shadow.mapSize.set(1024, 1024); l.shadow.camera.near = 4; l.shadow.camera.far = 130; l.shadow.bias = -.0008; l.shadow.normalBias = .05; }
+  return l;
+});
+scene.add(new THREE.HemisphereLight(new Color().setRGB(.10, .16, .30), new Color().setRGB(.012, .018, .028), .55));
+{                                                                // soft reflections from a blurred copy of the same night sky
+  const env = new THREE.Scene(), dome = new THREE.Mesh(new THREE.SphereGeometry(10, 48, 32), new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, side: THREE.BackSide, uniforms: U,
+    vertexShader: 'in vec3 position; uniform mat4 modelViewMatrix, projectionMatrix; out vec3 v; void main() { v = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+    fragmentShader: COMMON + SKY + 'in vec3 v; layout(location = 0) out vec4 o; void main() { vec3 d = normalize(v); float m = max(dot(d, uMoonDir), 0.); vec3 c = d.y > 0. ? skyBase(d, 0.) : skyBase(vec3(d.x, -d.y, d.z), 0.) * .25; o = vec4(c * 1.6 + uMoonCol * 1.8 * pow(m, 420.), 1.); }' }));
+  env.add(dome); const gen = new THREE.PMREMGenerator(renderer); scene.environment = gen.fromScene(env, 0, .1, 50).texture; gen.dispose(); dome.geometry.dispose(); dome.material.dispose();
+}
+
+/* =====================================================================
+   7. FIRE: the plume, integrated through its volume pixel by pixel
+   ===================================================================== */
+const flame = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 28, 1).translate(0, .5, 0), new THREE.RawShaderMaterial({
+  glslVersion: THREE.GLSL3, transparent: true, depthWrite: false, side: THREE.BackSide, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor,
+  uniforms: { ...U, uRo: { value: new V3() }, uBox: { value: new V3(5, .1, -30) }, uLen: { value: 28 }, uRad: { value: 1.9 }, uPow: { value: 0 }, uTrio: { value: 0 }, uVac: { value: 0 }, uTeb: { value: 0 }, uFloor: { value: new V4(0, 1, 0, 1e6) } },
+  vertexShader: 'precision highp float; in vec3 position; uniform mat4 modelViewMatrix, projectionMatrix; uniform vec3 uBox; out vec3 vP; void main() { vP = vec3(position.x * uBox.x, mix(uBox.z, uBox.y, position.y), position.z * uBox.x); gl_Position = projectionMatrix * modelViewMatrix * vec4(vP, 1.); }',
+  fragmentShader: COMMON + /* glsl */`
+in vec3 vP; layout(location = 0) out vec4 o;
+uniform mat4 modelViewMatrix, projectionMatrix; uniform vec3 uRo, uBox; uniform vec4 uFloor; uniform float uLen, uRad, uPow, uTrio, uVac, uTeb;
+const int N = 30;
+void main() {
+  vec3 rd = normalize(vP - uRo);
+  float a = dot(rd.xz, rd.xz) + 1e-6, b = dot(uRo.xz, rd.xz), q = b * b - a * (dot(uRo.xz, uRo.xz) - uBox.x * uBox.x); if (q < 0.) discard;
+  q = sqrt(q); float ya = (uBox.y - uRo.y) / rd.y, yb = (uBox.z - uRo.y) / rd.y;
+  float t0 = max(max((-b - q) / a, min(ya, yb)), .05), t1 = min((-b + q) / a, max(ya, yb));
+  float fn = dot(uFloor.xyz, rd), fd = dot(uFloor.xyz, uRo) + uFloor.w; if (fn < 0.) t1 = min(t1, -fd / fn);
+  if (t1 <= t0) discard;
+  // Samples crowd toward the point where the ray passes closest to the axis
+  float tc = clamp(-b / a, t0, t1), jit = ign(gl_FragCoord.xy + fract(uT * 7.13) * 61.), wt = 0., wsum = 1e-5; vec3 acc = vec3(0.);
+  for (int i = 0; i < N; i++) {
+    float u = (float(i) + jit) / float(N) * 2. - 1., w = abs(u), side = u < 0. ? t0 - tc : t1 - tc;
+    float t = tc + side * pow(w, 1.8), dt = abs(side) * 1.8 * pow(w, .8) * 2. / float(N) + 1e-5;
+    vec3 p = uRo + rd * t; float s = max(-p.y, 0.), x = s / uLen; vec2 c = p.xz;
+    float gap = 1.24 * exp(-s * .07), r = length(c), ro = min(length(c - vec2(0., gap)), length(c + vec2(0., gap))); r = mix(r, min(r, ro), uTrio);
+    // Turbulence is stretched along the flow, so the edge breaks into long tongues
+    float n1 = textureLod(uNoise, vec3(c.x * .105, s * .021 - uT * 1.25, c.y * .105), 0.).r - .5, n2 = textureLod(uNoise, vec3(c.x * .30 + .5, s * .055 - uT * 3.3, c.y * .30), 0.).r - .5;
+    float turb = n1 * 1.9 + n2 * .95, R = mix(mix(.47, uRad, 1. - exp(-s * .20)) * (1. - .28 * x), .47 + s * .27, uVac);
+    float rr = r + turb * R * (.22 + mix(1.15, .10, uVac) * x) * (1. - exp(-s * .22)), qq = rr * rr / (R * R), tail = ramp(1., mix(.30, .05, uVac), x + turb * .5) * ramp(1., .78, x);
+    float thin = mix(1., pow(.47 / R, 1.45) * 5., uVac), dia = pow(max(.5 + .5 * cos(s * 2.75), 0.), 5.) * exp(-s * .13);
+    float core = exp(-pow(r / (.34 + .030 * s), 2.)) * exp(-s * mix(.080, .17, uVac)) * tail;
+    vec3 e = (vec3(1., .15, .016) * exp(-.85 * qq) * mix(.30, .10, uVac) + vec3(1., .31, .048) * exp(-2.5 * qq) * (.75 + 2.6 * max(n2, 0.)) + vec3(1., .57, .18) * exp(-7. * qq) * 3.2 * (1. - .62 * x)) * tail * thin
+           + vec3(1., .85, .60) * core * (9. + 20. * dia);
+    // Where the jet meets the deck it turns and races outward in a thin sheet
+    float fh = dot(uFloor.xyz, p) + uFloor.w;
+    if (fh < 5.) { float rad = length(c), n3 = textureLod(uNoise, vec3(c * .085, uT * 2.3 - rad * .16), 0.).r; e += vec3(1., .34, .07) * exp(-fh / (.45 + rad * .06)) * exp(-rad * .21) * ramp(uLen, uLen * .35, s) * 5. * smoothstep(.30, .72, n3); }
+    e = mix(e, vec3(.16, 1., .38) * dot(e, vec3(.4)), uTeb * .45);
+    acc += e * dt; float l = e.r * dt; wt += l * t; wsum += l;
+  }
+  vec4 cp = projectionMatrix * modelViewMatrix * vec4(uRo + rd * (wt / wsum), 1.); gl_FragDepth = clamp(cp.z / cp.w * .5 + .5, 0., 1.);
+  o = vec4(acc * uPow, 0.);
+}` }));
+flame.frustumCulled = false; flame.renderOrder = 20; flame.position.y = -NOZZLE; body.add(flame);
+
+/* =====================================================================
+   8. VOLUMES: reentry plasma, cloud deck and exhaust smoke, at half size
+   ===================================================================== */
+const VOL = COMMON + SKY + /* glsl */`
+in vec2 uv; layout(location = 0) out vec4 o;                    // rgb light added, a light let through
+uniform sampler2D uDepth; uniform mat3 uCamRot; uniform vec2 uTan, uClip;
+float viewZ(vec2 p) { float d = textureLod(uDepth, p, 0.).r; return uClip.x * uClip.y / (uClip.y - d * (uClip.y - uClip.x)); }
+vec4 N3(vec3 p) { return textureLod(uNoise, p, 0.); }
+float dither() { return ign(gl_FragCoord.xy + fract(uT * 9.7) * 83.); }
+`;
+const volPass = (frag, un) => { const m = makePass('', { uDepth: { value: null }, ...un }); m.fragmentShader = VOL + frag; return m; };
+
+// Reentry: the plume fires into a hypersonic wind, is blown back and wraps the booster in a glowing bell.
+const plasma = volPass(/* glsl */`
+uniform mat3 uL; uniform vec3 uLo; uniform float uPow;
+void main() {
+  vec3 rw = uCamRot * vec3((uv * 2. - 1.) * uTan, -1.); float len = length(rw), end = viewZ(uv) * len; vec3 rd = uL * (rw / len), ro = uLo;
+  const float RB = 19., Y0 = -26., Y1 = 78.; o = vec4(0., 0., 0., 1.);
+  float a = dot(rd.xz, rd.xz) + 1e-6, b = dot(ro.xz, rd.xz), q = b * b - a * (dot(ro.xz, ro.xz) - RB * RB); if (q < 0. || uPow < .002) return; q = sqrt(q);
+  float ya = (Y0 - ro.y) / rd.y, yb = (Y1 - ro.y) / rd.y, t0 = max(max((-b - q) / a, min(ya, yb)), 0.), t1 = min(min((-b + q) / a, max(ya, yb)), end); if (t1 <= t0) return;
+  const int N = 46; float dt = (t1 - t0) / float(N), t = t0 + dt * dither(); vec3 L = vec3(0.);
+  float stand = 21. * uPow, Rm = 9.5 * (.25 + .75 * uPow);
+  for (int i = 0; i < N; i++, t += dt) {
+    vec3 p = ro + rd * t; float r = length(p.xz), s = p.y + stand + 1.4; if (s < 0.) continue;       // s: height above the point where the wind stops the plume
+    vec4 n = N3(vec3(p.x * .050, p.y * .011 - uT * .95, p.z * .050)), m = N3(vec3(p.x * .12, p.y * .017 - uT * 1.5, p.z * .12));
+    float R = Rm * sqrt(1. - exp(-s / 12.)) * (.62 + .76 * n.r), w = .75 + s * .055, x = (r - R) / w;
+    float shell = exp(-x * x), bow = exp(-s / 9.), cool = exp(-s / 25.), strand = smoothstep(.44, .80, m.r), rim = (r - R * 1.18 - 1.) / (w * 1.2);
+    L += (vec3(1., .27, .050) * shell * cool * (.035 + .62 * strand) + vec3(1., .50, .17) * shell * bow * (.22 + .9 * strand) + vec3(1., .22, .05) * ramp(R, 0., r) * cool * cool * .035
+        + vec3(.22, .20, 1.) * exp(-rim * rim) * exp(-s / 13.) * .055) * ramp(78., 40., p.y) * dt;
+  }
+  o.rgb = L * uPow;
+}`, { uL: { value: new THREE.Matrix3() }, uLo: { value: new V3() }, uPow: { value: 0 } });
+
+// A moonlit cloud deck to fall through.
+const clouds = volPass(/* glsl */`
+uniform vec2 uSlab;
+float dens(vec3 p, bool fine) {
+  float h = (p.y - uSlab.x) / (uSlab.y - uSlab.x); if (h < 0. || h > 1.) return 0.;
+  vec4 n = N3(vec3(p.x, p.y * 1.6, p.z) / 6400. + vec3(.13, .4, .62));
+  float d = n.b * .70 + n.r * .60 - .575 - .42 * smoothstep(.55, 1., h) - .25 * ramp(.16, 0., h);
+  if (fine && d > -.12) { vec4 m = N3(p / 1150.), k = N3(p / 290.); d -= (.22 * (1. - m.b) + .13 * (1. - k.b)) * 1.1 - .09; }
+  return sat(d * 5.);
+}
+void main() {
+  vec3 rw = uCamRot * vec3((uv * 2. - 1.) * uTan, -1.); float len = length(rw), end = min(viewZ(uv) * len, 30000.); vec3 rd = rw / len; o = vec4(0., 0., 0., 1.);
+  float ta = (uSlab.x - uCam.y) / rd.y, tb = (uSlab.y - uCam.y) / rd.y, t0 = max(min(ta, tb), 0.), t1 = min(max(ta, tb), end); if (t1 <= t0) return;
+  t1 = min(t1, t0 + 9000.);
+  const int N = 52; float jit = dither(), mu = clamp(dot(rd, uMoonDir), -1., 1.), phase = .55 + 1.5 * pow(.5 + .5 * mu, 5.) + 3.0 * pow(max(mu, 0.), 24.), T = 1., td = 0.; vec3 L = vec3(0.);
+  for (int i = 0; i < N; i++) {
+    float u = (float(i) + jit) / float(N), t = t0 + (t1 - t0) * u * u, dt = (t1 - t0) * 2. * u / float(N); vec3 p = uCam + rd * t;
+    float d = dens(p, true); if (d < .004) continue;
+    float shade = dens(p + uMoonDir * 70., true) * 110. + dens(p + uMoonDir * 260., false) * 220. + dens(p + uMoonDir * 620., false) * 330.;
+    vec3 e = uMoonCol * phase * (.95 * exp(-shade * .0095) + .07) * .70 + vec3(.004, .007, .013);
+    float k = exp(-d * dt * .028); L += T * (1. - k) * e; td += T * (1. - k) * t; T *= k; if (T < .02) break;
+  }
+  float haze = 1. - exp(-td / max(1. - T, .001) / 38000.); L = mix(L, skyBase(normalize(vec3(rd.x, 0., rd.z)), uCam.y) * (1. - T), haze);
+  o = vec4(L, T);
+}`, { uSlab: { value: new V2(3150, 4520) } });
+
+// Landing: a smoke column left hanging in the air, then a cloud that bursts outward across the deck.
+const smoke = volPass(/* glsl */`
+uniform vec3 uFlA, uFlB, uFlCol, uLamp[4], uLampCol; uniform sampler2D uTrail; uniform vec4 uCloud; uniform vec3 uDrift; uniform float uDeckY, uJet, uGlowIn, uY0, uFlood; uniform vec2 uCol;
+// Light reaching a puff of smoke. depth: how far below the cloud's skin; face: 0 on the shaded side of a billow, 1 on the lit side
+vec3 lit(vec3 p, float depth, float face) {
+  vec3 ab = uFlB - uFlA, a = p - uFlA, v = a - ab * sat(dot(a, ab) / dot(ab, ab)); float d2 = dot(v, v), d = sqrt(d2);
+  vec3 L = uFlCol * (.72 * exp(-d * .055) + .28 * exp(-d * .018)) * vec3(1., .80, .62) / (d2 + 26.) * (.35 + 1.3 * face);
+  L += vec3(1., .22, .04) * uGlowIn / (dot(a, a) + 5.);
+  float open = exp(-depth * 1.5) * (.2 + 1.6 * face);
+  for (int i = 0; i < 4; i++) { vec3 k = uLamp[i] - p; L += uLampCol * uFlood * open / (dot(k, k) + 60.); }
+  return L * .080 + uMoonCol * (.04 + .42 * exp(-depth * 2.6) * (.2 + 1.6 * face)) + vec3(.0035, .0055, .010) * (.4 + 1.2 * face);
+}
+float deckCloud(vec3 p, out float depth, out float face) {
+  vec3 q = p - uDrift; float r = length(q.xz), edge = max(abs(p.x) - 45., abs(p.z) - 25.), y = p.y - (uDeckY - smoothstep(0., 16., edge) * (uDeckY - .8));     // it spills over the side
+  depth = 0.; face = .5; if (y < 0.) return 0.;
+  vec3 dir = vec3(q.x, 0., q.z) / max(r, .01);
+  float u = r / uCloud.x, top = uCloud.y * (.14 + .86 * smoothstep(.10, .80, u)) * (1. - .25 * smoothstep(.85, 1.05, u)) * (1. - .5 * smoothstep(.1, .9, dot(dir.xz, normalize(uCam.xz))));     // kept low in front of the lens
+  float shape = ramp(1.25, .15, y / top) * ramp(1.06, .70, u); if (shape <= 0.) return 0.;
+  shape *= mix(1., smoothstep(1.2, 7.5, r), uJet);
+  float f = fract(uT * .42), f2 = fract(f + .5), v = uCloud.w, w = abs(2. * f - 1.);              // noise streams outward; two copies cross-fade
+  vec3 g = vec3(q.x, y * 1.25, q.z), ga = g - dir * v * f, gb = g - dir * v * f2;
+  float big = mix(N3(ga / 34. + .17).b, N3(gb / 34. + .59).b, w), d = shape * 1.25 - (1. - big) * .95 - (1. - uCloud.z) * .45; if (d <= 0.) return 0.;
+  vec3 off = normalize(mix(vec3(uMoonDir.x, .9, uMoonDir.z), vec3(-dir.x, .6, -dir.z), uJet)) * 4.;
+  float fine = mix(N3(ga / 9.5).b, N3(gb / 9.5 + .4).b, w), lee = mix(N3((ga + off) / 34. + .17).b, N3((gb + off) / 34. + .59).b, w);
+  depth = sat(1. - y / top); face = sat(.5 + (big - lee) * 2.8 + (fine - .5) * .5); return sat((d - (1. - fine) * .34) * 2.1);
+}
+float column(vec3 p, out float depth, out float face) {
+  vec4 k = textureLod(uTrail, vec2(sqrt(max(p.y - uY0, 0.) / 1024.), .5), 0.); float age = uT - k.z; depth = 0.; face = .5; if (age < 0.) return 0.;
+  vec2 q = p.xz - k.xy - vec2(2.2, .9) * age; float rad = 2.6 + 3.4 * sqrt(age), r = length(q) / rad; if (r > 1.15) return 0.;
+  float n = N3(vec3(p.x, p.y * .8, p.z) / 31. + vec3(0., 0., age * .02)).b, m = N3(p / 8.5 + .3).b;
+  depth = sat(1. - r); face = sat(.5 - dot(q, normalize(uMoonDir.xz)) / rad * -.45 + (m - .5) * .6);
+  return sat((ramp(1.15, .1, r) * 1.30 - (1. - n) * 1.15 - (1. - m) * .5) * 1.6) * k.w * exp(-age * .5) * smoothstep(0., .10, age) * mix(.12, 1., smoothstep(8., 60., p.y - uFlA.y));     // thin beside the hull
+}
+void main() {
+  vec3 rw = uCamRot * vec3((uv * 2. - 1.) * uTan, -1.); float len = length(rw), end = viewZ(uv) * len; vec3 rd = rw / len, L = vec3(0.); float T = 1., jit = dither(), depth, face;
+  // How close does this ray pass to the flame? Smoke behind the flame must not dim it.
+  vec3 ab = uFlB - uFlA, w0 = uCam - uFlA; float B = dot(rd, ab), C = dot(ab, ab), D = dot(rd, w0), E = dot(ab, w0), h = sat((E - B * D) / max(C - B * B, .01)), tf = max(dot(uFlA + ab * h - uCam, rd), 0.);
+  float near = length(uCam + rd * tf - uFlA - ab * h), veil = uJet * exp(-near * near / 7.);
+  if (uCloud.z > .003) {                                         // deck cloud
+    float RB = uCloud.x * 1.07; vec3 c = uCam - uDrift; float a = dot(rd.xz, rd.xz) + 1e-6, b = dot(c.xz, rd.xz), q = b * b - a * (dot(c.xz, c.xz) - RB * RB);
+    float ya = (.3 - uCam.y) / rd.y, yb = (uDeckY + uCloud.y * 1.25 - uCam.y) / rd.y; q = sqrt(max(q, 0.));
+    float t0 = max(max((-b - q) / a, min(ya, yb)), .3), t1 = min(min((-b + q) / a, max(ya, yb)), end);
+    if (q > 0. && t1 > t0) {
+      const int N = 44; float dt = (t1 - t0) / float(N), t = t0 + dt * jit;
+      for (int i = 0; i < N; i++, t += dt) {
+        vec3 p = uCam + rd * t; float d = deckCloud(p, depth, face) * uCloud.z * (t > tf ? 1. - veil : 1. - .75 * veil) * smoothstep(2., 18., t); if (d < .003) continue;
+        float k = exp(-d * dt * .15); L += T * (1. - k) * lit(p, depth * .8 + d * .5, face); T *= k; if (T < .015) break;
+      }
+    }
+  }
+  if (uCol.y > uCol.x && T > .02) {                              // smoke column along the flight path
+    vec3 P0 = vec3(textureLod(uTrail, vec2(sqrt(max(uCol.x - uY0, 0.) / 1024.), .5), 0.).xy, uCol.x).xzy, P1 = vec3(textureLod(uTrail, vec2(sqrt(max(uCol.y - uY0, 0.) / 1024.), .5), 0.).xy, uCol.y).xzy;
+    vec3 ax = normalize(P1 - P0), m = uCam - P0; float dn = dot(rd, ax), mn = dot(m, ax), a = 1. - dn * dn + 1e-6, b = dot(m, rd) - mn * dn, c = dot(m, m) - mn * mn - 17. * 17., q = b * b - a * c;
+    float ya = (uCol.x - uCam.y) / rd.y, yb = (uCol.y - uCam.y) / rd.y; q = sqrt(max(q, 0.));
+    float t0 = max(max((-b - q) / a, min(ya, yb)), .3), t1 = min(min((-b + q) / a, max(ya, yb)), end);
+    if (q > 0. && t1 > t0) {
+      const int N = 26; float dt = (t1 - t0) / float(N), t = t0 + dt * jit;
+      for (int i = 0; i < N; i++, t += dt) {
+        vec3 p = uCam + rd * t; float d = column(p, depth, face) * (t > tf ? 1. - veil : 1. - .75 * veil) * smoothstep(.5, 9., t); if (d < .002) continue;
+        float k = exp(-d * dt * .20); L += T * (1. - k) * lit(p, depth * .6, face); T *= k;
+      }
+    }
+  }
+  o = vec4(L, T);
+}`, { uTrail: { value: null }, uCloud: { value: new V4() }, uDrift: { value: new V3() }, uDeckY: { value: DECK_Y }, uJet: { value: 0 }, uGlowIn: { value: 0 }, uY0: { value: DECK_Y + FOOT - NOZZLE }, uFlood: { value: 0 }, uCol: { value: new V2() } });
+{                                                                // flight path by height: x, z, time of passage, smoke laid down per metre
+  const d = new Uint16Array(256 * 4), h = THREE.DataUtils.toHalfFloat; let s = 0;
+  for (let i = 0; i < 256; i++) {
+    const y = Math.pow((i + .5) / 256, 2) * 1024; while (fallHeight(s) < y && s < 14) s += .002;
+    const f = flight(TOUCH - s), o = .55 * s * s;
+    d.set([h(SLIDE.x * o), h(SLIDE.z * o), h(TOUCH - s), h(f.thrust * Math.min(1, (40 + 30 * f.engines) / (fallSpeed(s) + 22)))], i * 4);
+  }
+  const t = new THREE.DataTexture(d, 256, 1, THREE.RGBAFormat, THREE.HalfFloatType); t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; smoke.uniforms.uTrail.value = t;
+}
+
+/* =====================================================================
+   9. LENS: soften volumes, bloom, tone mapping, grain
+   ===================================================================== */
+const LINZ = 'uniform vec2 uClip; uniform sampler2D uDepth; float lz(vec2 p) { float d = textureLod(uDepth, p, 0.).r; return uClip.x * uClip.y / (uClip.y - d * (uClip.y - uClip.x)); }\n';
+const soften = makePass(LINZ + /* glsl */`
+uniform sampler2D uSrc; uniform vec2 uPx;
+void main() {                                                    // averages out the dither, but never across a depth edge
+  float z = lz(uv), ws = 0.; vec4 c = vec4(0.);
+  for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
+    vec2 q = uv + vec2(x, y) * uPx * 1.35; float w = (x == 0 ? 1. : .72) * (y == 0 ? 1. : .72) / (1. + 40. * abs(lz(q) - z) / z); c += textureLod(uSrc, q, 0.) * w; ws += w;
+  }
+  o = c / ws;
+}`, { uDepth: { value: null }, uSrc: { value: null }, uPx: { value: new V2() } });
+const down = makePass(/* glsl */`
+uniform sampler2D uSrc, uVol; uniform vec2 uPx; uniform float uFirst;
+vec3 S(vec2 k) { vec2 p = uv + k * uPx; vec3 c = textureLod(uSrc, p, 0.).rgb; if (uFirst > .5) { vec4 v = textureLod(uVol, p, 0.); c = clamp(mix(c * v.a + v.rgb, vec3(0.), isnan(c)), 0., 60.); } return c; }
+vec3 K(vec3 c) { return uFirst > .5 ? c / (1. + max(c.r, max(c.g, c.b)) * .25) : c; }
+void main() {
+  vec3 a = K((S(vec2(-1., -1.)) + S(vec2(1., -1.)) + S(vec2(-1., 1.)) + S(vec2(1., 1.))) * .25), n = S(vec2(0.));
+  vec3 l = S(vec2(-2., 0.)), r = S(vec2(2., 0.)), t = S(vec2(0., 2.)), b = S(vec2(0., -2.));
+  vec3 q = K((S(vec2(-2., 2.)) + l + t + n) * .25) + K((S(vec2(2., 2.)) + r + t + n) * .25) + K((S(vec2(-2., -2.)) + l + b + n) * .25) + K((S(vec2(2., -2.)) + r + b + n) * .25);
+  vec3 c = a * .5 + q * .125; if (uFirst > .5) c = c / max(1. - max(c.r, max(c.g, c.b)) * .25, .05);
+  o = vec4(max(c, 0.), 1.);
+}`, { uSrc: { value: null }, uVol: { value: null }, uPx: { value: new V2() }, uFirst: { value: 0 } });
+const lift = makePass(/* glsl */`
+uniform sampler2D uSrc, uLow; uniform vec2 uPx; uniform float uMix;
+void main() {
+  vec3 c = vec3(0.); for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) c += textureLod(uLow, uv + vec2(x, y) * uPx, 0.).rgb * (x == 0 ? 2. : 1.) * (y == 0 ? 2. : 1.) / 16.;
+  o = vec4(mix(textureLod(uSrc, uv, 0.).rgb, c, uMix), 1.);
+}`, { uSrc: { value: null }, uLow: { value: null }, uPx: { value: new V2() }, uMix: { value: .6 } });
+
+const develop = makePass(LINZ + /* glsl */`
+uniform sampler2D uMain, uVol, uBloom; uniform vec2 uRes, uVolPx; uniform float uExp, uFade; uniform vec4 uHeat; uniform vec2 uHeatK;
+vec4 volume(vec2 p) {                                            // half-size volumes back to full size, keeping crisp edges against hardware
+  vec2 s = p / uVolPx - .5, i = floor(s), f = s - i; float z = lz(p), ws = 0.; vec4 c = vec4(0.);
+  for (int k = 0; k < 4; k++) { vec2 e = vec2(k & 1, k >> 1), q = (i + e + .5) * uVolPx, b = mix(1. - f, f, e); float w = (b.x * b.y + .001) / (.015 + abs(lz(q) - z) / z); c += textureLod(uVol, q, 0.) * w; ws += w; }
+  return c / ws;
+}
+vec3 film(vec3 v) {                                              // ACES filmic response (Hill's fit)
+  v = mat3(.59719, .07600, .02840, .35458, .90834, .13383, .04823, .01566, .83777) * v;
+  vec3 a = v * (v + .0245786) - .000090537, b = v * (.983729 * v + .4329510) + .238081;
+  return sat(mat3(1.60475, -.10208, -.00327, -.53108, 1.10813, -.07276, -.07367, -.00605, 1.07602) * (a / b));
+}
+void main() {
+  vec2 p = uv, asp = vec2(uRes.x / uRes.y, 1.);
+  if (uHeatK.x > 0.) {                                           // air shimmer around the exhaust
+    vec2 a = uHeat.xy * asp, b = uHeat.zw * asp - a, q = uv * asp - a; float h = sat(dot(q, b) / max(dot(b, b), 1e-5)), d = length(q - b * h) / uHeatK.y, k = exp(-d * d);
+    if (k > .01) p += (textureLod(uNoise, vec3(uv * asp * 7. + vec2(0., uT * 1.7), uT * .9), 0.).ra - .5) * uHeatK.x * k / asp;
+  }
+  vec4 v = volume(p); vec3 c = textureLod(uMain, p, 0.).rgb * v.a + v.rgb;
+  c = mix(c, textureLod(uBloom, uv, 0.).rgb, .115);
+  vec2 g = uv - .5; c *= uExp * (1. - dot(g * vec2(.95, .85), g * vec2(.95, .85)) * 1.15);
+  c = film(c * 1.35);
+  c = pow(c, vec3(1.02, 1., .975)); c = mix(vec3(dot(c, vec3(.2126, .7152, .0722))), c, 1.06) * uFade;
+  o = vec4(mix(c * 12.92, 1.055 * pow(max(c, vec3(.0031308)), vec3(1. / 2.4)) - .055, step(.0031308, c)), step(1., textureLod(uDepth, uv, 0.).r));     // alpha marks open sky
+}`, { uDepth: { value: null }, uMain: { value: null }, uVol: { value: null }, uBloom: { value: null }, uVolPx: { value: new V2() }, uExp: { value: 1 }, uFade: { value: 1 }, uHeat: { value: new V4() }, uHeatK: { value: new V2() } });
+
+// Last step: smooth stair-stepped edges by blending along them, then add a little film grain (which also hides banding in the dark sky).
+const finish = makePass(/* glsl */`
+uniform sampler2D uSrc; uniform vec2 uPx;
+float sky = 1.;
+vec3 S(vec2 k) { vec4 t = textureLod(uSrc, uv + k, 0.); sky = min(sky, t.a); return t.rgb; } float Y(vec3 c) { return dot(c, vec3(.299, .587, .114)); }
+void main() {
+  vec3 c = S(vec2(0.)); float m = Y(c), a = Y(S(vec2(-1., 1.) * uPx)), b = Y(S(uPx)), d = Y(S(-uPx)), e = Y(S(vec2(1., -1.) * uPx)), lo = min(m, min(min(a, b), min(d, e))), hi = max(m, max(max(a, b), max(d, e)));
+  float lone = a + b + d + e - max(max(a, b), max(d, e)) - 3. * lo;       // near zero beside a single bright dot: stars and lamps must stay round
+  if (sky < .5 && hi - lo > max(.035, hi * .11) && lone > .35 * (hi - lo)) {
+    vec2 g = vec2((d + e) - (a + b), (a + d) - (b + e)); g = clamp(g / (min(abs(g.x), abs(g.y)) + max((a + b + d + e) * .03, .008)), -7., 7.) * uPx;
+    vec3 n = .5 * (S(g * -.17) + S(g * .17)), w = n * .5 + .25 * (S(g * -.5) + S(g * .5)); float y = Y(w); c = y < lo || y > hi ? n : w;
+  }
+  float n = hash(gl_FragCoord.xy + fract(uT * 13.7) * 311.) + hash(gl_FragCoord.yx + fract(uT * 7.9) * 173.) - 1.;
+  o = vec4(c + n * (.017 - .008 * m), 1.);
+}`, { uSrc: { value: null }, uPx: { value: new V2() } });
+
+const RT = {}; const LEVELS = 6;
+function resizeTargets(w, h) {
+  for (const k in RT) [RT[k]].flat().forEach(t => { t.depthTexture?.dispose(); t.dispose(); });
+  const hdr = (a, b, o = {}) => new THREE.WebGLRenderTarget(Math.max(1, a | 0), Math.max(1, b | 0), { type: THREE.HalfFloatType, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, ...o });
+  RT.main = hdr(w, h, { depthBuffer: true, samples: 4, depthTexture: new THREE.DepthTexture(w, h, THREE.UnsignedIntType) });
+  RT.vol = hdr(Math.ceil(w / 2), Math.ceil(h / 2)); RT.vol2 = hdr(Math.ceil(w / 2), Math.ceil(h / 2));
+  RT.down = []; RT.lift = [];
+  for (let i = 0; i < LEVELS; i++) { RT.down.push(hdr(w >> i + 1, h >> i + 1)); if (i < LEVELS - 1) RT.lift.push(hdr(w >> i + 1, h >> i + 1)); }
+  RT.ldr = hdr(w, h);
+  U.uRes.value.set(w, h);
+  for (const m of [plasma, clouds, smoke, soften, develop]) m.uniforms.uDepth.value = RT.main.depthTexture;
+}
+
+/* =====================================================================
+   10. DIRECTION: camera, exposure and everything that moves with T
+   ===================================================================== */
+// Each shot gives keyed curves for the camera position, its aim point and the lens (vertical degrees).
+// `from` names the frame they are measured in: 'mid' = booster's midpoint, 'base' = its base, 'body' = bolted to its side, 'sea' = the world.
+const SHOTS = [
+  { end: CUT.entry, from: 'mid', pos: [[0, 108, 9, 52], [2.2, 70, 10, 37], [4.4, 50, 22, 35]], aim: [[0, 6, 2, -14], [2.2, 3, 2, -7], [4.4, 0, -3, -1]], fov: [[0, 38], [4.4, 42]], shake: .10 },
+  { end: CUT.streak, from: 'base', pos: [[4.4, 25, -4, 8], [5.1, 33, -8, 12], [7.1, 84, -18, 40]], aim: [[4.4, 0, 1, 0], [5.1, 0, 3, 0], [7.1, 1, 9, -5]], fov: [[4.4, 44], [7.1, 42]], shake: .50 },
+  { end: CUT.onboard, from: 'mid', pos: [[7.1, 74, 17, 88], [9.6, 72, 28, 60]], aim: [[7.1, 0, -1, 2], [9.6, 0, 0, 0]], fov: [[7.1, 40], [9.6, 38]], shake: .30 },
+  { end: CUT.sea, from: 'body', pos: [[9.6, 2.45, 45.4, 2.45], [12.6, 2.45, 45.4, 2.45]], aim: [[9.6, 4.8, 0, 4.8], [12.6, 3.6, 0, 3.6]], fov: [[9.6, 74], [12.6, 74]], shake: .30 },
+  { end: CUT.above, from: 'mid', pos: [[12.6, 58, -15, 74], [13.7, 82, -19, 105], [15.4, 112, -13, 150]], aim: [[12.6, 6, -9, -5], [13.7, 7, -12, -6], [15.4, 8, -14, -7]], fov: [[12.6, 40], [15.4, 40]], shake: .22 },
+  { end: CUT.legs, from: 'base', pos: [[15.4, 6, 74, 37], [18.5, 14, 60, 36]], aim: [[15.4, -5, 2, -3], [18.5, -5, -11, -3]], fov: [[15.4, 66], [18.5, 60]], shake: .35 },
+  { end: CUT.deck, from: 'base', pos: [[18.5, 19, -3, 23], [20.9, 25, 2, 21]], aim: [[18.5, 0, 2.5, 0], [20.9, 0, 0, 0]], fov: [[18.5, 46], [20.9, 48]], shake: .45 },
+  // Touchdown and the closing orbit are one unbroken move: [T, compass degrees, distance, height], still turning after the last key
+  { end: Infinity, from: 'sea', orbit: [[20.9, 47, 45, 7.6], [22.8, 46.5, 47, 7.9], [24.3, 47, 50, 8.8], [26.4, 47, 72, 14], [28.5, 41, 89, 19], [31, 28, 94, 22]], aim: [[20.9, 0, 26, 0], [22.6, 0, 17, 0], [24.3, 0, 18, 0], [26.4, 0, 22, 0], [28.5, 0, 24.5, 0], [31, 0, 24.5, 0]], fov: [[20.9, 58], [24.3, 54], [26.4, 46], [28.5, 41], [31, 40]], shake: .6 },
+];
+const shotAt = T => SHOTS.find(s => T < s.end);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const base = new V3(), axis = new V3(), mid = new V3(), pos = new V3(), aim = new V3(), nozzle = new V3(), tmp = new V3(), q0 = new THREE.Quaternion(), m4 = new THREE.Matrix4(), m3 = new THREE.Matrix3();
+const wobble = (t, k) => Math.sin(t * 1.7 + k) * .5 + Math.sin(t * 4.1 + k * 2.3) * .3 + Math.sin(t * 9.7 + k * 5.1) * .2;
+const rumble = (t, k) => Math.sin(t * 47 + k * 3) * .5 + Math.sin(t * 71 + k * 7) * .3 + Math.sin(t * 113 + k * 11) * .2;
+
+let state;                                                       // latest flight() result, also read by the HUD
+function pose(T) {
+  const f = state = flight(T), low = T >= CUT.sea;
+  // The barge rides the same swell that is drawn, heavily damped by its size
+  const S = [[0, 0], [36, 0], [-36, 0], [0, 13], [0, -13]].map(([x, z]) => swellAt(x, z, T)), heave = (S[0] + S[1] + S[2] + S[3] + S[4]) / 5 * .55;
+  ship.position.set(0, DECK_Y + heave, 0); ship.rotation.set((S[3] - S[4]) / 26 * .16, 0, (S[1] - S[2]) / 72 * .5);
+  ship.visible = f.alt < 9000; sea.visible = f.alt < 9000;
+
+  // Booster
+  axis.copy(f.leanDir).multiplyScalar(Math.sin(f.lean)).setY(Math.cos(f.lean));
+  if (!low) axis.set(Math.sin(f.lean) * .05, Math.cos(f.lean), Math.sin(f.lean) * -.99).normalize();
+  rocket.quaternion.setFromUnitVectors(up, axis);
+  if (low) {
+    const near = 1 - smooth(0, 40, f.alt);
+    base.copy(SLIDE).multiplyScalar(f.offset).setY(DECK_Y + f.alt + FOOT - f.sink + heave * near);
+    if (T >= TOUCH) { rocket.quaternion.premultiply(q0.setFromEuler(ship.rotation)); base.set(0, FOOT - f.sink, 0).applyEuler(ship.rotation).add(ship.position); }
+    axis.copy(up).applyQuaternion(rocket.quaternion);
+  } else base.set(0, f.alt, 0);
+  rocket.position.copy(base); body.rotation.y = f.roll; poseLegs(f.legs);
+  fins.forEach((m, i) => { const busy = f.vac ? .25 : T > TOUCH ? 0 : 1; m.rotation.z = busy * (.22 * Math.sin(T * 2.3 + i * 1.7) + .10 * Math.sin(T * 5.9 + i * 2.9)); });
+  mid.copy(base).addScaledVector(axis, 22); nozzle.copy(base).addScaledVector(axis, -NOZZLE);
+  rocket.updateMatrixWorld(true); ship.updateMatrixWorld(true);
+  return f;
+}
+
+function shoot(T, f) {
+  const s = shotAt(T);
+  aim.fromArray(curve(s.aim, T)); camera.fov = curve(s.fov, T)[0];
+  if (s.orbit) {
+    const [a, r, y] = curve(s.orbit, T), spin = T > END ? (T - END) * -5.2 : 0;
+    pos.set(Math.sin((a + spin) * DEG) * r, y, Math.cos((a + spin) * DEG) * r);
+  } else {
+    pos.fromArray(curve(s.pos, T));
+    if (s.from === 'body') { body.localToWorld(pos); body.localToWorld(aim); }
+    else if (s.from !== 'sea') { const o = s.from === 'mid' ? mid : base; pos.add(o); aim.add(o); }
+  }
+  const k = (calm ? .15 : 1) * s.shake * (.12 + f.thrust * (s.from === 'sea' ? clamp(90 / (pos.distanceTo(nozzle) + 20)) : 1)), d = pos.distanceTo(aim) * .010;
+  aim.x += (wobble(T, 1) * .8 + rumble(T, 1) * .5 * f.thrust) * k * d; aim.y += (wobble(T, 5) * .8 + rumble(T, 4) * .6 * f.thrust) * k * d; aim.z += wobble(T, 9) * k * d;
+  camera.position.copy(pos); camera.up.set(0, 1, 0);
+  if (s.from === 'body') camera.up.copy(tmp.set(1, 0, 1).transformDirection(body.matrixWorld));
+  camera.lookAt(aim); camera.rotateZ(wobble(T * .7, 13) * .006 * (calm ? 0 : 1));
+  // Lens values are for a 2.35:1 frame; open up a little when the window is narrower
+  const wide = frame.w / frame.h; camera.fov = 2 * Math.atan(Math.tan(camera.fov * DEG / 2) * lerp(1, 2.35 / wide, wide < 2.35 ? .55 : 0)) / DEG;
+  camera.aspect = wide; camera.near = s.from === 'body' ? .3 : 4; camera.far = 60000; camera.updateProjectionMatrix(); camera.updateMatrixWorld(true);
+  U.uCam.value.copy(camera.position); U.uCamRot.value.setFromMatrix4(camera.matrixWorld); U.uClip.value.set(camera.near, camera.far);
+  U.uTan.value.set(Math.tan(camera.fov * DEG / 2) * wide, Math.tan(camera.fov * DEG / 2));
+  const y = Math.max(camera.position.y, 1); seaMat.uniforms.uSpan.value.set(Math.max(9, y * .7), clamp(y * 40, 4200, 55000));
+}
+
+let volume = null;
+function light(T, f) {
+  const flick = .90 + .07 * Math.sin(T * 61) + .05 * Math.sin(T * 97 + 1) + .04 * Math.sin(T * 23 + 2), P = f.thrust * flick, trio = clamp((f.engines - 1) / 2), low = T >= CUT.sea;
+  U.uT.value = T;
+  // Plume
+  const len = f.vac ? 21 : lerp(25, 33, trio) * (.35 + .65 * f.thrust), room = low ? Math.max(.2, f.alt + FOOT - NOZZLE) : 1e6, splash = low ? 1 - smooth(len * .55, len, room) : 0;
+  const fu = flame.material.uniforms; flame.visible = f.thrust > .004;
+  fu.uBox.value.set(f.vac ? 9 : lerp(4.6, 15, splash), .35, -Math.min(len * 1.02, room + 1)); fu.uLen.value = len; fu.uRad.value = lerp(1.75, 2.35, trio); fu.uPow.value = P * (f.vac ? 1.5 : 1.15); fu.uTrio.value = trio; fu.uVac.value = f.vac ? 1 : 0; fu.uTeb.value = f.teb;
+  flame.updateMatrixWorld(true); fu.uRo.value.copy(flame.worldToLocal(tmp.copy(camera.position)));
+  if (low) { tmp.set(0, 1, 0).applyEuler(ship.rotation); m4.copy(flame.matrixWorld).transpose(); fu.uFloor.value.set(tmp.x, tmp.y, tmp.z, -tmp.dot(ship.position)).applyMatrix4(m4); } else fu.uFloor.value.set(0, 1, 0, 1e6);
+  // The same flame as seen by water, smoke and hardware
+  const reach = Math.min(len * .8, room), power = (f.vac ? 26000 : lerp(52000, 95000, trio)) * P;
+  U.uFlA.value.copy(nozzle).addScaledVector(axis, -.5); U.uFlB.value.copy(nozzle).addScaledVector(axis, -Math.max(reach, .6)); U.uFlCol.value.set(1, .50, .17).lerp(tmp.set(.15, 1, .3), f.teb * .7).multiplyScalar(power);
+  flameLight.position.copy(nozzle).addScaledVector(axis, -Math.min(6.5, reach * .55 + .3)); flameLight.color.setRGB(1, .64, .33).lerp(new Color(.2, 1, .35), f.teb * .7); flameLight.intensity = power;
+  under.uGlow.value.set(1, .46, .15).multiplyScalar(P * (f.vac ? 1.5 : 2.4)); under.uReach.value = f.vac ? 14 : 10;
+  // Engine bells glow while firing and cool afterwards
+  const heat = f.vac && T < CUT.streak ? 1 - Math.exp(-Math.max(0, T - CUT.entry - .3) / .7) : f.vac ? 1 : T < CUT.onboard ? 0 : T < CUT.sea ? .2 : T < TOUCH + .1 ? 1 - Math.exp(-Math.max(0, T - CUT.sea - .25) / .8) : Math.exp(-(T - TOUCH - .1) / 2.6);
+  const pair = f.vac || T < CUT.sea ? heat : heat * Math.max(trio, Math.exp(-Math.max(0, T - TOUCH + 5) / 1.8)); bellHeat.value.set(2.6 * heat * heat, 2.6 * pair * pair, 0);
+  U.uMoonDir.value = T < CUT.onboard ? MOONRISE : MOON;
+  seaMat.uniforms.uFill.value = T >= CUT.above && T < CUT.legs ? 3.5 : 1;     // looking straight down, water has almost nothing to mirror
+  deckMat.bumpScale = 1.6 * (1 - smooth(70, 170, camera.position.distanceTo(ship.position)));     // tread too fine to see from afar would only shimmer
+  // Moon shadow follows whatever is on stage
+  const key = T < CUT.onboard ? KEY : low && T < CUT.above ? KICK : MOON; moon.intensity = T < CUT.onboard || key === KICK ? 2.6 : key === MOON && T < CUT.sea ? 1.5 : .95;
+  moon.target.position.copy(low && f.alt < 200 ? tmp.set(0, f.alt * .5 + 20, 0) : mid); moon.position.copy(moon.target.position).addScaledVector(key, 160);
+  const sc = moon.shadow.camera, ext = low && f.alt < 200 ? 62 : 30; if (sc.right !== ext) { sc.left = sc.bottom = -ext; sc.right = sc.top = ext; sc.updateProjectionMatrix(); }
+  scene.environmentIntensity = low && T < CUT.legs ? 5 : 1;       // more skylight on the side turned away from the moon, as a film crew's reflector would give
+  floods.forEach((l, i) => { l.intensity = low ? 5200 : 0; U.uLamp.value[i].copy(LAMPS[i]).applyMatrix4(ship.matrixWorld); });
+  renderer.shadowMap.needsUpdate = f.alt < 300 || f.alt > 20000 || T < CUT.sea;
+
+  // Which volume is on screen?
+  volume = null;
+  if (f.vac && f.thrust > .003) {
+    volume = plasma; m3.setFromMatrix4(body.matrixWorld).transpose(); plasma.uniforms.uL.value.copy(m3); plasma.uniforms.uLo.value.copy(body.worldToLocal(tmp.copy(camera.position))); plasma.uniforms.uPow.value = P;
+  } else if (!low && f.alt < 9000) volume = clouds;
+  else if (low) {
+    const t = T - TOUCH + 2.4, u = smoke.uniforms, after = Math.max(0, T - TOUCH - .1), front = t > 0 ? 7 + 64 * (1 - Math.exp(-t / 2.3)) : 0;
+    const dens = smooth(0, .9, t) * Math.exp(-Math.max(0, T - TOUCH - .5) / 1.9);
+    u.uCloud.value.set(Math.max(front, 1), 2.5 + 11.5 * (1 - Math.exp(-Math.max(t, 0) / 2.6)), t > 0 ? dens : 0, lerp(9, 30, f.thrust) * (after > 0 ? Math.exp(-after * .5) : 1));
+    u.uDrift.value.set(3.6, .25, 1.4).multiplyScalar(after * after / (after + 1.6)); u.uDeckY.value = ship.position.y; u.uJet.value = f.thrust; u.uFlood.value = 900;
+    u.uGlowIn.value = 900 * Math.exp(-after / .8) * (after > 0 ? 1 - Math.exp(-after * 8) : 0);
+    const y0 = nozzle.y - Math.min(6, reach), hang = T < TOUCH + 7; u.uCol.value.set(Math.max(y0, DECK_Y + 1), hang ? Math.min(nozzle.y + 260, 1010) : -1);
+    if (dens > .003 && t > 0 || hang) volume = smoke;
+  }
+}
+
+// Exposure is set the way a camera operator would: stop down for the fire, open up again for moonlight.
+const EXPOSURE = [[0, 1.6], [4.6, 1.6], [5.1, .85], [7, .75], [8.9, .75], [9.4, 1.4], [9.6, 1.7], [12.5, 1.7], [12.6, 1.5], [13.2, 1.15], [15.39, 1.1], [15.4, 1.6], [18.4, 1.15], [18.5, .68], [20.9, .62], [22.7, .55], [23.1, .66], [24.6, 1.0], [27, 1.3], [40, 1.35]];
+function expose(T, f) {
+  let i = 0; while (i < EXPOSURE.length - 2 && T > EXPOSURE[i + 1][0]) i++;
+  const [a, x] = EXPOSURE[i], [b, y] = EXPOSURE[i + 1], u = develop.uniforms;
+  u.uExp.value = lerp(x, y, smooth(a, b, T)); u.uFade.value = smooth(0, 1.1, T);
+  U.uMoonLum.value = 1.5 / u.uExp.value;                         // the disc is filmed as if exposed separately, or its grey seas would burn out
+  const A = nozzle.clone().addScaledVector(axis, -5).project(camera), B = nozzle.clone().addScaledVector(axis, -20).project(camera), on = f.thrust > .05 && !f.vac && A.z < 1 && B.z < 1;
+  u.uHeat.value.set(A.x * .5 + .5, A.y * .5 + .5, B.x * .5 + .5, B.y * .5 + .5); u.uHeatK.value.set(on ? .0035 * f.thrust : 0, clamp(1.6 / (camera.position.distanceTo(nozzle) * U.uTan.value.y), .002, .12));
+}
+
+/* =====================================================================
+   11. DRAWING A FRAME
+   ===================================================================== */
+const frame = { w: 2, h: 1, scale: 1 };
+function render(T) {
+  const f = pose(T); shoot(T, f); light(T, f); expose(T, f);
+  if (sea.visible) { draw(passA, seaA); draw(passB, seaB); }
+  renderer.setRenderTarget(RT.main); renderer.clear(); renderer.render(scene, camera);
+  if (volume) { draw(volume, RT.vol); soften.uniforms.uSrc.value = RT.vol.texture; soften.uniforms.uPx.value.set(1 / RT.vol.width, 1 / RT.vol.height); draw(soften, RT.vol2); }
+  else { renderer.setRenderTarget(RT.vol2); renderer.setClearColor(0, 1); renderer.clear(); }
+  let src = RT.main;
+  for (let i = 0; i < LEVELS; i++) { const u = down.uniforms; u.uSrc.value = src.texture; u.uVol.value = RT.vol2.texture; u.uFirst.value = i ? 0 : 1; u.uPx.value.set(1 / src.width, 1 / src.height); draw(down, RT.down[i]); src = RT.down[i]; }
+  for (let i = LEVELS - 2; i >= 0; i--) { const u = lift.uniforms, low = i === LEVELS - 2 ? RT.down[LEVELS - 1] : RT.lift[i + 1]; u.uSrc.value = RT.down[i].texture; u.uLow.value = low.texture; u.uPx.value.set(1 / low.width, 1 / low.height); draw(lift, RT.lift[i]); }
+  const u = develop.uniforms; u.uMain.value = RT.main.texture; u.uVol.value = RT.vol2.texture; u.uBloom.value = RT.lift[0].texture; u.uVolPx.value.set(1 / RT.vol2.width, 1 / RT.vol2.height);
+  draw(develop, RT.ldr); finish.uniforms.uSrc.value = RT.ldr.texture; finish.uniforms.uPx.value.set(1 / frame.w, 1 / frame.h); draw(finish, null);
+}
+
+/* ---------- window size: a wide cinema frame inside whatever window there is ---------- */
+function layout() {
+  const W = innerWidth, H = innerHeight, need = W > 760 ? 92 : 136;          // `need`: room for the flight data under the picture
+  const h = Math.round(Math.min(H - need, W / 1.15, Math.max(W / 2.39, H * .66))), bar = Math.max(need, Math.round((H - h) / 2));
+  canvas.style.cssText = `width:${W}px;height:${h}px;bottom:${bar}px`; $('bar').style.height = bar + 'px';
+  const px = Math.min(devicePixelRatio || 1, 2), fit = Math.min(1, Math.sqrt(2.7e6 / (W * h * px * px))) * px * frame.scale;     // never shade more than about 2.7 million pixels
+  const w = Math.max(64, Math.round(W * fit)), hh = Math.max(36, Math.round(h * fit));
+  if (w === frame.w && hh === frame.h) return;
+  frame.w = w; frame.h = hh; renderer.setSize(w, hh, false); resizeTargets(w, hh);
+}
+addEventListener('resize', layout);
+
+/* ---------- on-screen display ---------- */
+const hud = { phase: $('phase'), alt: $('alt'), spd: $('spd'), fuel: $('pct'), bar: $('tank').firstElementChild, shown: null };
+function readout(dt) {
+  const f = state, s = hud.shown ??= { alt: f.alt, speed: f.speed, fuel: f.fuel }, k = dt ? 1 - Math.exp(-dt * 11) : 1;     // digits roll quickly to the new value at a cut
+  for (const n of ['alt', 'speed', 'fuel']) s[n] = Math.abs(f[n] - s[n]) < 1e-3 ? f[n] : lerp(s[n], f[n], k);
+  const put = (e, v, unit) => { const t = `${v}<small> ${unit}</small>`; if (e.last !== t) e.innerHTML = e.last = t; };
+  put(hud.alt, s.alt >= 1000 ? (s.alt / 1000).toFixed(s.alt >= 10000 ? 1 : 2) : Math.round(s.alt), s.alt >= 1000 ? 'km' : 'm');
+  put(hud.spd, Math.round(s.speed * 3.6).toLocaleString('en-US'), 'km/h'); put(hud.fuel, Math.round(s.fuel * 100), '%');
+  hud.bar.style.transform = `scaleX(${s.fuel.toFixed(3)})`; if (hud.phase.textContent !== f.phase) hud.phase.textContent = f.phase;
+}
+
+/* =====================================================================
+   12. RUN
+   ===================================================================== */
+let T = 0, last = 0;
+function replay() { T = 0; hud.shown = null; $('replay').classList.remove('done'); }
+$('replay').addEventListener('click', replay);
+addEventListener('keydown', e => { if ((e.key === 'r' || e.key === 'R') && !e.ctrlKey && !e.metaKey && !e.altKey) replay(); });
+
+const gl = renderer.getContext(), pixel = new Uint8Array(4);
+const drawTime = (...times) => {                                 // milliseconds per frame, waiting until the graphics card has really finished
+  const a = performance.now(); times.forEach(render); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel); return (performance.now() - a) / times.length;
+};
+const breathe = () => new Promise(done => requestAnimationFrame(() => setTimeout(done)));
+
+// Behind the curtain: draw each kind of shot once, so no shader is left to compile mid-film, and time it to choose a resolution this machine can hold.
+async function rehearse() {
+  let slowest = 0;
+  for (const t of [1, 6, 11, 17, 22]) { await breathe(); drawTime(t); slowest = Math.max(slowest, drawTime(t + .02, t + .04)); }
+  frame.scale = clamp(Math.sqrt(11 / slowest), .45, 1); layout();
+}
+
+// If the film still stutters, trade a little resolution for smoothness, but only when drawing is what takes the time.
+let beats = [];
+function keepPace(ms) {
+  if (ms > 250) return;                                          // back from another tab
+  beats.push(ms); if (beats.length < 40) return;
+  const typical = beats.sort((a, b) => a - b)[20]; beats = [];
+  if (typical > 21 && frame.scale > .4 && drawTime(T) > 12) { frame.scale = Math.max(.4, frame.scale * .82); layout(); }
+}
+
+function tick(now) {
+  requestAnimationFrame(tick);
+  const ms = Math.max(0, now - last); last = now; keepPace(ms);
+  const dt = Math.min(.25, ms / 1000); T += dt; render(T); readout(dt);
+  if (T >= END) $('replay').classList.add('done');
+}
+
+canvas.addEventListener('webglcontextrestored', () => location.reload());
+layout();
+await rehearse();
+$('curtain').classList.add('open');
+requestAnimationFrame(now => { last = now; tick(now); });
+</script>
+</body>
+</html>
