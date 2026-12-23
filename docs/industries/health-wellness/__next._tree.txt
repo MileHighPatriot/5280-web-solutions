@@ -1,6 +1,6 @@
 :HL["/_next/static/chunks/3wghd32nehc1g.css","style"]
-:HL["/_next/static/chunks/0cdxo-pi3c-8b.css","style"]
+:HL["/_next/static/chunks/1cspg260jdvlg.css","style"]
 :HL["/_next/static/media/007b57f027c7048b.p.0dl2oott62lzy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/0e6c3492cb45312e.p.1pcs_me_t6z1w.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/chunks/02zawzwfl5o0r.css","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":4112,"slots":{"children":{"name":"industries","param":null,"prefetchHints":4160,"slots":{"children":{"name":"slug","param":{"type":"d","key":"health-wellness","siblings":["hvac","roofing"]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}},"staleTime":300,"buildId":"_tfCipJeWiIMwUFU9oDpX"}
+0:{"tree":{"name":"","param":null,"prefetchHints":4112,"slots":{"children":{"name":"industries","param":null,"prefetchHints":4160,"slots":{"children":{"name":"slug","param":{"type":"d","key":"health-wellness","siblings":["hvac","roofing"]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}},"staleTime":300,"buildId":"_iQhSa7N6ARC4xYCe_QCw"}
