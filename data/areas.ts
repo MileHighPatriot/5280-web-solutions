@@ -80,3 +80,32 @@ export const areas: Area[] = [
     industries: ["Home services & trades", "Auto shops & car washes", "Restaurants", "Landscaping & snow removal", "Churches & ministries"],
   },
 ];
+
+/** The industry page behind each entry in an area's `industries` list. */
+export const clientPages: Record<string, string> = {
+  "Restaurants & bars": "restaurants",
+  "Contractors & remodelers": "contractors",
+  "Salons & barbers": "salons-barbers",
+  "Auto & detailing shops": "auto-shops",
+  "Home services & trades": "contractors",
+  "Restaurants & markets": "restaurants",
+  "Car washes & auto repair": "auto-shops",
+  "Cleaning services": "cleaning",
+  "Churches & nonprofits": "churches",
+  "Landscaping & lawn care": "landscaping",
+  "Fitness & wellness": "fitness",
+  Contractors: "contractors",
+  "Retail shops": "retail",
+  "Wellness & fitness studios": "health-wellness",
+  "Cafés & restaurants": "restaurants",
+  "Outdoor & retail shops": "outdoor-recreation",
+  "Professional services": "professional-services",
+  "Breweries & restaurants": "breweries-bars",
+  "Trades & home services": "contractors",
+  "Retail & boutiques": "retail",
+  Landscaping: "landscaping",
+  "Auto shops & car washes": "auto-shops",
+  Restaurants: "restaurants",
+  "Landscaping & snow removal": "landscaping",
+  "Churches & ministries": "churches",
+};

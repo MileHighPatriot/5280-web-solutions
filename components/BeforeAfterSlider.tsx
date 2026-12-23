@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { Unbounded } from "next/font/google";
-import { useEffect, useRef, useState } from "react";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
+import { ChevronIcon } from "@/components/ui/icons";
 
 // Joe's display face. Only the mockup uses it, and it sits below the fold, so it isn't preloaded.
 const unbounded = Unbounded({
@@ -12,112 +13,68 @@ const unbounded = Unbounded({
   preload: false,
 });
 
+/** Where the handle rests: --split's initial value in app/styles/home.css. */
+const START = 38;
+
 /**
- * Drag (or arrow-key) between a dated small-business site and the kind of site
- * I build. Both mockups are built in HTML and sized in container units, so they
- * scale with the frame. The slider nudges itself once when it scrolls into view
- * to show that it moves.
+ * Drag (or arrow-key) between a dated small-business site and the kind of site I build. Both
+ * mockups are built in HTML and sized in container units, so they scale with the frame. The split
+ * is one number, --split; the first time it's on screen a CSS animation moves it once to show it
+ * can (see .compare in app/styles/home.css).
  */
 export default function BeforeAfterSlider() {
-  const [position, setPosition] = useState(50);
-  const touched = useRef(false);
-  const frameRef = useRef<HTMLDivElement>(null);
+  const [split, setSplit] = useState<number | null>(null);
+  const [seen, setSeen] = useState(false);
+  const frame = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const el = frameRef.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches)
-      return;
-    let raf = 0;
+    const el = frame.current;
+    if (!el) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
         observer.disconnect();
-        const start = performance.now();
-        const tick = (now: number) => {
-          if (touched.current) return;
-          const t = Math.min((now - start) / 2200, 1);
-          // 50 → 22 → 78 → 50, eased.
-          const wave = Math.sin(t * Math.PI * 2) * (1 - t * 0.35);
-          setPosition(50 - wave * 28);
-          if (t < 1) raf = requestAnimationFrame(tick);
-          else setPosition(50);
-        };
-        raf = requestAnimationFrame(tick);
+        setSeen(true);
       },
       { threshold: 0.6 },
     );
     observer.observe(el);
-    return () => {
-      observer.disconnect();
-      cancelAnimationFrame(raf);
-    };
+    return () => observer.disconnect();
   }, []);
 
   return (
-    <div className="overflow-hidden rounded-2xl bg-navy shadow-2xl shadow-navy/25 ring-1 ring-cream/20">
-      <div className="flex items-center gap-3 px-4 py-3" aria-hidden="true">
-        <span className="flex gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-cream/25" />
-          <span className="h-2.5 w-2.5 rounded-full bg-cream/25" />
-          <span className="h-2.5 w-2.5 rounded-full bg-cream/25" />
-        </span>
-        <span className="flex-1 truncate rounded-md bg-navy-3 px-3 py-1 text-center font-mono text-xs text-mist">
-          joescarwash.com
-        </span>
+    <div
+      ref={frame}
+      className="compare"
+      data-nudge={(seen && split === null) || undefined}
+      style={split === null ? undefined : ({ "--split": split } as CSSProperties)}
+    >
+      <div className="window-bar bg-primer-2" aria-hidden="true">
+        <span>joescarwash.com</span>
       </div>
-
-      <div
-        ref={frameRef}
-        className="@container relative aspect-[4/5] select-none sm:aspect-[16/10]"
-      >
+      <div className="@container relative aspect-[4/5] select-none sm:aspect-[16/10]">
         <AfterSite />
-        <div
-          className="absolute inset-0"
-          style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
-        >
+        <div className="compare-before">
           <BeforeSite />
         </div>
-
-        <span className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-[#b3261e] px-2.5 py-1 font-mono text-[0.65rem] font-medium uppercase tracking-widest text-white sm:text-xs">
-          Before
-        </span>
-        <span className="pointer-events-none absolute right-3 bottom-3 rounded-full bg-gold px-2.5 py-1 font-mono text-[0.65rem] font-medium uppercase tracking-widest text-navy sm:text-xs">
-          After
-        </span>
-
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-cream shadow-[0_0_0_1px_rgba(20,32,43,0.25)]"
-          style={{ left: `${position}%` }}
-        >
-          <span className="absolute top-1/2 left-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-cream text-navy shadow-lg ring-2 ring-ice">
-            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none">
-              <path
-                d="m9 6-6 6 6 6M15 6l6 6-6 6"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+        <span className="compare-tag left-0 bg-stud text-white">Before</span>
+        <span className="compare-tag right-0 bg-tape text-black">After</span>
+        <div aria-hidden="true" className="compare-handle">
+          <span>
+            <ChevronIcon className="h-5 w-5 rotate-90" />
+            <ChevronIcon className="-ml-1 h-5 w-5 -rotate-90" />
           </span>
         </div>
-
         <input
           type="range"
           min={0}
           max={100}
           step={0.5}
-          value={position}
-          onChange={(event) => {
-            touched.current = true;
-            setPosition(Number(event.target.value));
-          }}
-          onPointerDown={() => {
-            touched.current = true;
-          }}
+          value={split ?? START}
+          onChange={(event) => setSplit(Number(event.target.value))}
+          onPointerDown={() => setSplit((value) => value ?? START)}
           aria-label="Compare the old website with the redesign. Slide left to see more of the redesign."
-          className="absolute inset-0 h-full w-full cursor-ew-resize appearance-none opacity-0"
+          className="compare-range"
         />
       </div>
     </div>
@@ -142,44 +99,30 @@ function BeforeSite() {
             </p>
           </div>
           <p className="border-y border-[#888] bg-[#eee] py-[0.6cqw] text-center text-[#1a0dab] underline [font-size:1.35cqw]">
-            Home | About Us | Services | Photo Gallery | Links | Guestbook |
-            Contact Us
+            Home | About Us | Services | Photo Gallery | Links | Guestbook | Contact Us
           </p>
           <div className="grid grid-cols-[1fr_1.4fr] gap-[2cqw] p-[2cqw]">
             <div>
-              <p className="font-bold text-[#c00] [font-size:2.2cqw]">
-                HOT SPECIALS!!!
-              </p>
+              <p className="font-bold text-[#b00000] [font-size:2.2cqw]">HOT SPECIALS!!!</p>
               <div className="mt-[1cqw] flex aspect-[4/3] items-center justify-center border-[0.3cqw] border-dashed border-[#999] bg-[repeating-linear-gradient(45deg,#c4c4c4,#c4c4c4_1cqw,#b9b9b9_1cqw,#b9b9b9_2cqw)] text-[#666]">
                 [image not found]
               </div>
-              <p className="mt-[1cqw] text-center italic text-[#555] [font-size:1.3cqw]">
-                Our building (2008)
-              </p>
+              <p className="mt-[1cqw] text-center italic text-[#555] [font-size:1.3cqw]">Our building (2008)</p>
             </div>
             <div className="leading-snug">
-              <p className="text-center font-bold text-[#008000] [font-size:1.9cqw]">
-                *** NOW OPEN SUNDAYS ***
-              </p>
+              <p className="text-center font-bold text-[#008000] [font-size:1.9cqw]">*** NOW OPEN SUNDAYS ***</p>
               <p className="mt-[1.2cqw]">
-                We have been proudly serving the community for many years and we
-                pride ourselves on quality and customer satisfaction. Please
-                browse our website to learn more about our services and our
-                history. For pricing information please call us or stop by
-                during business hours. Hours may vary during holidays. Thank you
+                We have been proudly serving the community for many years and we pride ourselves on quality and customer
+                satisfaction. Please browse our website to learn more about our services and our history. For pricing
+                information please call us or stop by during business hours. Hours may vary during holidays. Thank you
                 for visiting!!
               </p>
-              <p className="mt-[1.2cqw] text-[#1a0dab] underline">
-                Click here for more information &gt;&gt;
-              </p>
-              <p className="mt-[1.2cqw] text-[#555]">
-                Page last updated: March 2014
-              </p>
+              <p className="mt-[1.2cqw] text-[#1a0dab] underline">Click here for more information &gt;&gt;</p>
+              <p className="mt-[1.2cqw] text-[#555]">Page last updated: March 2014</p>
             </div>
           </div>
           <p className="absolute inset-x-0 bottom-0 bg-[#bbb] py-[0.8cqw] text-center text-[#333] [font-size:1.2cqw] max-sm:pb-[2.2rem]">
-            Best viewed in Internet Explorer at 800x600 · You are visitor
-            #004127 · © 2009
+            Best viewed in Internet Explorer at 800x600 · You are visitor #004127 · © 2009
           </p>
         </div>
       </div>
@@ -220,14 +163,6 @@ function AfterSite() {
             "linear-gradient(0deg,#05070d 30%,rgba(5,7,13,.75) 46%,rgba(5,7,13,0) 68%),radial-gradient(70% 40% at 50% 22%,rgba(34,227,255,.2),transparent 70%)",
         }}
       />
-      {/* A band of light that crosses the tunnel every few seconds. */}
-      <div
-        className="absolute -inset-y-[20%] left-0 w-[18%] animate-[joes-sweep_7s_cubic-bezier(0.16,1,0.3,1)_1.2s_infinite] mix-blend-screen motion-reduce:hidden"
-        style={{
-          background:
-            "linear-gradient(90deg,transparent,rgba(34,227,255,.16) 45%,rgba(255,255,255,.2) 50%,rgba(47,123,255,.16) 55%,transparent)",
-        }}
-      />
 
       <div className="absolute inset-x-0 top-0 flex items-center justify-between border-b border-white/10 bg-[#05070d]/60 px-[3.2cqw] py-[1.5cqw] backdrop-blur-md max-sm:px-[4.5cqw] max-sm:py-[3cqw]">
         <span
@@ -239,29 +174,13 @@ function AfterSite() {
             fill="none"
           >
             <defs>
-              <linearGradient
-                id="joes-drop"
-                x1="4"
-                y1="4"
-                x2="36"
-                y2="36"
-                gradientUnits="userSpaceOnUse"
-              >
+              <linearGradient id="joes-drop" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
                 <stop stopColor="#22e3ff" />
                 <stop offset="1" stopColor="#2f7bff" />
               </linearGradient>
             </defs>
-            <path
-              d="M20 3c6 8 12 13.5 12 21a12 12 0 0 1-24 0c0-7.5 6-13 12-21Z"
-              fill="url(#joes-drop)"
-            />
-            <path
-              d="M14 25a6 6 0 0 0 6 6"
-              stroke="#fff"
-              strokeWidth="2.4"
-              strokeLinecap="round"
-              opacity=".85"
-            />
+            <path d="M20 3c6 8 12 13.5 12 21a12 12 0 0 1-24 0c0-7.5 6-13 12-21Z" fill="url(#joes-drop)" />
+            <path d="M14 25a6 6 0 0 0 6 6" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" opacity=".85" />
           </svg>
           <span>
             Joe&apos;s <span className="text-[#22e3ff]">CarWash</span>
@@ -286,8 +205,7 @@ function AfterSite() {
             <span className="absolute inset-0 animate-ping rounded-full bg-[#35f29a] motion-reduce:animate-none" />
             <span className="relative h-full w-full rounded-full bg-[#35f29a]" />
           </span>
-          Tunnel open{" "}
-          <span className="font-semibold text-[#a3b3cf]">· 4 min wait</span>
+          Tunnel open <span className="font-semibold text-[#a3b3cf]">· 4 min wait</span>
         </p>
         <p
           className={`${joes} mt-[1.5cqw] leading-[0.98] font-extrabold tracking-[-0.035em] [font-size:4.7cqw] max-sm:mt-[3cqw] max-sm:[font-size:9.6cqw]`}
@@ -298,9 +216,8 @@ function AfterSite() {
           </span>
         </p>
         <p className="mt-[1.5cqw] max-w-[36cqw] leading-snug text-[#c5d2ea] [font-size:1.3cqw] max-sm:hidden">
-          Pull in, stay in your seat, and roll out spotless. Ceramic-coat
-          tunnel, free vacuums, and a plate reader that waves members straight
-          through.
+          Pull in, stay in your seat, and roll out spotless. Ceramic-coat tunnel, free vacuums, and a plate reader that
+          waves members straight through.
         </p>
         <div className="mt-[2cqw] flex gap-[1cqw] font-extrabold [font-size:1.2cqw] max-sm:mt-[4cqw] max-sm:gap-[2.4cqw] max-sm:[font-size:3.1cqw]">
           <span className="rounded-full bg-[#ffb020] px-[2.2cqw] py-[1cqw] text-[#1a1002] shadow-[0_0.8cqw_3.2cqw_-0.6cqw_rgba(255,176,32,0.7)] max-sm:flex-1 max-sm:px-[4cqw] max-sm:py-[2.6cqw] max-sm:text-center">
@@ -313,8 +230,7 @@ function AfterSite() {
           </span>
         </div>
         <p className="mt-[1.5cqw] font-semibold text-[#a3b3cf] [font-size:1.1cqw] max-sm:mt-[3cqw] max-sm:[font-size:2.8cqw]">
-          <span className="tracking-[0.12em] text-[#ffb020]">★★★★★</span> 4.9
-          from 1,200+ Google reviews
+          <span className="tracking-[0.12em] text-[#ffb020]">★★★★★</span> 4.9 from 1,200+ Google reviews
         </p>
       </div>
 
@@ -334,9 +250,7 @@ function AfterSite() {
         >
           JOE·5280
         </span>
-        <span className="font-semibold text-[#c5d2ea] [font-size:0.8cqw]">
-          Plate recognised · gate opens
-        </span>
+        <span className="font-semibold text-[#c5d2ea] [font-size:0.8cqw]">Plate recognised · gate opens</span>
       </div>
 
       <div
@@ -348,19 +262,12 @@ function AfterSite() {
           ["85", "%", "Water reclaimed"],
           ["$0", "", "Vacuums, always"],
         ].map(([value, unit, label], index) => (
-          <div
-            key={label}
-            className={`px-[1.6cqw] py-[1.1cqw] ${index ? "border-l border-white/10" : ""}`}
-          >
+          <div key={label} className={`px-[1.6cqw] py-[1.1cqw] ${index ? "border-l border-white/10" : ""}`}>
             <p className={`${joes} leading-tight font-bold [font-size:1.9cqw]`}>
               {value}
-              <span className="ml-[0.2cqw] text-[#22e3ff] [font-size:1cqw]">
-                {unit}
-              </span>
+              <span className="ml-[0.2cqw] text-[#22e3ff] [font-size:1cqw]">{unit}</span>
             </p>
-            <p className="font-semibold text-[#a3b3cf] [font-size:0.95cqw]">
-              {label}
-            </p>
+            <p className="font-semibold text-[#a3b3cf] [font-size:0.95cqw]">{label}</p>
           </div>
         ))}
       </div>

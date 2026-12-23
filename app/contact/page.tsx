@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import { BookCallCard } from "@/components/BookCall";
-import CallCard from "@/components/CallCard";
 import LeadForm from "@/components/LeadForm";
-import PageHeader from "@/components/ui/PageHeader";
+import OpenNow from "@/components/OpenNow";
+import { buttonClass } from "@/components/ui/Button";
+import { PhoneIcon, TextIcon } from "@/components/ui/icons";
+import PageHead from "@/components/ui/PageHead";
+import Steps from "@/components/ui/Steps";
 import { site } from "@/data/site";
 import { pageMeta } from "@/lib/meta";
 
@@ -12,69 +15,83 @@ export const metadata: Metadata = pageMeta({
   path: "/contact/",
 });
 
+const next = [
+  { body: "We read your message and look at your current site, if you have one." },
+  { body: "We set up a quick 15-20 minute call at a time that works for you." },
+  { body: "You get a clear plan and price, with no pressure to sign." },
+];
+
 export default function ContactPage() {
   return (
     <>
-      <PageHeader
-        route="/contact/"
-        tone="bold"
-        visual={<CallCard />}
-        eyebrow="Contact · Talk to the developer"
-        title="Let's talk about your website."
-        lede={`Tell us a little about your business and which option you're leaning toward. We'll reply within ${site.replyTime}, usually sooner.`}
+      <PageHead
+        title="Let&rsquo;s talk about your website."
+        lede={`Tell us a little about your business and which option you’re leaning toward. We’ll reply within ${site.replyTime}, usually sooner.`}
       />
 
-      <section className="container-x section-y">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-7">
-            <h2 className="sr-only">Send a message</h2>
-            <LeadForm variant="contact" />
+      <section aria-label="Call or text" className="on-tape overflow-hidden bg-tape text-black">
+        <div className="wrap pt-7 pb-9 sm:pt-10 sm:pb-12">
+          <div className="@container">
+            <a href={site.phoneHref} aria-label={`Call ${site.phoneDisplay}`} className="truck-door">
+              {site.phoneDisplay}
+            </a>
           </div>
-
-          <aside className="grid content-start gap-4 lg:col-span-5" aria-label="Other ways to reach us">
-            <BookCallCard />
-            <ContactCard label="Call or text" value={site.phoneDisplay} href={site.phoneHref} />
-            <ContactCard label="Email" value={site.email} href={site.emailHref} />
-            <div className="rounded-2xl bg-paper p-6 ring-1 ring-cream/10">
-              <p className="t-mono text-stone">Hours</p>
-              <p className="mt-2 text-lg font-bold">{site.hours}</p>
-              <p className="mt-1 text-stone">Texts after hours are answered the next business day.</p>
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-x-10 gap-y-5 sm:mt-7">
+            <div className="flex gap-3">
+              <a href={site.phoneHref} className={buttonClass("black")}>
+                <PhoneIcon />
+                Call
+              </a>
+              <a href={site.smsHref} className={buttonClass("black")}>
+                <TextIcon />
+                Text
+              </a>
             </div>
-            {site.googleReviewUrl && (
-              <ContactCard label="Worked with us?" value="Review us on Google" href={site.googleReviewUrl} />
-            )}
-            <div className="rounded-2xl bg-navy p-6 text-cream">
-              <p className="t-mono text-mist">What happens next</p>
-              <ol className="mt-4 grid gap-3">
-                <li>
-                  <span className="font-bold text-ice">1.</span> We read your message and look at your
-                  current site, if you have one.
-                </li>
-                <li>
-                  <span className="font-bold text-ice">2.</span> We set up a quick 15-20 minute call at a
-                  time that works for you.
-                </li>
-                <li>
-                  <span className="font-bold text-ice">3.</span> You get a clear plan and price, with
-                  no pressure to sign.
-                </li>
-              </ol>
+            <div className="type-body">
+              <p className="flex flex-wrap gap-x-5 font-semibold">
+                {site.hours}
+                <OpenNow className="font-normal" />
+              </p>
+              <p>Texts after hours are answered the next business day.</p>
             </div>
-          </aside>
+          </div>
         </div>
       </section>
-    </>
-  );
-}
 
-function ContactCard({ label, value, href }: { label: string; value: string; href: string }) {
-  return (
-    <a
-      href={href}
-      className="group rounded-2xl bg-paper p-6 ring-1 ring-cream/10 transition-shadow hover:ring-2 hover:ring-ice"
-    >
-      <p className="t-mono text-stone">{label}</p>
-      <p className="mt-2 text-xl font-bold break-words group-hover:text-ice sm:text-2xl">{value}</p>
-    </a>
+      <div className="wrap section grid gap-x-20 gap-y-16 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+        <section id="request" aria-labelledby="send">
+          <h2 id="send" className="type-2 mb-8">
+            Send a message
+          </h2>
+          <LeadForm variant="contact" />
+        </section>
+
+        <aside className="grid content-start gap-12" aria-label="What to expect, and other ways to reach us">
+          <BookCallCard />
+          <div>
+            <h2 className="type-3 mb-6">What happens next</h2>
+            <Steps steps={next} className="type-body" />
+          </div>
+          <div className="border-t-2 border-black pt-6">
+            <h2 className="type-3">Email</h2>
+            <p className="type-body mt-2">
+              <a href={site.emailHref} className="link font-semibold break-words">
+                {site.email}
+              </a>
+            </p>
+          </div>
+          {site.googleReviewUrl ? (
+            <div className="border-t-2 border-black pt-6">
+              <h2 className="type-3">Worked with us?</h2>
+              <p className="type-body mt-2">
+                <a href={site.googleReviewUrl} className="link font-semibold">
+                  Review us on Google
+                </a>
+              </p>
+            </div>
+          ) : null}
+        </aside>
+      </div>
+    </>
   );
 }

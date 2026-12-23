@@ -1,17 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import Pricing from "@/components/Pricing";
-import ProjectCard from "@/components/ProjectCard";
-import Backdrop, { type BackdropVariant } from "@/components/ui/Backdrop";
-import Button, { Check, Dash } from "@/components/ui/Button";
-import PageHeader from "@/components/ui/PageHeader";
-import { SectionHeading } from "@/components/ui/Section";
+import LiveShowcase from "@/components/live/LiveShowcase";
+import PriceTapes from "@/components/PriceTapes";
+import Button from "@/components/ui/Button";
+import CheckItem from "@/components/ui/CheckItem";
+import { CloseIcon } from "@/components/ui/icons";
+import PageHead from "@/components/ui/PageHead";
+import SectionHead from "@/components/ui/SectionHead";
+import SiteCard from "@/components/work/SiteCard";
 import { industries } from "@/data/industries";
-import { money, tiers } from "@/data/pricing";
+import { fromPrice, tierById } from "@/data/pricing";
 import { projects } from "@/data/projects";
 import { site } from "@/data/site";
 import { pageMeta } from "@/lib/meta";
+import { curly } from "@/lib/text";
 
 export const dynamicParams = false;
 
@@ -26,161 +29,150 @@ export async function generateMetadata({ params }: PageProps<"/industries/[slug]
   return pageMeta({
     title: `Websites for ${industry.label} in Colorado`,
     description:
-      industry.metaDescription ??
-      `Custom websites for Front Range ${industry.audience}, built and cared for by a local developer. ${industry.intro.split(". ")[0]}. Plans from ${money(tiers[0].monthly)}/mo.`,
+      industry.metaDescription?.replace("{price}", fromPrice) ??
+      `Custom websites for Front Range ${industry.audience}, built and cared for by a local developer. ${industry.intro.split(". ")[0]}. Plans from ${fromPrice}.`,
     path: `/industries/${industry.slug}/`,
   });
 }
 
-// Each industry header gets different art, so the pages don't all look alike.
-const headerArt: { backdrop: BackdropVariant; seed?: number }[] = [
-  { backdrop: "numerals" },
-  { backdrop: "topo", seed: 17 },
-  { backdrop: "logo" },
-  { backdrop: "topo", seed: 23 },
-];
-
 export default async function IndustryPage({ params }: PageProps<"/industries/[slug]">) {
   const { slug } = await params;
-  const index = industries.findIndex((item) => item.slug === slug);
-  if (index === -1) notFound();
-  const industry = industries[index];
-  const art = headerArt[index % headerArt.length];
-  const tier = tiers.find((item) => item.id === industry.fit.tier)!;
+  const industry = industries.find((item) => item.slug === slug);
+  if (!industry) notFound();
+  const tier = tierById(industry.fit.tier);
   // Retired concepts drop off automatically; their demo subdomains are gone.
-  const showcase = projects.filter((project) => !project.archived && industry.projects.includes(project.slug));
+  const examples = industry.projects.flatMap((name) => projects.filter((p) => p.slug === name && !p.archived));
   const others = industries.filter((item) => item.slug !== industry.slug);
 
   return (
     <>
-      <PageHeader
-        route={`/industries/${industry.slug}/`}
-        backdrop={art.backdrop}
-        seed={art.seed}
-        eyebrow={`Websites for ${industry.audience}`}
-        title={industry.title}
-        lede={
-          industry.slug === "contractors" ? (
-            <>
-              {industry.intro}
-              <span className="mt-5 block text-base font-semibold text-cream">
-                I&rsquo;ve been framing houses around Denver for about 12 years. - Kohlton Luper, founder
-              </span>
-            </>
-          ) : (
-            industry.intro
-          )
-        }
-        actions={
-          <>
-            <Button href="/free-website-check/">Get a free full website report</Button>
-            <Button href={site.phoneHref} variant="outline-light" arrow={false}>
-              Call {site.phoneDisplay}
-            </Button>
-          </>
-        }
-      />
+      <PageHead size="type-1" className="industry-head" title={industry.title} lede={curly(industry.intro)}>
+        {industry.slug === "contractors" ? (
+          <p className="type-lede mb-7 border-l-[0.75rem] border-tape pl-5 text-black">
+            I&rsquo;ve been framing houses around Denver for about 12 years.
+            <span className="type-body block text-quiet">Kohlton Luper, founder</span>
+          </p>
+        ) : null}
+        <div className="flex flex-wrap gap-3">
+          <Button href="/free-website-check/">Get a free full website report</Button>
+          <Button href={site.phoneHref} variant="outline">
+            Call {site.phoneDisplay}
+          </Button>
+        </div>
+      </PageHead>
 
-      <section aria-labelledby="needs" className="container-x section-y">
-        <SectionHeading
+      <LiveShowcase type={industry.slug} title={<>An example for {industry.audience}</>} />
+
+      <section aria-labelledby="needs" className="wrap section">
+        <SectionHead
           id="needs"
-          eyebrow="What your customers want"
           title="Built around how your customers decide."
           lede="Every site we build starts with what the people visiting it are actually trying to do."
         />
-        <ol className="mt-12 grid gap-6 md:grid-cols-3">
-          {industry.customerNeeds.map((need, i) => (
-            <li key={need.title} className="reveal rounded-2xl bg-paper p-7 ring-1 ring-cream/10">
-              <p className="font-mono text-sm font-medium text-ice">0{i + 1}</p>
-              <h3 className="t-h3 mt-3">{need.title}</h3>
-              <p className="mt-3 leading-relaxed text-stone">{need.body}</p>
+        <ul className="mt-12 grid gap-x-12 gap-y-10 sm:mt-16 md:grid-cols-3">
+          {industry.customerNeeds.map((need) => (
+            <li key={need.title} className="border-t-2 border-black pt-6">
+              <h3 className="type-3">{curly(need.title)}</h3>
+              <p className="type-body mt-3 max-w-[48ch]">{curly(need.body)}</p>
             </li>
           ))}
-        </ol>
+        </ul>
       </section>
 
-      <div className="relative isolate overflow-clip border-y border-cream/10 bg-paper">
-        <Backdrop variant="ridge" />
-        <section aria-labelledby="included" className="container-x section-y">
-          <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
-            <div className="rounded-3xl bg-navy p-8 text-cream sm:p-10 lg:col-span-7">
-              <h2 id="included" className="t-h3">
-                What we build into your site
-              </h2>
-              <ul className="mt-6 grid gap-3.5 sm:grid-cols-2">
-                {industry.mustHaves.map((item) => (
-                  <li key={item} className="flex gap-2.5">
-                    <Check className="mt-0.5 text-ice" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-8 border-t border-cream/10 pt-6 text-mist">
-                Plus everything every site gets: fast loading, built for phones, set up for Google, and a local
-                developer who answers the phone.
-              </p>
-            </div>
-            <div className="lg:col-span-5">
-              <h2 className="t-h3">Problems we fix all the time</h2>
-              <ul className="mt-6 grid gap-4">
-                {industry.problems.map((item) => (
-                  <li key={item} className="flex gap-3">
-                    <Dash className="mt-0.5 text-ice" />
-                    <span className="text-stone">{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-8 rounded-2xl bg-navy-ink p-6 ring-1 ring-cream/10">
-                <p className="t-mono text-stone">Usually the right fit</p>
-                <p className="mt-2 text-lg font-bold">
-                  {tier.name} plan · {money(tier.monthly)}/mo
-                </p>
-                <p className="mt-1 text-stone">{industry.fit.reason}</p>
-                <Link
-                  href="/pricing/"
-                  className="group mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-ice"
-                >
-                  Compare plans
-                  <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">
-                    →
-                  </span>
-                </Link>
-              </div>
-            </div>
+      <section aria-labelledby="included" className="on-black bg-black text-white">
+        <div className="wrap section grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+          <div>
+            <h2 id="included" className="type-1">
+              What we build into your site
+            </h2>
+            <p className="type-lede mt-7 max-w-[46ch] text-chalkdust">
+              Plus everything every site gets: fast loading, built for phones, set up for Google, and a local developer
+              who answers the phone.
+            </p>
           </div>
-        </section>
-      </div>
-
-      {showcase.length ? (
-        <section aria-labelledby="examples" className="container-x section-y">
-          <SectionHeading
-            id="examples"
-            eyebrow="Examples"
-            title={`Sites we've designed for ${industry.audience}.`}
-            lede="Concept projects that show the design and features we build. Hover one (or scroll to it on your phone) to see the whole site."
-          />
-          <div className="mt-14 grid gap-12 sm:grid-cols-2 lg:gap-10">
-            {showcase.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
+          <ul className="type-lede grid content-start gap-5 lg:pt-3">
+            {industry.mustHaves.map((item) => (
+              <CheckItem key={item}>{curly(item)}</CheckItem>
             ))}
-          </div>
-        </section>
-      ) : null}
-
-      <section aria-label="Pricing" className={showcase.length ? "border-t border-cream/10 bg-paper/60" : ""}>
-        <div className="container-x section-y">
-          <Pricing />
+          </ul>
         </div>
       </section>
 
-      <nav aria-label="Other industries" className="container-x border-t border-cream/10 py-14">
-        <p className="t-mono text-stone">We also build websites for</p>
-        <ul className="mt-4 flex flex-wrap gap-2">
+      <section aria-labelledby="problems" className="bg-primer">
+        <div className="wrap section grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+          <h2 id="problems" className="type-2">
+            Problems we fix all the time
+          </h2>
+          <ul className="grid gap-8 lg:pt-1">
+            {industry.problems.map((item) => (
+              <li key={item} className="type-3 flex gap-4">
+                <span className="mt-[0.05em] flex h-[1.05em] w-[1.05em] shrink-0 items-center justify-center bg-stud text-white">
+                  <CloseIcon className="h-[0.75em] w-[0.75em]" />
+                </span>
+                <span>{curly(item)}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {examples.length ? (
+        <section aria-labelledby="examples" className="wrap section pb-0">
+          <SectionHead
+            id="examples"
+            size="type-2"
+            title={<>Sites we&rsquo;ve designed for {industry.audience}.</>}
+            lede={
+              examples.some((project) => project.client)
+                ? undefined
+                : "Concept projects that show the design and features we build."
+            }
+          />
+          <ul className={`work-grid mt-12 ${examples.length === 1 ? "work-one" : ""}`}>
+            {examples.map((project) => (
+              <li key={project.slug} className="work-item">
+                <SiteCard
+                  project={project}
+                  sizes={
+                    examples.length === 1
+                      ? "(min-width: 64rem) 820px, 92vw"
+                      : "(min-width: 64rem) 620px, (min-width: 48rem) 46vw, 92vw"
+                  }
+                />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      <section aria-labelledby="fit" className="wrap section">
+        <div className="mb-14 grid gap-x-16 gap-y-6 lg:grid-cols-[1.35fr_1fr] lg:items-end">
+          <h2 id="fit" className="type-1">
+            {tier.name} is usually the right fit.
+          </h2>
+          <div>
+            <p className="type-lede">{curly(industry.fit.reason)}</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Button href={`/pricing/?plan=${tier.id}#quote`}>Price yours</Button>
+              <Button href="/pricing/" variant="outline">
+                Compare plans
+              </Button>
+            </div>
+          </div>
+        </div>
+        <PriceTapes pick={tier.id} />
+      </section>
+
+      <nav aria-labelledby="others" className="wrap pb-[clamp(4.5rem,9vw,8.5rem)]">
+        <h2 id="others" className="type-2">
+          We also build websites for
+        </h2>
+        <ul className="mt-8 columns-1 gap-x-12 border-t-2 border-black pt-5 sm:columns-2 lg:columns-3">
           {others.map((item) => (
-            <li key={item.slug}>
+            <li key={item.slug} className="break-inside-avoid">
               <Link
                 href={`/industries/${item.slug}/`}
-                className="inline-flex rounded-full bg-paper px-4 py-2 text-sm font-semibold ring-1 ring-cream/10 transition-shadow hover:ring-ice"
+                className="type-4 inline-block py-2 text-black underline-offset-4 hover:underline"
               >
                 {item.label}
               </Link>

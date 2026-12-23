@@ -1,0 +1,198 @@
+/* ---------- Form fields (components/LeadForm.tsx) ---------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.field-label {
+  color: var(--color-black);
+  font-weight: 600;
+}
+
+.field-hint {
+  color: var(--color-quiet);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.input {
+  width: 100%;
+  min-height: 3.5rem;
+  margin-top: auto;
+  padding: 0.875rem 1rem;
+  border: 2px solid var(--color-black);
+  border-radius: var(--radius-sm);
+  background: var(--color-white);
+  color: var(--color-black);
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+
+.input::placeholder {
+  color: var(--color-quiet);
+  opacity: 1;
+}
+
+textarea.input {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+select.input {
+  appearance: none;
+  padding-right: 3.25rem;
+  background: var(--color-white)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='m5 7.5 5 5 5-5'/%3E%3C/svg%3E")
+    right 1rem center / 1.25rem no-repeat;
+  cursor: pointer;
+}
+
+.input[aria-invalid="true"] {
+  border-color: var(--color-stud);
+  box-shadow: inset 0.3rem 0 0 var(--color-stud);
+}
+
+/* A message goes where the hint was and leaves the hint's space alone, so the form stays put. */
+.field-note {
+  display: grid;
+}
+
+.field-note > * {
+  grid-area: 1 / 1;
+}
+
+.field-note > .field-hint:not(:only-child) {
+  visibility: hidden;
+}
+
+.field-error {
+  color: var(--color-stud);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* A row of choices where one is picked: radios underneath, so arrow keys work. */
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.choices label {
+  position: relative;
+}
+
+.choices span {
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
+  padding-inline: 1.25rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-primer);
+  color: var(--color-black);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.choices label:hover span {
+  background: var(--color-primer-2);
+}
+
+.choices input:checked + span {
+  background: var(--color-black);
+  color: var(--color-white);
+}
+
+.choices input:focus-visible + span {
+  outline: 3px solid var(--color-chalk);
+  outline-offset: 3px;
+}
+
+/* The phone number, as big as it is on a truck door (app/contact/page.tsx). Twelve characters of
+   this face are 4.66em wide, so this fills the line exactly. */
+.truck-door {
+  display: block;
+  font-family: var(--font-display);
+  font-size: calc(100cqi / 4.7);
+  line-height: 0.86;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+
+.truck-door:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 0.035em;
+  text-underline-offset: 0.08em;
+}
+
+/* ---------- The self-check (components/check/SelfCheck.tsx) ---------- */
+.yes-no span {
+  min-width: 4.25rem;
+  justify-content: center;
+  background: var(--color-graphite);
+  color: var(--color-white);
+}
+
+.yes-no label:hover span {
+  background: #333330;
+}
+
+.yes-no input:checked + span {
+  background: var(--color-tape);
+  color: var(--color-black);
+}
+
+.yes-no input:focus-visible + span {
+  outline-color: var(--color-tape);
+}
+
+.score {
+  container-type: inline-size;
+  padding-top: 0.5rem;
+}
+
+.score-pull {
+  --case: 6.5rem;
+  --case-h: 5.5rem;
+  --blade: 3rem;
+  /* Eight inches, after a stub for the hook: even at zero the tape isn't quite back in its case. */
+  --stub: 1.5rem;
+  --in: calc((100cqi - var(--case) - var(--stub)) / 8);
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+}
+
+.score-blade {
+  width: calc(var(--in) * var(--yes) + var(--stub));
+  overflow: hidden;
+  background: var(--color-tape);
+  transition: width 0.45s var(--ease-pull);
+}
+
+/* The numbers start after the stub, so the case stops right at the score. */
+.score-blade .blade {
+  margin-left: var(--stub);
+}
+
+/* On black the case needs an edge. */
+.on-black .tape-case {
+  box-shadow: 0 0 0 2px var(--color-white);
+}
+
+/* ---------- The grade tape (app/free-website-check/page.tsx) ---------- */
+.grade-tape {
+  --in: calc((100cqi - 0.5rem) / 5);
+  --blade: 3.5rem;
+  position: relative;
+}
+
+/* Every grade gets the same mark. */
+.grade-tape .ticks {
+  background-image: var(--tick);
+  background-size: var(--in) 60%;
+  background-position: var(--x) 100%;
+}

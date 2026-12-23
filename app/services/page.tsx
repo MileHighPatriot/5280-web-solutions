@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import HeaderDevices from "@/components/HeaderDevices";
-import LaunchLog from "@/components/LaunchLog";
-import Backdrop from "@/components/ui/Backdrop";
-import Button, { Check } from "@/components/ui/Button";
-import PageHeader from "@/components/ui/PageHeader";
-import { Eyebrow, SectionHeading } from "@/components/ui/Section";
+import BeforeAfterSlider from "@/components/BeforeAfterSlider";
+import LaunchCard from "@/components/services/LaunchCard";
+import Listing from "@/components/services/Listing";
+import PhonePlan from "@/components/services/PhonePlan";
+import StepTape from "@/components/services/StepTape";
+import Button from "@/components/ui/Button";
+import CheckItem from "@/components/ui/CheckItem";
+import PageHead from "@/components/ui/PageHead";
+import SectionHead from "@/components/ui/SectionHead";
 import { industries } from "@/data/industries";
-import { featuredProject, projects } from "@/data/projects";
 import { everyBuild } from "@/data/pricing";
-import { services, steps } from "@/data/services";
+import { type Service, services, steps } from "@/data/services";
 import { pageMeta } from "@/lib/meta";
+import { curly } from "@/lib/text";
 
 export const metadata: Metadata = pageMeta({
   title: "Services",
@@ -19,144 +22,145 @@ export const metadata: Metadata = pageMeta({
   path: "/services/",
 });
 
-const headgate = projects.find((project) => project.slug === "headgate-plumbing")!;
+const [newSites, redesigns, care, found] = services;
 
 export default function ServicesPage() {
   return (
     <>
-      <PageHeader
-        route="/services/"
-        tone="bold"
-        visual={<HeaderDevices laptop={featuredProject} phone={headgate} />}
-        eyebrow="Services · Four ways we help"
+      <PageHead
         title="Built, hosted, and found."
         lede="New sites, redesigns, hosting, and getting found on Google, all handled by one local developer who explains things in plain English."
-        actions={
-          <>
-            <Button href="/free-website-check/">
-              Get a free full website report
-            </Button>
-            <Button href="/pricing/" variant="outline-light">
-              See pricing
-            </Button>
-          </>
-        }
-      />
+      >
+        <div className="flex flex-wrap gap-3">
+          <Button href="/free-website-check/">Get a free full website report</Button>
+          <Button href="/pricing/" variant="outline">
+            See pricing
+          </Button>
+        </div>
+      </PageHead>
 
-      {services.map((service, index) => {
-        const dark = index % 2 === 0;
-        return (
-          <section
-            key={service.id}
-            id={service.id}
-            aria-labelledby={`${service.id}-title`}
-            className={dark ? "bg-navy text-cream" : "bg-navy-ink text-cream"}
-          >
-            <div className={`${index > 0 ? "reveal " : ""}container-x grid gap-8 py-16 sm:py-24 lg:grid-cols-12 lg:gap-12`}>
-              <p
-                aria-hidden="true"
-                className={`t-display text-[clamp(4.5rem,8vw,7rem)] leading-[0.8] lg:col-span-3 ${
-                  dark ? "text-ice" : "text-transparent [-webkit-text-stroke:2px_var(--color-cream)]"
-                }`}
-              >
-                0{index + 1}
-              </p>
-              <div className="lg:col-span-4">
-                <h2 id={`${service.id}-title`} className="t-h2">
-                  {service.title}
-                </h2>
-                <p className={`t-lede mt-5 text-pretty ${dark ? "text-mist" : "text-stone"}`}>{service.short}</p>
-              </div>
-              <div className="lg:col-span-5">
-                <p className={`t-body ${dark ? "text-cream/85" : ""}`}>{service.body}</p>
-                <ul className="mt-8 grid gap-4">
-                  {service.points.map((point) => (
-                    <li key={point} className="flex gap-3.5">
-                      <span aria-hidden="true" className="mt-2 h-2 w-2 shrink-0 bg-gold" />
-                      {point}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </section>
-        );
-      })}
-
-      <section aria-labelledby="included" className="bg-navy text-cream">
-        <div className="container-x section-y grid gap-12 lg:grid-cols-2">
-          <SectionHeading
-            id="included"
-            dark
-            eyebrow="Every website includes"
-            title="The essentials, done right, every time."
-            lede="Whether you choose a monthly plan or a one-time build, every site starts with the same solid foundation."
+      {/* Each block starts with what it is and ends with what you get; what's between shows it. */}
+      <section
+        id={newSites.id}
+        aria-labelledby={`${newSites.id}-title`}
+        className="wrap pt-6 pb-[clamp(4.5rem,9vw,8.5rem)]"
+      >
+        <div className="grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1fr)_max-content] lg:items-center">
+          <ServiceText service={newSites} />
+          <PhonePlan
+            notes={[
+              { part: ".lv-h", at: 7.6, text: "What you do" },
+              { part: ".lv-sub", at: 12.4, text: "Where you work" },
+              { part: ".lv-btns", at: 16.4, text: "A big button" },
+              { part: ".lv-quote", at: 50, text: "What people say about you" },
+            ]}
           />
-          <ul className="grid content-center gap-4">
-            {everyBuild.map((item) => (
-              <li key={item} className="flex gap-3 text-lg">
-                <Check className="mt-1 text-ice" />
-                {item}
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 
-      <div className="relative isolate overflow-clip">
-        <Backdrop variant="ridge" />
-        <section aria-labelledby="how" className="container-x section-y">
-          <SectionHeading id="how" eyebrow="How it works" title="Four simple steps." />
-          <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-            {steps.map((step) => (
-              <li key={step.step} className="relative border-t-2 border-cream/40 pt-6">
-                <span className="absolute -top-[7px] left-0 h-3 w-3 rounded-full bg-gold" aria-hidden="true" />
-                <p className="font-mono text-sm font-medium text-ice">Step {step.step}</p>
-                <h3 className="t-h3 mt-2">{step.title}</h3>
-                <p className="mt-3 leading-relaxed text-stone">{step.body}</p>
-              </li>
-            ))}
-          </ol>
-
-          <div className="mt-20 grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-5">
-              <Eyebrow className="text-stone">Launch day</Eyebrow>
-              <h2 className="t-h2 mt-5 text-balance">
-                Nothing goes live <span className="text-ice">unchecked.</span>
-              </h2>
-              <p className="t-lede mt-5 text-pretty text-stone">
-                Before your site launches, we run the same checklist every time, so the first customer who finds you gets
-                a site that works.
-              </p>
-            </div>
-            <div className="reveal lg:col-span-7">
-              <LaunchLog />
-            </div>
+      <section id={redesigns.id} aria-labelledby={`${redesigns.id}-title`} className="on-black bg-black text-white">
+        <div className="wrap section">
+          <ServiceText service={redesigns} dark wide />
+          <div className="mt-12 sm:mt-16">
+            <BeforeAfterSlider />
           </div>
+          <p className="type-small mt-5 text-chalkdust">
+            Illustration of a typical redesign; Joe&rsquo;s CarWash is not a real business. Photo: 4300streetcar,{" "}
+            <a href="https://creativecommons.org/licenses/by/4.0/" className="link-plain">
+              CC BY 4.0
+            </a>
+            , via Wikimedia Commons, recoloured.
+          </p>
+        </div>
+      </section>
 
-          <div className="mt-20 rounded-3xl bg-paper p-8 ring-1 ring-cream/10 sm:p-12">
-            <h2 className="t-h3">Built for businesses like yours</h2>
-            <ul className="mt-5 flex flex-wrap gap-2">
-              {industries.map((industry) => (
-                <li key={industry.slug}>
-                  <Link
-                    href={`/industries/${industry.slug}/`}
-                    className="group inline-flex gap-1.5 rounded-full bg-cream/[0.06] px-4 py-2 text-sm font-semibold ring-1 ring-cream/10 transition-shadow hover:ring-2 hover:ring-ice"
-                  >
-                    {industry.label}
-                    <span aria-hidden="true" className="text-ice transition-transform group-hover:translate-x-0.5">
-                      →
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-6 max-w-2xl text-stone">
-              Don&rsquo;t see your industry? If you serve customers on the Front Range, we can help.
-            </p>
-          </div>
-        </section>
-      </div>
+      <section id={care.id} aria-labelledby={`${care.id}-title`} className="on-tape bg-tape text-black">
+        <div className="wrap section">
+          <ServiceText service={care} wide />
+        </div>
+      </section>
+
+      <section id={found.id} aria-labelledby={`${found.id}-title`} className="bg-primer">
+        <div className="wrap section grid gap-x-16 gap-y-12 lg:grid-cols-2 lg:items-center">
+          <ServiceText service={found} />
+          <Listing />
+        </div>
+      </section>
+
+      <section aria-labelledby="included" className="wrap section grid gap-x-16 gap-y-10 lg:grid-cols-2">
+        <SectionHead
+          id="included"
+          size="type-2"
+          title="The essentials, done right, every time."
+          lede="Whether you choose a monthly plan or a one-time build, every site starts with the same solid foundation."
+        />
+        <ul className="type-lede grid content-start gap-4 lg:pt-2">
+          {everyBuild.map((item) => (
+            <CheckItem key={item}>{item}</CheckItem>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="how" className="wrap pb-[clamp(4.5rem,9vw,8.5rem)]">
+        <SectionHead id="how" title="Four simple steps." className="mb-10 sm:mb-14" />
+        <StepTape steps={steps} />
+      </section>
+
+      <section aria-labelledby="launch" className="bg-primer">
+        <div className="wrap section grid gap-x-16 gap-y-10 lg:grid-cols-2 lg:items-center">
+          <SectionHead
+            id="launch"
+            title="Nothing goes live unchecked."
+            lede="Before your site launches, we run the same checklist every time, so the first customer who finds you gets a site that works."
+          />
+          <LaunchCard />
+        </div>
+      </section>
+
+      <section aria-labelledby="industries" className="wrap section">
+        <h2 id="industries" className="type-2">
+          Built for businesses like yours
+        </h2>
+        <ul className="mt-8 columns-1 gap-x-12 border-t-2 border-black pt-5 sm:columns-2 lg:columns-3">
+          {industries.map((industry) => (
+            <li key={industry.slug} className="break-inside-avoid">
+              <Link
+                href={`/industries/${industry.slug}/`}
+                className="type-3 inline-block py-2 text-black underline-offset-4 hover:underline"
+              >
+                {industry.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="type-lede mt-8 max-w-[52ch]">
+          Don&rsquo;t see your industry? If you serve customers on the Front Range, we can help.
+        </p>
+      </section>
     </>
+  );
+}
+
+function ServiceText({ service, dark = false, wide = false }: { service: Service; dark?: boolean; wide?: boolean }) {
+  const points = (
+    <ul className={`type-body grid gap-3.5 ${wide ? "" : "mt-8"}`}>
+      {service.points.map((point) => (
+        <CheckItem key={point}>{curly(point)}</CheckItem>
+      ))}
+    </ul>
+  );
+  return (
+    <div>
+      <h2 id={`${service.id}-title`} className="type-1">
+        {service.title}
+      </h2>
+      <div className={wide ? "mt-7 grid gap-x-16 gap-y-9 lg:grid-cols-2" : "mt-7 max-w-[60ch]"}>
+        <div>
+          <p className={`type-lede ${dark ? "text-white" : "text-black"}`}>{curly(service.short)}</p>
+          <p className={`type-body mt-5 ${dark ? "text-chalkdust" : ""}`}>{curly(service.body)}</p>
+        </div>
+        {points}
+      </div>
+    </div>
   );
 }

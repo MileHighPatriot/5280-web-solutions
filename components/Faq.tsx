@@ -1,26 +1,54 @@
+import Link from "next/link";
 import type { FaqItem } from "@/data/faq";
+import { curly } from "@/lib/text";
 
-/** Accessible FAQ list on native <details>, so it needs no JavaScript. */
-export default function Faq({ items }: { items: FaqItem[] }) {
+/** Questions on native <details>, so they work without JavaScript and browser search can open them. */
+export default function Faq({
+  items,
+  open,
+  hit,
+}: {
+  items: FaqItem[];
+  /** Start with every answer showing. */
+  open?: boolean;
+  /** Marks the words this says yes to. */
+  hit?: (word: string) => boolean;
+}) {
   return (
-    <div className="border-t border-cream/15">
-      {items.map((item) => (
-        <details key={item.question} className="group border-b border-cream/15">
-          <summary className="flex cursor-pointer items-center justify-between gap-6 py-5 text-left sm:py-6">
-            <h3 className="t-h3">{item.question}</h3>
-            <span
-              aria-hidden="true"
-              className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-cream/15 transition-colors group-open:border-ice group-open:bg-gold"
-            >
-              <span className="absolute h-0.5 w-3.5 rounded bg-current" />
-              <span className="faq-icon-v absolute h-3.5 w-0.5 rounded bg-current transition-transform duration-300" />
-            </span>
-          </summary>
-          <p className="t-body max-w-3xl pb-6 text-stone">{item.answer}</p>
-        </details>
-      ))}
+    <div className="border-t-2 border-black">
+      {items.map(({ question, answer, link }) => {
+        const [before, after] = link ? answer.split(link.text) : [answer];
+        return (
+          <details key={question} open={open} className="faq group border-b-2 border-black">
+            <summary className="flex cursor-pointer items-start justify-between gap-6 py-5 sm:py-6">
+              <h3 className="type-4 text-[1.25rem] sm:text-[1.375rem]">
+                <Marked text={question} hit={hit} />
+              </h3>
+              <span aria-hidden="true" className="faq-mark" />
+            </summary>
+            <p className="type-body max-w-[68ch] pb-7">
+              <Marked text={before} hit={hit} />
+              {link ? (
+                <Link href={link.href} className="link">
+                  <Marked text={link.text} hit={hit} />
+                </Link>
+              ) : null}
+              {after ? <Marked text={after} hit={hit} /> : null}
+            </p>
+          </details>
+        );
+      })}
     </div>
   );
+}
+
+function Marked({ text, hit }: { text: string; hit?: (word: string) => boolean }) {
+  const typeset = curly(text);
+  if (!hit) return typeset;
+  // Splitting on a captured pattern leaves the words at the odd places and what's between them at the even.
+  return typeset
+    .split(/([a-z0-9]+(?:\u2019[a-z]+)*)/i)
+    .map((part, i) => (i % 2 && hit(part) ? <mark key={i}>{part}</mark> : part));
 }
 
 export function faqJsonLd(items: FaqItem[]) {

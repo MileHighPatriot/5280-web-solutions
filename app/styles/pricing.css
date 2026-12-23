@@ -1,0 +1,309 @@
+/* ---------- The quote builder (components/pricing/QuoteBuilder.tsx) ---------- */
+.quote-bar {
+  position: sticky;
+  z-index: 5;
+  /* Tucked under the header, with room for the scroll tape that hangs from it. */
+  top: var(--header);
+  margin: 0 -0.75rem 2.5rem;
+  padding: 1.6rem 0.75rem 0.75rem;
+  background: var(--color-white);
+  container-type: inline-size;
+}
+
+/* An inch is $125. The tape runs to at least $3,600, or to $5,000 where there's room, so it has
+   somewhere to pull out to; past that everything gets closer together. */
+.quote-pull {
+  --case: 7.75rem;
+  --case-h: 4.5rem;
+  --blade: 2.25rem;
+  --shortest: 28.8;
+  --in: calc((100cqi - var(--case)) / max(var(--shortest), var(--high)));
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+}
+
+.quote-blade {
+  position: relative;
+  width: calc(var(--in) * var(--high));
+  overflow: hidden;
+  transition: width 0.55s var(--ease-pull);
+}
+
+/* From the low end of a price range to the high end, the blade is shaded. */
+.quote-blade::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 calc(var(--in) * var(--low));
+  background: repeating-linear-gradient(-45deg, rgb(0 0 0 / 0.24) 0 0.35rem, transparent 0.35rem 0.8rem);
+}
+
+.quote-face {
+  font-size: 1.6rem;
+}
+
+.quote-face[data-long] {
+  font-size: 1.25rem;
+}
+
+/* A number only prints when there's room for all of it: every $500 on a wide tape, then every
+   $1,000, $2,000, $4,000 or $8,000 as the space between them runs out. --gap is inches to the next
+   one like it. */
+.quote-pull .blade b {
+  --gap: 4;
+  --needs: 3.45em;
+  clip-path: inset(0 0 0 calc((var(--needs) - var(--gap) * var(--in)) * 9999));
+}
+
+.quote-pull .blade b:nth-child(2n + 1) {
+  --gap: 8;
+}
+
+.quote-pull .blade b:nth-child(4n + 1) {
+  --gap: 16;
+  --needs: 3.7em;
+}
+
+.quote-pull .blade b:nth-child(8n + 1) {
+  --gap: 32;
+}
+
+.quote-pull .blade b:nth-child(16n + 1) {
+  --gap: 64;
+}
+
+@container (max-width: 40rem) {
+  .quote-pull .blade b {
+    font-size: 1rem;
+  }
+}
+
+@container (min-width: 60rem) {
+  .quote-pull {
+    --shortest: 40;
+  }
+}
+
+.quote-receipt {
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem 1.5rem;
+
+  > * {
+    flex-shrink: 0;
+  }
+
+  /* When it's a long list, the lines scroll so the total and the button stay put. */
+  > ul:has(> li:nth-child(4)) {
+    flex-shrink: 1;
+    min-height: 7.75rem;
+    overflow-y: auto;
+  }
+}
+
+@media (min-width: 64rem) {
+  .quote-pull {
+    --case: 11rem;
+    --case-h: 5.25rem;
+    --blade: 2.75rem;
+  }
+
+  .quote-face {
+    font-size: 2.4rem;
+  }
+
+  .quote-face[data-long] {
+    font-size: 1.85rem;
+  }
+
+  .quote-receipt {
+    position: sticky;
+    top: calc(var(--header) + 8.5rem);
+    max-height: calc(100svh - var(--header) - 10rem);
+    overflow-y: auto;
+  }
+}
+
+/* A square checkbox that fills with tape. */
+.check {
+  appearance: none;
+  flex-shrink: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin: 0;
+  border: 2px solid var(--color-black);
+  border-radius: var(--radius-xs);
+  background: var(--color-white);
+}
+
+.check:checked {
+  background: var(--color-tape)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='square'%3E%3Cpath d='m4 10.5 4 4L16.5 6'/%3E%3C/svg%3E")
+    center / 1.25rem no-repeat;
+}
+
+.check:disabled {
+  border-color: var(--color-quiet);
+}
+
+/* ---------- Cost lines in the plan finder ---------- */
+.cost-bar {
+  --in: calc((100cqi - 5rem) / 24);
+  flex-shrink: 0;
+  height: 1.35rem;
+  width: calc(var(--share) * (100% - 4.5rem));
+  color: var(--color-black);
+  transition: width 0.5s var(--ease-pull);
+}
+
+/* ---------- Comparison tables (components/pricing/CompareTable.tsx) ---------- */
+.bg-primer {
+  --surface: var(--color-primer);
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+
+  th,
+  td {
+    padding: 1rem 1.25rem 1rem 0;
+    vertical-align: top;
+  }
+
+  thead :is(th, td) {
+    padding-top: 1.25rem;
+    border-bottom: 2px solid var(--color-black);
+  }
+
+  tbody :is(th, td) {
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  tbody th {
+    width: 30%;
+    font-weight: 500;
+    color: var(--color-black);
+  }
+
+  [data-pick] {
+    padding-left: 1.25rem;
+    background: var(--color-tape);
+    color: var(--color-black);
+  }
+
+  tbody td[data-pick] {
+    background: var(--color-tape-pale);
+    font-weight: 600;
+  }
+
+  thead th {
+    color: var(--color-black);
+  }
+
+  td + td,
+  th + td {
+    padding-left: 1.25rem;
+  }
+
+  thead th {
+    padding-left: 1.25rem;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .compare-table {
+    display: block;
+
+    thead,
+    tbody {
+      display: block;
+    }
+
+    tr {
+      display: grid;
+      grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    }
+
+    thead {
+      position: sticky;
+      z-index: 2;
+      top: calc(var(--header) + 0.9rem);
+      background: var(--surface, var(--color-white));
+    }
+
+    thead td {
+      display: none;
+    }
+
+    thead th {
+      padding: 0.75rem 0.5rem;
+      font-size: 0.875rem;
+    }
+
+    tbody th {
+      grid-column: 1 / -1;
+      width: auto;
+      padding: 1rem 0 0.375rem;
+      border: 0;
+    }
+
+    tbody td,
+    tbody td + td,
+    tbody th + td {
+      padding: 0.5rem;
+      font-size: 0.9375rem;
+      overflow-wrap: anywhere;
+    }
+  }
+}
+
+/* ---------- Questions (components/Faq.tsx) ---------- */
+.faq summary {
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq mark {
+  background: var(--color-tape);
+  color: inherit;
+}
+
+/* A plus that loses its upright when it opens. */
+.faq-mark {
+  position: relative;
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  background: var(--color-tape);
+}
+
+.faq-mark::before,
+.faq-mark::after {
+  content: "";
+  position: absolute;
+  inset: calc(50% - 1.25px) 0.45rem;
+  background: var(--color-black);
+}
+
+.faq-mark::after {
+  rotate: 90deg;
+  transition: rotate 0.2s var(--ease-pull);
+}
+
+.faq[open] .faq-mark::after {
+  rotate: 0deg;
+}
+
+.faq summary:hover .faq-mark {
+  background: var(--color-black);
+}
+
+.faq summary:hover .faq-mark::before,
+.faq summary:hover .faq-mark::after {
+  background: var(--color-white);
+}

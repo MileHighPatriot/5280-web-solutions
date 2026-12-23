@@ -6,7 +6,7 @@ https://5280webs.com
 
 Business website for 5280 Web Solutions (5280webs.com): websites for Front Range small businesses.
 
-Built with **Next.js 16** (static export), **TypeScript**, and **Tailwind CSS v4**. No client-side animation library. The only JavaScript on the page is the mobile menu and the forms.
+Built with **Next.js 16** (static export), **TypeScript**, and **Tailwind CSS v4**. There is no animation library and no database: motion is CSS, and the tools (live preview, quote builder, blueprint, searches) run in the visitor's browser.
 
 ## Run locally
 
@@ -22,18 +22,43 @@ Everything editable lives in `data/`:
 
 | File | What's in it |
 |---|---|
-| `data/pricing.ts` | **All prices**: monthly tiers, setup fees, flat-fee range, hosting, à la carte edit rate, "every build includes," comparison table |
-| `data/site.ts` | Business name, phone, email, hours, cities served |
-| `data/services.ts` | Services, the 4-step process, industries |
-| `data/projects.ts` | Portfolio / case studies (concept projects are labeled automatically) |
+| `data/pricing.ts` | **All prices and terms**: the monthly plans (setup fee, pages, edit minutes), the custom build, hosting, the hourly rate, add-ons, the six-month commitment, the founding client offer, "every build includes," comparison table |
+| `data/site.ts` | Business name, slogan, phone, email, hours, cities served |
+| `data/services.ts` | Services and the 4-step process |
+| `data/projects.ts` | Portfolio / case studies, and the order they show in |
+| `data/industries.ts` | The 18 industry pages, and how they're grouped on `/industries/` |
 | `data/areas.ts` | City pages (`/areas/denver/` etc.) |
 | `data/faq.ts` | FAQ answers. Pricing answers pull numbers from `pricing.ts` |
+| `data/blueprint.ts` | The blueprint tool: each business type's sections, and its example name, headline and menu |
+| `data/liveSites.ts` | The rest of the words on the preview sites |
+| `data/selfCheck.ts` | The 8 questions in the one-minute self-check on `/free-website-check/` |
+| `data/industryWords.ts` | What people call their trade ("roofer", "taco truck"), for the search on `/industries/` |
+| `data/road.ts` | Mile markers for the I-25 tape on `/areas/` |
+| `data/og.ts` | Titles and descriptions for links shared on Facebook, in texts, and so on |
 
-Change a number in `data/pricing.ts` and the pricing page, homepage, city pages, contact form, FAQ, and Google structured data all update.
+Change a number in `data/pricing.ts` and the pricing page, plan finder, quote builder, homepage, industry and city pages, contact form, FAQ, share text, and Google structured data all update.
+
+Three things to know:
+
+- **Which add-ons a plan includes** is also written out in `lib/quote.ts`, in a form the quote builder can add up. If you change a plan's feature list, change it there too. (Pages, edit minutes, and prices only need changing in `data/pricing.ts`.)
+- **Quotes and apostrophes** can be typed plain (`'` and `"`). The pages print the curly ones.
+- **New towns** go in `site.cities` *and* `data/road.ts`.
+
+### Adding a real client
+
+Add the project to `data/projects.ts` with `client: true`, then add its slug to `listedProjects` at the bottom of the file. Everything without `client: true` is labeled "Concept project", with a note that the business is fictional. Client sites skip the label and the note.
+
+Each project needs four screenshots in `public/work/`: `-desktop` (1280 × 800), `-mobile` (600 × 1298), and a `-full-desktop` and `-full-mobile` capture of the whole page.
+
+### When the founding client spots are gone
+
+Set `open: false` under `foundingOffer` in `data/pricing.ts`, then deploy. The yellow band on the pricing page and every other mention of the offer come off the site, and the standard setup fees stay.
 
 ## Contact forms
 
 Forms send through [Web3Forms](https://web3forms.com) (free) to kohlton@5280webs.com. The access key is in `data/site.ts` (`web3formsKey`). It's public by design, since it only allows sending messages to that inbox. To use a different key, change it there or set `NEXT_PUBLIC_WEB3FORMS_KEY` at build time.
+
+If the visitor built a quote or a blueprint, or took the self-check, it goes along with their message.
 
 ## Deploy
 
@@ -51,26 +76,25 @@ Each of these is empty in `data/site.ts` (marked `TODO(Kohlton)`). Until it's fi
 
 | Setting | What it turns on | How to get it (all free) |
 |---|---|---|
-| `calLink` | A "Book a 20-minute call" button on `/contact/` and `/free-website-check/`. | [cal.com](https://cal.com): create a 20-minute "Intro call" event with availability **Mon–Fri, 8am–6pm** (to match `hours`), then paste the part after `cal.com/`, e.g. `kohlton/intro-call`. |
+| `calLink` | A "Book a quick 15-20 minute call" link on `/contact/` and `/free-website-check/`. | [cal.com](https://cal.com): create a 20-minute "Intro call" event with availability **Mon–Fri, 8am–6pm** (to match `hours`), then paste the part after `cal.com/`, e.g. `kohlton/intro-call`. |
 | `gaMeasurementId` | Google Analytics 4 (already set to `G-YZGZZ7XY8Q`). Uses cookies, which the privacy policy discloses. | [analytics.google.com](https://analytics.google.com): Admin → Data streams → your web stream → **Measurement ID**. Paste just the `G-…` ID, not the whole snippet. |
 | `clarityProjectId` | Microsoft Clarity heatmaps and session recordings. Off: empty since 2026-10-03, because its cookies lowered the Lighthouse "Best Practices" score to 77. When set, the privacy policy adds its Clarity paragraph automatically. | [clarity.microsoft.com](https://clarity.microsoft.com): your project → Settings → Overview → **Project ID**. Paste just the ID, not the whole snippet. |
 | `goatcounterCode` | Cookie-free visitor analytics (no cookie banner needed). | [goatcounter.com](https://www.goatcounter.com): sign up and pick a code, e.g. `5280webs`. Paste just the code. |
 
-## Still to add
-
-- Real client projects in `data/projects.ts` as they launch
-- A concept project outside construction/trades (salon, restaurant, or cleaning) to pair with Helix on the homepage
-
 ## Look and feel
 
-The site is themed on the homepage hero photo: a moonlit Colorado peak over a pine-ringed lake.
+The site is built on a framer's tape measure. Framers set a stud every 16 inches, and tapes print those marks in red. On the web, the base unit is 16 pixels. So one inch of tape is 16px, and the red marks at 48, 64 and 80 inches land on 768, 1024 and 1280px: a tablet, a laptop and a desktop.
 
-- **Colours** are the tokens at the top of `app/globals.css`: night-sky navy, snow white, pine green, and two accents. Muted moon gold (`gold`) is for buttons, badges and the logo; icy blue (`ice`) is for links, highlighted words, outlines and the keyboard focus ring. Change one there and every page follows.
-- **The slogan** ("Websites that elevate your business.") is `tagline` and `taglineLines` in `data/site.ts`. It is live text over the photo, never part of the image, and also appears under the logo in the footer.
-- **Page header photos** are listed in `data/pageArt.ts`, one line per page. To add one, drop a wide photo (1,600px or wider, darkest on the left where the headline sits) into `public/headers/` and add its line; `npm run images` makes the small copies. A page with no line there keeps the drawn mountain scene.
-- **The drawn scenery** (stars, moon, mountain range, pines, lake) on the footer and on pages without a photo comes from `components/ui/Scenery.tsx`. Its gentle motion is switched off for visitors who ask their device to reduce motion.
+- **The tape always measures something real**: how wide a site is, how far down the page you are, what a plan costs, how far apart two towns are. If it isn't measuring anything, leave it out.
+- **Everything else stays quiet**: white pages, black type, flat blocks of color. No shadows, no gradients, no stock photos.
+- **Colors** are the tokens at the top of `app/globals.css`: tape yellow for buttons, stud red for marks and errors, chalk-line blue for links, focus rings and the blueprint, plus black, white and primer gray. Change one there and every page follows.
+- **Type** is Special Gothic, with Special Gothic Condensed One for headlines and numbers. Both are free Google fonts and are served from this site. The share image can't use web fonts, so it has its own copies in `assets/fonts/`.
+- **The slogan** ("Websites that elevate your business.") is `tagline` and `taglineLines` in `data/site.ts`.
+- **The preview sites** (homepage, industry pages, blueprint) are real HTML that reacts to the width of its window. Each of the 18 has its own colors, headline font and drawing. The drawings are in `components/live/`, and the looks are in `app/styles/live.css` and `live-more.css`.
+- **Motion** stops for visitors who ask their device to reduce it.
+
+Styles for one part of the site live in `app/styles/`, named after the part.
 
 ## Photo credits
 
-- **Moonlit peak** (`public/moonlit-peak.jpg`: homepage hero and share image) and the **page header landscapes** in `public/headers/`: supplied by Kohlton.
 - **Car wash tunnel** (before/after slider and the Joe's CarWash concept page at `/joes-carwash/`): 4300streetcar, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lincoln_MKZ_at_a_car_wash_in_New_York_City_June_2026.jpg). Recoloured blue and the licence plate removed. Credit is under the slider and in the concept page footer.

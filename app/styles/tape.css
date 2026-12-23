@@ -1,0 +1,229 @@
+/* The tape measure. Zero is at the hook, on the left; you read it at the case, on the right.
+   --in is one inch. It's registered as a length so it's worked out where it's set: some tapes sit
+   inside their own container, and "10% of the container" would mean something else in there. */
+@property --in {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 16px;
+}
+
+.blade {
+  position: relative;
+  height: var(--blade, 3.25rem);
+  background: var(--color-tape);
+  color: var(--color-black);
+  overflow: hidden;
+}
+
+.blade-ticks {
+  position: absolute;
+  inset: auto 0 0;
+  height: 36%;
+}
+
+/* Like on a real tape, a number sits just left of the line it belongs to. */
+.blade b {
+  position: absolute;
+  top: 7%;
+  left: calc(var(--n) * var(--in));
+  padding-right: 0.16em;
+  translate: -100% 0;
+  font: 400 calc(var(--blade, 3.25rem) * 0.47) / 1 var(--font-display);
+  white-space: nowrap;
+}
+
+.blade .stud {
+  top: 0;
+  padding: 0.18em 0.22em 0.16em;
+  background: var(--color-stud);
+  color: var(--color-white);
+}
+
+/* The hook: a lip over the edge, and a plate riveted to the blade. */
+.tape-hook {
+  position: absolute;
+  z-index: 1;
+  left: -0.35rem;
+  bottom: -0.35rem;
+  width: 0.35rem;
+  height: calc(var(--blade, 3.25rem) + 0.35rem);
+  background: #85877f;
+  border-radius: 2px 0 0 2px;
+}
+
+.tape-hook::after {
+  content: "";
+  position: absolute;
+  left: 100%;
+  bottom: calc(var(--blade, 3.25rem) * 0.2 + 0.35rem);
+  width: 0.95rem;
+  height: calc(var(--blade, 3.25rem) * 0.6);
+  background:
+    radial-gradient(circle at 50% 26%, #6a6c65 0.14rem, transparent 0.16rem),
+    radial-gradient(circle at 50% 74%, #6a6c65 0.14rem, transparent 0.16rem), #b7b9b2;
+  border-radius: 0 3px 3px 0;
+}
+
+.tape-case {
+  position: relative;
+  display: flex;
+  width: var(--case, 6.25rem);
+  height: var(--case-h, 5.5rem);
+  padding: 0.5rem 0.5rem 1.05rem;
+  background: var(--color-black);
+  border-radius: 1.5rem 1.75rem 0.45rem 0.3rem;
+  color: var(--color-black);
+}
+
+/* The thumb lock. */
+.tape-case::before {
+  content: "";
+  position: absolute;
+  top: -0.3rem;
+  left: 1.35rem;
+  width: 1.5rem;
+  height: 0.6rem;
+  background: var(--color-stud);
+  border-radius: 0.2rem 0.2rem 0 0;
+  z-index: -1;
+}
+
+.tape-face {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-tape);
+  border-radius: 1.05rem 1.3rem 0.35rem 0.35rem;
+  font-family: var(--font-display);
+  line-height: 1;
+  text-align: center;
+}
+
+/* Under the header: 5,280 feet from the top of the page to the bottom. The marks here and on the
+   last of the tape repeat four at a time: in one long gradient, Safari drops most of them. */
+.scroll-tape {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-tape {
+    display: block;
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 0.9rem;
+    pointer-events: none;
+    container-type: inline-size;
+  }
+
+  .scroll-tape-blade {
+    --in: calc(100cqi / 52.8);
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(
+          90deg,
+          transparent 0 calc(var(--in) - 1px),
+          rgb(0 0 0 / 0.75) calc(var(--in) - 1px) var(--in)
+        )
+        0 100% / calc(var(--in) * 4) 28% repeat-x,
+      var(--color-tape);
+    overflow: hidden;
+    clip-path: inset(0 100% 0 0);
+    animation: tape-out linear both;
+    animation-timeline: scroll(root);
+  }
+
+  .scroll-tape-blade span {
+    position: absolute;
+    top: 0;
+    translate: -50% 0;
+    padding-inline: 0.3em;
+    background: var(--color-tape);
+    color: var(--color-black);
+    font: 400 0.8rem / 0.9rem var(--font-display);
+    white-space: nowrap;
+  }
+
+  .scroll-tape-case {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1.35rem;
+    height: 1.25rem;
+    background: var(--color-black);
+    border-radius: 0 0 0.45rem 0.2rem;
+    animation: case-ride linear both;
+    animation-timeline: scroll(root);
+  }
+
+  @keyframes tape-out {
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  @keyframes case-ride {
+    from {
+      left: 0;
+      opacity: 0;
+    }
+    0.5% {
+      opacity: 1;
+    }
+    to {
+      left: calc(100% - 1.35rem);
+    }
+  }
+}
+
+/* The end of the page: the last of the tape, printed in feet. */
+.mile {
+  position: relative;
+  height: 3.75rem;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(25% - 1.5px), #000 calc(25% - 1.5px) 25%) 0 100% /
+      calc(400% / 52.8) 24% repeat-x,
+    var(--color-tape);
+  color: var(--color-black);
+  overflow: hidden;
+}
+
+.mile b {
+  position: absolute;
+  top: 0.45rem;
+  translate: -50% 0;
+  font: 400 1.75rem / 1 var(--font-display);
+}
+
+.mile .mile-end {
+  right: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding-inline: 1rem;
+  translate: none;
+  background: var(--color-stud);
+  color: var(--color-white);
+}
+
+/* A phone's screen on its own width of tape (components/tape/PhoneOnTape.tsx). */
+.phone-on-tape {
+  --in: calc(min(100vw - 2 * var(--gutter), var(--phone, 19rem)) / 24.375);
+  --blade: 2.25rem;
+  width: calc(var(--in) * 24.375);
+}
+
+.phone-on-tape-screen {
+  overflow: hidden;
+  border-radius: 1.5rem 1.5rem 0 0;
+  background: var(--color-primer);
+}
+
+.phone-on-tape-screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+}

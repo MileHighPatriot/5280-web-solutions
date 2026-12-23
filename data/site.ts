@@ -4,10 +4,11 @@ export const site = {
   url: "https://5280webs.com",
   domain: "5280webs.com",
   locale: "en_US",
-  // The slogan. It is the homepage headline (live text over the hero photo, one entry per line)
-  // and the line under the logo in the footer. Change it here and both follow.
+  // The slogan. It is the homepage headline, the share image, and the line under the logo in the
+  // footer. Change it here and all three follow. The homepage breaks it into these two lines when
+  // there's room, so change taglineLines with it.
   tagline: "Websites that elevate your business.",
-  taglineLines: ["Websites that", "elevate", "your business."],
+  taglineLines: ["Websites that elevate", "your business."],
   description:
     "Professional websites for Front Range small businesses, designed, built, and looked after by a local developer. Monthly plans or a one-time build, from Fort Collins to Colorado Springs.",
   founder: "Kohlton Luper",
@@ -15,6 +16,7 @@ export const site = {
   phone: "7202606089",
   phoneDisplay: "720-260-6089",
   phoneHref: "tel:+17202606089",
+  smsHref: "sms:+17202606089",
   email: "kohlton@5280webs.com",
   emailHref: "mailto:kohlton@5280webs.com",
   // The footer shows the address capitalized; everything else still uses email/emailHref above.
@@ -73,17 +75,5 @@ export const openGraphBase = {
   locale: site.locale,
   type: "website" as const,
   siteName: site.name,
-  images: [{ url: "/og.png", width: 1200, height: 630, alt: `${site.name}: websites for Front Range small businesses` }],
-};
-
-/**
- * Homepage hero, 404 page and share image: a moonlit peak over a pine-ringed lake. Supplied by
- * Kohlton (1672 × 941). The headline is live text laid over it, never part of the picture.
- */
-export const heroPhoto = {
-  src: "/moonlit-peak.jpg",
-  alt: "A snow-capped Colorado peak under a full moon, with pine forest running down to a still lake",
-  // Desktop fills the hero. Phones show a band about 480px tall cropped from the 16:9 photo,
-  // which is roughly 850 CSS px of picture, so ask for that rather than the screen width.
-  sizes: "(min-width: 1024px) 100vw, 850px",
+  images: [{ url: "/og.png", width: 1200, height: 630, alt: `${site.name}: websites that elevate your business` }],
 };

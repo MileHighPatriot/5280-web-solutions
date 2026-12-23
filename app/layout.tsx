@@ -1,39 +1,37 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, Onest, Syne } from "next/font/google";
+import { Special_Gothic, Special_Gothic_Condensed_One } from "next/font/google";
 import { ViewTransition } from "react";
 import Analytics from "@/components/Analytics";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import JsonLd, { businessJsonLd } from "@/components/JsonLd";
 import MobileBar from "@/components/MobileBar";
-import PointerGlow from "@/components/PointerGlow";
 import { openGraphBase, site } from "@/data/site";
 import "./globals.css";
 
+// Next has no measurements for these two yet, so their stand-ins while they load are in globals.css.
+
 // Body text, buttons, and navigation.
-const onest = Onest({
+const text = Special_Gothic({
   subsets: ["latin"],
-  variable: "--font-onest",
+  variable: "--font-text",
   display: "swap",
+  adjustFontFallback: false,
+  fallback: ["Text Stand-in", "system-ui", "sans-serif"],
 });
 
-// Display face for headlines, card titles, and eyebrow labels. Nothing in the portfolio uses it,
-// so the studio's own site doesn't look like any of its concept sites.
-const syne = Syne({
+// Headlines and every number on a tape. Tall and narrow, like the numerals on a tape measure.
+const tall = Special_Gothic_Condensed_One({
   subsets: ["latin"],
-  variable: "--font-syne",
+  weight: "400",
+  variable: "--font-tall",
   display: "swap",
-});
-
-const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-plex-mono",
-  display: "swap",
+  adjustFontFallback: false,
+  fallback: ["Tall Stand-in", "Arial Narrow", "sans-serif"],
 });
 
 export const viewport: Viewport = {
-  themeColor: "#06121f",
+  themeColor: "#ffffff",
 };
 
 export const metadata: Metadata = {
@@ -58,21 +56,20 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${onest.variable} ${syne.variable} ${plexMono.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col bg-navy font-sans text-cream">
+    <html lang="en" data-scroll-behavior="smooth" className={`${text.variable} ${tall.variable}`}>
+      <body className="flex min-h-dvh flex-col">
         <JsonLd data={businessJsonLd()} />
         <a href="#main" className="skip-link">
           Skip to content
         </a>
         <Header />
-        <main id="main" className="flex-1 pt-16 sm:pt-20">
-          {/* Page changes cross-fade (see ::view-transition rules in globals.css). */}
-          <ViewTransition default="page">{children}</ViewTransition>
+        <main id="main" className="flex-1">
+          {/* Page changes cross-fade (see the page changes part of globals.css). */}
+          <ViewTransition>{children}</ViewTransition>
         </main>
         <Footer />
         <MobileBar />
         <Analytics />
-        <PointerGlow />
       </body>
     </html>
   );

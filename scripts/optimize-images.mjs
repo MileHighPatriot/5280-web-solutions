@@ -19,12 +19,6 @@ const manifestPath = path.join(root, "lib", "image-manifest.json");
 // Matches Next's default deviceSizes/imageSizes that the loader is asked for.
 const WIDTHS = [256, 384, 640, 750, 828, 1080, 1200, 1920];
 const QUALITY = 76;
-// Per-photo WebP settings, keyed by path under /public. Anything not listed uses QUALITY.
-// After changing one, delete that photo's copies in public/_img so they get rebuilt.
-const OVERRIDES = {
-  // The hero photo is dark and smooth, so it holds up at a lower quality than the screenshots.
-  "/moonlit-peak.jpg": { quality: 68, effort: 6 },
-};
 
 async function* photos(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
@@ -58,9 +52,7 @@ for await (const file of photos(publicDir)) {
   for (const width of widths) {
     const target = `${base}-${width}.webp`;
     if ((await mtime(target)) > sourceTime) continue;
-    // Page-header landscapes are dark and sit under a scrim, so they take a lower quality well.
-    const settings = rel.startsWith("/headers/") ? { quality: 62, effort: 6 } : OVERRIDES[rel];
-    await sharp(file).resize({ width }).webp({ quality: QUALITY, ...settings }).toFile(target);
+    await sharp(file).resize({ width }).webp({ quality: QUALITY }).toFile(target);
     made++;
   }
 }
