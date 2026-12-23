@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import OneTap from "@/components/industries/OneTap";
 import {
   TradeCallBar,
   TradeCta,
@@ -33,18 +34,10 @@ export default function HvacPage() {
         title="Can a customer call you with one tap?"
         lede="When the furnace quits, people grab their phone and call whoever's easiest to reach. If your number is just text on the page, that's one more step between them and you."
       >
-        <Phone caption="On the phone: Quality Air, a concept project" className="phone-turned">
-          <Image
-            {...phoneShot}
-            alt="Quality Air concept site on a phone, with a call bar pinned to the bottom of the screen"
-            sizes="(min-width: 24rem) 304px, 92vw"
-            loading="eager"
-            fetchPriority="high"
-          />
-        </Phone>
+        <OneTap />
       </TradeHead>
 
-      <section aria-labelledby="no-heat" className="night">
+      <section aria-labelledby="no-heat">
         <div className="wrap section">
           <h2 id="no-heat" className="type-1 mb-14">
             Built for the no-heat call.
@@ -68,30 +61,32 @@ export default function HvacPage() {
         </div>
       </section>
 
-      <section aria-labelledby="problems" className="wrap section">
-        <h2 id="problems" className="type-1 mb-14 max-w-[18ch]">
-          What I keep running into on HVAC sites
-        </h2>
-        <TradePoints
-          wrong
-          points={[
-            {
-              title: "The number can't be tapped.",
-              body: "It's on the page, but on a phone it's just text. People have to copy it or type it in.",
-            },
-            {
-              title: "No emergency line up top.",
-              body: "If you do after-hours calls, nobody can tell until they dig.",
-            },
-            {
-              title: "Maintenance plans are missing.",
-              body: "Tune-up plans keep customers coming back, but a lot of sites never mention them.",
-            },
-          ]}
-        />
+      <section aria-labelledby="problems" className="bg-stone">
+        <div className="wrap section">
+          <h2 id="problems" className="type-1 mb-14 max-w-[18ch]">
+            What I keep running into on HVAC sites
+          </h2>
+          <TradePoints
+            wrong
+            points={[
+              {
+                title: "The number can't be tapped.",
+                body: "It's on the page, but on a phone it's just text. People have to copy it or type it in.",
+              },
+              {
+                title: "No emergency line up top.",
+                body: "If you do after-hours calls, nobody can tell until they dig.",
+              },
+              {
+                title: "Maintenance plans are missing.",
+                body: "Tune-up plans keep customers coming back, but a lot of sites never mention them.",
+              },
+            ]}
+          />
+        </div>
       </section>
 
-      <section aria-labelledby="concept" className="bg-stone">
+      <section aria-labelledby="concept">
         <div className="wrap section grid grid-cols-[minmax(0,1fr)] gap-x-20 gap-y-14 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-center">
           <Phone className="phone-cut [--phone:27rem]">
             <Image

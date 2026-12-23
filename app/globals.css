@@ -24,6 +24,7 @@
 @import "./styles/industries.css" layer(components);
 @import "./styles/wall.css" layer(components);
 @import "./styles/trade.css" layer(components);
+@import "./styles/phones.css" layer(components);
 @import "./styles/areas.css" layer(components);
 @import "./styles/blueprint.css" layer(components);
 

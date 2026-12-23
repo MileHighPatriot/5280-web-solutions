@@ -1,0 +1,651 @@
+/* The top of the HVAC and roofing pages (TradeHead in components/TradePage.tsx): the question, and
+   beside it, in the dark, phones that answer it. */
+@property --room {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #2a4a86;
+}
+
+.trade-top {
+  --settle: linear(
+    0,
+    0.02 2%,
+    0.12 5.4%,
+    0.68 15.6%,
+    0.86 20.4%,
+    0.98 25.4%,
+    1.05 31.4%,
+    1.07 38.6%,
+    1.03 53%,
+    1 70%,
+    0.996 80%,
+    1
+  );
+  overflow: clip;
+  background: radial-gradient(58rem 42rem at 74% 48%, color-mix(in srgb, var(--room) 86%, transparent), transparent)
+    var(--color-ink);
+  transition: --room 1.4s ease-out;
+
+  /* The furnace is out until somebody picks up. */
+  &:has(.tap[data-call="answered"]) {
+    --room: #b0561a;
+  }
+
+  &:has(.find) {
+    --room: #34455f;
+  }
+
+  &:has(.find[data-in]) {
+    --room: #2446d8;
+  }
+}
+
+.trade-top h1 {
+  font-weight: 560;
+  font-size: min(clamp(2.75rem, 5.7vw, 6.25rem), 11.5svh);
+  line-height: 0.97;
+  letter-spacing: -0.042em;
+}
+
+@media (width > 53.75rem) {
+  .trade-top > header {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 3vw, 4rem);
+    align-items: center;
+    min-height: calc(min(100svh, 64rem) - var(--header));
+    padding-block: 1.5rem 2.5rem;
+  }
+}
+
+@media (width <= 53.75rem) {
+  .trade-top > header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.75rem;
+    padding-block: 2rem 4.5rem;
+  }
+}
+
+/* ---------- One tap (components/industries/OneTap.tsx) ---------- */
+.tap {
+  --tall: min(73svh, 41rem);
+  --wide: calc(var(--tall) * 0.4835);
+  --rim: calc(var(--wide) * 0.022);
+  --rounded: calc(var(--wide) * 0.145);
+}
+
+.tap-stage {
+  position: relative;
+  max-width: calc(var(--wide) * 2.35);
+  height: calc(var(--tall) + 2.25rem);
+  margin-inline: auto;
+  perspective: calc(var(--tall) * 2.5);
+}
+
+.tap-phone {
+  position: absolute;
+  top: 0;
+  width: var(--wide);
+  height: var(--tall);
+  transform-style: preserve-3d;
+}
+
+.tap-theirs {
+  left: 3%;
+}
+
+.tap-yours {
+  right: 0;
+}
+
+.tap-body {
+  --deep: calc(var(--wide) * 0.055);
+  --side: #3b3f49;
+  height: 100%;
+  padding: var(--rim);
+  border-radius: var(--rounded);
+  background: #0c0d0f;
+  box-shadow: inset 0 0 0 1px #5c606b;
+}
+
+.tap-theirs .tap-body {
+  transform: rotateX(calc(4deg - var(--lean-y, 0) * 4deg)) rotateY(calc(21deg + var(--lean-x, 0) * 7deg));
+  animation: tap-arrive 1.5s var(--settle) backwards;
+}
+
+@keyframes tap-arrive {
+  from {
+    transform: translate3d(-9%, 4%, 0) rotateX(12deg) rotateY(-38deg);
+  }
+}
+
+.tap-screen {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: calc(var(--rounded) - var(--rim));
+  background: #000;
+  color: var(--color-white);
+  font-size: calc(var(--wide) / 22);
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: bottom;
+  }
+}
+
+.tap-label {
+  position: absolute;
+  top: calc(100% + 0.625rem);
+  width: 100%;
+  text-align: center;
+  color: var(--tone-quiet);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tap-say {
+  min-height: 3.2em;
+  max-width: 32rem;
+  margin-inline: auto;
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.tap figcaption {
+  margin-top: 0.75rem;
+  text-align: center;
+}
+
+/* The buttons are in the picture. These sit on top of them. */
+.tap-spot {
+  position: absolute;
+  border-radius: calc(var(--wide) * 0.034);
+  cursor: pointer;
+  transition: background-color 0.12s;
+
+  /* Big enough for a finger, however small the phone is drawn. */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -0.5rem;
+  }
+
+  &:hover {
+    background: rgb(255 255 255 / 0.16);
+  }
+
+  &:is(:active, [data-pressed]) {
+    background: rgb(0 0 0 / 0.28);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--color-blue);
+    outline-offset: 2px;
+  }
+
+  &[data-main]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: 0 0 0 2px #ff9a5c;
+    opacity: 0;
+    animation: tap-here 1.5s 0.7s ease-out 2;
+  }
+}
+
+@keyframes tap-here {
+  from {
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.12, 1.42);
+    opacity: 0;
+  }
+}
+
+.tap-finger {
+  position: absolute;
+  top: 95%;
+  left: 38%;
+  width: 2.7em;
+  height: 2.7em;
+  margin: -1.35em;
+  border: 2px solid rgb(255 255 255 / 0.9);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.5);
+  opacity: 0;
+  transform: translate(90%, 60%) scale(1.5);
+  transition:
+    transform 0.45s ease-out,
+    opacity 0.3s;
+  pointer-events: none;
+
+  &[data-down] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* What a phone shows during a call. */
+.tap-calling,
+.tap-incoming {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24% 9% 12%;
+  text-align: center;
+
+  p {
+    font-size: 1.15em;
+    line-height: 1.5;
+  }
+
+  b {
+    display: block;
+    font-size: 1.62em;
+    font-weight: 560;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+}
+
+.tap-calling {
+  background: linear-gradient(#1e4a37, #0c2219);
+  transform: translateY(101%);
+  transition: transform 0.45s var(--ease-settle);
+
+  .tap:not([data-call="quiet"]) & {
+    transform: none;
+  }
+}
+
+.tap-end,
+.tap-round span {
+  display: grid;
+  place-items: center;
+  width: max(2.75rem, 4.3em);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #e5352b;
+
+  svg {
+    width: 44%;
+    height: 44%;
+  }
+}
+
+.tap-end svg,
+.tap-round:only-child svg {
+  rotate: 135deg;
+}
+
+/* Yours lies on the table with the time on it, then gets up. */
+.tap-yours .tap-body {
+  transform: translate3d(-15%, 24%, 0) rotateX(calc(60deg - var(--lean-y, 0) * 3deg))
+    rotateZ(calc(-32deg + var(--lean-x, 0) * 3deg)) scale(0.8);
+  transition:
+    transform 0.5s ease-in-out,
+    box-shadow 0.4s;
+
+  .tap:not([data-call="quiet"]) & {
+    transform: translate3d(0, 0, calc(var(--wide) * 0.24)) rotateX(calc(2deg - var(--lean-y, 0) * 4deg))
+      rotateY(calc(-17deg + var(--lean-x, 0) * 7deg));
+    box-shadow:
+      inset 0 0 0 1px #5c606b,
+      0 0 calc(var(--wide) * 0.5) rgb(66 214 142 / 0.4);
+    transition:
+      transform 1.15s 0.5s var(--settle),
+      box-shadow 0.6s 0.6s;
+  }
+}
+
+.tap-clock {
+  padding-top: 26%;
+  text-align: center;
+  font-size: 5.6em;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: #b9c6e8;
+}
+
+.tap-incoming {
+  visibility: hidden;
+  opacity: 0;
+  background: radial-gradient(120% 60% at 50% 108%, #21b36a, transparent), linear-gradient(#20366b, #101a33);
+  transition:
+    opacity 0.25s,
+    visibility 0.25s;
+
+  .tap:not([data-call="quiet"]) & {
+    visibility: visible;
+    opacity: 1;
+    transition-delay: 0.55s;
+  }
+}
+
+.tap-choices {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+}
+
+.tap-round {
+  display: grid;
+  justify-items: center;
+  gap: 0.6em;
+  cursor: pointer;
+
+  &[data-go] span {
+    background: #1fae5f;
+  }
+
+  &:hover span {
+    filter: brightness(1.15);
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    span {
+      outline: 3px solid var(--color-white);
+      outline-offset: 3px;
+    }
+  }
+}
+
+/* It shakes as it rings, and the ring spreads out behind it. */
+.tap[data-call="ringing"] {
+  .tap-yours {
+    animation: tap-buzz 1.5s 1.25s 3;
+  }
+
+  .tap-waves i {
+    animation: tap-wave 1.5s calc(1.25s + var(--late)) ease-out 3;
+  }
+}
+
+.tap-waves,
+.tap-waves i {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--rounded);
+}
+
+.tap-waves {
+  /* Behind the phone, wherever it's standing. */
+  transform: translateZ(calc(var(--wide) * -0.1)) rotateY(-17deg);
+  pointer-events: none;
+}
+
+.tap-waves i {
+  --late: 0s;
+  border: 2px solid #56e39a;
+  opacity: 0;
+
+  &:nth-child(2) {
+    --late: 0.15s;
+  }
+  &:nth-child(3) {
+    --late: 0.3s;
+  }
+}
+
+@keyframes tap-buzz {
+  0%,
+  52%,
+  100% {
+    transform: none;
+  }
+  4%,
+  12%,
+  20%,
+  28%,
+  36%,
+  44% {
+    transform: translateX(-0.6%) rotateZ(-1.5deg);
+  }
+  8%,
+  16%,
+  24%,
+  32%,
+  40%,
+  48% {
+    transform: translateX(0.6%) rotateZ(1.5deg);
+  }
+}
+
+@keyframes tap-wave {
+  from {
+    opacity: 0.9;
+    scale: 0.98;
+  }
+  to {
+    opacity: 0;
+    scale: 1.42 1.24;
+  }
+}
+
+@media (width <= 53.75rem) {
+  .tap {
+    --tall: min(118vw, 62svh, 36rem);
+  }
+
+  .tap-stage {
+    max-width: min(100%, calc(var(--wide) * 1.85));
+  }
+
+  .tap-theirs {
+    left: 0;
+  }
+}
+
+/* ---------- A search in one town (components/industries/TownSearch.tsx) ---------- */
+.find {
+  --card: 5.25rem;
+}
+
+.find-stage {
+  display: flex;
+  justify-content: center;
+  perspective: 100rem;
+}
+
+.find-phone {
+  --deep: 1.1rem;
+  --side: #3b3f49;
+  position: relative;
+  width: min(100%, 21.5rem);
+  padding: 0.5rem;
+  border-radius: 2.75rem;
+  background: #0c0d0f;
+  box-shadow: inset 0 0 0 1px #5c606b;
+  transform: rotateX(calc(13deg - var(--lean-y, 0) * 5deg)) rotateY(calc(-25deg + var(--lean-x, 0) * 8deg))
+    rotateZ(3deg);
+  animation: find-arrive 1.5s var(--settle) backwards;
+}
+
+@keyframes find-arrive {
+  from {
+    transform: rotateX(48deg) rotateY(8deg) rotateZ(-14deg);
+  }
+}
+
+/* Everything on the screen stands off it. */
+.find .town-search,
+.find .town-search > *,
+.find .town-search ul > * {
+  transform-style: preserve-3d;
+}
+
+.find .town-search {
+  border-radius: 2.25rem;
+  color: var(--color-ink);
+}
+
+.find :is(fieldset, .town-search-bar, .town-search-switch) {
+  transform: translateZ(1.6rem);
+}
+
+.find :is(.town-search-bar, .town-search-switch, fieldset span) {
+  box-shadow: 0 0.9rem 1.1rem -0.75rem rgb(20 24 40 / 0.5);
+}
+
+.find .town-search-bar {
+  background: var(--color-white);
+}
+
+.find-result {
+  margin-top: 0.5rem;
+  border: 1px solid #dedad0 !important;
+  border-radius: 0.75rem;
+  background: var(--color-white);
+  box-shadow: 0 1.1rem 1.4rem -0.9rem rgb(20 24 40 / 0.55);
+  padding: 0.6rem 0.85rem !important;
+  transform: translateZ(2.6rem);
+  animation: find-deal 0.75s calc(var(--i) * 70ms) var(--settle) backwards;
+}
+
+@keyframes find-deal {
+  from {
+    transform: translate3d(0, -1.5rem, 12rem) rotateX(-80deg);
+    opacity: 0;
+  }
+}
+
+/* Your place in the list opens up as your card comes in. */
+.find-you {
+  height: 0;
+  padding: 0 !important;
+  border: 0 !important;
+  transition: height 0.6s var(--ease-settle);
+
+  .find[data-in] & {
+    height: calc(var(--card) + 0.5rem);
+  }
+}
+
+.find-card {
+  position: relative;
+  top: 0.5rem;
+  height: var(--card);
+  transform-style: preserve-3d;
+  transform: translate3d(var(--away, -10rem), 8.25rem, 9rem) rotateY(20deg) rotateX(180deg) rotateZ(4deg);
+  transition: transform 1.25s var(--settle);
+  pointer-events: none;
+
+  .find[data-in] & {
+    transform: translate3d(0, 0, 4.4rem);
+  }
+}
+
+.find-in,
+.find-out {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.5rem 1rem;
+  border-radius: 0.875rem;
+  backface-visibility: hidden;
+}
+
+.find .find-in {
+  background: var(--color-blue);
+  color: var(--color-white);
+  box-shadow: 0 1.6rem 2rem -1rem rgb(43 80 255 / 0.75);
+
+  strong {
+    font-size: 1.1875rem;
+  }
+
+  span {
+    color: var(--color-white);
+  }
+}
+
+.find .find-out {
+  display: block;
+  align-content: center;
+  border: 2px dashed #7f8698;
+  background: #23262d;
+  color: #d9dce4;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  transform: rotateX(180deg);
+}
+
+.find figcaption {
+  max-width: 30rem;
+  margin: 2.25rem auto 0;
+  text-align: center;
+}
+
+@media (width <= 53.75rem) {
+  .find .town-search {
+    min-height: 40.5rem;
+  }
+
+  /* No room beside the phone, so your card waits under the list. */
+  .find-card {
+    transform: translate3d(0, 14.25rem, 3rem) rotateX(180deg) rotateZ(3deg);
+  }
+
+  .find-phone {
+    transform: rotateX(9deg) rotateY(-13deg) rotateZ(1.5deg);
+  }
+}
+
+@media (53.75rem < width < 75rem) {
+  .find {
+    --away: -7.5rem;
+  }
+}
+
+/* The narrowest phones wrap every line of the list. */
+@media (width <= 22rem) {
+  .find .town-search {
+    min-height: 44rem;
+    padding-inline: 0.75rem;
+  }
+
+  .find .town-search fieldset span {
+    padding-inline: 0.25rem;
+    font-size: 0.875rem;
+  }
+
+  .find-card {
+    transform: translate3d(0, 17rem, 3rem) rotateX(180deg) rotateZ(3deg);
+  }
+}
+
+/* A little larger where there's room, and smaller on a short screen. */
+@media (width >= 75rem) and (height >= 53rem) {
+  .find-stage {
+    zoom: 1.12;
+  }
+}
+
+@media (width > 53.75rem) and (height < 47rem) {
+  .find-stage {
+    zoom: 0.8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trade-top :is(*, *::before, *::after) {
+    animation: none !important;
+    transition: none !important;
+  }
+}

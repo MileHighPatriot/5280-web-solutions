@@ -29,20 +29,22 @@ export function TradeActions() {
   );
 }
 
-/** The question, and beside it a phone. */
+/** The question, and in the dark beside it, phones that answer it. Styles: app/styles/phones.css. */
 export function TradeHead({ title, lede, children }: { title: string; lede: string; children: ReactNode }) {
   return (
-    <header className="wrap grid grid-cols-[minmax(0,1fr)] gap-x-16 gap-y-14 pt-10 pb-20 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:pb-28">
-      <div>
-        <h1 className="type-hero max-w-[12ch]">{title}</h1>
-        <p className="type-lede mt-8 max-w-[52ch]">{curly(lede)}</p>
-        <div className="mt-8">
-          <TradeActions />
-          <p className="mt-4 text-quiet">Free full website report plus a quick 15-20 minute call.</p>
+    <div className="trade-top night under-bar">
+      <header className="wrap">
+        <div>
+          <h1 className="max-w-[12ch]">{title}</h1>
+          <p className="type-lede mt-7 max-w-[46ch]">{curly(lede)}</p>
+          <div className="mt-7">
+            <TradeActions />
+            <p className="mt-4 text-quiet">Free full website report plus a quick 15-20 minute call.</p>
+          </div>
         </div>
-      </div>
-      {children}
-    </header>
+        {children}
+      </header>
+    </div>
   );
 }
 
@@ -167,7 +169,10 @@ export function TradeCallBar() {
         className="flex min-h-13 items-center justify-center gap-2.5 rounded-full bg-blue px-3 text-[1.0625rem] font-semibold whitespace-nowrap text-white"
       >
         <PhoneIcon className="h-5 w-5 max-[359px]:hidden" />
-        {`Tap to call ${site.phoneDisplay}`}
+        <span>
+          <span className="max-[359px]:hidden">Tap to call </span>
+          {site.phoneDisplay}
+        </span>
       </a>
       <Link href="/free-website-check/" className="flex min-h-13 items-center px-3 font-semibold whitespace-nowrap">
         Free report
