@@ -2,7 +2,7 @@ import Link from "next/link";
 import { services } from "@/data/services";
 import { curly } from "@/lib/text";
 
-/** The four services as a price-list of plain lines: big names to scan, one sentence each. */
+/** The services as a price-list of plain lines: big names to scan, one sentence each. */
 export default function ServiceList() {
   return (
     <ul className="border-t-2 border-black">

@@ -1,4 +1,5 @@
 import { customBuild, tiers } from "@/data/pricing";
+import { designServices } from "@/data/services";
 import { site } from "@/data/site";
 
 export default function JsonLd({ data }: { data: object }) {
@@ -45,6 +46,11 @@ export function businessJsonLd() {
       containedInPlace: { "@type": "State", name: "Colorado" },
     })),
     knowsAbout: ["Web design", "Website redesign", "Website hosting", "Local SEO", "Google Business Profile"],
+    // No prices on these: people ask, and get one for their project.
+    makesOffer: designServices.map((service) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name: service.name, url: `${site.url}/services/#design` },
+    })),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Website plans",

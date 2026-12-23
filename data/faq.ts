@@ -127,6 +127,13 @@ export const generalFaq: FaqItem[] = [
     words: "redesign rebuild update old current refresh",
   },
   {
+    question: "Can you do my logo, flyers, or videos, too?",
+    answer:
+      "Yes, just ask. We design logos, social media graphics, digital brochures and flyers, and business cards. You can also ask us about brand identity packages, promotional videos, animated logos, podcasts, and interactive 3D product showcases. The services page has the full list. Logos, business cards, and flyers have set prices when you add them to a website. For anything else, we'll go over what you need and give you a price before any work starts.",
+    link: { text: "services page", href: "/services/#design" },
+    words: "branding graphic flyer brochure card print photo photos image images optimization animation audio motion model design designer",
+  },
+  {
     question: "Do you only work in Denver?",
     answer:
       "We work with businesses up and down the Front Range, from Fort Collins and Greeley down to Castle Rock and Colorado Springs. We're happy to meet in person, and we also work fully remote if that's easier.",

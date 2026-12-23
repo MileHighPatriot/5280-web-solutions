@@ -26,7 +26,7 @@ export default function ContactPage() {
     <>
       <PageHead
         title="Let&rsquo;s talk about your website."
-        lede={`Tell us a little about your business and which option you’re leaning toward. We’ll reply within ${site.replyTime}, usually sooner.`}
+        lede={`Tell us a little about your business and what you need, whether that’s a website, a logo, or a video. We’ll reply within ${site.replyTime}, usually sooner.`}
       />
 
       <section aria-label="Call or text" className="on-tape overflow-hidden bg-tape text-black">

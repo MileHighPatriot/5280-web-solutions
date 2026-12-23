@@ -101,7 +101,7 @@ export default function ServicesMenu({ active }: { active: boolean }) {
             <h2 className="type-small font-normal text-chalkdust">What we do</h2>
             <ul className="mt-4 grid grid-cols-2 gap-x-10 gap-y-7">
               {services.map((service) => (
-                <li key={service.id}>
+                <li key={service.id} className="last:odd:col-span-2">
                   <Link href={`/services/#${service.id}`} className="group block">
                     <span className="type-3 block decoration-tape decoration-4 underline-offset-4 group-hover:underline">
                       {service.title}

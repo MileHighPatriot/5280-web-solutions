@@ -144,6 +144,11 @@ export default function Header() {
                           FAQ
                         </Link>
                       </li>
+                      <li className="col-span-2">
+                        <Link href="/services/#design" className="link flex min-h-11 items-center font-semibold">
+                          Logos, graphics &amp; video
+                        </Link>
+                      </li>
                     </ul>
                   </div>
                 ) : null}

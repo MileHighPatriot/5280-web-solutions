@@ -18,9 +18,9 @@ export const ogCopy: Record<string, { title: string; description: string }> = {
       "Meet Kohlton Luper, a former Denver framer who now builds websites for Front Range small businesses. Plain English, one local guy, no agency runaround.",
   },
   "/services/": {
-    title: "Website Services | 5280 Web Solutions",
+    title: "Website and Design Services | 5280 Web Solutions",
     description:
-      "New websites, redesigns, hosting and care, and Google Business Profile setup for Front Range small businesses. Built phone-first.",
+      "Website design and development, hosting, and getting found on Google, plus logos, graphics, and video for Front Range small businesses.",
   },
   "/pricing/": {
     title: "Website Pricing | 5280 Web Solutions",

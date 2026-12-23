@@ -5,6 +5,7 @@ import { type FocusEvent, type FormEvent, type ReactNode, useRef, useState, useS
 import { flushSync } from "react-dom";
 import { buttonClass } from "@/components/ui/Button";
 import { customBuild, money, tiers } from "@/data/pricing";
+import { designGroups, designServices } from "@/data/services";
 import { site } from "@/data/site";
 import { pageCount, planName, priceQuote, quoteParams, quoteText, readQuote, showRange } from "@/lib/quote";
 import { useSearch } from "@/lib/search";
@@ -19,14 +20,26 @@ import { useVisitor } from "@/lib/visitor";
 const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || site.web3formsKey;
 const endpoint = "https://api.web3forms.com/submit";
 
-const planOptions = [
-  ...tiers.map((tier) => ({
-    value: tier.id as string,
-    label: `${tier.name}: ${money(tier.monthly)}/mo + ${money(tier.setupFee)} setup`,
+const notSure = { value: "not-sure", label: "Not sure yet, help me choose" };
+
+/** Everything someone can ask about, grouped the way the menu shows it. */
+const optionGroups = [
+  {
+    title: "Websites",
+    options: [
+      ...tiers.map((tier) => ({
+        value: tier.id as string,
+        label: `${tier.name}: ${money(tier.monthly)}/mo + ${money(tier.setupFee)} setup`,
+      })),
+      { value: "flat-fee", label: `Custom build, paid once: from ${money(customBuild.from)}` },
+    ],
+  },
+  ...designGroups.map((group) => ({
+    title: group.title,
+    options: group.items.map((item) => ({ value: item.id, label: item.name })),
   })),
-  { value: "flat-fee", label: `Custom build, paid once: from ${money(customBuild.from)}` },
-  { value: "not-sure", label: "Not sure yet, help me choose" },
 ];
+const planOptions = [notSure, ...optionGroups.flatMap((group) => group.options)];
 
 type Variant = "contact" | "check";
 type Status = "idle" | "sending" | "sent" | "error";
@@ -83,8 +96,9 @@ export default function LeadForm({
   // The browser's own checks stay on until ours are ready.
   const hydrated = useHydrated();
 
-  // Buttons all over the site link here with something filled in: ?plan=growth from a price, a whole
-  // quote from the quote builder, ?business= and ?blueprint= from the blueprint, or ?ask= from the FAQ.
+  // Buttons all over the site link here with something filled in: ?plan=growth from a price,
+  // ?plan=logo-design from the services page, a whole quote from the quote builder, ?business= and
+  // ?blueprint= from the blueprint, or ?ask= from the FAQ.
   const params = useSearch();
   const visitor = useVisitor();
   const business = (params.get("business")?.trim() || visitor.name).slice(0, 80);
@@ -92,7 +106,8 @@ export default function LeadForm({
   const quote = dropped.includes("quote") ? null : readQuote(params);
   const blueprint = dropped.includes("blueprint") ? null : readBlueprint(params);
   const asked = params.get("plan");
-  const plan = pickedPlan ?? (planOptions.some((option) => option.value === asked) ? asked! : "not-sure");
+  const plan = pickedPlan ?? (planOptions.some((option) => option.value === asked) ? asked! : notSure.value);
+  const isDesign = !isCheck && !quote && designServices.some((service) => service.id === plan);
   const drop = (what: string) => setDropped((items) => [...items, what]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -121,7 +136,7 @@ export default function LeadForm({
         `Phone: ${values.phone || "Not given"}`,
         `Email: ${values.email || "Not given"}`,
         ...(values.reply_by ? [`Reply by: ${values.reply_by}`] : []),
-        isCheck ? `Current website: ${values.website || "None yet"}` : `Plan: ${planLabel}`,
+        isCheck ? `Current website: ${values.website || "None yet"}` : `Interested in: ${planLabel}`,
         ...(values.quote ? ["", values.quote] : []),
         ...(values.blueprint ? [`Blueprint: ${values.blueprint}`] : []),
         ...(values.self_check ? ["", values.self_check] : []),
@@ -323,12 +338,17 @@ export default function LeadForm({
         <input type="hidden" name="plan" value={quote.plan} />
       ) : (
         <label className="field">
-          <span className="field-label">Which option are you interested in?</span>
+          <span className="field-label">What are you interested in?</span>
           <select name="plan" value={plan} onChange={(event) => setPickedPlan(event.target.value)} className="input">
-            {planOptions.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
+            <option value={notSure.value}>{notSure.label}</option>
+            {optionGroups.map((group) => (
+              <optgroup key={group.title} label={group.title}>
+                {group.options.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </optgroup>
             ))}
           </select>
         </label>
@@ -343,7 +363,9 @@ export default function LeadForm({
         placeholder={
           isCheck
             ? "e.g. It looks dated, it’s hard to use on phones, customers can’t find us on Google…"
-            : "What you do, where you work, and what you’d like your website to do."
+            : isDesign
+              ? "What you do, what you’d like us to make, and where you’ll use it."
+              : "What you do, where you work, and what you’d like your website to do."
         }
         required
         problem={problems.message}
