@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { services } from "@/data/services";
+import { curly } from "@/lib/text";
 
 /** The four services as a price-list of plain lines: big names to scan, one sentence each. */
 export default function ServiceList() {
@@ -14,7 +15,7 @@ export default function ServiceList() {
             <span className="type-2 text-black transition-[padding] duration-200 ease-pull group-hover:pl-4">
               {service.title}
             </span>
-            <span className="type-lede max-w-[52ch] pr-4 group-hover:text-black">{service.short}</span>
+            <span className="type-lede max-w-[52ch] pr-4 group-hover:text-black">{curly(service.short)}</span>
           </Link>
         </li>
       ))}

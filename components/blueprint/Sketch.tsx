@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { Block, BlueprintPreset } from "@/data/blueprint";
+import { curly } from "@/lib/text";
 
 /** How a draftsman marks a photo: a box with its corners crossed. */
 const Photo = ({ children, className = "" }: { children?: ReactNode; className?: string }) => (
@@ -210,8 +211,6 @@ export default function Sketch({ block }: { block: Block }): ReactNode {
       );
   }
 }
-
-const curly = (text: string) => text.replaceAll("'", "\u2019");
 
 /** The parts every plan has: the menu, the first screen, and the footer. */
 export function MenuDrawing({ name, preset }: { name: string; preset: BlueprintPreset }) {

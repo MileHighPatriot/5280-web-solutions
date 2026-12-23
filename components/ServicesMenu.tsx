@@ -7,6 +7,7 @@ import { navItem } from "@/components/Header";
 import { ChevronIcon } from "@/components/ui/icons";
 import { industries, menuIndustries } from "@/data/industries";
 import { services } from "@/data/services";
+import { curly } from "@/lib/text";
 
 /**
  * Desktop "Services" panel: the services, the industry pages, and service areas.
@@ -105,7 +106,7 @@ export default function ServicesMenu({ active }: { active: boolean }) {
                     <span className="type-3 block decoration-tape decoration-4 underline-offset-4 group-hover:underline">
                       {service.title}
                     </span>
-                    <span className="type-small mt-1.5 block text-chalkdust">{service.short}</span>
+                    <span className="type-small mt-1.5 block text-chalkdust">{curly(service.short)}</span>
                   </Link>
                 </li>
               ))}

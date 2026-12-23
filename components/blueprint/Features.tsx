@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { CheckIcon, ChevronIcon, PlusIcon } from "@/components/ui/icons";
 import { type Block, type BlueprintPreset, featureGroups } from "@/data/blueprint";
+import { curly } from "@/lib/text";
 
 /** Everything that could go on the plan: search it, or open a group. */
 export default function Features({
@@ -18,7 +19,7 @@ export default function Features({
   onToggle: (id: string) => void;
 }) {
   const [query, setQuery] = useState("");
-  const words = query.trim().toLowerCase();
+  const words = curly(query.trim().toLowerCase());
   const found = words ? blocks.filter(({ tag, legend }) => `${tag} ${legend}`.toLowerCase().includes(words)) : [];
   const list = (items: Block[]) => (
     <ul>

@@ -36,7 +36,9 @@ export default function PriceTapes({ pick }: { pick?: TierId }) {
         ))}
       </ul>
       <div className="mt-14 grid gap-x-16 gap-y-4 border-t-2 border-black pt-6 md:grid-cols-2">
-        <p className="type-lede">{launchOffer.label}: month-to-month from day one. Cancel with 30 days&apos; notice.</p>
+        <p className="type-lede">
+          {launchOffer.label}: month-to-month from day one. Cancel with 30 days&rsquo; notice.
+        </p>
         <p className="type-lede">
           Prefer to own it outright? Flat-fee builds from {money(flatFee.buildMin)}, plus {money(flatFee.hostingMin)}/mo
           hosting.

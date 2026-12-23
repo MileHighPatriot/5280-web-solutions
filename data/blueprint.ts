@@ -6,6 +6,8 @@
  * `{town}` is filled in from the form. No pricing here on purpose.
  */
 
+import { curly } from "@/lib/text";
+
 export type BlockVariant =
   | "rows"
   | "cards"
@@ -2019,6 +2021,15 @@ export const blueprintPresets: BlueprintPreset[] = [
 /** "a gym", "an auto shop". */
 export const aNoun = (preset: BlueprintPreset) => `${/^[aeiou]/.test(preset.noun) ? "an" : "a"} ${preset.noun}`;
 
+/** A block with its quotes made curly, ready to print. */
+const typeset = (block: Block): Block => ({
+  ...block,
+  tag: curly(block.tag),
+  legend: curly(block.legend),
+  items: block.items?.map(curly),
+  rows: block.rows?.map(([label, value]) => [curly(label), curly(value)]),
+});
+
 /** Every block a visitor can use for this preset: its own, then the common extras it doesn't already cover. */
 export function blocksFor(preset: BlueprintPreset): Block[] {
   const own = preset.blocks.map((block) => ({
@@ -2035,5 +2046,5 @@ export function blocksFor(preset: BlueprintPreset): Block[] {
         !tags.has(block.tag.toLowerCase()) &&
         !preset.skip?.includes(block.id),
     ),
-  ];
+  ].map(typeset);
 }

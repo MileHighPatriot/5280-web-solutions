@@ -213,6 +213,13 @@
     -webkit-text-size-adjust: 100%;
   }
 
+  /* Phones have the call bar along the bottom. This keeps whatever the keyboard lands on above it. */
+  @media (width < 40rem) {
+    html {
+      scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+    }
+  }
+
   body {
     background: var(--color-white);
     color: var(--color-body);

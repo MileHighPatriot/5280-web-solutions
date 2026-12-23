@@ -134,6 +134,16 @@ export default function Header() {
                           Service areas
                         </Link>
                       </li>
+                      <li>
+                        <Link href="/blueprint/" className="link flex min-h-11 items-center font-semibold">
+                          Website blueprint
+                        </Link>
+                      </li>
+                      <li>
+                        <Link href="/faq/" className="link flex min-h-11 items-center font-semibold">
+                          FAQ
+                        </Link>
+                      </li>
                     </ul>
                   </div>
                 ) : null}

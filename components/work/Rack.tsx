@@ -6,6 +6,7 @@ import { type CSSProperties, useRef, ViewTransition } from "react";
 import { buttonClass } from "@/components/ui/Button";
 import { ChevronIcon } from "@/components/ui/icons";
 import type { Project } from "@/data/projects";
+import { curly } from "@/lib/text";
 
 /** Inches of tape each site takes up. Its widths are in app/styles/home.css. */
 const BAY = 118;
@@ -61,19 +62,21 @@ export default function Rack({ projects }: { projects: Project[] }) {
                       href={`/work/${project.slug}/`}
                       className="hover:underline hover:decoration-2 hover:underline-offset-4"
                     >
-                      {project.name}
+                      {curly(project.name)}
                     </Link>
                   </h3>
                   <p className="mt-1 text-quiet">Concept project. {project.industry}</p>
                 </div>
                 <div className="max-w-[56ch]">
-                  <p>{project.summary}</p>
+                  <p>{curly(project.summary)}</p>
                   <p className="mt-2 flex flex-wrap gap-x-6">
                     <Link href={`/work/${project.slug}/`} className="link py-1.5 font-semibold">
                       Read the case study
+                      <span className="sr-only"> for {project.name}</span>
                     </Link>
-                    <a href={project.url} className="link py-1.5 font-semibold">
+                    <a href={project.url} target="_blank" rel="noopener" className="link py-1.5 font-semibold">
                       Try the live site
+                      <span className="sr-only"> for {project.name}, in a new tab</span>
                     </a>
                   </p>
                 </div>

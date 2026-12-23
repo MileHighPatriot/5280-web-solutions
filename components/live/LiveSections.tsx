@@ -4,6 +4,7 @@ import { presetFor } from "@/components/live/LiveSite";
 import { areas } from "@/data/areas";
 import type { Block } from "@/data/blueprint";
 import { builtCopy, builtLines, builtProducts, builtQuestions, builtTeam } from "@/data/liveSites";
+import { curly } from "@/lib/text";
 
 /** The backgrounds take turns down the page: a card tone, the site's paper, a dark band, paper again. */
 const tones = ["card", "paper", "band", "paper"];
@@ -42,8 +43,8 @@ export default function LiveSections({
     return (
       <section className={`lv-sec lv-sec-${block.variant}`} data-tone={tone} data-block={block.id}>
         <div className="lv-sec-head">
-          <p className="lv-h2">{curl(title)}</p>
-          {line ? <p className="lv-line">{curl(line)}</p> : null}
+          <p className="lv-h2">{curly(title)}</p>
+          {line ? <p className="lv-line">{curly(line)}</p> : null}
         </div>
         <div className="lv-sec-body">
           <Body block={block} type={slug} town={town} />
@@ -83,8 +84,6 @@ export default function LiveSections({
   );
 }
 
-const curl = (text: string) => text.replaceAll("'", "\u2019");
-
 /** Stand-ins for photos: flat shapes in the site's own colors. */
 function Tiles({ count, start = 0 }: { count: number; start?: number }) {
   return Array.from({ length: count }, (_, i) => <span key={i} className="lv-tile" data-art={(i + start) % 4} />);
@@ -95,8 +94,8 @@ function Lines({ rows }: { rows: [string, string][] }) {
     <div className="lv-lines">
       {rows.map(([label, value]) => (
         <p key={label}>
-          <span>{curl(label)}</span>
-          <span>{curl(value)}</span>
+          <span>{curly(label)}</span>
+          <span>{curly(value)}</span>
         </p>
       ))}
     </div>
@@ -233,7 +232,7 @@ function Body({ block, type, town }: { block: Block; type: string; town: string 
             builtQuestions[type] ?? ["How soon can you fit me in?", "What does it cost?", "Do you come to my town?"]
           ).map((question) => (
             <p key={question}>
-              <span>{curl(question)}</span>
+              <span>{curly(question)}</span>
               <span>+</span>
             </p>
           ))}

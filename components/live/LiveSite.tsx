@@ -25,6 +25,7 @@ import {
 import { liveFonts } from "@/components/live/fonts";
 import { type BlueprintPreset, blueprintPresets } from "@/data/blueprint";
 import { liveCopy } from "@/data/liveSites";
+import { curly } from "@/lib/text";
 
 export const presetFor = (type: string): BlueprintPreset =>
   blueprintPresets.find((preset) => preset.slug === type) ?? blueprintPresets[0];
@@ -37,7 +38,7 @@ export const siteDomain = (name: string) =>
       .replace(/[^a-z0-9]+/g, "") || "yourbusiness"
   }.com`;
 
-const fill = (copy: string, town = "") => copy.replace("{town}", town).replaceAll("'", "\u2019");
+const fill = (copy: string, town = "") => curly(copy.replace("{town}", town));
 
 export const liveArt: Record<string, ReactNode> = {
   contractors: <HouseArt />,

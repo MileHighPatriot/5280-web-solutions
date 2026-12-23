@@ -37,6 +37,7 @@ import {
   showRange,
   tierOf,
 } from "@/lib/quote";
+import { curly } from "@/lib/text";
 
 /**
  * Pick a plan, a page count, and any extras, and see the real total. It knows what each plan
@@ -135,7 +136,7 @@ export default function QuoteBuilder({ quote, onChange }: { quote: Quote; onChan
                       <span className="font-semibold text-black">{addOnPrice(editPrice)}</span>
                     </p>
                     <p className="mt-0.5 max-w-[60ch]">
-                      {editPrice.description} Billed when you need them, so they&rsquo;re not in this total.
+                      {curly(editPrice.description)} Billed when you need them, so they&rsquo;re not in this total.
                     </p>
                   </li>
                 ) : null}
@@ -194,7 +195,7 @@ function PickRow({
             </span>
           </span>
           <span className="mt-0.5 block max-w-[60ch]">
-            {addOn.description}
+            {curly(addOn.description)}
             {cleanupOnly ? " Premium includes cleanup of a logo you have; add this for a new one." : ""}
           </span>
         </span>

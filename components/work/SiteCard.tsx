@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ViewTransition } from "react";
 import type { Project } from "@/data/projects";
+import { curly } from "@/lib/text";
 
 /** One concept site: its homepage standing on tape, then what it is. Styles: app/styles/work.css. */
 export default function SiteCard({
@@ -40,13 +41,13 @@ export default function SiteCard({
       <div className="work-text">
         <h3 className="type-3">
           <Link href={`/work/${project.slug}/`} className="underline-offset-4 hover:underline">
-            {project.name}
+            {curly(project.name)}
           </Link>
         </h3>
         <p className="mt-2 text-quiet">
           Concept project. {project.industry}, {project.location}
         </p>
-        <p className="work-summary type-body mt-3">{project.summary}</p>
+        <p className="work-summary type-body mt-3">{curly(project.summary)}</p>
         <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2 font-semibold">
           <Link href={`/work/${project.slug}/`} aria-label={`${project.name} case study`} className="link">
             Case study

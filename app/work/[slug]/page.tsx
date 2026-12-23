@@ -8,6 +8,7 @@ import PageHead from "@/components/ui/PageHead";
 import Showcase from "@/components/work/Showcase";
 import { listedProjects, projects } from "@/data/projects";
 import { pageMeta } from "@/lib/meta";
+import { curly } from "@/lib/text";
 
 export const dynamicParams = false;
 
@@ -38,7 +39,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
 
   return (
     <article>
-      <PageHead title={project.name} lede={project.summary} className="lg:pb-12">
+      <PageHead title={curly(project.name)} lede={curly(project.summary)} className="lg:pb-12">
         <p className="type-body mb-6 text-quiet">
           Concept project. {project.industry}, {project.location}
         </p>
@@ -65,7 +66,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
             <h2 id="goal" className="type-2">
               The goal
             </h2>
-            <p className="type-lede mt-6 max-w-[58ch]">{project.goal}</p>
+            <p className="type-lede mt-6 max-w-[58ch]">{curly(project.goal)}</p>
           </section>
           <section aria-labelledby="decisions" className="mt-16">
             <h2 id="decisions" className="type-2">
@@ -77,8 +78,8 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
                   key={decision.title}
                   className="grid gap-x-8 gap-y-2 border-b border-line py-6 sm:grid-cols-[minmax(0,14rem)_minmax(0,1fr)]"
                 >
-                  <dt className="type-4">{decision.title}</dt>
-                  <dd className="type-body">{decision.body}</dd>
+                  <dt className="type-4">{curly(decision.title)}</dt>
+                  <dd className="type-body">{curly(decision.body)}</dd>
                 </div>
               ))}
             </dl>
@@ -89,7 +90,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
           <h2 className="type-3">What&rsquo;s built in</h2>
           <ul className="type-body mt-5 grid gap-3">
             {project.features.map((feature) => (
-              <CheckItem key={feature}>{feature}</CheckItem>
+              <CheckItem key={feature}>{curly(feature)}</CheckItem>
             ))}
           </ul>
           <p className="mt-6 border-t border-line pt-5">
@@ -105,7 +106,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
             <p className="type-lede">Next project</p>
             <p className="type-1 mt-2 text-black">
               <Link href={`/work/${next.slug}/`} className="underline-offset-8 hover:underline hover:decoration-4">
-                {next.name}
+                {curly(next.name)}
               </Link>
             </p>
             <Link href="/free-website-check/" className={buttonClass("black", "lg", "mt-8")}>

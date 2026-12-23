@@ -7,6 +7,7 @@ import Button from "@/components/ui/Button";
 import SectionHead from "@/components/ui/SectionHead";
 import { site } from "@/data/site";
 import { pageMeta } from "@/lib/meta";
+import { curly } from "@/lib/text";
 
 export const metadata: Metadata = pageMeta({
   title: "About",
@@ -130,8 +131,8 @@ export default function AboutPage() {
         <ul className="grid gap-x-16 gap-y-12 sm:grid-cols-2">
           {promises.map((item) => (
             <li key={item.title} className="border-t-2 border-black pt-6">
-              <h3 className="type-3">{item.title.replaceAll("'", "\u2019")}</h3>
-              <p className="type-body mt-3 max-w-[52ch]">{item.body}</p>
+              <h3 className="type-3">{curly(item.title)}</h3>
+              <p className="type-body mt-3 max-w-[52ch]">{curly(item.body)}</p>
             </li>
           ))}
         </ul>

@@ -5,7 +5,7 @@ const checks = [
   "Tested on phones, tablets, and desktops",
   "Contact form tested: messages reach your inbox",
   "Secure connection (HTTPS) turned on",
-  "Speed checked on Google's test",
+  "Speed checked on Google’s test",
   "Set up so Google can find and list you",
 ];
 

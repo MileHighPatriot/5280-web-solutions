@@ -13,6 +13,7 @@ import { industries } from "@/data/industries";
 import { everyBuild } from "@/data/pricing";
 import { type Service, services, steps } from "@/data/services";
 import { pageMeta } from "@/lib/meta";
+import { curly } from "@/lib/text";
 
 export const metadata: Metadata = pageMeta({
   title: "Services",
@@ -144,7 +145,7 @@ function ServiceText({ service, dark = false, wide = false }: { service: Service
   const points = (
     <ul className={`type-body grid gap-3.5 ${wide ? "" : "mt-8"}`}>
       {service.points.map((point) => (
-        <CheckItem key={point}>{point}</CheckItem>
+        <CheckItem key={point}>{curly(point)}</CheckItem>
       ))}
     </ul>
   );
@@ -155,8 +156,8 @@ function ServiceText({ service, dark = false, wide = false }: { service: Service
       </h2>
       <div className={wide ? "mt-7 grid gap-x-16 gap-y-9 lg:grid-cols-2" : "mt-7 max-w-[60ch]"}>
         <div>
-          <p className={`type-lede ${dark ? "text-white" : "text-black"}`}>{service.short}</p>
-          <p className={`type-body mt-5 ${dark ? "text-chalkdust" : ""}`}>{service.body}</p>
+          <p className={`type-lede ${dark ? "text-white" : "text-black"}`}>{curly(service.short)}</p>
+          <p className={`type-body mt-5 ${dark ? "text-chalkdust" : ""}`}>{curly(service.body)}</p>
         </div>
         {points}
       </div>

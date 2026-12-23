@@ -111,17 +111,17 @@ export default function Home() {
       <section id="referrals" aria-labelledby="referrals-title" className="on-tape bg-tape text-black">
         <div className="wrap grid gap-x-16 gap-y-8 py-[clamp(4rem,7vw,6.5rem)] lg:grid-cols-[1fr_1.15fr]">
           <h2 id="referrals-title" className="type-2">
-            Send someone my way, and your next month&apos;s on me.
+            Send someone my way, and your next month&rsquo;s on me.
           </h2>
           <div className="max-w-[64ch]">
             <p className="type-lede">
-              If you&apos;re a client and you send me another business, I&apos;ll take one month of your plan off your
-              next invoice once their site is live and they&apos;ve paid their first monthly bill. It&apos;s a credit,
-              not a check. Your own invoices just need to be current. That&apos;s it.
+              If you&rsquo;re a client and you send me another business, I&rsquo;ll take one month of your plan off your
+              next invoice once their site is live and they&rsquo;ve paid their first monthly bill. It&rsquo;s a credit,
+              not a check. Your own invoices just need to be current. That&rsquo;s it.
             </p>
             <p className="type-small mt-5">
-              Fine print: Credit is one month of your own plan, up to 12 a year. Doesn&apos;t count for yourself or
-              anyone who&apos;s already a client. Never paid out as cash, and unused credits end if you cancel.
+              Fine print: Credit is one month of your own plan, up to 12 a year. Doesn&rsquo;t count for yourself or
+              anyone who&rsquo;s already a client. Never paid out as cash, and unused credits end if you cancel.
             </p>
           </div>
         </div>
