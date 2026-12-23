@@ -9,9 +9,8 @@ import {
   TradePoints,
   TradeSteps,
 } from "@/components/TradePage";
-import PhoneOnTape from "@/components/tape/PhoneOnTape";
-import { Blade, Case, Hook } from "@/components/tape/Tape";
 import Button from "@/components/ui/Button";
+import Phone from "@/components/ui/Phone";
 import { contractQuestion, costQuestion } from "@/data/faq";
 import { pageMeta } from "@/lib/meta";
 
@@ -34,7 +33,7 @@ export default function HvacPage() {
         title="Can a customer call you with one tap?"
         lede="When the furnace quits, people grab their phone and call whoever's easiest to reach. If your number is just text on the page, that's one more step between them and you."
       >
-        <PhoneOnTape caption="On the phone: Quality Air, a concept project">
+        <Phone caption="On the phone: Quality Air, a concept project" className="phone-turned">
           <Image
             {...phoneShot}
             alt="Quality Air concept site on a phone, with a call bar pinned to the bottom of the screen"
@@ -42,10 +41,10 @@ export default function HvacPage() {
             loading="eager"
             fetchPriority="high"
           />
-        </PhoneOnTape>
+        </Phone>
       </TradeHead>
 
-      <section aria-labelledby="no-heat" className="on-chalk bg-chalk text-white">
+      <section aria-labelledby="no-heat" className="night">
         <div className="wrap section">
           <h2 id="no-heat" className="type-1 mb-14">
             Built for the no-heat call.
@@ -92,16 +91,16 @@ export default function HvacPage() {
         />
       </section>
 
-      <section aria-labelledby="concept" className="bg-primer">
+      <section aria-labelledby="concept" className="bg-stone">
         <div className="wrap section grid gap-x-20 gap-y-14 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-center">
-          <PhoneOnTape className="[--phone:27rem]">
+          <Phone className="phone-cut [--phone:27rem]">
             <Image
               {...phoneShot}
               alt="The bottom of the Quality Air site on a phone: a call button that stays put and reads “After hours: emergency line on”"
               sizes="(min-width: 30rem) 432px, 92vw"
               className="aspect-[780/860] object-cover object-bottom"
             />
-          </PhoneOnTape>
+          </Phone>
           <div>
             <h2 id="concept" className="type-1">
               Quality Air Heating &amp; Cooling
@@ -129,13 +128,14 @@ export default function HvacPage() {
             I can build a page that sells your maintenance plans, so a tune-up customer becomes a customer for years.
           </p>
         </div>
-        <div className="year-tape" aria-hidden="true">
-          <Hook />
-          <Blade max={12} every={1} studs={[5, 9]} label={(n) => months[n - 1]} />
-          <Case>
-            <span className="text-[1.75rem]">1 year</span>
-          </Case>
-        </div>
+        {/* The two visits, on a year. The list under it says the same in words. */}
+        <ul className="year" aria-hidden="true">
+          {months.map((month) => (
+            <li key={month} data-visit={month === "May" || month === "Sep" || undefined}>
+              {month}
+            </li>
+          ))}
+        </ul>
         <ul className="mt-10 grid gap-x-12 gap-y-8 md:grid-cols-3">
           {[
             { title: "Fall furnace check.", body: "One visit before the first cold snap." },
@@ -144,7 +144,7 @@ export default function HvacPage() {
           ].map((plan) => (
             <li key={plan.title}>
               <h3 className="type-3">{plan.title}</h3>
-              <p className="type-body mt-2">{plan.body}</p>
+              <p className="type-body mt-2 text-quiet">{plan.body}</p>
             </li>
           ))}
         </ul>

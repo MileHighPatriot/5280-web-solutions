@@ -1,10 +1,11 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import Faq, { faqJsonLd } from "@/components/Faq";
+import Grade from "@/components/glass/Grade";
 import JsonLd from "@/components/JsonLd";
-import StepTape from "@/components/services/StepTape";
 import Button from "@/components/ui/Button";
 import { CheckIcon, CloseIcon, PhoneIcon } from "@/components/ui/icons";
+import { BigSteps } from "@/components/ui/Steps";
 import type { FaqItem } from "@/data/faq";
 import { site } from "@/data/site";
 import { curly } from "@/lib/text";
@@ -17,12 +18,10 @@ import { curly } from "@/lib/text";
 export type TradePoint = { title: string; body: string };
 
 /** Report button plus call button, for the top and the closing block. */
-export function TradeActions({ onTape = false }: { onTape?: boolean }) {
+export function TradeActions() {
   return (
     <div className="flex flex-wrap gap-3">
-      <Button href="/free-website-check/" variant={onTape ? "ink" : "primary"}>
-        Get my free website report
-      </Button>
+      <Button href="/free-website-check/">Get my free website report</Button>
       <Button href={site.phoneHref} variant="outline">
         {`Or call ${site.phoneDisplay}`}
       </Button>
@@ -30,10 +29,10 @@ export function TradeActions({ onTape = false }: { onTape?: boolean }) {
   );
 }
 
-/** The question, and beside it a phone standing on tape. */
+/** The question, and beside it a phone. */
 export function TradeHead({ title, lede, children }: { title: string; lede: string; children: ReactNode }) {
   return (
-    <header className="wrap grid gap-x-16 gap-y-14 pt-10 pb-16 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:pb-24">
+    <header className="wrap grid gap-x-16 gap-y-14 pt-10 pb-20 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:pb-28">
       <div>
         <h1 className="type-hero max-w-[12ch]">{title}</h1>
         <p className="type-lede mt-8 max-w-[52ch]">{curly(lede)}</p>
@@ -52,14 +51,10 @@ export function TradePoints({ points, wrong = false }: { points: TradePoint[]; w
   return (
     <ul className="grid gap-x-12 gap-y-10 md:grid-cols-3">
       {points.map((point) => (
-        <li key={point.title} className="border-t-2 border-current pt-6">
-          {wrong ? (
-            <span className="mb-5 flex h-9 w-9 items-center justify-center bg-stud text-white">
-              <CloseIcon className="h-6 w-6" />
-            </span>
-          ) : null}
+        <li key={point.title} className="border-t border-rule pt-6">
+          {wrong ? <CloseIcon className="mb-4 h-7 w-7 text-quiet" /> : null}
           <h3 className="type-3">{curly(point.title)}</h3>
-          <p className="type-body mt-3 max-w-[48ch]">{curly(point.body)}</p>
+          <p className="type-body mt-3 max-w-[48ch] text-quiet">{curly(point.body)}</p>
         </li>
       ))}
     </ul>
@@ -76,7 +71,7 @@ const includes: TradePoint[] = [
 /** Same on every trade page. */
 export function TradeIncludes() {
   return (
-    <section aria-labelledby="includes" className="on-black bg-black text-white">
+    <section aria-labelledby="includes" className="bg-stone">
       <div className="wrap section grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
         <h2 id="includes" className="type-1">
           What every site includes
@@ -84,12 +79,10 @@ export function TradeIncludes() {
         <ul className="grid gap-7 lg:pt-2">
           {includes.map((item) => (
             <li key={item.title} className="flex gap-4">
-              <span className="tick flex h-8 w-8 shrink-0 items-center justify-center">
-                <CheckIcon className="h-6 w-6" />
-              </span>
+              <CheckIcon className="mt-0.5 h-7 w-7 text-accent" />
               <div>
                 <h3 className="type-3">{item.title}</h3>
-                <p className="type-body mt-1 text-chalkdust">{item.body}</p>
+                <p className="type-body mt-1 text-quiet">{item.body}</p>
               </div>
             </li>
           ))}
@@ -106,7 +99,7 @@ export function TradeSteps() {
       <h2 id="how-it-works" className="type-1 mb-12">
         How it works
       </h2>
-      <StepTape
+      <BigSteps
         steps={[
           {
             title: "Free full website report.",
@@ -128,7 +121,7 @@ export function TradeFaq({ items }: { items: FaqItem[] }) {
   return (
     <section
       aria-labelledby="faq"
-      className="wrap grid gap-x-16 gap-y-8 pb-[clamp(4.5rem,9vw,8.5rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.9fr)]"
+      className="wrap grid gap-x-16 gap-y-8 pb-[clamp(5rem,13vh,9.5rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.9fr)]"
     >
       <JsonLd data={faqJsonLd(items)} />
       <h2 id="faq" className="type-2">
@@ -142,15 +135,16 @@ export function TradeFaq({ items }: { items: FaqItem[] }) {
 /** Closing call to action, just above the site footer. */
 export function TradeCta({ title, line }: { title: string; line: string }) {
   return (
-    <section aria-labelledby="trade-cta" className="on-tape bg-tape text-black">
-      <div className="wrap grid gap-x-16 gap-y-8 py-[clamp(4rem,7vw,6.5rem)] lg:grid-cols-[1.35fr_1fr] lg:items-end">
-        <h2 id="trade-cta" className="type-1 max-w-[13ch]">
-          {title}
-        </h2>
+    <section aria-labelledby="trade-cta" className="night night-lit [--lamp:26%_46%]">
+      <div className="wrap grid items-center gap-x-[clamp(1.5rem,5vw,5.5rem)] gap-y-2 py-[clamp(3rem,9vh,6rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <Grade className="h-[42svh] max-h-[34rem] lg:h-[62vh]" />
         <div>
-          <p className="type-lede text-black">{line}</p>
-          <div className="mt-7">
-            <TradeActions onTape />
+          <h2 id="trade-cta" className="type-1 max-w-[13ch]">
+            {title}
+          </h2>
+          <p className="type-lede mt-6 max-w-[46ch] text-quiet">{line}</p>
+          <div className="mt-8">
+            <TradeActions />
           </div>
         </div>
       </div>
@@ -166,16 +160,16 @@ export function TradeCallBar() {
   return (
     <nav
       aria-label="Quick contact"
-      className="on-black fixed inset-x-0 bottom-0 z-40 grid grid-cols-[1fr_auto] bg-black pb-[env(safe-area-inset-bottom)] text-white sm:hidden"
+      className="night fixed inset-x-0 bottom-0 z-40 grid grid-cols-[1fr_auto] items-center gap-2 px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] sm:hidden"
     >
       <a
         href={site.phoneHref}
-        className="flex min-h-15 items-center justify-center gap-2.5 bg-tape px-3 text-[1.0625rem] font-semibold whitespace-nowrap text-black"
+        className="flex min-h-13 items-center justify-center gap-2.5 rounded-full bg-blue px-3 text-[1.0625rem] font-semibold whitespace-nowrap text-white"
       >
         <PhoneIcon className="h-5 w-5 max-[359px]:hidden" />
         {`Tap to call ${site.phoneDisplay}`}
       </a>
-      <Link href="/free-website-check/" className="flex min-h-15 items-center px-4 font-semibold whitespace-nowrap">
+      <Link href="/free-website-check/" className="flex min-h-13 items-center px-3 font-semibold whitespace-nowrap">
         Free report
       </Link>
     </nav>

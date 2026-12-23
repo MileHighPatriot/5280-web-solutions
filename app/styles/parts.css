@@ -50,3 +50,60 @@
     translate: 4px -6px;
   }
 }
+
+/* A phone with something on it (components/ui/Phone.tsx). */
+.phone {
+  width: var(--phone, 20rem);
+  max-width: 100%;
+}
+
+.phone-body {
+  position: relative;
+  padding: 0.5rem;
+  border-radius: 2.5rem;
+  background: #0c0d0f;
+  box-shadow: -9px 13px 0 var(--tone-edge);
+}
+
+.phone-body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px #5c606b;
+  pointer-events: none;
+}
+
+.phone-screen {
+  overflow: hidden;
+  border-radius: 2rem;
+  background: var(--color-white);
+}
+
+.phone-screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Only the bottom half of one: the rest is above the cut. */
+.phone-cut .phone-body {
+  padding-top: 0;
+  border-radius: 0 0 2.5rem 2.5rem;
+}
+
+.phone-cut .phone-screen {
+  border-radius: 0 0 2rem 2rem;
+}
+
+/* Turned a little, so you can see it's an object. */
+@media (min-width: 64rem) {
+  .phone-turned {
+    margin-right: clamp(0rem, 3vw, 4rem);
+    perspective: 1500px;
+  }
+
+  .phone-turned .phone-body {
+    transform: rotateX(4deg) rotateY(-17deg);
+  }
+}

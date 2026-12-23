@@ -3,7 +3,6 @@
 import { type CSSProperties, useEffect, useRef } from "react";
 import LiveSections from "@/components/live/LiveSections";
 import LiveSite, { presetFor, siteDomain } from "@/components/live/LiveSite";
-import { Blade, Hook } from "@/components/tape/Tape";
 import { aNoun, type Block } from "@/data/blueprint";
 import { useVisitor } from "@/lib/visitor";
 
@@ -12,7 +11,7 @@ const reviews: Block[] = [{ id: "reviews", tag: "Reviews", legend: "", variant: 
 export type Note = {
   /** Selector for the part of the page the note is about. */
   part: string;
-  /** Roughly how many inches down that is, until it's been measured. */
+  /** Roughly how far down that is, in the page's own ems, until it's been measured. */
   at: number;
   text: string;
 };
@@ -51,18 +50,16 @@ export default function PhonePlan({ notes }: { notes: Note[] }) {
   return (
     <figure className="phone-plan">
       <div ref={page}>
-        <div className="phone-plan-window" role="img" aria-label={`${name}: ${aNoun(preset)} website on a phone`}>
-          <div className="window-bar" aria-hidden="true">
-            <span>{siteDomain(name)}</span>
+        <div className="phone-body" role="img" aria-label={`${name}: ${aNoun(preset)} website on a phone`}>
+          <div className="phone-screen">
+            <div className="window-bar" aria-hidden="true">
+              <span>{siteDomain(name)}</span>
+            </div>
+            <div className="lv-screen">
+              <LiveSite type={preset.slug} name={visitor.name} town={visitor.town} />
+            </div>
+            <LiveSections type={preset.slug} town={visitor.town} blocks={reviews} />
           </div>
-          <div className="lv-screen">
-            <LiveSite type={preset.slug} name={visitor.name} town={visitor.town} />
-          </div>
-          <LiveSections type={preset.slug} town={visitor.town} blocks={reviews} />
-        </div>
-        <div className="show-tape" aria-hidden="true">
-          <Hook />
-          <Blade max={24.375} />
         </div>
       </div>
       <ul ref={list} className="phone-plan-notes">

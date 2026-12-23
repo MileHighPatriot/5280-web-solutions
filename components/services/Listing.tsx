@@ -15,7 +15,7 @@ export default function Listing() {
   const search = preset.search ?? `${preset.noun} near me`;
   return (
     <figure className="listing">
-      <div role="img" aria-label={`Example: ${name} on the map when someone searches for “${search}”`}>
+      <div className="slab" role="img" aria-label={`Example: ${name} on the map when someone searches for “${search}”`}>
         <p className="listing-search">{search}</p>
         <div className="listing-map">
           <span className="listing-pin">
@@ -25,7 +25,7 @@ export default function Listing() {
         </div>
         <div className="listing-card">
           <div>
-            <p className="type-3 text-black">{name}</p>
+            <p className="type-3">{name}</p>
             <p className="mt-1 first-letter:uppercase">
               {preset.noun} in {visitor.town}
             </p>
@@ -41,7 +41,7 @@ export default function Listing() {
           </p>
         </div>
       </div>
-      <figcaption className="type-small mt-4 text-quiet">
+      <figcaption className="type-small mt-6 text-quiet">
         An example. Where you land is up to Google, and nobody can honestly promise you first place.
       </figcaption>
     </figure>

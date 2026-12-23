@@ -1,13 +1,10 @@
 import type { ReactNode } from "react";
+import { curly } from "@/lib/text";
 
-/** Things that happen in order. */
-export default function Steps({
-  steps,
-  className = "",
-}: {
-  steps: { title?: string; body: ReactNode }[];
-  className?: string;
-}) {
+type Step = { title?: string; body: ReactNode };
+
+/** Things that happen in order, one under the other. */
+export default function Steps({ steps, className = "" }: { steps: Step[]; className?: string }) {
   return (
     <ol className={`grid ${className}`}>
       {steps.map((step, index) => (
@@ -18,6 +15,30 @@ export default function Steps({
           <div className="pt-0.5">
             {step.title ? <h3 className="type-4">{step.title}</h3> : null}
             <p className={step.title ? "mt-1 text-quiet" : ""}>{step.body}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+const across: Record<number, string> = { 3: "lg:grid-cols-3", 4: "sm:grid-cols-2 xl:grid-cols-4" };
+
+/** The same, side by side with big numbers, for a section of its own. */
+export function BigSteps({ steps }: { steps: { title: string; body: string }[] }) {
+  return (
+    <ol className={`grid gap-x-[clamp(1.75rem,4vw,4.5rem)] gap-y-10 ${across[steps.length] ?? ""}`}>
+      {steps.map((step, index) => (
+        <li key={step.title} className="flex gap-5 border-t border-rule pt-6 lg:block">
+          <span
+            aria-hidden="true"
+            className="type-num block w-[0.9em] shrink-0 text-[clamp(3rem,5.4vw,5.5rem)] leading-[0.85] text-accent"
+          >
+            {index + 1}
+          </span>
+          <div className="lg:mt-6">
+            <h3 className="type-3">{step.title}</h3>
+            <p className="type-body mt-2.5 max-w-[48ch] text-quiet">{curly(step.body)}</p>
           </div>
         </li>
       ))}

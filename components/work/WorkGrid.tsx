@@ -5,10 +5,16 @@ import Link from "next/link";
 import { useDeferredValue, useState } from "react";
 import { preload } from "react-dom";
 import { buttonClass } from "@/components/ui/Button";
+import { ComputerIcon, MobileIcon } from "@/components/ui/icons";
 import SiteCard from "@/components/work/SiteCard";
 import type { Project } from "@/data/projects";
 
 type View = "desktop" | "phone";
+
+const views = [
+  { id: "desktop", label: "Desktop", Icon: ComputerIcon },
+  { id: "phone", label: "Phone", Icon: MobileIcon },
+] as const;
 
 const phoneSizes = "(min-width: 64rem) 280px, 44vw";
 
@@ -37,20 +43,21 @@ export default function WorkGrid({ projects }: { projects: Project[] }) {
     <>
       <fieldset className="work-switch">
         <legend className="sr-only">Show every project on</legend>
-        <span aria-hidden="true" className="type-4 text-black">
-          Show all {projects.length} on a
-        </span>
-        <span className="choices">
-          {(["desktop", "phone"] as const).map((option) => (
-            <label key={option} onPointerEnter={() => warmPhones(projects)} onFocus={() => warmPhones(projects)}>
+        <span aria-hidden="true">Show all {projects.length} on a</span>
+        <span className="tabs">
+          {views.map(({ id, label, Icon }) => (
+            <label key={id} onPointerEnter={() => warmPhones(projects)} onFocus={() => warmPhones(projects)}>
               <input
                 type="radio"
                 name="work-view"
-                checked={picked === option}
-                onChange={() => setPicked(option)}
+                checked={picked === id}
+                onChange={() => setPicked(id)}
                 className="pick-input"
               />
-              <span className="capitalize">{option}</span>
+              <span>
+                <Icon className="h-[1.375rem] w-[1.375rem]" />
+                {label}
+              </span>
             </label>
           ))}
         </span>
@@ -67,7 +74,7 @@ export default function WorkGrid({ projects }: { projects: Project[] }) {
                 view === "phone"
                   ? phoneSizes
                   : index === 0
-                    ? "(min-width: 64rem) 820px, 92vw"
+                    ? "(min-width: 64rem) 900px, 92vw"
                     : "(min-width: 64rem) 620px, (min-width: 48rem) 46vw, 92vw"
               }
             />
@@ -76,13 +83,12 @@ export default function WorkGrid({ projects }: { projects: Project[] }) {
 
         <li className="work-item work-yours">
           <div className="work-empty">
-            <p className="text-chalk-deep">Now booking new projects</p>
-            <p className="type-2 mt-2 text-chalk">Your business could be project {next}.</p>
+            <p className="text-quiet">Now booking new projects</p>
+            <p className="type-2 mt-2 max-w-[16ch]">Your business could be project {next}.</p>
             <Link href="/free-website-check/" className={buttonClass("primary", "lg", "mt-7")}>
               Get a free full website report
             </Link>
           </div>
-          <span aria-hidden="true" className="work-tape ticks" />
         </li>
       </ul>
     </>

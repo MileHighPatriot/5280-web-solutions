@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import PhoneOnTape from "@/components/tape/PhoneOnTape";
+import Phone from "@/components/ui/Phone";
 
 const towns = ["Longmont", "Aurora", "Castle Rock"];
 const others = [
@@ -17,7 +17,7 @@ export default function TownSearch() {
   const [hasPage, setHasPage] = useState(false);
 
   return (
-    <PhoneOnTape caption="An example. Where you land is up to Google, and nobody can honestly promise you first place.">
+    <Phone caption="An example. Where you land is up to Google, and nobody can honestly promise you first place.">
       <div className="town-search">
         <fieldset>
           <legend className="sr-only">Search in</legend>
@@ -61,6 +61,6 @@ export default function TownSearch() {
           Add a page for {town}
         </label>
       </div>
-    </PhoneOnTape>
+    </Phone>
   );
 }

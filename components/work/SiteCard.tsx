@@ -4,7 +4,7 @@ import { ViewTransition } from "react";
 import { kindOf, type Project } from "@/data/projects";
 import { curly } from "@/lib/text";
 
-/** One project: its homepage standing on tape, then what it is. Styles: app/styles/work.css. */
+/** One project: its homepage, then what it is. Styles: app/styles/work.css. */
 export default function SiteCard({
   project,
   phone = false,
@@ -35,7 +35,6 @@ export default function SiteCard({
               fetchPriority={eager ? "high" : "auto"}
             />
           )}
-          <span className="work-tape ticks" />
         </Link>
       </ViewTransition>
       <div className="work-text">

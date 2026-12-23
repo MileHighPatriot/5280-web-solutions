@@ -26,32 +26,33 @@ function settle(labels: { at: number; size: number }[]) {
   return settled.map((place, i) => Math.round((Math.max(0, place) + offsets[i]) * 100) / 100);
 }
 
-/** The room each kind of label takes, and rem to the mile, on wide screens and on phones. Five miles is a whole number of pixels, so the marks stay sharp. */
+/** The room each kind of label takes, and rem to the mile, on wide screens and on phones. */
 const layouts = {
   full: { wide: { mile: 0.8, big: 7.75, small: 2.5 }, phone: { mile: 0.7, big: 4.1, small: 2.25 } },
   compact: { wide: { mile: 0.4, big: 2.5, small: 1.9 }, phone: { mile: 0.4, big: 2.5, small: 1.9 } },
 };
 
 /**
- * I-25 as a tape measure, one mark to the mile, with every town we serve at its exit. North is up.
- * As you scroll down the page the tape pulls out beside you and the case reads the mile (CSS only;
- * see .road in app/styles/areas.css).
+ * I-25 drawn to scale, north at the top, with every town we serve at its exit. As you scroll down
+ * the page the road fills in beside you and a marker reads the mile (CSS only; see .road in
+ * app/styles/areas.css).
  *
  * `compact` is the small one for other pages: names only, and `here` marks one town.
  */
-export default function RoadTape({ compact = false, here }: { compact?: boolean; here?: string }) {
+export default function Route({ compact = false, here }: { compact?: boolean; here?: string }) {
   const { wide, phone } = layouts[compact ? "compact" : "full"];
   const labels = stops.map((stop) => ({ ...stop, area: areaFor(stop), miles: NORTH - stop.mile }));
   const place = (list: typeof labels, { mile, big, small }: typeof wide) =>
     settle(list.map(({ miles, area }) => ({ at: miles * mile, size: area ? big : small })));
-
-  const marked = labels.flatMap((label) => (label.area ? label.mile : []));
 
   const west = labels.filter((label) => label.side === "west");
   const east = labels.filter((label) => label.side === "east");
   const spots = { west: place(west, wide), east: place(east, wide), phone: place(labels, phone) };
   const length = (NORTH - SOUTH) * wide.mile;
   const phoneLength = (NORTH - SOUTH) * phone.mile;
+  // Several towns share an exit. The road gets one mark for it.
+  const exits = [...new Set(labels.map((label) => label.mile))];
+  const featured = new Set(labels.flatMap((label) => (label.area ? label.mile : [])));
 
   const lines = (name: "west" | "east" | "phone", list: typeof labels, mile: number, total: number) => (
     <svg
@@ -61,13 +62,13 @@ export default function RoadTape({ compact = false, here }: { compact?: boolean;
       className={`road-lines road-lines-${name}`}
     >
       {list.map((label, i) => {
-        const [tape, text] = name === "west" ? [10, 0] : [0, 10];
+        const [road, text] = name === "west" ? [10, 0] : [0, 10];
         const bend = name === "west" ? 3 : 7;
         const [from, to] = [label.miles * mile, spots[name][i]];
         return (
           <path
             key={label.cities[0]}
-            d={`M${tape} ${from}L${bend} ${to}H${text}`}
+            d={`M${road} ${from}L${bend} ${to}H${text}`}
             className={here === label.area?.slug && here ? "road-here" : undefined}
           />
         );
@@ -78,35 +79,33 @@ export default function RoadTape({ compact = false, here }: { compact?: boolean;
   return (
     <div
       className={`road ${compact ? "road-compact" : "road-full"}`}
-      style={{ "--long": `${length}rem`, "--long-phone": `${phoneLength}rem` } as CSSProperties}
+      style={
+        {
+          "--long": `${length}rem`,
+          "--long-phone": `${phoneLength}rem`,
+          "--mile-w": `${wide.mile}rem`,
+          "--mile-p": `${phone.mile}rem`,
+        } as CSSProperties
+      }
     >
-      <div className="road-tape" aria-hidden="true">
-        <div
-          className="road-blade"
-          style={{ "--mile-w": `${wide.mile}rem`, "--mile-p": `${phone.mile}rem` } as CSSProperties}
-        >
-          {Array.from({ length: 12 }, (_, i) => 260 - i * 10).map((mile) => (
-            <b
-              key={mile}
-              className={marked.includes(mile) ? "stud" : undefined}
-              style={{ "--at": NORTH - mile } as CSSProperties}
-            >
-              <span>{mile}</span>
-            </b>
-          ))}
-          {marked.map((mile) => (
-            <i key={mile} style={{ "--at": NORTH - mile } as CSSProperties} />
-          ))}
-        </div>
-        <div className="road-case">
-          <p>
-            <span className="road-mile" />
-          </p>
-        </div>
-      </div>
       {lines("west", west, wide.mile, length)}
       {lines("east", east, wide.mile, length)}
       {lines("phone", labels, phone.mile, phoneLength)}
+      <div className="road-track" aria-hidden="true">
+        <span className="road-line" />
+        {exits.map((mile) => (
+          <i
+            key={mile}
+            className={featured.has(mile) ? "road-stop" : undefined}
+            style={{ "--at": NORTH - mile } as CSSProperties}
+          />
+        ))}
+        {compact ? null : (
+          <p className="road-marker">
+            <span className="road-mile" />
+          </p>
+        )}
+      </div>
       <ul>
         {labels.map((label, i) => {
           const spot = label.side === "west" ? spots.west[west.indexOf(label)] : spots.east[east.indexOf(label)];

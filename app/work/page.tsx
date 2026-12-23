@@ -19,7 +19,7 @@ export default function WorkPage() {
   return (
     <>
       <PageHead title="The work, up close." lede={lede} />
-      <section aria-labelledby="projects" className="wrap pb-[clamp(4.5rem,9vw,8.5rem)]">
+      <section aria-labelledby="projects" className="wrap pb-[clamp(5rem,13vh,9.5rem)]">
         <h2 id="projects" className="sr-only">
           Projects
         </h2>

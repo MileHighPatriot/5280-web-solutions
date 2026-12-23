@@ -54,7 +54,6 @@
 .screens-sizes {
   grid-area: sizes;
   justify-content: center;
-  margin-left: 0;
 }
 
 /* ---------- The device ---------- */
@@ -143,23 +142,7 @@
     font-size: clamp(2.25rem, 10vw, 3.5rem);
   }
 
-  /* One line that slides sideways, out to the edges of the screen. */
-  .screens-sites,
-  .screens-sizes {
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    margin-inline: calc(var(--edge) * -1);
-    padding-inline: calc(var(--edge) - 0.625rem);
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .screens-sizes {
-    justify-content: center;
-  }
-
   .screens .tabs span {
-    padding-inline: 0.625rem;
     font-size: 1.0625rem;
   }
 

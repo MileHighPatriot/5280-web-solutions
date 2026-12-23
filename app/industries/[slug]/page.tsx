@@ -46,11 +46,11 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
 
   return (
     <>
-      <PageHead size="type-1" className="industry-head" title={industry.title} lede={curly(industry.intro)}>
+      <PageHead size="type-1" title={industry.title} lede={curly(industry.intro)}>
         {industry.slug === "contractors" ? (
-          <p className="type-lede mb-7 border-l-[0.75rem] border-tape pl-5 text-black">
+          <p className="type-lede mb-7 font-semibold">
             I&rsquo;ve been framing houses around Denver for about 12 years.
-            <span className="type-body block text-quiet">Kohlton Luper, founder</span>
+            <span className="type-body block font-normal text-quiet">Kohlton Luper, founder</span>
           </p>
         ) : null}
         <div className="flex flex-wrap gap-3">
@@ -71,21 +71,21 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
         />
         <ul className="mt-12 grid gap-x-12 gap-y-10 sm:mt-16 md:grid-cols-3">
           {industry.customerNeeds.map((need) => (
-            <li key={need.title} className="border-t-2 border-black pt-6">
+            <li key={need.title} className="border-t border-rule pt-6">
               <h3 className="type-3">{curly(need.title)}</h3>
-              <p className="type-body mt-3 max-w-[48ch]">{curly(need.body)}</p>
+              <p className="type-body mt-3 max-w-[48ch] text-quiet">{curly(need.body)}</p>
             </li>
           ))}
         </ul>
       </section>
 
-      <section aria-labelledby="included" className="on-black bg-black text-white">
+      <section aria-labelledby="included" className="bg-stone">
         <div className="wrap section grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
           <div>
             <h2 id="included" className="type-1">
               What we build into your site
             </h2>
-            <p className="type-lede mt-7 max-w-[46ch] text-chalkdust">
+            <p className="type-lede mt-6 max-w-[46ch] text-quiet">
               Plus everything every site gets: fast loading, built for phones, set up for Google, and a local developer
               who answers the phone.
             </p>
@@ -98,26 +98,25 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
         </div>
       </section>
 
-      <section aria-labelledby="problems" className="bg-primer">
-        <div className="wrap section grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
-          <h2 id="problems" className="type-2">
-            Problems we fix all the time
-          </h2>
-          <ul className="grid gap-8 lg:pt-1">
-            {industry.problems.map((item) => (
-              <li key={item} className="type-3 flex gap-4">
-                <span className="mt-[0.05em] flex h-[1.05em] w-[1.05em] shrink-0 items-center justify-center bg-stud text-white">
-                  <CloseIcon className="h-[0.75em] w-[0.75em]" />
-                </span>
-                <span>{curly(item)}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+      <section
+        aria-labelledby="problems"
+        className="wrap section grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]"
+      >
+        <h2 id="problems" className="type-1">
+          Problems we fix all the time
+        </h2>
+        <ul className="lg:pt-1">
+          {industry.problems.map((item) => (
+            <li key={item} className="type-3 flex gap-4 border-t border-rule py-6">
+              <CloseIcon className="mt-[0.05em] h-[1em] w-[1em] text-quiet" />
+              <span>{curly(item)}</span>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {examples.length ? (
-        <section aria-labelledby="examples" className="wrap section pb-0">
+        <section aria-labelledby="examples" className="wrap pb-[clamp(1rem,3vh,2rem)]">
           <SectionHead
             id="examples"
             size="type-2"
@@ -135,7 +134,7 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
                   project={project}
                   sizes={
                     examples.length === 1
-                      ? "(min-width: 64rem) 820px, 92vw"
+                      ? "(min-width: 64rem) 900px, 92vw"
                       : "(min-width: 64rem) 620px, (min-width: 48rem) 46vw, 92vw"
                   }
                 />
@@ -146,8 +145,8 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
       ) : null}
 
       <section aria-labelledby="fit" className="wrap section">
-        <div className="mb-14 grid gap-x-16 gap-y-6 lg:grid-cols-[1.35fr_1fr] lg:items-end">
-          <h2 id="fit" className="type-1">
+        <div className="mb-14 grid gap-x-16 gap-y-6 sm:mb-20 lg:grid-cols-[1.35fr_1fr] lg:items-end">
+          <h2 id="fit" className="type-1 max-w-[14ch]">
             {tier.name} is usually the right fit.
           </h2>
           <div>
@@ -163,16 +162,16 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
         <PriceList pick={tier.id} />
       </section>
 
-      <nav aria-labelledby="others" className="wrap pb-[clamp(4.5rem,9vw,8.5rem)]">
+      <nav aria-labelledby="others" className="wrap pb-[clamp(5rem,13vh,9.5rem)]">
         <h2 id="others" className="type-2">
           We also build websites for
         </h2>
-        <ul className="mt-8 columns-1 gap-x-12 border-t-2 border-black pt-5 sm:columns-2 lg:columns-3">
+        <ul className="mt-8 columns-1 gap-x-12 border-t border-rule pt-5 sm:columns-2 lg:columns-3">
           {others.map((item) => (
             <li key={item.slug} className="break-inside-avoid">
               <Link
                 href={`/industries/${item.slug}/`}
-                className="type-4 inline-block py-2 text-black underline-offset-4 hover:underline"
+                className="type-4 inline-block py-2 underline-offset-4 hover:underline"
               >
                 {item.label}
               </Link>

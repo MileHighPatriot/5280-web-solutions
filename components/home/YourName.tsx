@@ -33,7 +33,7 @@ export default function YourName() {
       <GlassWord
         text={name || "Your name"}
         tip={7}
-        className="mt-2 h-[40svh] [mask-image:linear-gradient(#000_86%,transparent)] lg:h-[clamp(16rem,58vh,39rem)]"
+        className="mt-2 h-[40svh] lg:h-[clamp(16rem,58vh,39rem)]"
       />
       <div className="wrap flex flex-wrap items-baseline justify-between gap-x-12 gap-y-3">
         <p className="type-num text-[clamp(2.9rem,6.4vw,6.5rem)]">

@@ -120,7 +120,8 @@ export default function Made() {
           What else do you need made?
         </h2>
         <p className="type-lede mt-5 text-quiet">
-          Pick one to ask about it. You get a price before any work starts.
+          Logos, social media graphics, brochures, business cards, promotional videos, podcasts, and 3D. Pick one to
+          ask about it, and you&rsquo;ll get a price before any work starts.
         </p>
         <ul>
           {designServices.map((item) => {

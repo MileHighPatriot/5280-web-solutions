@@ -39,13 +39,13 @@ export default function IndustriesPage() {
 
       <IndustryPicker groups={groups} />
 
-      <section aria-labelledby="not-listed" className="wrap pb-[clamp(4.5rem,9vw,8.5rem)]">
-        <div className="work-empty !min-h-0 !flex-none !justify-start gap-6 lg:!flex-row lg:!items-end lg:!justify-between">
+      <section aria-labelledby="not-listed" className="bg-stone">
+        <div className="wrap section flex flex-col gap-x-16 gap-y-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <h2 id="not-listed" className="type-2 text-chalk">
+            <h2 id="not-listed" className="type-1">
               Don&rsquo;t see your business?
             </h2>
-            <p className="type-lede mt-4 max-w-[52ch]">
+            <p className="type-lede mt-5 max-w-[52ch] text-quiet">
               If you serve customers on the Front Range, we can build you a site that brings them in. Tell us what you
               do.
             </p>
@@ -57,7 +57,6 @@ export default function IndustriesPage() {
             </Button>
           </div>
         </div>
-        <span aria-hidden="true" className="work-tape ticks" />
       </section>
     </>
   );

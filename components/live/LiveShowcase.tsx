@@ -3,14 +3,13 @@
 import { type ReactNode, useEffect } from "react";
 import LiveSections from "@/components/live/LiveSections";
 import LiveSite, { presetFor, siteDomain } from "@/components/live/LiveSite";
-import { Blade, Hook } from "@/components/tape/Tape";
 import ScrollView from "@/components/work/ScrollView";
 import { aNoun, blocksFor } from "@/data/blueprint";
 import { setVisitor, useVisitor } from "@/lib/visitor";
 
 /**
  * A whole example homepage for one kind of business, on a desktop and a phone at one scale, with
- * the visitor's own name on it. Same windows, tapes and scrolling as a case study
+ * the visitor's own name on it. Same windows and scrolling as a case study
  * (components/work/Showcase.tsx), but live instead of screenshots. Phones get the phone only.
  */
 export default function LiveShowcase({ type, title }: { type: string; title: ReactNode }) {
@@ -33,17 +32,18 @@ export default function LiveShowcase({ type, title }: { type: string; title: Rea
   );
 
   return (
-    <section className="showcase showcase-live" aria-labelledby="example">
-      <div className="showcase-pin">
+    <section className="showcase showcase-live night" aria-labelledby="example">
+      <div className="showcase-pin night-lit">
         <div className="wrap">
           <div className="showcase-bar">
-            <h2 id="example" className="type-4 text-black">
+            <h2 id="example" className="type-3 max-md:type-4">
               {title}
             </h2>
             <div className="showcase-name">
               <label htmlFor="showcase-name">Put your name on it</label>
               <input
                 id="showcase-name"
+                className="input"
                 value={visitor.name}
                 onChange={(event) => setVisitor({ name: event.target.value })}
                 maxLength={40}
@@ -54,7 +54,7 @@ export default function LiveShowcase({ type, title }: { type: string; title: Rea
           </div>
           <div className="showcase-row">
             <figure className="show show-desk">
-              <div>
+              <div className="show-sheet">
                 <div className="window-bar" aria-hidden="true">
                   <span>{siteDomain(name)}</span>
                 </div>
@@ -62,18 +62,12 @@ export default function LiveShowcase({ type, title }: { type: string; title: Rea
                   {page}
                 </ScrollView>
               </div>
-              <div className="show-tape" aria-hidden="true">
-                <Hook />
-                <Blade max={80} />
-              </div>
             </figure>
             <figure className="show show-phone">
-              <ScrollView role="img" label="The same website on a phone">
-                {page}
-              </ScrollView>
-              <div className="show-tape" aria-hidden="true">
-                <Hook />
-                <Blade max={24.375} />
+              <div className="show-sheet">
+                <ScrollView role="img" label="The same website on a phone">
+                  {page}
+                </ScrollView>
               </div>
             </figure>
           </div>
