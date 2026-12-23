@@ -5,14 +5,14 @@ import Link from "next/link";
 import { type CSSProperties, useRef, ViewTransition } from "react";
 import { buttonClass } from "@/components/ui/Button";
 import { ChevronIcon } from "@/components/ui/icons";
-import type { Project } from "@/data/projects";
+import { kindOf, type Project } from "@/data/projects";
 import { curly } from "@/lib/text";
 
 /** Inches of tape each site takes up. Its widths are in app/styles/home.css. */
 const BAY = 118;
 
 /**
- * Every concept site in a row, standing on one long tape. Desktop and phone are drawn at the same
+ * Every project in a row, standing on one long tape. Desktop and phone are drawn at the same
  * scale, so you can see how different the two are. It's an ordinary sideways scroller: swipe,
  * trackpad, the two buttons, or tab through the links.
  */
@@ -27,7 +27,7 @@ export default function Rack({ projects }: { projects: Project[] }) {
 
   return (
     <div className="rack-frame">
-      <div ref={scroller} className="rack" tabIndex={0} role="region" aria-label="Concept sites, scroll sideways">
+      <div ref={scroller} className="rack" tabIndex={0} role="region" aria-label="Our work, scroll sideways">
         <div className="rack-row">
           {projects.map((project, i) => (
             <article key={project.slug} className="rack-bay">
@@ -65,7 +65,9 @@ export default function Rack({ projects }: { projects: Project[] }) {
                       {curly(project.name)}
                     </Link>
                   </h3>
-                  <p className="mt-1 text-quiet">Concept project. {project.industry}</p>
+                  <p className="mt-1 text-quiet">
+                    {kindOf(project)}. {project.industry}
+                  </p>
                 </div>
                 <div className="max-w-[56ch]">
                   <p>{curly(project.summary)}</p>
@@ -113,9 +115,11 @@ export default function Rack({ projects }: { projects: Project[] }) {
         <Link href="/work/" className={buttonClass("primary", "md", "ml-2")}>
           All work
         </Link>
-        <p className="text-quiet max-sm:mt-3 max-sm:basis-full sm:ml-4">
-          Concept projects. Real client work is added as it launches.
-        </p>
+        {projects.some((project) => project.client) ? null : (
+          <p className="text-quiet max-sm:mt-3 max-sm:basis-full sm:ml-4">
+            Concept projects. Real client work is added as it launches.
+          </p>
+        )}
       </div>
     </div>
   );

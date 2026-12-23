@@ -9,8 +9,8 @@ export default function Hero() {
     <section aria-labelledby="hero" className="hero wrap">
       <div className="hero-top">
         <h1 id="hero" className="type-hero">
-          Websites that elevate <br className="max-sm:hidden" />
-          your business.
+          {site.taglineLines[0]} <br className="max-sm:hidden" />
+          {site.taglineLines[1]}
         </h1>
         <div className="hero-side">
           <p className="type-lede text-black">Built and looked after by one local guy.</p>

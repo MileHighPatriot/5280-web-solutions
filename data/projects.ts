@@ -11,8 +11,8 @@ export type Project = {
   stack: string;
   /** Hero screenshots, plus long captures that scroll inside the device frames. */
   images: { desktop: string; mobile: string; fullDesktop: string; fullMobile: string };
-  /** Short tag for a featured project, e.g. "Interactive design studio". Featured projects list first. */
-  featured?: string;
+  /** A real client's site. Leave this out and the project is labeled as a concept, everywhere it appears. */
+  client?: boolean;
   /** Retired from the Work grid. The case study page stays up so old links keep working. */
   archived?: boolean;
   /** Meta description, when `summary` (shown on the page) is too long for search results. */
@@ -21,8 +21,8 @@ export type Project = {
 
 /**
  * Concept projects: fictional businesses designed as portfolio pieces.
- * Every card and case study labels them as concepts. Add real client work here
- * (without the concept label) as it comes in.
+ * Every card and case study labels them as concepts. Add real client work here as it comes in, with
+ * `client: true`, and put its slug in listedProjects at the bottom of this file.
  */
 export const projects: Project[] = [
   {
@@ -30,7 +30,6 @@ export const projects: Project[] = [
     name: "Helix Frame & Siding",
     industry: "Framing & siding contractor",
     location: "Denver, CO",
-    featured: "Interactive design studio",
     url: "https://helix.5280webs.com/",
     summary:
       "A contractor site with an interactive design studio: homeowners repaint the siding, trim, and deck on a real house before asking for an estimate.",
@@ -456,10 +455,9 @@ export const projects: Project[] = [
   },
 ];
 
+export const kindOf = (project: Project) => (project.client ? "Client project" : "Concept project");
+
 /** Projects shown on the Work page, in order. Archived ones keep their case study pages. */
 export const listedProjects = ["headgate-plumbing", "helix-frame-siding", "ditch-rider-brewing", "lamplight-bible-church", "quality-air", "lumbre", "morainex", "strathvane", "joes-carwash"].map(
   (slug) => projects.find((project) => project.slug === slug)!,
 );
-
-/** The homepage's orange showcase panel. */
-export const featuredProject = projects.find((project) => project.slug === "headgate-plumbing")!;

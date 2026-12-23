@@ -1,10 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ViewTransition } from "react";
-import type { Project } from "@/data/projects";
+import { kindOf, type Project } from "@/data/projects";
 import { curly } from "@/lib/text";
 
-/** One concept site: its homepage standing on tape, then what it is. Styles: app/styles/work.css. */
+/** One project: its homepage standing on tape, then what it is. Styles: app/styles/work.css. */
 export default function SiteCard({
   project,
   phone = false,
@@ -45,7 +45,7 @@ export default function SiteCard({
           </Link>
         </h3>
         <p className="mt-2 text-quiet">
-          Concept project. {project.industry}, {project.location}
+          {kindOf(project)}. {project.industry}, {project.location}
         </p>
         <p className="work-summary type-body mt-3">{curly(project.summary)}</p>
         <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2 font-semibold">

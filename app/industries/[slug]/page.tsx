@@ -41,7 +41,7 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
   if (!industry) notFound();
   const tier = tiers.find((item) => item.id === industry.fit.tier)!;
   // Retired concepts drop off automatically; their demo subdomains are gone.
-  const concepts = projects.filter((project) => !project.archived && industry.projects.includes(project.slug));
+  const examples = industry.projects.flatMap((name) => projects.filter((p) => p.slug === name && !p.archived));
   const others = industries.filter((item) => item.slug !== industry.slug);
 
   return (
@@ -116,21 +116,25 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
         </div>
       </section>
 
-      {concepts.length ? (
+      {examples.length ? (
         <section aria-labelledby="examples" className="wrap section pb-0">
           <SectionHead
             id="examples"
             size="type-2"
             title={<>Sites we&rsquo;ve designed for {industry.audience}.</>}
-            lede="Concept projects that show the design and features we build."
+            lede={
+              examples.some((project) => project.client)
+                ? undefined
+                : "Concept projects that show the design and features we build."
+            }
           />
-          <ul className={`work-grid mt-12 ${concepts.length === 1 ? "work-one" : ""}`}>
-            {concepts.map((project) => (
+          <ul className={`work-grid mt-12 ${examples.length === 1 ? "work-one" : ""}`}>
+            {examples.map((project) => (
               <li key={project.slug} className="work-item">
                 <SiteCard
                   project={project}
                   sizes={
-                    concepts.length === 1
+                    examples.length === 1
                       ? "(min-width: 64rem) 820px, 92vw"
                       : "(min-width: 64rem) 620px, (min-width: 48rem) 46vw, 92vw"
                   }

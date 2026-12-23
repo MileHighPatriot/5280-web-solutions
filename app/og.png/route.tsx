@@ -40,16 +40,14 @@ export async function GET() {
       <div
         style={{
           display: "flex",
-          flexDirection: "column",
+          width: 780,
           marginTop: 24,
           fontSize: 152,
           lineHeight: 0.86,
           letterSpacing: -2,
         }}
       >
-        <div style={{ display: "flex" }}>Websites that</div>
-        <div style={{ display: "flex" }}>elevate your</div>
-        <div style={{ display: "flex" }}>business.</div>
+        {site.tagline}
       </div>
 
       {marks.map((n) => (

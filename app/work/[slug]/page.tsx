@@ -6,7 +6,7 @@ import { buttonClass } from "@/components/ui/Button";
 import CheckItem from "@/components/ui/CheckItem";
 import PageHead from "@/components/ui/PageHead";
 import Showcase from "@/components/work/Showcase";
-import { listedProjects, projects } from "@/data/projects";
+import { kindOf, listedProjects, projects } from "@/data/projects";
 import { pageMeta } from "@/lib/meta";
 import { curly } from "@/lib/text";
 
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   const project = projects.find((item) => item.slug === slug);
   if (!project) return {};
   const meta = pageMeta({
-    title: `${project.name} (Concept Project)`,
+    title: project.client ? project.name : `${project.name} (Concept Project)`,
     description: project.metaDescription ?? project.summary,
     path: `/work/${project.slug}/`,
   });
@@ -41,7 +41,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
     <article>
       <PageHead title={curly(project.name)} lede={curly(project.summary)} className="lg:pb-12">
         <p className="type-body mb-6 text-quiet">
-          Concept project. {project.industry}, {project.location}
+          {kindOf(project)}. {project.industry}, {project.location}
         </p>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
           {project.archived ? (
@@ -93,10 +93,12 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
               <CheckItem key={feature}>{curly(feature)}</CheckItem>
             ))}
           </ul>
-          <p className="mt-6 border-t border-line pt-5">
-            A concept project: a fictional business designed as a portfolio piece. Names, people, reviews, and contact
-            details on the site are illustrative.
-          </p>
+          {project.client ? null : (
+            <p className="mt-6 border-t border-line pt-5">
+              A concept project: a fictional business designed as a portfolio piece. Names, people, reviews, and contact
+              details on the site are illustrative.
+            </p>
+          )}
         </aside>
       </div>
 

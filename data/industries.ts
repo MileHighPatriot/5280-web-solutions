@@ -15,7 +15,7 @@ export type Industry = {
   problems: string[];
   /** Which monthly plan usually fits, and why. */
   fit: { tier: TierId; reason: string };
-  /** Concept projects worth showing on this page. */
+  /** Projects worth showing on this page, by slug from data/projects.ts. */
   projects: string[];
   /** Meta description, when the template in app/industries/[slug] runs long. */
   metaDescription?: string;
@@ -68,7 +68,7 @@ export const industries: Industry[] = [
       tier: "growth",
       reason: "New project photos and seasonal services are worth adding as you go.",
     },
-    projects: ["helix-frame-siding", "headgate-plumbing"],
+    projects: ["helix-frame-siding", "headgate-plumbing", "strathvane", "morainex"],
   },
   {
     slug: "restaurants",
@@ -110,7 +110,7 @@ export const industries: Industry[] = [
       tier: "growth",
       reason: "Menus, specials, and hours change often, and updates are included.",
     },
-    projects: ["ditch-rider-brewing"],
+    projects: ["lumbre", "ditch-rider-brewing"],
   },
   {
     slug: "salons-barbers",
@@ -194,7 +194,7 @@ export const industries: Industry[] = [
       tier: "basic",
       reason: "If your prices and hours rarely change, Basic keeps a great site online for less.",
     },
-    projects: [],
+    projects: ["joes-carwash"],
   },
   {
     slug: "landscaping",

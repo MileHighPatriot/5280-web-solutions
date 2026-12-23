@@ -771,7 +771,7 @@ export const blueprintPresets: BlueprintPreset[] = [
     defaults: ["hours", "menu", "order", "photos", "directions"],
     skip: ["gallery", "map", "calendar", "pricing", "booking"],
     pages: ["About", "Contact"],
-    project: "ditch-rider-brewing",
+    project: "lumbre",
   },
   {
     slug: "churches",
