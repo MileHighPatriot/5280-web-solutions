@@ -1,0 +1,211 @@
+/* One website on a computer, a tablet and a phone (components/home/Screens.tsx). The device leans
+   toward the pointer, and turns edge-on to change what's on it. */
+
+.screens {
+  display: grid;
+  grid-template:
+    ".     bench" minmax(0, 1fr)
+    "tell  bench" auto
+    "sites bench" auto
+    "yours bench" auto
+    "note  bench" auto
+    ".     bench" minmax(0, 1fr)
+    "more  sizes" auto / minmax(0, 4.6fr) minmax(0, 7.4fr);
+  column-gap: clamp(1.5rem, 4vw, 4.5rem);
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--header) + clamp(0.5rem, 2vh, 1.5rem)) var(--edge) clamp(2rem, 6vh, 4rem);
+  overflow: hidden;
+  overflow: clip;
+}
+
+.screens-tell {
+  grid-area: tell;
+}
+
+.screens-tell h2 {
+  font-size: min(clamp(2.3rem, 4.5vw, 4.75rem), 8.2vh);
+}
+
+.screens-sites {
+  grid-area: sites;
+  margin-top: min(1.5rem, 2.8vh);
+}
+
+.screens-yours {
+  grid-area: yours;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 0.75rem;
+  margin-top: min(1.25rem, 2.2vh);
+}
+
+.screens-note {
+  grid-area: note;
+  min-height: 3em;
+  margin-top: min(1.25rem, 2.2vh);
+}
+
+.screens-more {
+  grid-area: more;
+}
+
+.screens-sizes {
+  grid-area: sizes;
+  justify-content: center;
+  margin-left: 0;
+}
+
+/* ---------- The device ---------- */
+.bench {
+  grid-area: bench;
+  display: grid;
+  place-items: center;
+  height: min(74vh, 58vw);
+  perspective: 1500px;
+  container-type: size;
+  touch-action: pan-y;
+}
+
+.device {
+  --w: min(96cqw, 100cqh * 1.7);
+  --rim: 0.9cqw;
+  --round: 1.5cqw;
+  width: var(--w);
+  aspect-ratio: 1600 / 861;
+  padding: var(--rim);
+  border-radius: var(--round);
+  background: #0c0d0f;
+  box-shadow:
+    inset 0 0 0 1px #5c606b,
+    -6px 9px 0 #0a0b0c,
+    0 60px 90px -20px rgb(0 0 0 / 0.65);
+  transform: rotateX(var(--rx, 6deg)) rotateY(var(--ry, -13deg));
+}
+
+.device[data-screen="tablet"] {
+  --w: calc(100cqh * 0.72);
+  --rim: 1.5cqh;
+  --round: 3.4cqh;
+  aspect-ratio: 1000 / 1341;
+}
+
+.device[data-screen="phone"] {
+  --w: calc(100cqh * 0.452);
+  --rim: 1.3cqh;
+  --round: 6cqh;
+  aspect-ratio: 720 / 1558;
+}
+
+/* What's on it: a picture of a concept site, or a live one. */
+.device-face {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: calc(var(--round) - var(--rim));
+  container-type: inline-size;
+}
+
+.device-face > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* A live site is laid out for this many of its own 16px units across. */
+.device-face > .lv-screen {
+  --across: 80;
+  height: 100%;
+  font-size: calc(100cqw / var(--across));
+}
+
+.device[data-screen="tablet"] .lv-screen {
+  --across: 48;
+}
+
+.device[data-screen="phone"] .lv-screen {
+  --across: 24.375;
+}
+
+@media (width <= 53.75rem) {
+  .screens {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    padding-block: 4.5rem;
+  }
+
+  .screens-tell h2 {
+    font-size: clamp(2.25rem, 10vw, 3.5rem);
+  }
+
+  /* One line that slides sideways, out to the edges of the screen. */
+  .screens-sites,
+  .screens-sizes {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    margin-inline: calc(var(--edge) * -1);
+    padding-inline: calc(var(--edge) - 0.625rem);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .screens-sizes {
+    justify-content: center;
+  }
+
+  .screens .tabs span {
+    padding-inline: 0.625rem;
+    font-size: 1.0625rem;
+  }
+
+  .screens .tabs legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .bench {
+    height: 64vw;
+    margin: 0.75rem -0.375rem 0.25rem;
+    transition: height 0.3s var(--ease-settle);
+  }
+
+  .bench:has([data-screen="tablet"]) {
+    height: 112vw;
+  }
+
+  .bench:has([data-screen="phone"]) {
+    height: 126vw;
+  }
+
+  .device {
+    --w: 98cqw;
+    --rim: 5px;
+    --round: 9px;
+  }
+
+  .screens-more {
+    margin-top: 1.5rem;
+  }
+}
+
+/* Two fields side by side get too narrow to read. */
+@media (width <= 26rem) {
+  .screens-yours {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (height <= 32.5rem) and (orientation: landscape) and (width <= 53.75rem) {
+  .bench,
+  .bench:has([data-screen]) {
+    height: 74svh;
+  }
+}

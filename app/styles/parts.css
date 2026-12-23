@@ -1,0 +1,52 @@
+/* A list where every line goes somewhere: a big name, then a sentence. The line under the pointer
+   lifts off the page. Give the link `after:absolute after:inset-0` so all of the line can be pressed. */
+.lines > li {
+  position: relative;
+  isolation: isolate;
+  border-top: 1px solid var(--tone-rule);
+}
+
+.lines > li:last-child {
+  border-bottom: 1px solid var(--tone-rule);
+}
+
+.lines > li::before {
+  content: "";
+  position: absolute;
+  inset: -1px clamp(-1.25rem, -1.5vw, -0.625rem);
+  z-index: -1;
+  border-radius: var(--radius-md);
+  background: var(--tone-sheet);
+  box-shadow: -4px 6px 0 var(--tone-edge);
+  opacity: 0;
+  transform: translate(-4px, 6px);
+  transition:
+    opacity 0.15s,
+    transform 0.25s var(--ease-settle);
+}
+
+@media (hover: hover) {
+  .lines > li:hover::before {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.lines > li:has(:focus-visible)::before {
+  opacity: 1;
+  transform: none;
+}
+
+/* A sheet that lifts when you point at it. */
+.lift {
+  transition:
+    translate 0.25s var(--ease-settle),
+    box-shadow 0.25s var(--ease-settle);
+}
+
+@media (hover: hover) {
+  .lift:hover {
+    box-shadow: -9px 13px 0 var(--tone-edge);
+    translate: 4px -6px;
+  }
+}

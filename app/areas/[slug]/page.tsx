@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import RoadTape from "@/components/areas/RoadTape";
 import PosterRow from "@/components/industries/PosterRow";
-import PriceTapes from "@/components/PriceTapes";
+import PriceList from "@/components/PriceList";
 import Button from "@/components/ui/Button";
 import PageHead from "@/components/ui/PageHead";
 import SectionHead from "@/components/ui/SectionHead";
@@ -107,7 +107,7 @@ export default async function AreaPage({ params }: PageProps<"/areas/[slug]">) {
             </Button>
           </div>
         </SectionHead>
-        <PriceTapes />
+        <PriceList />
       </section>
 
       <nav aria-labelledby="others" className="wrap pb-[clamp(4.5rem,9vw,8.5rem)]">

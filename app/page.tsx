@@ -1,81 +1,76 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import BeforeAfterSlider from "@/components/BeforeAfterSlider";
-import Hero from "@/components/Hero";
-import BuildStory from "@/components/home/BuildStory";
-import Facts from "@/components/home/Facts";
+import Made from "@/components/home/Made";
+import Opening from "@/components/home/Opening";
+import ReportPitch from "@/components/home/ReportPitch";
+import Screens from "@/components/home/Screens";
 import ServiceList from "@/components/home/ServiceList";
-import PriceTapes from "@/components/PriceTapes";
-import Rack from "@/components/work/Rack";
+import YourName from "@/components/home/YourName";
+import PriceList from "@/components/PriceList";
 import Button from "@/components/ui/Button";
 import SectionHead from "@/components/ui/SectionHead";
+import { aNoun, blueprintPresets } from "@/data/blueprint";
 import { fromPrice } from "@/data/pricing";
 import { listedProjects } from "@/data/projects";
 import { site } from "@/data/site";
 import { pageMeta } from "@/lib/meta";
 
-export const metadata: Metadata = pageMeta({
-  title: {
-    absolute: "Denver Web Design for Small Businesses | 5280 Web Solutions",
-  },
-  description: `Websites for Denver and Front Range small businesses, built and looked after by a local developer. Plans from ${fromPrice} or a one-time build you own outright.`,
-  path: "/",
+const title = "Denver Web Design for Small Businesses | 5280 Web Solutions";
+const description = `Websites for Denver and Front Range small businesses, built and looked after by a local developer. Plans from ${fromPrice} or a one-time build you own outright.`;
+
+export const metadata: Metadata = pageMeta({ title: { absolute: title }, description, path: "/" });
+
+/** The concept sites on the device, which have pictures in public/work/screens for all three sizes. */
+const onDevice = [
+  ["joes-carwash", "Car wash"],
+  ["lumbre", "Restaurant"],
+  ["morainex", "Electrician"],
+  ["helix-frame-siding", "Siding"],
+].map(([slug, label]) => {
+  const { name, url } = listedProjects.find((project) => project.slug === slug)!;
+  return { slug, label, name: name.replace("'", "’"), url };
 });
+
+const kinds = blueprintPresets.map((preset) => ({
+  slug: preset.slug,
+  label: preset.chip,
+  example: preset.example,
+  a: aNoun(preset),
+}));
 
 export default function Home() {
   return (
     <>
-      <Hero />
-      <Facts />
+      <Opening found={{ title, description }} />
+      <Screens sites={onDevice} kinds={kinds} />
 
-      <section aria-labelledby="work" className="pb-24 sm:pb-32">
-        <SectionHead
-          id="work"
-          className="wrap mb-10 sm:mb-14"
-          title={
-            <>
-              Every business is different. <br className="max-lg:hidden" />
-              So is every site.
-            </>
-          }
-          lede="Each one is designed from scratch for a different kind of local business, and every one loads fast on a phone."
-        />
-        <Rack projects={listedProjects} />
-      </section>
-
-      <BuildStory />
-
-      <section aria-labelledby="services" className="section wrap">
+      <section aria-labelledby="services" className="wrap pt-[clamp(5rem,13vh,9.5rem)] pb-[clamp(3rem,8vh,6rem)]">
         <SectionHead
           id="services"
-          side
-          className="mb-12"
+          className="mb-10 sm:mb-14"
           title="Everything your business needs online."
           lede="One local developer handles it all, from the first design to every update after launch."
         />
         <ServiceList />
       </section>
+      <Made />
 
-      <section aria-labelledby="before-after" className="on-black bg-black text-white">
-        <div className="wrap pt-[clamp(4.5rem,9vw,8rem)]">
+      <section aria-labelledby="before-after" className="night">
+        <div className="wrap section">
           <SectionHead
             id="before-after"
-            dark
             className="mb-10 sm:mb-14"
-            title={
-              <>
-                Same business. <br className="max-sm:hidden" />A website that finally shows it.
-              </>
-            }
+            title="Same business. A website that finally shows it."
             lede="Drag the handle to compare. A redesign keeps your name, domain, and Google rankings, and fixes everything else."
           />
           <BeforeAfterSlider />
-          <div className="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-3 pt-6 pb-[clamp(3rem,6vw,5rem)]">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-3 pt-8">
             {/* A plain link: the demo is a static page outside the app, so it needs a full page load. */}
-            <a href="/joes-carwash/" className="link-plain py-2 font-semibold">
+            <a href="/joes-carwash/" className="link py-2 font-semibold">
               See the full Joe&rsquo;s CarWash page
             </a>
-            <p className="type-small max-w-[72ch] text-chalkdust">
+            <p className="type-small max-w-[72ch] text-quiet">
               Illustration of a typical redesign; Joe&rsquo;s CarWash is not a real business. Photo: 4300streetcar,{" "}
               <a href="https://creativecommons.org/licenses/by/4.0/" className="link-plain">
                 CC BY 4.0
@@ -86,30 +81,28 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="pricing-preview" className="section wrap">
-        <div className="mb-14 grid gap-x-16 gap-y-6 lg:grid-cols-[1.35fr_1fr] lg:items-end">
-          <h2 id="pricing-preview" className="type-1">
-            Clear prices. No surprises.
-          </h2>
-          <div>
-            <p className="type-lede">
-              A professional site built for a small setup fee, then one low monthly price. Or pay once and own it
-              outright.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Button href="/pricing/">See full pricing</Button>
-              <Button href="/pricing/#plan-finder" variant="outline">
-                Help me choose
-              </Button>
-            </div>
+      <section aria-labelledby="pricing-preview" className="wrap section">
+        <SectionHead
+          id="pricing-preview"
+          className="mb-[clamp(2.75rem,8vh,5.5rem)]"
+          title="Clear prices. No surprises."
+          lede="A professional site built for a small setup fee, then one low monthly price. Or pay once and own it outright."
+        >
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Button href="/pricing/">See full pricing</Button>
+            <Button href="/pricing/#plan-finder" variant="outline">
+              Help me choose
+            </Button>
           </div>
-        </div>
-        <PriceTapes />
+        </SectionHead>
+        <PriceList full />
       </section>
 
+      <ReportPitch />
+
       {/* Referral program. Approved wording: change it only with Kohlton's sign-off. */}
-      <section id="referrals" aria-labelledby="referrals-title" className="on-tape bg-tape text-black">
-        <div className="wrap grid gap-x-16 gap-y-8 py-[clamp(4rem,7vw,6.5rem)] lg:grid-cols-[1fr_1.15fr]">
+      <section id="referrals" aria-labelledby="referrals-title" className="bg-stone">
+        <div className="wrap grid gap-x-[clamp(1.75rem,5vw,5.5rem)] gap-y-8 py-[clamp(4rem,11vh,7.5rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
           <h2 id="referrals-title" className="type-2">
             Send someone my way, and your next month&rsquo;s on me.
           </h2>
@@ -129,26 +122,26 @@ export default function Home() {
 
       <section
         aria-labelledby="about"
-        className="section wrap grid gap-x-16 gap-y-12 lg:grid-cols-[0.85fr_1fr] lg:items-center"
+        className="wrap section grid gap-x-[clamp(1.75rem,5vw,5.5rem)] gap-y-12 !pb-0 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:items-center"
       >
         <Image
           src="/kohlton-luper.jpg"
           alt={`${site.founder}, ${site.founderTitle} at ${site.name}`}
           width={724}
           height={1086}
-          sizes="(min-width: 1024px) 560px, 100vw"
-          className="aspect-[4/4.6] w-full object-cover object-[50%_30%]"
+          sizes="(min-width: 1024px) 480px, 100vw"
+          className="aspect-[4/5] w-full max-w-[30rem] rounded-lg object-cover object-[50%_20%]"
         />
         <div>
           <h2 id="about" className="type-1">
             One local developer, start to finish.
           </h2>
-          <p className="type-lede mt-6">
+          <p className="type-lede mt-6 max-w-[40em] text-quiet">
             No account managers, no offshore handoffs, no call centers. When you work with 5280 Web Solutions, you work
             directly with the developer who builds your site, from the first call to every update after launch.
           </p>
-          <figure className="mt-8 border-l-[0.75rem] border-tape pl-6">
-            <blockquote className="type-lede text-black">
+          <figure className="mt-8 max-w-[44em]">
+            <blockquote className="type-lede">
               &ldquo;I&rsquo;ve been framing houses around Denver for about 12 years, and I ran my own crew for a couple
               of those, so I know what it&rsquo;s like when nobody else is covering the phone. That&rsquo;s what I build
               for you: a site that works, and one person who picks up when you call.&rdquo;
@@ -156,13 +149,17 @@ export default function Home() {
             <figcaption className="mt-3 text-quiet">{site.founder}, founder</figcaption>
           </figure>
           <div className="mt-9 flex flex-wrap gap-3">
-            <Button href="/about/">Meet the founder</Button>
+            <Button href="/about/" variant="ink">
+              Meet the founder
+            </Button>
             <Button href="/contact/" variant="outline">
               Get in touch
             </Button>
           </div>
         </div>
       </section>
+
+      <YourName />
     </>
   );
 }

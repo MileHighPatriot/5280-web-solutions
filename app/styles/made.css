@@ -1,0 +1,171 @@
+/* "What else do you need made?" (components/home/Made.tsx): ten kinds of work in a list, and a stack
+   of sheets beside it with one sample of each. lib/deck.ts turns the stack as you read down. */
+
+.made {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  column-gap: clamp(1.5rem, 6vw, 7rem);
+  padding: clamp(3rem, 8vh, 6rem) var(--edge) clamp(3.75rem, 10vh, 7.5rem);
+  overflow: hidden;
+  overflow: clip visible;
+}
+
+.made-list {
+  grid-area: 1 / 1;
+}
+
+.made-list ul {
+  margin-top: clamp(1.875rem, 6vh, 4.375rem);
+}
+
+.made-list li {
+  padding-block: 1.625rem 1.75rem;
+  border-top: 1px solid var(--tone-rule);
+}
+
+.made-list li > p {
+  max-width: 34em;
+  margin-top: 0.5rem;
+}
+
+.made-deck {
+  position: sticky;
+  top: 0;
+  grid-area: 1 / 2;
+  display: grid;
+  place-items: center;
+  height: 100vh;
+  perspective: 1600px;
+}
+
+.made-stack {
+  position: relative;
+  width: min(90%, 70vh);
+  aspect-ratio: 5 / 4;
+  transform: translate(-9%, 8%) rotateX(9deg) rotateY(-24deg);
+  transform-style: preserve-3d;
+}
+
+.made-card {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: #0f1013;
+  color: var(--color-white);
+}
+
+/* Until the script takes over, only the first sheet is there. */
+.made-card:not(:first-child, [data-on], [style]) {
+  visibility: hidden;
+}
+
+.made-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgb(27 28 31 / var(--dim, 0));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.28);
+}
+
+.made-card[data-tone="navy"] {
+  background: #17305f;
+}
+
+.made-card[data-tone="stone"] {
+  background: #ddd6c8;
+}
+
+.made-card[data-tone="blue"] {
+  background: var(--color-blue);
+}
+
+.made-card img {
+  max-width: none;
+}
+
+.made-card .made-all {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Half a photo that hasn't finished loading. */
+.made-rough {
+  filter: blur(9px) saturate(0.8);
+  clip-path: inset(0 0 0 50%);
+  scale: 1.02;
+}
+
+/* The animated logo moves when it comes to the front, twice, then rests. */
+.made-card[data-on] .made-sway {
+  animation: made-sway 2.3s cubic-bezier(0.45, 0, 0.4, 1) 2;
+}
+
+@keyframes made-sway {
+  0%,
+  100% {
+    transform: none;
+  }
+  28% {
+    transform: perspective(700px) rotateY(-38deg) translateY(-4%) scale(1.05);
+  }
+  66% {
+    transform: perspective(700px) rotateY(34deg) scale(0.98);
+  }
+}
+
+@media (width <= 53.75rem) {
+  .made {
+    display: block;
+    padding-block: 2.5rem;
+  }
+
+  /* The stack stays put under the bar along the top, and the list goes by beneath it. */
+  .made-deck {
+    top: var(--header);
+    z-index: 2;
+    height: 44vh;
+    height: 44svh;
+    margin-inline: calc(var(--edge) * -1);
+    background: linear-gradient(var(--color-paper) 88%, transparent);
+  }
+
+  .made-stack {
+    width: min(66vw, 38vh);
+    transform: translate(-5%, 9%) rotateX(9deg) rotateY(-22deg);
+  }
+
+  .made-list ul {
+    margin-top: 0.625rem;
+  }
+
+  .made-list li {
+    padding-block: 1.375rem 1.5rem;
+  }
+}
+
+@media (height <= 32.5rem) and (orientation: landscape) and (width <= 53.75rem) {
+  .made {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: 2.125rem;
+  }
+
+  .made-deck {
+    top: 0;
+    height: 100svh;
+    margin: 0;
+    background: none;
+  }
+
+  .made-stack {
+    width: min(88%, 62vh);
+  }
+}

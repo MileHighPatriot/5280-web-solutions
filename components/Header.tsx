@@ -5,9 +5,9 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Logo from "@/components/Logo";
 import ServicesMenu from "@/components/ServicesMenu";
-import ScrollTape from "@/components/tape/ScrollTape";
 import { buttonClass } from "@/components/ui/Button";
-import { CloseIcon, MenuIcon, PhoneIcon } from "@/components/ui/icons";
+import { PhoneIcon } from "@/components/ui/icons";
+import { navItem } from "@/components/ui/navItem";
 import { menuIndustries } from "@/data/industries";
 import { primaryNav } from "@/data/nav";
 import { site } from "@/data/site";
@@ -29,19 +29,54 @@ export default function Header() {
     };
   }, [open]);
 
+  // Dark sections turn the bar dark while they're under it. The observer watches one line across the
+  // middle of the bar, so it only has something to say when a section reaches it.
+  useEffect(() => {
+    const root = document.documentElement;
+    const under = new Set<Element>();
+    let observer: IntersectionObserver;
+    const watch = () => {
+      observer?.disconnect();
+      under.clear();
+      root.removeAttribute("data-bar");
+      const line = 30;
+      observer = new IntersectionObserver(
+        (entries) => {
+          for (const { target, isIntersecting } of entries) under[isIntersecting ? "add" : "delete"](target);
+          root.toggleAttribute("data-bar", false);
+          if (under.size) root.dataset.bar = "night";
+        },
+        { rootMargin: `-${line}px 0px ${line + 1 - window.innerHeight}px 0px` },
+      );
+      document.querySelectorAll(":is(main, footer) .night, footer.night").forEach((el) => observer.observe(el));
+    };
+    watch();
+    window.addEventListener("resize", watch);
+    return () => {
+      window.removeEventListener("resize", watch);
+      observer.disconnect();
+      root.removeAttribute("data-bar");
+    };
+  }, [pathname]);
+
   const isActive = (href: string) =>
     pathname.startsWith(href) ||
     // The Services menu also covers the industry and service-area pages.
     (href === "/services/" && (pathname.startsWith("/industries/") || pathname.startsWith("/areas/")));
 
   return (
-    <header className="site-header sticky top-0 z-50 bg-white text-black">
-      <div className="wrap flex h-(--header) items-center justify-between gap-6">
-        <Link href="/" aria-label={`${site.name} home`} className="shrink-0" onClick={() => setOpen(false)}>
+    <header className="site-header sticky top-0 z-50" data-open={open || undefined}>
+      <div className="wrap flex h-(--header) items-center gap-3 sm:gap-6">
+        <Link
+          href="/"
+          aria-label={`${site.name} home`}
+          className="mr-auto shrink-0 py-3"
+          onClick={() => setOpen(false)}
+        >
           <Logo />
         </Link>
 
-        <nav aria-label="Primary" className="hidden h-full items-stretch gap-1 lg:flex xl:gap-3">
+        <nav aria-label="Primary" className="hidden h-full items-stretch lg:flex xl:gap-2">
           {primaryNav.map((link) =>
             link.href === "/services/" ? (
               <ServicesMenu key={link.href} active={isActive(link.href)} />
@@ -58,57 +93,52 @@ export default function Header() {
           )}
         </nav>
 
-        <div className="flex items-center gap-1 sm:gap-5">
-          <a
-            href={site.phoneHref}
-            className="hidden font-semibold whitespace-nowrap hover:underline hover:underline-offset-4 xl:inline"
-          >
-            Call {site.phoneDisplay}
-          </a>
-          <Link href="/free-website-check/" className={buttonClass("primary", "md", "max-sm:hidden")}>
-            Get my free website report
-          </Link>
-          <a
-            href={site.phoneHref}
-            aria-label={`Call ${site.phoneDisplay}`}
-            className="flex h-12 w-12 items-center justify-center sm:hidden"
-          >
-            <PhoneIcon className="h-[1.375rem] w-[1.375rem]" />
-          </a>
-          <button
-            type="button"
-            className="-mr-3 flex h-12 w-12 items-center justify-center lg:hidden"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            aria-label={open ? "Close menu" : "Open menu"}
-            onClick={() => setOpen((value) => !value)}
-          >
-            {open ? <CloseIcon className="h-6 w-6" /> : <MenuIcon className="h-6 w-6" />}
-          </button>
-        </div>
+        <a
+          href={site.phoneHref}
+          className="hidden font-medium whitespace-nowrap hover:underline hover:underline-offset-4 xl:inline"
+        >
+          Call {site.phoneDisplay}
+        </a>
+        <Link href="/free-website-check/" className={buttonClass("primary", "md", "max-sm:hidden")}>
+          Get a free full website report
+        </Link>
+        <a
+          href={site.phoneHref}
+          aria-label={`Call ${site.phoneDisplay}`}
+          className="flex h-11 w-11 items-center justify-center sm:hidden"
+        >
+          <PhoneIcon className="h-[1.375rem] w-[1.375rem]" />
+        </a>
+        <button
+          type="button"
+          className="-mr-2 min-h-11 cursor-pointer px-2 font-semibold lg:hidden"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          onClick={() => setOpen((value) => !value)}
+        >
+          {open ? "Close" : "Menu"}
+        </button>
       </div>
-
-      {open ? null : <ScrollTape />}
 
       <div
         id="mobile-menu"
         hidden={!open}
-        className="h-[calc(100dvh-var(--header))] overflow-y-auto border-t border-line bg-white lg:hidden"
+        className="h-[calc(100dvh-var(--header))] overflow-y-auto border-t border-rule bg-paper lg:hidden"
       >
         <nav
           aria-label="Mobile"
-          className="wrap flex min-h-full flex-col pt-3 pb-8"
+          className="wrap flex min-h-full flex-col pt-2 pb-8"
           onClick={(event) => (event.target as HTMLElement).closest("a") && setOpen(false)}
         >
           <ul>
             {primaryNav.map((link) => (
-              <li key={link.href} className="border-b border-line">
+              <li key={link.href} className="border-b border-rule">
                 <Link
                   href={link.href}
                   aria-current={isActive(link.href) ? "page" : undefined}
-                  className="type-num block py-3 text-[2.75rem] leading-none"
+                  className={`type-1 block py-3.5 ${isActive(link.href) ? "text-accent" : ""}`}
                 >
-                  <span className={isActive(link.href) ? "bg-tape px-2 -ml-2 inline-block" : ""}>{link.label}</span>
+                  {link.label}
                 </Link>
                 {link.href === "/services/" ? (
                   <div className="pb-5">
@@ -136,7 +166,7 @@ export default function Header() {
                       </li>
                       <li>
                         <Link href="/blueprint/" className="link flex min-h-11 items-center font-semibold">
-                          Website blueprint
+                          Website planner
                         </Link>
                       </li>
                       <li>
@@ -170,11 +200,4 @@ export default function Header() {
       </div>
     </header>
   );
-}
-
-/** A nav item. The page you're on gets a strip of tape under it. */
-export function navItem(active: boolean) {
-  return `relative flex items-center gap-1.5 px-3 text-[1.0625rem] font-medium after:absolute after:inset-x-3 after:bottom-0 after:h-1.5 after:bg-tape hover:after:block ${
-    active ? "after:block" : "after:hidden"
-  }`;
 }

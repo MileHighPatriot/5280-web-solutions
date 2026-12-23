@@ -13,14 +13,14 @@ const unbounded = Unbounded({
   preload: false,
 });
 
-/** Where the handle rests: --split's initial value in app/styles/home.css. */
+/** Where the handle rests: --split's initial value in app/styles/compare.css. */
 const START = 38;
 
 /**
  * Drag (or arrow-key) between a dated small-business site and the kind of site I build. Both
  * mockups are built in HTML and sized in container units, so they scale with the frame. The split
  * is one number, --split; the first time it's on screen a CSS animation moves it once to show it
- * can (see .compare in app/styles/home.css).
+ * can (see .compare in app/styles/compare.css).
  */
 export default function BeforeAfterSlider() {
   const [split, setSplit] = useState<number | null>(null);
@@ -49,7 +49,7 @@ export default function BeforeAfterSlider() {
       data-nudge={(seen && split === null) || undefined}
       style={split === null ? undefined : ({ "--split": split } as CSSProperties)}
     >
-      <div className="window-bar bg-primer-2" aria-hidden="true">
+      <div className="window-bar" aria-hidden="true">
         <span>joescarwash.com</span>
       </div>
       <div className="@container relative aspect-[4/5] select-none sm:aspect-[16/10]">
@@ -57,8 +57,8 @@ export default function BeforeAfterSlider() {
         <div className="compare-before">
           <BeforeSite />
         </div>
-        <span className="compare-tag left-0 bg-stud text-white">Before</span>
-        <span className="compare-tag right-0 bg-tape text-black">After</span>
+        <span className="compare-tag left-3.5">Before</span>
+        <span className="compare-tag right-3.5">After</span>
         <div aria-hidden="true" className="compare-handle">
           <span>
             <ChevronIcon className="h-5 w-5 rotate-90" />

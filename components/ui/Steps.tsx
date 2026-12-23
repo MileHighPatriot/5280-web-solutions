@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-/** Things that happen in order. Each number is printed the way a tape prints a stud mark. */
+/** Things that happen in order. */
 export default function Steps({
   steps,
   className = "",
@@ -9,18 +9,15 @@ export default function Steps({
   className?: string;
 }) {
   return (
-    <ol className={`grid gap-6 ${className}`}>
+    <ol className={`grid ${className}`}>
       {steps.map((step, index) => (
-        <li key={index} className="flex gap-4">
-          <span
-            aria-hidden="true"
-            className="type-num mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center bg-stud text-[1.5rem] leading-none text-white"
-          >
+        <li key={index} className="flex gap-5 border-t border-rule py-5">
+          <span aria-hidden="true" className="type-num w-[1.1em] shrink-0 text-[1.75rem] leading-[1.1] text-accent">
             {index + 1}
           </span>
-          <div className="pt-1">
+          <div className="pt-0.5">
             {step.title ? <h3 className="type-4">{step.title}</h3> : null}
-            <p className={step.title ? "mt-1" : ""}>{step.body}</p>
+            <p className={step.title ? "mt-1 text-quiet" : ""}>{step.body}</p>
           </div>
         </li>
       ))}

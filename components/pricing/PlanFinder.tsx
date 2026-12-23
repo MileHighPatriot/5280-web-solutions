@@ -118,7 +118,7 @@ export default function PlanFinder({ onPriceIt }: { onPriceIt: (plan: PlanId) =>
           <Link href={`/contact/?plan=${planId}`} className={buttonClass("primary")}>
             Get started with {recommendCustom ? "a custom build" : tier.name}
           </Link>
-          <button type="button" onClick={() => onPriceIt(planId)} className={buttonClass("outline-white")}>
+          <button type="button" onClick={() => onPriceIt(planId)} className={buttonClass("outline")}>
             Price it with extras
           </button>
         </div>

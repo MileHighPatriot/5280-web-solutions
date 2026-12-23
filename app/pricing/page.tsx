@@ -79,7 +79,7 @@ export default function PricingPage() {
               </p>
               <Button
                 href={`/contact/?ask=${encodeURIComponent(foundingQuestion)}#request`}
-                variant="black"
+                variant="ink"
                 className="mt-5"
               >
                 Ask if a spot is open
@@ -129,7 +129,7 @@ export default function PricingPage() {
               Hosting and maintenance after launch is optional, from{" "}
               <strong className="font-semibold text-black">{money(customBuild.careFrom)}/mo</strong>.
             </p>
-            <Button href="/contact/?plan=flat-fee" variant="black" className="mt-8 hover:bg-tape">
+            <Button href="/contact/?plan=flat-fee" variant="ink" className="mt-8 hover:bg-tape">
               Request a quote
             </Button>
           </div>

@@ -332,7 +332,7 @@ export default function Builder({
             </p>
             {sections.length ? (
               <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
-                <Button href={send} variant="black">
+                <Button href={send} variant="ink">
                   Send me my blueprint
                 </Button>
                 <CopyLink

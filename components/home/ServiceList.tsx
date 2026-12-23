@@ -2,21 +2,21 @@ import Link from "next/link";
 import { services } from "@/data/services";
 import { curly } from "@/lib/text";
 
-/** The services as a price-list of plain lines: big names to scan, one sentence each. */
+/** The services as plain lines: big names to scan, one sentence each. */
 export default function ServiceList() {
   return (
-    <ul className="border-t-2 border-black">
+    <ul className="lines">
       {services.map((service) => (
-        <li key={service.id} className="border-b-2 border-black">
-          <Link
-            href={`/services/#${service.id}`}
-            className="group grid gap-x-12 gap-y-2 py-7 transition-colors duration-150 hover:bg-tape sm:py-9 lg:grid-cols-2 lg:items-center"
-          >
-            <span className="type-2 text-black transition-[padding] duration-200 ease-pull group-hover:pl-4">
+        <li
+          key={service.id}
+          className="grid gap-x-[clamp(1.5rem,6vw,7rem)] gap-y-1.5 py-5 sm:py-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center"
+        >
+          <h3 className="type-2">
+            <Link href={`/services/#${service.id}`} className="after:absolute after:inset-0">
               {service.title}
-            </span>
-            <span className="type-lede max-w-[52ch] pr-4 group-hover:text-black">{curly(service.short)}</span>
-          </Link>
+            </Link>
+          </h3>
+          <p className="max-w-[56ch] text-quiet">{curly(service.short)}</p>
         </li>
       ))}
     </ul>

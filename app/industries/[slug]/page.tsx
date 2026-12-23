@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import LiveShowcase from "@/components/live/LiveShowcase";
-import PriceTapes from "@/components/PriceTapes";
+import PriceList from "@/components/PriceList";
 import Button from "@/components/ui/Button";
 import CheckItem from "@/components/ui/CheckItem";
 import { CloseIcon } from "@/components/ui/icons";
@@ -160,7 +160,7 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
             </div>
           </div>
         </div>
-        <PriceTapes pick={tier.id} />
+        <PriceList pick={tier.id} />
       </section>
 
       <nav aria-labelledby="others" className="wrap pb-[clamp(4.5rem,9vw,8.5rem)]">

@@ -44,7 +44,6 @@ export default function ReportTools({ aside, children }: { aside: ReactNode; chi
         <div className="wrap section">
           <SectionHead
             id="self-check-heading"
-            dark
             className="mb-12"
             title="Check it yourself in a minute."
             lede="Eight things you can see from your own phone. No email needed."

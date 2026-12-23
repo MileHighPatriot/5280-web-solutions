@@ -20,7 +20,7 @@ export type TradePoint = { title: string; body: string };
 export function TradeActions({ onTape = false }: { onTape?: boolean }) {
   return (
     <div className="flex flex-wrap gap-3">
-      <Button href="/free-website-check/" variant={onTape ? "black" : "primary"}>
+      <Button href="/free-website-check/" variant={onTape ? "ink" : "primary"}>
         Get my free website report
       </Button>
       <Button href={site.phoneHref} variant="outline">

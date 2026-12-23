@@ -8,16 +8,16 @@ import { site } from "@/data/site";
 
 export default function Footer() {
   const link = "flex min-h-11 items-center underline-offset-4 hover:underline sm:min-h-9";
-  const heading = "type-small text-chalkdust";
+  const heading = "type-small text-quiet";
   return (
-    <footer className="on-black bg-black text-white">
+    <footer className="night">
       <FooterPitch />
 
       <div className="wrap">
-        <div className="grid gap-x-10 gap-y-12 pt-12 pb-14 sm:grid-cols-2 lg:grid-cols-[1.05fr_1.6fr_1.2fr_1.15fr]">
+        <div className="grid gap-x-10 gap-y-12 pt-16 pb-14 sm:grid-cols-2 lg:grid-cols-[1.2fr_1.5fr_1.1fr_1.2fr] lg:pt-20">
           <div>
             <Logo />
-            <p className="mt-5 max-w-[30ch] text-chalkdust">
+            <p className="mt-5 max-w-[32ch] text-quiet">
               {site.tagline} Designed, built, and cared for on the Front Range.
             </p>
           </div>
@@ -50,7 +50,7 @@ export default function Footer() {
               </li>
               <li className="flex min-h-11 flex-col justify-center sm:min-h-9">
                 {site.hours}
-                <OpenNow className="type-small text-chalkdust" />
+                <OpenNow className="type-small text-quiet" />
               </li>
               {site.googleReviewUrl && (
                 <li>
@@ -64,38 +64,24 @@ export default function Footer() {
 
           <div>
             <h2 className={heading}>Serving the Front Range</h2>
-            <p className="mt-3.5 leading-relaxed text-chalkdust">{site.cities.join(", ")}</p>
+            <p className="mt-3.5 leading-relaxed text-quiet">{site.cities.join(", ")}</p>
           </div>
         </div>
-      </div>
 
-      {/* The bottom of the page is the end of the tape: a mile. */}
-      <div aria-hidden="true" className="mile">
-        {[500, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500].map((ft) => (
-          <b
-            key={ft}
-            className={[1000, 2000, 3000].includes(ft) ? "" : ft === 4500 ? "max-lg:hidden" : "max-sm:hidden"}
-            style={{ left: `${(ft / 5280) * 100}%` }}
-          >
-            {ft.toLocaleString("en-US")}
-          </b>
-        ))}
-        <b className="mile-end">5,280 ft</b>
-      </div>
-
-      <div className="wrap flex flex-col gap-x-8 gap-y-1 pt-5 pb-28 text-chalkdust sm:flex-row sm:items-center sm:justify-between sm:pb-6">
-        <p className="type-small">
-          &copy; <Year /> {site.name}. Built in Colorado.
-        </p>
-        <ul className="type-small flex gap-6">
-          {legalNav.map((item) => (
-            <li key={item.href}>
-              <Link href={item.href} className={link}>
-                {item.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div className="flex flex-col gap-x-8 gap-y-1 border-t border-rule pt-5 pb-28 text-quiet sm:flex-row sm:items-center sm:justify-between sm:pb-6">
+          <p className="type-small">
+            &copy; <Year /> {site.name}. Built in Colorado.
+          </p>
+          <ul className="type-small flex gap-6">
+            {legalNav.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className={link}>
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </footer>
   );

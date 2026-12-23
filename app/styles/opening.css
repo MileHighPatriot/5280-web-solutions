@@ -1,0 +1,628 @@
+/* The homepage's opening (components/home/Opening.tsx). A whole page lies in a dark studio, made of
+   layers that share one grid, so the number, the words and the buttons line up however far apart the
+   layers are. lib/glass/opening.ts moves them, using the sizes worked out here.
+
+   Rows: the bar along the top, room for the number, the words, and a margin at the foot. */
+
+.opening {
+  --foot: max(3.5rem, 8vh);
+  position: relative;
+  height: 560vh;
+  margin-top: calc(var(--header) * -1);
+  background: var(--color-ink);
+}
+
+.op-studio {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100lvh;
+  overflow: hidden;
+  overflow: clip;
+  perspective: 1900px;
+  background:
+    url("./grain.webp") 0 0 / 64px,
+    radial-gradient(62vw 74vh at 66% 46%, #3a3e48 0%, #2a2c32 42%, var(--color-ink) 78%);
+}
+
+.op-page {
+  --open: 0;
+  --sheer: 0;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: calc(var(--header) + 0.75rem) minmax(0, 1fr) var(--words, auto) var(--foot) / minmax(0, 1fr);
+  color: var(--color-ink);
+  transform-style: preserve-3d;
+  touch-action: pan-y;
+}
+
+/* ---------- The layers ---------- */
+.op-layer {
+  position: relative;
+  grid-area: 1 / 1 / -1 / -1;
+  display: grid;
+  grid-template-rows: inherit;
+  grid-template-rows: subgrid;
+  min-height: 0;
+  padding-inline: var(--edge);
+  border-radius: calc(var(--open) * var(--radius-xl));
+  isolation: isolate;
+  pointer-events: none;
+}
+
+.op-layer :is(h1, h1 + p, a) {
+  pointer-events: auto;
+}
+
+/* The paper, with the number standing on it. */
+.op-sheet {
+  background: var(--color-paper);
+  box-shadow: calc(var(--open) * -5px) calc(var(--open) * 7px) 0 var(--color-edge);
+}
+
+.op-room {
+  position: relative;
+  grid-row: 2;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  margin-bottom: 0.875rem;
+  container: op-room / size;
+}
+
+/* As big as fits, with room below for the light it throws. The sizes come from the typeface: "5280"
+   is 3.856 capital letters wide, "80" is 2.038, and a capital letter is 0.729em tall. The line is
+   exactly that tall, so the box is the number. */
+.op-number {
+  --lines: 1;
+  position: relative;
+  margin-bottom: 0.146em;
+  color: var(--color-blue);
+  font-size: min(33.8cqw, 108.6cqh);
+  line-height: 0.729;
+  letter-spacing: -0.0073em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.op-number span {
+  position: relative;
+  top: -0.0205em;
+}
+
+/* Two lines, where that makes it bigger. */
+@container op-room (max-aspect-ratio: 166 / 100) {
+  .op-number {
+    --lines: 2;
+    font-size: min(63.9cqw, 56.2cqh);
+    line-height: 0.8165;
+  }
+  .op-number span {
+    display: block;
+  }
+}
+
+.opening[data-drawn] .op-number {
+  visibility: hidden;
+}
+
+.op-glass {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Clear panes: one with the words, one with everything you can press. */
+.op-words::before,
+.op-press::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: rgb(255 253 248 / 0.5);
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.75);
+  opacity: var(--sheer);
+}
+
+.op-tell,
+.op-press {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  column-gap: clamp(1.75rem, 5vw, 5.5rem);
+}
+
+.op-tell {
+  grid-row: 3;
+  display: grid;
+  align-items: end;
+}
+
+.op-tell h1 {
+  font-size: min(clamp(2.75rem, 6.1vw, 6.75rem), 12.5vh);
+  font-weight: 560;
+  line-height: 1;
+  letter-spacing: -0.036em;
+}
+
+.op-tell p {
+  max-width: 34em;
+  padding-bottom: 8.125rem;
+}
+
+.op-actions {
+  grid-area: 3 / 2;
+  align-self: end;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  height: 6.5rem;
+}
+
+.op-copy {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  height: var(--header);
+  opacity: 0;
+}
+
+/* What Google shows for this page. */
+.op-google {
+  align-content: center;
+  grid-template-rows: none;
+  background: var(--color-pane);
+  box-shadow: -5px 7px 0 var(--color-edge);
+  padding: 9vh 6vw;
+}
+
+.op-url {
+  color: #54565c;
+  font-size: 2vw;
+}
+
+.op-found {
+  margin: 1.6vh 0 2.4vh;
+  color: var(--color-blue);
+  font-size: 4vw;
+  font-weight: 520;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.op-says {
+  max-width: 34em;
+  font-size: 2.1vw;
+  line-height: 1.4;
+}
+
+.op-google dl {
+  display: flex;
+  gap: 4vw;
+  margin-top: 6vh;
+  font-size: 1.9vw;
+  line-height: 1.35;
+}
+
+.op-google dl div {
+  flex: 1;
+  padding-top: 1.6vh;
+  border-top: 2px solid currentColor;
+}
+
+.op-google dt {
+  color: #54565c;
+}
+
+.op-google dd {
+  font-weight: 600;
+}
+
+/* The machinery underneath: five things that are on. */
+.op-base {
+  grid-template-rows: none;
+  padding-inline: 0;
+  background: #26282e;
+  box-shadow:
+    inset 0 0 0 2px #50545e,
+    -7px 10px 0 #111214;
+}
+
+.op-base ul {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 0;
+  padding: 5vh 5vw;
+  color: var(--color-paper);
+  font-size: min(8.6vw, 13.5vh);
+  font-weight: 560;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.op-base li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.op-base li::after {
+  content: "";
+  width: 0.24em;
+  height: 0.24em;
+  border-radius: 50%;
+  background: #8fa5ff;
+  box-shadow:
+    0 0 0.2em 0.06em var(--color-blue),
+    0 0 0.7em 0.16em var(--color-blue);
+}
+
+/* Only there once the page comes apart. The script shows them. */
+.op-google,
+.op-base {
+  visibility: hidden;
+}
+
+/* ---------- What you read while it happens ---------- */
+.op-cue {
+  position: absolute;
+  bottom: calc(100lvh - 100svh + 1.125rem);
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-ink);
+  font-size: 1rem;
+  font-weight: 520;
+  white-space: nowrap;
+  translate: -50%;
+  transition: opacity 0.25s;
+}
+
+.op-captions {
+  position: absolute;
+  top: 50%;
+  left: var(--edge);
+  width: min(33vw, 30rem);
+  color: var(--color-paper);
+  pointer-events: none;
+}
+
+.op-step {
+  position: absolute;
+  inset: 0 0 auto;
+  translate: 0 -50%;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+
+.op-step[data-on] {
+  opacity: 1;
+  transition: opacity 0.3s 0.1s;
+}
+
+.op-step h3 {
+  font-size: clamp(2.125rem, 4vw, 4.125rem);
+  font-weight: 560;
+  line-height: 1;
+  letter-spacing: -0.036em;
+}
+
+.op-step p {
+  margin-top: 1.25rem;
+  color: #d6d4ce;
+  font-size: clamp(1.125rem, 1.4vw, 1.375rem);
+  line-height: 1.5;
+}
+
+.op-step strong {
+  color: var(--color-paper);
+  font-weight: 640;
+}
+
+.opening:not([data-drawn]) .op-if-glass,
+.opening[data-drawn] .op-if-plain {
+  display: none;
+}
+
+.op-where {
+  position: absolute;
+  bottom: 2.5rem;
+  left: var(--edge);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.op-where i {
+  width: 38px;
+  height: 4px;
+  border-radius: 2px;
+  background: #5a5e69;
+  transition:
+    background-color 0.3s,
+    width 0.3s;
+}
+
+.op-where i[data-on] {
+  width: 60px;
+  background: #8fa5ff;
+}
+
+/* ---------- Phones, and tablets held upright: captions under the page ---------- */
+@media (width <= 53.75rem) {
+  .opening {
+    --foot: calc(100lvh - 100svh + 4.25rem);
+    /* Clear of the call bar that phones get along the bottom (components/MobileBar.tsx). */
+    --below: calc(100lvh - 100svh + 6.25rem);
+    --say: clamp(10.75rem, 25svh, 13.125rem);
+    height: 520vh;
+  }
+
+  .op-studio {
+    --under: 1;
+    perspective: 1300px;
+    background:
+      url("./grain.webp") 0 0 / 64px,
+      radial-gradient(130vw 50vh at 50% 36%, #3a3e48 0%, #2a2c32 44%, var(--color-ink) 82%);
+  }
+
+  .op-page {
+    grid-template-rows: calc(var(--header) + 0.375rem) minmax(0, 1fr) var(--words, auto) var(--foot);
+  }
+
+  .op-room {
+    margin-bottom: 0.5rem;
+  }
+
+  .op-number {
+    margin-bottom: 0.117em;
+    font-size: min(33.8cqw, 112.3cqh);
+  }
+
+  .op-tell {
+    display: block;
+  }
+
+  .op-tell h1 {
+    font-size: min(11.8vw, 8vh);
+  }
+
+  .op-tell p {
+    max-width: 34em;
+    margin-top: 0.875rem;
+    padding-bottom: 7.625rem;
+    font-size: clamp(1.0625rem, 2.5vw, 1.3125rem);
+    line-height: 1.42;
+  }
+
+  .op-press {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .op-actions {
+    grid-column: 1;
+    height: 6.5rem;
+  }
+
+  .op-copy {
+    gap: 0.75rem;
+  }
+
+  .op-google {
+    padding: 6vh 7vw;
+  }
+
+  .op-url {
+    font-size: 5vw;
+  }
+
+  .op-found {
+    font-size: 9vw;
+  }
+
+  .op-says {
+    font-size: 5vw;
+  }
+
+  .op-google dl {
+    flex-direction: column;
+    gap: 2vh;
+    margin-top: 4vh;
+    font-size: 5vw;
+  }
+
+  .op-base ul {
+    padding: 5vh 7vw 16vh;
+    font-size: 15vw;
+  }
+
+  .op-captions {
+    top: auto;
+    right: var(--edge);
+    bottom: var(--below);
+    width: auto;
+    height: var(--say);
+  }
+
+  .op-step {
+    translate: none;
+  }
+
+  .op-step h3 {
+    font-size: clamp(1.875rem, 8.4vw, 2.75rem);
+  }
+
+  .op-step p {
+    max-width: 34em;
+    margin-top: 0.625rem;
+    font-size: clamp(1.0625rem, 2.5vw, 1.3125rem);
+    line-height: 1.42;
+  }
+
+  .op-where {
+    bottom: calc(var(--below) + var(--say) + 1rem);
+    flex-direction: row;
+  }
+
+  .op-where i {
+    width: 22px;
+  }
+
+  .op-where i[data-on] {
+    width: 40px;
+  }
+
+  @container op-room (max-aspect-ratio: 169 / 100) {
+    .op-number {
+      font-size: min(63.9cqw, 57.1cqh);
+    }
+  }
+}
+
+/* No call bar from here up, so the captions can sit lower. */
+@media (40rem <= width <= 53.75rem) {
+  .opening {
+    --below: calc(100lvh - 100svh + 3.5rem);
+  }
+}
+
+/* ---------- A phone on its side: one line of words under the number, captions beside the page ---------- */
+@media (height <= 32.5rem) and (orientation: landscape) {
+  .opening {
+    --foot: calc(100lvh - 100svh + 1.375rem);
+  }
+
+  .op-studio {
+    --under: 0;
+  }
+
+  .op-tell {
+    display: block;
+  }
+
+  .op-tell h1 {
+    font-size: min(4.9vw, 13vh);
+  }
+
+  .op-tell p {
+    max-width: none;
+    margin-top: 0.625rem;
+    padding-bottom: 0;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  .op-actions,
+  .op-cue,
+  .op-where {
+    display: none;
+  }
+
+  .op-google {
+    padding: 5vh 5vw;
+  }
+
+  .op-url {
+    font-size: 2.2vw;
+  }
+
+  .op-found {
+    margin: 1vh 0 2vh;
+    font-size: 4.4vw;
+  }
+
+  .op-says {
+    font-size: 2.3vw;
+  }
+
+  .op-google dl {
+    flex-direction: row;
+    gap: 4vw;
+    margin-top: 4vh;
+    font-size: 2vw;
+  }
+
+  .op-base ul {
+    padding: 5vh 5vw;
+    font-size: 13.5vh;
+  }
+
+  .op-captions {
+    top: calc(50% - 0.375rem);
+    right: auto;
+    bottom: auto;
+    width: 35vw;
+    height: auto;
+  }
+
+  .op-step {
+    translate: 0 -50%;
+  }
+
+  .op-step h3 {
+    font-size: 1.6875rem;
+  }
+
+  .op-step p {
+    margin-top: 0.625rem;
+    font-size: 1rem;
+  }
+}
+
+/* Older browsers can't share rows between layers. The script measures the words for them. */
+@supports not (grid-template-rows: subgrid) {
+  .op-page {
+    --words: 40vh;
+  }
+}
+
+/* ---------- Without JavaScript: the page, then the captions as a plain list ---------- */
+@media (scripting: none) {
+  .opening,
+  .op-studio {
+    height: auto;
+  }
+
+  .op-studio {
+    position: static;
+  }
+
+  .op-page {
+    position: relative;
+    height: 100svh;
+  }
+
+  .op-cue,
+  .op-where {
+    display: none;
+  }
+
+  .op-captions {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+    gap: 3rem clamp(1.75rem, 5vw, 5.5rem);
+    width: auto;
+    height: auto;
+    padding: clamp(5rem, 13vh, 9.5rem) var(--edge);
+  }
+
+  .op-step {
+    position: static;
+    translate: none;
+    opacity: 1;
+  }
+
+  .op-step h3 {
+    font-size: 2rem;
+  }
+}

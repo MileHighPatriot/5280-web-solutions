@@ -21,11 +21,11 @@ export default function PageHead({
 }) {
   return (
     <header
-      className={`wrap grid gap-x-16 gap-y-7 pt-10 pb-14 sm:pt-14 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:items-end lg:pt-16 lg:pb-20 ${className}`}
+      className={`wrap grid gap-x-16 gap-y-7 pt-12 pb-14 sm:pt-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:pt-24 lg:pb-20 ${className}`}
     >
-      <h1 className={`${size} ${size === "type-2" ? "max-w-[19ch]" : "max-w-[14ch]"}`}>{title}</h1>
+      <h1 className={size}>{title}</h1>
       {lede || children ? (
-        <div className="max-w-[62ch] lg:pb-2">
+        <div className="max-w-[60ch] lg:pb-1.5">
           {lede ? <div className="type-lede">{lede}</div> : null}
           {children ? <div className={lede ? "mt-7" : ""}>{children}</div> : null}
         </div>

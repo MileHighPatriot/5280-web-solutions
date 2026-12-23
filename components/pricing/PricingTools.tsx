@@ -27,7 +27,6 @@ export default function PricingTools() {
         <div className="wrap section">
           <SectionHead
             id="finder"
-            dark
             className="mb-12 sm:mb-16"
             title="Not sure which plan? Answer three questions."
             lede="Your recommendation and a cost comparison update as you choose. No email required."

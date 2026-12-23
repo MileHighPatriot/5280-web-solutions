@@ -1,4 +1,4 @@
-/* ---------- Form fields (components/LeadForm.tsx) ---------- */
+/* ---------- Form fields. The same white boxes in both rooms. ---------- */
 .field {
   display: flex;
   flex-direction: column;
@@ -6,12 +6,12 @@
 }
 
 .field-label {
-  color: var(--color-black);
+  color: var(--tone-strong);
   font-weight: 600;
 }
 
 .field-hint {
-  color: var(--color-quiet);
+  color: var(--tone-quiet);
   font-size: 0.9375rem;
   line-height: 1.4;
 }
@@ -20,22 +20,27 @@
   width: 100%;
   min-height: 3.5rem;
   margin-top: auto;
-  padding: 0.875rem 1rem;
-  border: 2px solid var(--color-black);
-  border-radius: var(--radius-sm);
+  padding: 0.8125rem 1.375rem;
+  border: 1.5px solid #8a877f;
+  border-radius: 1.75rem;
   background: var(--color-white);
-  color: var(--color-black);
+  color: var(--color-ink);
   font-size: 1.0625rem;
   line-height: 1.4;
 }
 
+.input:hover {
+  border-color: var(--color-ink);
+}
+
 .input::placeholder {
-  color: var(--color-quiet);
+  color: #64666c;
   opacity: 1;
 }
 
 textarea.input {
   min-height: 9rem;
+  border-radius: var(--radius-lg);
   resize: vertical;
 }
 
@@ -43,14 +48,15 @@ select.input {
   appearance: none;
   padding-right: 3.25rem;
   background: var(--color-white)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='m5 7.5 5 5 5-5'/%3E%3C/svg%3E")
-    right 1rem center / 1.25rem no-repeat;
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%231b1c1f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 7.5 5 5 5-5'/%3E%3C/svg%3E")
+    right 1.125rem center / 1.25rem no-repeat;
+  text-overflow: ellipsis;
   cursor: pointer;
 }
 
 .input[aria-invalid="true"] {
-  border-color: var(--color-stud);
-  box-shadow: inset 0.3rem 0 0 var(--color-stud);
+  border-color: var(--color-alert);
+  box-shadow: 0 0 0 1.5px var(--color-alert);
 }
 
 /* A message goes where the hint was and leaves the hint's space alone, so the form stays put. */
@@ -67,13 +73,19 @@ select.input {
 }
 
 .field-error {
-  color: var(--color-stud);
+  color: var(--color-alert);
   font-size: 0.9375rem;
   font-weight: 600;
   line-height: 1.4;
 }
 
-/* A row of choices where one is picked: radios underneath, so arrow keys work. */
+.night .field-error {
+  color: #ffb4ab;
+}
+
+/* ---------- Picking one of a few. Radios underneath, so arrow keys work. ---------- */
+
+/* As buttons, in a form. */
 .choices {
   display: flex;
   flex-wrap: wrap;
@@ -87,112 +99,79 @@ select.input {
 .choices span {
   display: flex;
   align-items: center;
-  min-height: 3rem;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.875rem;
   padding-inline: 1.25rem;
-  border-radius: var(--radius-sm);
-  background: var(--color-primer);
-  color: var(--color-black);
+  border-radius: 99px;
+  box-shadow: inset 0 0 0 1.5px var(--tone-rule);
+  color: var(--tone-strong);
   font-weight: 500;
   cursor: pointer;
-  transition: background-color 0.15s;
+  transition:
+    background-color 0.15s,
+    box-shadow 0.15s;
 }
 
 .choices label:hover span {
-  background: var(--color-primer-2);
+  box-shadow: inset 0 0 0 1.5px var(--tone-strong);
 }
 
 .choices input:checked + span {
-  background: var(--color-black);
-  color: var(--color-white);
+  background: var(--tone-strong);
+  box-shadow: none;
+  color: var(--tone-ground);
 }
 
 .choices input:focus-visible + span {
-  outline: 3px solid var(--color-chalk);
+  outline: 3px solid var(--tone-ring);
   outline-offset: 3px;
 }
 
-/* The phone number, as big as it is on a truck door (app/contact/page.tsx). Twelve characters of
-   this face are 4.66em wide, so this fills the line exactly. */
-.truck-door {
-  display: block;
-  font-family: var(--font-display);
-  font-size: calc(100cqi / 4.7);
-  line-height: 0.86;
-  letter-spacing: -0.015em;
-  white-space: nowrap;
-}
-
-.truck-door:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 0.035em;
-  text-underline-offset: 0.08em;
-}
-
-/* ---------- The self-check (components/check/SelfCheck.tsx) ---------- */
-.yes-no span {
-  min-width: 4.25rem;
-  justify-content: center;
-  background: var(--color-graphite);
-  color: var(--color-white);
-}
-
-.yes-no label:hover span {
-  background: #333330;
-}
-
-.yes-no input:checked + span {
-  background: var(--color-tape);
-  color: var(--color-black);
-}
-
-.yes-no input:focus-visible + span {
-  outline-color: var(--color-tape);
-}
-
-.score {
-  container-type: inline-size;
-  padding-top: 0.5rem;
-}
-
-.score-pull {
-  --case: 6.5rem;
-  --case-h: 5.5rem;
-  --blade: 3rem;
-  /* Eight inches, after a stub for the hook: even at zero the tape isn't quite back in its case. */
-  --stub: 1.5rem;
-  --in: calc((100cqi - var(--case) - var(--stub)) / 8);
-  position: relative;
+/* As words, where they switch what you're looking at. */
+.tabs {
   display: flex;
-  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 0 0.25rem;
+  min-width: 0;
+  margin-left: -0.75rem;
 }
 
-.score-blade {
-  width: calc(var(--in) * var(--yes) + var(--stub));
-  overflow: hidden;
-  background: var(--color-tape);
-  transition: width 0.45s var(--ease-pull);
+.tabs legend {
+  padding-inline: 0.75rem;
+  color: var(--tone-quiet);
+  font-size: 0.9375rem;
 }
 
-/* The numbers start after the stub, so the case stops right at the score. */
-.score-blade .blade {
-  margin-left: var(--stub);
-}
-
-/* On black the case needs an edge. */
-.on-black .tape-case {
-  box-shadow: 0 0 0 2px var(--color-white);
-}
-
-/* ---------- The grade tape (app/free-website-check/page.tsx) ---------- */
-.grade-tape {
-  --in: calc((100cqi - 0.5rem) / 5);
-  --blade: 3.5rem;
+.tabs label {
   position: relative;
 }
 
-/* Every grade gets the same mark. */
-.grade-tape .ticks {
-  background-image: var(--tick);
-  background-size: var(--in) 60%;
-  background-position: var(--x) 100%;
+.tabs span {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.875rem;
+  padding-inline: 0.75rem;
+  border-bottom: 2px solid transparent;
+  color: var(--tone-strong);
+  font-size: 1.125rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tabs label:hover span {
+  border-color: var(--tone-rule);
+}
+
+.tabs input:checked + span {
+  border-color: var(--tone-accent);
+  font-weight: 640;
+}
+
+.tabs input:focus-visible + span {
+  outline: 3px solid var(--tone-ring);
+  outline-offset: -2px;
+  border-radius: 4px;
 }

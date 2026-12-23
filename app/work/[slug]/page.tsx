@@ -111,7 +111,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
                 {curly(next.name)}
               </Link>
             </p>
-            <Link href="/free-website-check/" className={buttonClass("black", "lg", "mt-8")}>
+            <Link href="/free-website-check/" className={buttonClass("ink", "lg", "mt-8")}>
               Start your project
             </Link>
           </div>

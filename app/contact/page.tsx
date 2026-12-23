@@ -38,11 +38,11 @@ export default function ContactPage() {
           </div>
           <div className="mt-5 flex flex-wrap items-center justify-between gap-x-10 gap-y-5 sm:mt-7">
             <div className="flex gap-3">
-              <a href={site.phoneHref} className={buttonClass("black")}>
+              <a href={site.phoneHref} className={buttonClass("ink")}>
                 <PhoneIcon />
                 Call
               </a>
-              <a href={site.smsHref} className={buttonClass("black")}>
+              <a href={site.smsHref} className={buttonClass("ink")}>
                 <TextIcon />
                 Text
               </a>

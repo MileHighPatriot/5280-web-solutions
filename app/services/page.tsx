@@ -103,7 +103,7 @@ export default function ServicesPage() {
             <p className="type-3 max-w-[24ch]">Want a few of these together, or something that isn&rsquo;t here?</p>
             <div className="flex flex-wrap gap-3">
               <Button href="/contact/#request">Tell us what you need</Button>
-              <Button href={site.phoneHref} variant="outline-white">
+              <Button href={site.phoneHref} variant="outline">
                 Call {site.phoneDisplay}
               </Button>
             </div>

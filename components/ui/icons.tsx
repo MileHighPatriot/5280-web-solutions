@@ -1,15 +1,15 @@
 import type { ReactNode } from "react";
 
-/** Square-cut line icons, drawn on a 20px grid with a 2px line. Sized by the className. */
+/** Round-ended line icons, drawn on a 20px grid. Sized by the className. */
 function Icon({ children, className = "h-5 w-5" }: { children: ReactNode; className?: string }) {
   return (
     <svg
       viewBox="0 0 20 20"
       fill="none"
       stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="square"
-      strokeLinejoin="miter"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
       aria-hidden="true"
       className={`shrink-0 ${className}`}
     >
@@ -78,5 +78,29 @@ export const PinIcon = (props: Props) => (
   <Icon {...props}>
     <path d="M10 18S4 12.2 4 8a6 6 0 1 1 12 0c0 4.2-6 10-6 10Z" />
     <path d="M10 8h.01" />
+  </Icon>
+);
+
+export const ComputerIcon = (props: Props) => (
+  <Icon {...props}>
+    <path d="M2.5 4h15v9.5h-15ZM7 17h6M10 13.5V17" />
+  </Icon>
+);
+
+export const TabletIcon = (props: Props) => (
+  <Icon {...props}>
+    <path d="M4.5 2.5h11v15h-11ZM9 15h2" />
+  </Icon>
+);
+
+export const MobileIcon = (props: Props) => (
+  <Icon {...props}>
+    <path d="M6 2h8v16H6ZM9 15.5h2" />
+  </Icon>
+);
+
+export const DownIcon = (props: Props) => (
+  <Icon {...props}>
+    <path d="M10 3v13M4.5 11l5.5 5.5 5.5-5.5" />
   </Icon>
 );
