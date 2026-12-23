@@ -4,10 +4,11 @@ import Link from "next/link";
 import { type FocusEvent, type FormEvent, type ReactNode, useRef, useState, useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
 import { buttonClass } from "@/components/ui/Button";
-import { flatFee, money, moneyRange, tiers } from "@/data/pricing";
+import { customBuild, money, tiers } from "@/data/pricing";
 import { site } from "@/data/site";
 import { pageCount, planName, priceQuote, quoteParams, quoteText, readQuote, showRange } from "@/lib/quote";
 import { useSearch } from "@/lib/search";
+import { sentence } from "@/lib/text";
 import { useVisitor } from "@/lib/visitor";
 
 /**
@@ -23,7 +24,7 @@ const planOptions = [
     value: tier.id as string,
     label: `${tier.name}: ${money(tier.monthly)}/mo + ${money(tier.setupFee)} setup`,
   })),
-  { value: "flat-fee", label: `Flat-fee build: ${moneyRange(flatFee.buildMin, flatFee.buildMax)}` },
+  { value: "flat-fee", label: `Custom build, paid once: from ${money(customBuild.from)}` },
   { value: "not-sure", label: "Not sure yet, help me choose" },
 ];
 
@@ -390,8 +391,8 @@ function QuoteSummary({ quote }: { quote: NonNullable<ReturnType<typeof readQuot
         {extras.length ? `, with ${extras.join(", ")}` : ""}.
       </p>
       <p className="mt-1">
-        {showRange(once)} one time, then {showRange(monthly)} a month. Full first year:{" "}
-        <strong className="font-semibold">{showRange(firstYear)}</strong>.
+        {sentence(showRange(once))} one time{monthly.max ? `, then ${showRange(monthly)} a month` : ""}. Full first
+        year: <strong className="font-semibold">{showRange(firstYear)}</strong>.
       </p>
     </>
   );

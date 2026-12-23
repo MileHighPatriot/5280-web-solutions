@@ -4,17 +4,17 @@ import { useState } from "react";
 import PlanFinder from "@/components/pricing/PlanFinder";
 import QuoteBuilder from "@/components/pricing/QuoteBuilder";
 import SectionHead from "@/components/ui/SectionHead";
-import { type PlanId, type Quote, readQuote } from "@/lib/quote";
+import { isPlan, type PlanId, type Quote, readQuote } from "@/lib/quote";
 import { useSearch } from "@/lib/search";
-
-const start: Quote = { plan: "growth", pages: null, picks: {} };
 
 /** The plan finder and the quote builder. They share one quote, so the plan you're matched with is the one you price. */
 export default function PricingTools() {
-  // A link someone copied opens with its quote filled in, until they change something.
-  const linked = readQuote(useSearch());
+  // A link someone copied opens with its quote filled in, and "Price yours" on an industry page
+  // (?plan=basic) with the plan that suits it, until they change something.
+  const search = useSearch();
+  const wanted = search.get("plan");
   const [own, setOwn] = useState<Quote | null>(null);
-  const quote = own ?? linked ?? start;
+  const quote = own ?? readQuote(search) ?? { plan: isPlan(wanted) ? wanted : "growth", pages: null, picks: {} };
 
   function priceIt(plan: PlanId) {
     setOwn({ ...quote, plan });
@@ -41,7 +41,7 @@ export default function PricingTools() {
           id="add-ons"
           className="mb-10 sm:mb-12"
           title="Need a little extra? Add it to any plan."
-          lede="Available on every monthly plan and flat-fee build. Tick what you want and the tape pulls out to the price of your full first year."
+          lede="Available on both monthly plans and custom builds. Tick what you want and the tape pulls out to the price of your full first year."
         />
         <QuoteBuilder quote={quote} onChange={setOwn} />
       </section>

@@ -10,11 +10,14 @@
   container-type: inline-size;
 }
 
+/* An inch is $125. The tape runs to at least $3,600, or to $5,000 where there's room, so it has
+   somewhere to pull out to; past that everything gets closer together. */
 .quote-pull {
   --case: 7.75rem;
   --case-h: 4.5rem;
   --blade: 2.25rem;
-  --in: calc((100cqi - var(--case)) / var(--longest));
+  --shortest: 28.8;
+  --in: calc((100cqi - var(--case)) / max(var(--shortest), var(--high)));
   position: relative;
   display: flex;
   align-items: flex-end;
@@ -36,19 +39,48 @@
 }
 
 .quote-face {
-  font-size: 1.85rem;
+  font-size: 1.6rem;
 }
 
-.quote-face[data-range] {
+.quote-face[data-long] {
   font-size: 1.25rem;
+}
+
+/* A number only prints when there's room for all of it: every $500 on a wide tape, then every
+   $1,000, $2,000, $4,000 or $8,000 as the space between them runs out. --gap is inches to the next
+   one like it. */
+.quote-pull .blade b {
+  --gap: 4;
+  --needs: 3.45em;
+  clip-path: inset(0 0 0 calc((var(--needs) - var(--gap) * var(--in)) * 9999));
+}
+
+.quote-pull .blade b:nth-child(2n + 1) {
+  --gap: 8;
+}
+
+.quote-pull .blade b:nth-child(4n + 1) {
+  --gap: 16;
+  --needs: 3.7em;
+}
+
+.quote-pull .blade b:nth-child(8n + 1) {
+  --gap: 32;
+}
+
+.quote-pull .blade b:nth-child(16n + 1) {
+  --gap: 64;
 }
 
 @container (max-width: 40rem) {
   .quote-pull .blade b {
     font-size: 1rem;
   }
-  .quote-pull .blade b:nth-child(even) {
-    display: none;
+}
+
+@container (min-width: 60rem) {
+  .quote-pull {
+    --shortest: 40;
   }
 }
 
@@ -62,7 +94,7 @@
   }
 
   /* When it's a long list, the lines scroll so the total and the button stay put. */
-  > ul {
+  > ul:has(> li:nth-child(4)) {
     flex-shrink: 1;
     min-height: 7.75rem;
     overflow-y: auto;
@@ -77,10 +109,10 @@
   }
 
   .quote-face {
-    font-size: 2.75rem;
+    font-size: 2.4rem;
   }
 
-  .quote-face[data-range] {
+  .quote-face[data-long] {
     font-size: 1.85rem;
   }
 
@@ -191,7 +223,7 @@
 
     tr {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
     }
 
     thead {

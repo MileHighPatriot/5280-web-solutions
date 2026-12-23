@@ -10,7 +10,7 @@ import PageHead from "@/components/ui/PageHead";
 import SectionHead from "@/components/ui/SectionHead";
 import SiteCard from "@/components/work/SiteCard";
 import { industries } from "@/data/industries";
-import { money, tiers } from "@/data/pricing";
+import { fromPrice, tierById } from "@/data/pricing";
 import { projects } from "@/data/projects";
 import { site } from "@/data/site";
 import { pageMeta } from "@/lib/meta";
@@ -29,8 +29,8 @@ export async function generateMetadata({ params }: PageProps<"/industries/[slug]
   return pageMeta({
     title: `Websites for ${industry.label} in Colorado`,
     description:
-      industry.metaDescription ??
-      `Custom websites for Front Range ${industry.audience}, built and cared for by a local developer. ${industry.intro.split(". ")[0]}. Plans from ${money(tiers[0].monthly)}/mo.`,
+      industry.metaDescription?.replace("{price}", fromPrice) ??
+      `Custom websites for Front Range ${industry.audience}, built and cared for by a local developer. ${industry.intro.split(". ")[0]}. Plans from ${fromPrice}.`,
     path: `/industries/${industry.slug}/`,
   });
 }
@@ -39,7 +39,7 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
   const { slug } = await params;
   const industry = industries.find((item) => item.slug === slug);
   if (!industry) notFound();
-  const tier = tiers.find((item) => item.id === industry.fit.tier)!;
+  const tier = tierById(industry.fit.tier);
   // Retired concepts drop off automatically; their demo subdomains are gone.
   const examples = industry.projects.flatMap((name) => projects.filter((p) => p.slug === name && !p.archived));
   const others = industries.filter((item) => item.slug !== industry.slug);

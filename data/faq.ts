@@ -1,4 +1,5 @@
-import { addOnPrice, editPrice, monthlyTerms, money, tiers } from "@/data/pricing";
+import { customBuild, foundingOffer, hourlyRate, money, monthlyTerms, tierById } from "@/data/pricing";
+import { inWords } from "@/lib/text";
 
 export type FaqItem = {
   question: string;
@@ -9,20 +10,39 @@ export type FaqItem = {
   words?: string;
 };
 
-const lowestSetup = Math.min(...tiers.map((tier) => tier.setupFee));
-const highestSetup = Math.max(...tiers.map((tier) => tier.setupFee));
+const basic = tierById("basic");
+const growth = tierById("growth");
+const hourly = `${money(hourlyRate)} an hour`;
+const commitment = inWords(monthlyTerms.commitmentMonths);
+const spots = inWords(foundingOffer.clients);
+
+/** What the founding client buttons ask on the contact form. */
+export const foundingQuestion = "Is a founding client spot still open?";
 
 export const pricingFaq: FaqItem[] = [
   {
     question: "What's the setup fee for?",
-    answer: `The one-time setup fee (${money(lowestSetup)}–${money(highestSetup)}, depending on the plan) is paid upfront, before we start building. It covers the early design work and gets your project on the calendar. It's separate from your monthly price and never hidden inside it.`,
+    answer: `The one-time setup fee (${money(basic.setupFee)} on ${basic.name}, ${money(growth.setupFee)} on ${growth.name}) is paid upfront, before we start building. It covers the early design work and gets your project on the calendar. It's separate from your monthly price and never hidden inside it.`,
     words: "how much cost deposit upfront charge",
   },
   {
     question: "Is there a minimum term?",
-    answer: `Right now, no. For a limited time, new clients go month-to-month from day one and can cancel with 30 days' notice. When the offer ends, monthly plans will have a ${monthlyTerms.minimumMonths}-month minimum. That's because a monthly plan spreads the cost of designing and building your site across the first year instead of charging it all upfront. After those ${monthlyTerms.minimumMonths} months it goes month-to-month, and you can cancel with 30 days' notice. Either way, if you leave in the first ${monthlyTerms.minimumMonths} months, you can keep the site by buying it out, and that price goes down every month you stay.`,
-    words: "contract contracts commitment lock locked quit stop end",
+    answer: `Yes, ${commitment} months, starting when your site launches. That's because a monthly plan spreads the cost of designing and building it over time instead of charging it all upfront. After those ${commitment} months you're month-to-month, and you can cancel with ${monthlyTerms.noticeDays} days' notice.`,
+    words: "contract contracts commitment lock locked quit stop end cancel",
   },
+  ...(foundingOffer.open
+    ? [
+        {
+          question: "What is the founding client offer?",
+          answer: `The first ${spots} eligible monthly clients get free setup. That saves you ${money(basic.setupFee)} on ${basic.name} or ${money(growth.setupFee)} on ${growth.name}. The monthly price and the ${commitment}-month commitment stay the same, and it doesn't apply to custom builds. There are only ${spots} spots, so ask if one is still open.`,
+          link: {
+            text: "ask if one is still open",
+            href: `/contact/?ask=${encodeURIComponent(foundingQuestion)}#request`,
+          },
+          words: "discount deal promotion promo sale free first",
+        },
+      ]
+    : []),
   {
     question: "Can I buy my site outright later?",
     answer:
@@ -36,21 +56,20 @@ export const pricingFaq: FaqItem[] = [
     words: "own ownership owner url address",
   },
   {
-    question: 'What counts as a "small edit" or a "reasonable edit"?',
-    answer:
-      'A small edit is something like updating hours, swapping photos, changing prices, adding a menu item, or posting a seasonal promo. Anything that takes under about 30 minutes. "Unlimited reasonable edits" on Premium means all of those, as often as you need. Building a brand-new section or page is a separate project, and we\'ll quote it upfront.',
-    words: "update updates maintenance",
+    question: "What counts as a content edit?",
+    answer: `A content edit is something like updating hours, swapping photos, changing prices, adding a menu item, or posting a seasonal promo. ${basic.name} includes ${basic.editMinutes} minutes of them a month, and ${growth.name} includes ${growth.editMinutes}. Past that it's ${hourly}, and we'll quote it before we start. Building a brand-new section or page is a separate project, and we'll quote it upfront.`,
+    words: "small edits minutes update updates maintenance extra",
   },
   {
-    question: "What if I need changes on the flat-fee build?",
-    answer: `Flat-fee sites don't include edits, so changes are billed à la carte at ${addOnPrice(editPrice)}. If you find yourself needing regular changes, you can switch to a Growth or Premium plan any time.`,
-    link: { text: "switch to a Growth or Premium plan", href: "/pricing/#monthly" },
-    words: "update updates",
+    question: "What if I need changes on a custom build?",
+    answer: `Custom builds don't include edits, so changes are ${hourly}, and we'll quote them before we start. If you find yourself needing regular changes, you can switch to a monthly plan any time.`,
+    link: { text: "switch to a monthly plan", href: "/pricing/#monthly" },
+    words: "update updates flat fee one time",
   },
   {
     question: "How do I pay?",
     answer:
-      "The setup fee (or the flat-fee build) is invoiced upfront. Monthly plans bill automatically each month to a card or bank account. No paperwork to chase.",
+      "The setup fee (or the custom build) is invoiced upfront. Monthly plans bill automatically each month to a card or bank account. No paperwork to chase.",
     words: "payment payments credit debit billing",
   },
   {
@@ -84,7 +103,7 @@ export const generalFaq: FaqItem[] = [
   {
     question: "Will my site show up on Google?",
     answer:
-      "Every site is built with the SEO basics Google looks for. Your Google Business Profile, which often puts a local business on the map, is set up for you on Growth and Premium plans, or as a one-time add-on. No honest developer can guarantee a #1 ranking, but we'll give you a strong, clean foundation.",
+      "Every site is built with the SEO basics Google looks for. Your Google Business Profile, which often puts a local business on the map, is set up for you on the Growth plan, or as a one-time add-on. No honest developer can guarantee a #1 ranking, but we'll give you a strong, clean foundation.",
     words: "search rank maps",
   },
   {
@@ -116,8 +135,18 @@ export const generalFaq: FaqItem[] = [
   },
   {
     question: "How many changes do I get?",
-    answer:
-      "You get three rounds of changes before launch: first the homepage look, then the full site, then a final polish. Anything past that is billed as a small edit, $25 to $40 each, and I'll quote it before I do it.",
+    answer: `You get three rounds of changes before launch: first the homepage look, then the full site, then a final polish. Anything past that is ${hourly}, and I'll quote it before I do it.`,
     words: "revision revisions edits",
   },
 ];
+
+/** The two money questions on the HVAC and roofing pages. */
+export const costQuestion: FaqItem = {
+  question: "What does it cost?",
+  answer: `Monthly plans start at ${money(basic.setupFee)} to set up and ${money(basic.monthly)} a month, with hosting, security, and updates included. ${growth.name} is ${money(growth.setupFee)} to set up and ${money(growth.monthly)} a month.${foundingOffer.open ? ` Setup is free for the first ${spots} eligible monthly clients.` : ""} If you'd rather own it outright, a custom build starts at ${money(customBuild.from)}, with optional hosting and maintenance from ${money(customBuild.careFrom)} a month. Full details are on the pricing page.`,
+  link: { text: "pricing page", href: "/pricing/" },
+};
+export const contractQuestion: FaqItem = {
+  question: "Am I locked into a contract?",
+  answer: `For the first ${commitment} months, yes. Monthly plans have a ${commitment}-month commitment that begins when your site launches. After that you're month-to-month, and you can cancel with ${monthlyTerms.noticeDays} days' notice.`,
+};

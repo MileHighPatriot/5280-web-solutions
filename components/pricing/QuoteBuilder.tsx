@@ -5,21 +5,13 @@ import { type CSSProperties, useState } from "react";
 import { Blade, Case, Hook } from "@/components/tape/Tape";
 import { buttonClass } from "@/components/ui/Button";
 import Stepper from "@/components/ui/Stepper";
-import {
-  type AddOn,
-  addOnGroups,
-  addOnPrice,
-  editPrice,
-  extraPagePrice,
-  flatFee,
-  money,
-  moneyRange,
-} from "@/data/pricing";
+import { type AddOn, addOnGroups, addOnPrice, customBuild, extraPagePrice, foundingOffer, money } from "@/data/pricing";
 import { site } from "@/data/site";
 import {
   betterPlan,
   freeCounts,
   freeFeatures,
+  isCounted,
   isIncluded,
   MAX_EACH,
   MAX_PAGES,
@@ -37,7 +29,7 @@ import {
   showRange,
   tierOf,
 } from "@/lib/quote";
-import { curly } from "@/lib/text";
+import { curly, inWords } from "@/lib/text";
 
 /**
  * Pick a plan, a page count, and any extras, and see the real total. It knows what each plan
@@ -69,7 +61,7 @@ export default function QuoteBuilder({ quote, onChange }: { quote: Quote; onChan
         <div className="grid gap-12">
           <fieldset>
             <legend className="type-3 text-black">Start with</legend>
-            <div className="mt-4 grid grid-cols-2 gap-2 xl:grid-cols-4">
+            <div className="mt-4 grid gap-2 sm:grid-cols-3">
               {planIds.map((id) => {
                 const tier = tierOf(id);
                 return (
@@ -86,7 +78,12 @@ export default function QuoteBuilder({ quote, onChange }: { quote: Quote; onChan
                       <span className="mt-1 block">
                         {tier
                           ? `${money(tier.monthly)}/mo + ${money(tier.setupFee)} setup`
-                          : `${moneyRange(flatFee.buildMin, flatFee.buildMax)} once`}
+                          : `From ${money(customBuild.from)}, paid once`}
+                      </span>
+                      <span className="type-small mt-2 block">
+                        {tier
+                          ? `Up to ${tier.pages} pages and ${tier.editMinutes} minutes of edits a month`
+                          : `Up to ${customBuild.pages} pages, and you own it outright`}
                       </span>
                     </span>
                   </label>
@@ -100,8 +97,9 @@ export default function QuoteBuilder({ quote, onChange }: { quote: Quote; onChan
             <Stepper label="Pages" value={pages} min={1} max={MAX_PAGES} onChange={setPages} />
             <p>
               {extraPages
-                ? `${extraPages} beyond the ${pagesIncluded[quote.plan]} included, at ${addOnPrice(extraPagePrice)}, designed to match the rest of the site.`
-                : `Up to ${pagesIncluded[quote.plan]} are included. Extra pages are ${addOnPrice(extraPagePrice)}, designed to match the rest of the site.`}
+                ? `${extraPages} beyond the ${pagesIncluded[quote.plan]} included.`
+                : `Up to ${pagesIncluded[quote.plan]} are included.`}{" "}
+              Extra pages start at {money(extraPagePrice.min)} each, designed to match the rest of the site.
             </p>
           </div>
 
@@ -129,23 +127,12 @@ export default function QuoteBuilder({ quote, onChange }: { quote: Quote; onChan
                       onChange={(count) => setPick(addOn.id, count)}
                     />
                   ))}
-                {group.id === "ongoing" ? (
-                  <li className="border-b border-line py-4 pl-[2.75rem]">
-                    <p className="flex flex-wrap justify-between gap-x-6">
-                      <span className="font-semibold text-black">{editPrice.name}</span>
-                      <span className="font-semibold text-black">{addOnPrice(editPrice)}</span>
-                    </p>
-                    <p className="mt-0.5 max-w-[60ch]">
-                      {curly(editPrice.description)} Billed when you need them, so they&rsquo;re not in this total.
-                    </p>
-                  </li>
-                ) : null}
               </ul>
             </section>
           ))}
         </div>
 
-        <Receipt quote={quote} better={better} onSwitch={setPlan} />
+        <Receipt quote={quote} better={better} onChange={onChange} />
       </div>
     </div>
   );
@@ -168,10 +155,11 @@ function PickRow({
   const comesWith = isIncluded(plan, addOn.id);
   const picked = comesWith || count > 0;
   const allFree = free > 0 && free === count;
-  const cleanupOnly = plan === "premium" && addOn.id === "logo";
+  const hourly = addOn.unit === "/hour";
+  const minutes = tierOf(plan)?.editMinutes;
   return (
     <li className="-mx-3 flex flex-wrap items-center gap-x-4 border-b border-line px-3 has-[input:checked]:bg-tape-pale">
-      <label className={`flex min-w-0 flex-1 gap-4 py-4 ${comesWith ? "" : "cursor-pointer"}`}>
+      <label className={`flex min-w-0 flex-1 basis-full gap-4 py-4 sm:basis-0 ${comesWith ? "" : "cursor-pointer"}`}>
         <input
           type="checkbox"
           className="check mt-0.5"
@@ -196,13 +184,24 @@ function PickRow({
           </span>
           <span className="mt-0.5 block max-w-[60ch]">
             {curly(addOn.description)}
-            {cleanupOnly ? " Premium includes cleanup of a logo you have; add this for a new one." : ""}
+            {hourly
+              ? minutes
+                ? ` ${planName(plan)} includes ${minutes} minutes of edits a month.`
+                : " A custom build doesn\u2019t include edits."
+              : ""}
           </span>
         </span>
       </label>
-      {addOn.unit === "each" && count > 0 ? (
-        <span className="pb-4 pl-[2.75rem] sm:py-4 sm:pl-0">
-          <Stepper label={addOn.name} value={count} min={0} max={MAX_EACH} onChange={onChange} />
+      {isCounted(addOn) && count > 0 ? (
+        <span className="flex items-center gap-3 pb-4 pl-[2.75rem] sm:py-4 sm:pl-0">
+          <Stepper
+            label={hourly ? "Extra hours a month" : addOn.name}
+            value={count}
+            min={0}
+            max={MAX_EACH}
+            onChange={onChange}
+          />
+          {hourly ? <span>{count === 1 ? "hour" : "hours"} a month</span> : null}
         </span>
       ) : null}
     </li>
@@ -213,13 +212,13 @@ function PickRow({
 function Receipt({
   quote,
   better,
-  onSwitch,
+  onChange,
 }: {
   quote: Quote;
   better: ReturnType<typeof betterPlan>;
-  onSwitch: (plan: PlanId) => void;
+  onChange: (quote: Quote) => void;
 }) {
-  const { lines, once, monthly, firstYear } = priceQuote(quote);
+  const { lines, once, monthly, firstYear, founding } = priceQuote(quote);
   const [copied, setCopied] = useState(false);
   const pages = pageCount(quote);
   const params = quoteParams(quote);
@@ -255,11 +254,32 @@ function Receipt({
         <Sum label="Full first year" range={firstYear} big />
       </dl>
 
+      {founding && foundingOffer.open ? (
+        <p className="mt-4 text-chalkdust">
+          One of the first {inWords(foundingOffer.clients)} eligible monthly clients? Setup is free, so your first year
+          is <strong className="font-semibold text-white">{showRange(founding)}</strong>.
+        </p>
+      ) : null}
+
       {better ? (
         <p className="mt-5 bg-tape p-4 text-black">
-          {planName(better.plan)} includes everything here and more, for {money(better.saves)} less in the first year.{" "}
-          <button type="button" onClick={() => onSwitch(better.plan)} className="link-plain font-semibold">
-            Switch to {planName(better.plan)}
+          {planName(better.quote.plan)} includes everything here and more, for {money(better.saves)} less in the first
+          year.{" "}
+          <button type="button" onClick={() => onChange(better.quote)} className="link-plain font-semibold">
+            Switch to {planName(better.quote.plan)}
+          </button>
+        </p>
+      ) : null}
+
+      {quote.plan === "flat-fee" && !quote.picks.care ? (
+        <p className="mt-5 bg-tape p-4 text-black">
+          Want us to keep it online? Hosting and maintenance is optional, from {money(customBuild.careFrom)}/mo.{" "}
+          <button
+            type="button"
+            onClick={() => onChange({ ...quote, picks: { ...quote.picks, care: 1 } })}
+            className="link-plain font-semibold"
+          >
+            Add it
           </button>
         </p>
       ) : null}
@@ -296,16 +316,10 @@ function Sum({ label, range, big = false }: { label: string; range: Range; big?:
 
 /** Dollars to the inch: a number every $500, and the red marks at $2,000 and $4,000. */
 const PER_INCH = 125;
-const SCALE = 3600;
 
 /** The full first year as a tape. It pulls out as things are added; a price range shows as a hatched end. */
 function QuoteTape({ range }: { range: Range }) {
-  const longest = Math.max(SCALE, range.max);
-  const style = {
-    "--longest": longest / PER_INCH,
-    "--low": range.min / PER_INCH,
-    "--high": range.max / PER_INCH,
-  } as CSSProperties;
+  const style = { "--low": range.min / PER_INCH, "--high": range.max / PER_INCH } as CSSProperties;
   return (
     <div className="quote-bar" aria-hidden="true">
       <div className="quote-pull" style={style}>
@@ -314,7 +328,7 @@ function QuoteTape({ range }: { range: Range }) {
           <Blade max={range.max / PER_INCH} label={(n) => money(n * PER_INCH)} />
         </div>
         <Case>
-          <span className="quote-face" data-range={range.min !== range.max || undefined}>
+          <span className="quote-face" data-long={range.from || range.min !== range.max || undefined}>
             {showRange(range)}
           </span>
           <span className="text-[1rem]">first year</span>

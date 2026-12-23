@@ -3,13 +3,14 @@ import type { CSSProperties } from "react";
 import { Blade, Case, Hook } from "@/components/tape/Tape";
 import { buttonClass } from "@/components/ui/Button";
 import CheckItem from "@/components/ui/CheckItem";
-import { money, monthlyTerms, type Tier, tiers, yearOne } from "@/data/pricing";
+import { foundingOffer, money, planFeatures, type Tier, tiers, yearOne } from "@/data/pricing";
+import { inWords } from "@/lib/text";
 
 /** Dollars to the inch, so every fourth inch is $25 and the stud marks land on $100 and $200. */
 const PER_INCH = 6.25;
 const longest = Math.max(...tiers.map((tier) => tier.monthly)) / PER_INCH;
 
-/** The three monthly plans in full. Each price is a tape, and all three are drawn to one scale. */
+/** The monthly plans in full. Each price is a tape, and they're all drawn to one scale. */
 export default function Plans() {
   return (
     <div className="grid gap-16 sm:gap-20">
@@ -38,11 +39,17 @@ function Plan({ tier }: { tier: Tier }) {
           {/* Setup fee on its own lines so it's never mistaken for part of the monthly price. */}
           <p className="type-4 text-black">+ {money(tier.setupFee)} setup fee</p>
           <p className="text-quiet">One-time, paid upfront</p>
+          {foundingOffer.open ? (
+            <p className="mt-2">
+              <strong className="mark font-semibold text-black">Free</strong> for the first{" "}
+              {inWords(foundingOffer.clients)} eligible monthly clients
+            </p>
+          ) : null}
           <p className="mt-4">
             A full first year: <strong className="font-semibold text-black">{money(yearOne(tier))}</strong>
           </p>
           <p className="text-quiet">
-            {money(tier.setupFee)} setup + {monthlyTerms.minimumMonths} months at {money(tier.monthly)}
+            {money(tier.setupFee)} setup + 12 months at {money(tier.monthly)}
           </p>
           <Link
             href={`/contact/?plan=${tier.id}`}
@@ -56,7 +63,7 @@ function Plan({ tier }: { tier: Tier }) {
           {tier.includesPrevious ? (
             <CheckItem className="font-semibold text-black sm:col-span-2">{tier.includesPrevious}</CheckItem>
           ) : null}
-          {tier.features.map((feature) => (
+          {planFeatures(tier).map((feature) => (
             <CheckItem key={feature}>{feature}</CheckItem>
           ))}
         </ul>

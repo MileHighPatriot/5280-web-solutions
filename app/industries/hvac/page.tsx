@@ -12,6 +12,7 @@ import {
 import PhoneOnTape from "@/components/tape/PhoneOnTape";
 import { Blade, Case, Hook } from "@/components/tape/Tape";
 import Button from "@/components/ui/Button";
+import { contractQuestion, costQuestion } from "@/data/faq";
 import { pageMeta } from "@/lib/meta";
 
 // Not in data/industries.ts on purpose: this page is reachable by URL and the sitemap only.
@@ -160,17 +161,8 @@ export default function HvacPage() {
             answer:
               "Maybe not. The free full website report shows what's working and what isn't. Sometimes it's a few fixes, sometimes it's a rebuild. Either way, the report is yours to keep.",
           },
-          {
-            question: "What does it cost?",
-            answer:
-              "Monthly plans start at $250 to set up and $75 a month, with hosting, security, and updates included. Growth is $350 to set up and $125 a month, and Premium is $500 and $200 a month. If you'd rather own it outright, it's $1,800 to $2,500 to build, then $25 to $35 a month for hosting. Full details are on the pricing page.",
-            link: { text: "pricing page", href: "/pricing/" },
-          },
-          {
-            question: "Am I locked into a contract?",
-            answer:
-              "Right now, monthly plans are month-to-month, and you can cancel with 30 days' notice. That's a limited-time offer. When it ends, monthly plans have a 12-month minimum, then go month-to-month.",
-          },
+          costQuestion,
+          contractQuestion,
           {
             question: "Who do I talk to when something needs changing?",
             answer:

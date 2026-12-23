@@ -4,8 +4,9 @@ import Link from "next/link";
 import { type CSSProperties, useId, useState } from "react";
 import { buttonClass } from "@/components/ui/Button";
 import CheckItem from "@/components/ui/CheckItem";
-import { editPrice, flatFee, money, tiers } from "@/data/pricing";
+import { customBuild, hourlyRate, money, monthlyTerms, tierById } from "@/data/pricing";
 import type { PlanId } from "@/lib/quote";
+import { inWords } from "@/lib/text";
 
 type Choice<T extends string> = { value: T; label: string; hint: string };
 
@@ -15,10 +16,13 @@ const updateOptions: Choice<"rarely" | "monthly" | "weekly">[] = [
   { value: "weekly", label: "Every week or more", hint: "Promos, events, new work to show off" },
 ];
 
-const helpOptions: Choice<"online" | "reports" | "handsOn">[] = [
+const helpOptions: Choice<"online" | "found">[] = [
   { value: "online", label: "Just keep it online", hint: "Hosting, security, and updates" },
-  { value: "reports", label: "Updates + a traffic report", hint: "See how many people find you each month" },
-  { value: "handsOn", label: "Hands-on help", hint: "Monthly call, content, priority changes" },
+  {
+    value: "found",
+    label: "Help people find me, too",
+    hint: "Google profile, local listings, and a monthly traffic report",
+  },
 ];
 
 const payOptions: Choice<"monthly" | "once">[] = [
@@ -26,8 +30,10 @@ const payOptions: Choice<"monthly" | "once">[] = [
   { value: "once", label: "Pay once, own it outright", hint: "Bigger upfront cost, lower monthly" },
 ];
 
-/** Estimated small edits per month for each answer, used to price à la carte changes. */
-const editsPerMonth = { rarely: 0, monthly: 2, weekly: 6 };
+/** About how many minutes of edits a month each answer comes to, at 20 minutes an edit. */
+const editMinutes = { rarely: 0, monthly: 40, weekly: 120 };
+/** What minutes of work cost by the hour. */
+const workCost = (minutes: number) => (Math.max(0, minutes) / 60) * hourlyRate;
 
 /** Three questions, one recommendation, and what it costs over one and two years next to the other way. */
 export default function PlanFinder({ onPriceIt }: { onPriceIt: (plan: PlanId) => void }) {
@@ -35,33 +41,34 @@ export default function PlanFinder({ onPriceIt }: { onPriceIt: (plan: PlanId) =>
   const [help, setHelp] = useState<(typeof helpOptions)[number]["value"]>("online");
   const [pay, setPay] = useState<(typeof payOptions)[number]["value"]>("monthly");
 
-  const score = Math.max(
-    updateOptions.findIndex((option) => option.value === updates),
-    helpOptions.findIndex((option) => option.value === help),
-  );
-  const tier = tiers[score];
-  const recommendFlat = pay === "once";
+  const tier = tierById(updates === "rarely" && help === "online" ? "basic" : "growth");
+  const recommendCustom = pay === "once";
 
   // Year totals, using the starting prices from data/pricing.ts.
-  const edits = editsPerMonth[updates];
-  const flatMonthly = flatFee.hostingMin + edits * editPrice.min;
-  const flatYears = [1, 2].map((years) => flatFee.buildMin + flatMonthly * 12 * years);
-  const tierYears = [1, 2].map((years) => tier.setupFee + tier.monthly * 12 * years);
-  const max = Math.max(...flatYears, ...tierYears);
-  const flatCheaperLater = flatYears[1] < tierYears[1];
+  const minutes = editMinutes[updates];
+  const pastPlan = minutes - tier.editMinutes;
+  const tierYears = [1, 2].map((years) => tier.setupFee + (tier.monthly + workCost(pastPlan)) * 12 * years);
+  const customMonthly = customBuild.careFrom + workCost(minutes);
+  const customYears = [1, 2].map((years) => customBuild.from + customMonthly * 12 * years);
+  const max = Math.max(...customYears, ...tierYears);
 
-  const reasons = recommendFlat
+  const reasons = recommendCustom
     ? [
         "You own the site outright from day one",
-        `Hosting from ${money(flatFee.hostingMin)}/mo after launch`,
-        edits > 0
-          ? `Changes are billed as you go, about ${money(edits * editPrice.min)}/mo at your pace`
+        `Optional hosting and maintenance from ${money(customBuild.careFrom)}/mo after launch`,
+        minutes
+          ? `Changes are billed as you go, about ${money(workCost(minutes))}/mo at your pace`
           : "No monthly edits needed at your pace",
       ]
-    : [`${money(tier.setupFee)} setup, then ${money(tier.monthly)}/mo. Build included`, ...tier.features.slice(0, 2)];
+    : [
+        `${money(tier.setupFee)} setup, then ${money(tier.monthly)}/mo. Build included`,
+        `Up to ${tier.pages} pages and ${tier.editMinutes} minutes of content edits a month`,
+        ...(pastPlan > 0 ? [`Anything past that is ${money(hourlyRate)} an hour, quoted before we start`] : []),
+        `A ${inWords(monthlyTerms.commitmentMonths)}-month commitment from launch, then month-to-month`,
+      ];
 
-  const planId: PlanId = recommendFlat ? "flat-fee" : tier.id;
-  const planTitle = recommendFlat ? "Flat-fee build" : `${tier.name} plan`;
+  const planId: PlanId = recommendCustom ? "flat-fee" : tier.id;
+  const planTitle = recommendCustom ? "Custom build" : `${tier.name} plan`;
 
   return (
     <div className="grid gap-x-16 gap-y-12 lg:grid-cols-[1.1fr_1fr]">
@@ -93,23 +100,23 @@ export default function PlanFinder({ onPriceIt }: { onPriceIt: (plan: PlanId) =>
             {["First year", "After two years"].map((label, index) => (
               <div key={label}>
                 <p className="mb-2 text-chalkdust">{label}</p>
-                <Cost label={`${tier.name} monthly`} value={tierYears[index]} max={max} pick={!recommendFlat} />
-                <Cost label="Flat-fee build" value={flatYears[index]} max={max} pick={recommendFlat} />
+                <Cost label={`${tier.name} monthly`} value={tierYears[index]} max={max} pick={!recommendCustom} />
+                <Cost label="Custom build" value={customYears[index]} max={max} pick={recommendCustom} />
               </div>
             ))}
           </div>
           <p className="type-small mt-5 text-chalkdust">
-            Estimated with starting prices
-            {edits > 0 ? ` and about ${edits} small edits a month on the flat-fee plan` : ""}.{" "}
-            {recommendFlat && edits > 0 && !flatCheaperLater
-              ? `At your pace, the ${tier.name} plan could cost less over time, since edits are included.`
-              : null}
+            {minutes
+              ? `Estimated with starting prices and about ${minutes < 60 ? `${minutes} minutes` : `${minutes / 60} hours`} of edits a month, at ${money(hourlyRate)} an hour for any time that isn\u2019t included.`
+              : "Estimated with starting prices."}{" "}
+            The custom build figure covers hosting and maintenance too. Custom builds are quoted for the project, so
+            yours could cost more.
           </p>
         </div>
 
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href={`/contact/?plan=${planId}`} className={buttonClass("primary")}>
-            Get started with {recommendFlat ? "a flat-fee build" : tier.name}
+            Get started with {recommendCustom ? "a custom build" : tier.name}
           </Link>
           <button type="button" onClick={() => onPriceIt(planId)} className={buttonClass("outline-white")}>
             Price it with extras

@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { PricePull } from "@/components/pricing/Plans";
-import { flatFee, launchOffer, money, type TierId, tiers, yearOne } from "@/data/pricing";
+import { customBuild, foundingOffer, money, monthlyTerms, type TierId, tiers, yearOne } from "@/data/pricing";
+import { inWords } from "@/lib/text";
 
 /**
- * The three plans at a glance: tapes pulled out to the monthly price, then the current offer and the
- * flat-fee build. `pick` marks the plan that suits this page's reader, in place of its own label.
+ * The plans at a glance: tapes pulled out to the monthly price, then the founding offer, the terms,
+ * and the one-time build. `pick` marks the plan that suits this page's reader, in place of its own
+ * label.
  */
 export default function PriceTapes({ pick }: { pick?: TierId }) {
   return (
@@ -35,13 +37,21 @@ export default function PriceTapes({ pick }: { pick?: TierId }) {
           </li>
         ))}
       </ul>
-      <div className="mt-14 grid gap-x-16 gap-y-4 border-t-2 border-black pt-6 md:grid-cols-2">
+      <div className="mt-14 grid gap-x-12 gap-y-5 border-t-2 border-black pt-6 lg:auto-cols-fr lg:grid-flow-col">
+        {foundingOffer.open ? (
+          <p className="type-lede">
+            <strong className="mark font-semibold text-black">Free setup</strong> for the first{" "}
+            {inWords(foundingOffer.clients)} eligible monthly clients. Founding clients save{" "}
+            {tiers.map((tier) => `${money(tier.setupFee)} on ${tier.name}`).join(" or ")}.
+          </p>
+        ) : null}
         <p className="type-lede">
-          {launchOffer.label}: month-to-month from day one. Cancel with 30 days&rsquo; notice.
+          Monthly plans start with a {inWords(monthlyTerms.commitmentMonths)}-month commitment at launch, then go
+          month-to-month with {monthlyTerms.noticeDays} days&rsquo; notice.
         </p>
         <p className="type-lede">
-          Prefer to own it outright? Flat-fee builds from {money(flatFee.buildMin)}, plus {money(flatFee.hostingMin)}/mo
-          hosting.
+          Prefer to own it outright? Custom builds from {money(customBuild.from)}, with optional hosting and maintenance
+          from {money(customBuild.careFrom)}/mo.
         </p>
       </div>
     </>

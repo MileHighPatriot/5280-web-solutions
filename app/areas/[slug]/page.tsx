@@ -8,7 +8,7 @@ import Button from "@/components/ui/Button";
 import PageHead from "@/components/ui/PageHead";
 import SectionHead from "@/components/ui/SectionHead";
 import { areas, clientPages } from "@/data/areas";
-import { money, tiers } from "@/data/pricing";
+import { fromPrice } from "@/data/pricing";
 import { mileOf } from "@/data/road";
 import { services } from "@/data/services";
 import { site } from "@/data/site";
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: PageProps<"/areas/[slug]">): 
   if (!area) return {};
   return pageMeta({
     title: `Web Design in ${area.city}, CO`,
-    description: `Professional websites for ${area.city} small businesses, built and hosted by a local Front Range developer. Monthly plans from ${money(tiers[0].monthly)}/mo or a one-time build.`,
+    description: `Professional websites for ${area.city} small businesses, built and hosted by a local Front Range developer. Monthly plans from ${fromPrice} or a one-time build.`,
     path: `/areas/${area.slug}/`,
   });
 }

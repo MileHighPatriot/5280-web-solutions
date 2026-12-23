@@ -9,31 +9,36 @@ import Button from "@/components/ui/Button";
 import CheckItem from "@/components/ui/CheckItem";
 import PageHead from "@/components/ui/PageHead";
 import SectionHead from "@/components/ui/SectionHead";
-import { pricingFaq } from "@/data/faq";
+import { foundingQuestion, pricingFaq } from "@/data/faq";
 import {
-  addOnPrice,
   alternativeColumns,
   alternatives,
   alternativesCheckedOn,
   comparison,
-  editPrice,
+  customBuild,
+  customBuildFeatures,
   everyBuild,
   extraPagePrice,
-  flatFee,
-  launchOffer,
+  foundingOffer,
+  hourlyRate,
   money,
-  moneyRange,
   monthlyTerms,
+  startingMonthly,
+  tierById,
   tiers,
 } from "@/data/pricing";
 import { site } from "@/data/site";
 import { pageMeta } from "@/lib/meta";
+import { inWords } from "@/lib/text";
 
 export const metadata: Metadata = pageMeta({
   title: "Pricing",
-  description: `Website plans from ${money(tiers[0].monthly)}/month with a small setup fee, or a one-time flat-fee build you own outright. Clear pricing for Front Range small businesses.`,
+  description: `Website plans from ${money(startingMonthly)}/month with a small setup fee, or a one-time custom build you own outright. Clear pricing for Front Range small businesses.`,
   path: "/pricing/",
 });
+
+const spots = inWords(foundingOffer.clients);
+const commitment = inWords(monthlyTerms.commitmentMonths);
 
 export default function PricingPage() {
   return (
@@ -56,21 +61,33 @@ export default function PricingPage() {
         <div className="flex flex-wrap gap-3">
           <Button href="#monthly">Monthly plans</Button>
           <Button href="#flat-fee" variant="outline">
-            One-time flat-fee build
+            One-time custom build
           </Button>
         </div>
       </PageHead>
 
-      <section aria-label={launchOffer.label} className="on-tape bg-tape text-black">
-        <div className="wrap grid gap-x-16 gap-y-4 py-10 sm:py-12 lg:grid-cols-[1fr_1.2fr] lg:items-center">
-          <p className="type-3 max-w-[22ch]">Right now: month-to-month from day one.</p>
-          <p className="type-body max-w-[68ch]">
-            <strong className="font-semibold">{launchOffer.label}:</strong> new clients go month-to-month from day one,
-            with no {monthlyTerms.minimumMonths}-month minimum. Leave in the first year and you can keep your site with
-            a buyout, which gets smaller every month you stay.
-          </p>
-        </div>
-      </section>
+      {foundingOffer.open ? (
+        <section aria-label={foundingOffer.label} className="on-tape bg-tape text-black">
+          <div className="wrap grid gap-x-16 gap-y-5 py-10 sm:py-12 lg:grid-cols-[1fr_1.2fr] lg:items-center">
+            <p className="type-3 max-w-[22ch]">Free setup for our first {spots} monthly clients.</p>
+            <div>
+              <p className="type-body max-w-[68ch]">
+                <strong className="font-semibold">{foundingOffer.label}:</strong> the first {spots} eligible monthly
+                clients get free setup, which saves you{" "}
+                {tiers.map((tier) => `${money(tier.setupFee)} on ${tier.name}`).join(" or ")}. The monthly price and the{" "}
+                {commitment}-month commitment stay the same.
+              </p>
+              <Button
+                href={`/contact/?ask=${encodeURIComponent(foundingQuestion)}#request`}
+                variant="black"
+                className="mt-5"
+              >
+                Ask if a spot is open
+              </Button>
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       <section id="monthly" aria-labelledby="monthly-title" className="wrap section">
         <SectionHead
@@ -80,10 +97,9 @@ export default function PricingPage() {
           size="type-2"
         >
           <ul className="type-body grid max-w-[70ch] gap-2.5">
-            <CheckItem>Cancel with 30 days&rsquo; notice.</CheckItem>
+            <CheckItem>A {commitment}-month commitment, starting when your site launches.</CheckItem>
             <CheckItem>
-              When the offer ends, monthly plans have a {monthlyTerms.minimumMonths}-month minimum, then go
-              month-to-month.
+              After that it&rsquo;s month-to-month. Cancel with {monthlyTerms.noticeDays} days&rsquo; notice.
             </CheckItem>
             <CheckItem>Buy your site outright any time.</CheckItem>
           </ul>
@@ -91,7 +107,8 @@ export default function PricingPage() {
         <Plans />
         <p className="type-body mt-16 max-w-[75ch]">
           The setup fee is a one-time payment made upfront, separate from your monthly price. Prices shown are starting
-          rates for the page count on each plan. Need more? Extra pages are {addOnPrice(extraPagePrice)}.
+          rates for the page count on each plan. Need more? Extra pages start at {money(extraPagePrice.min)} each, and
+          other work past your plan is {money(hourlyRate)} an hour.
         </p>
       </section>
 
@@ -102,17 +119,15 @@ export default function PricingPage() {
               Prefer to pay once and own it outright?
             </h2>
             <p className="mt-8 flex flex-wrap items-baseline gap-x-3">
+              <span className="type-lede">from</span>
               <span className="type-num mark text-[clamp(2.75rem,5vw,4.25rem)] leading-[1.1] text-black">
-                {moneyRange(flatFee.buildMin, flatFee.buildMax)}
+                {money(customBuild.from)}
               </span>
-              <span className="type-lede">one-time build</span>
+              <span className="type-lede">for a one-time custom build</span>
             </p>
             <p className="type-lede mt-3">
-              then{" "}
-              <strong className="font-semibold text-black">
-                {moneyRange(flatFee.hostingMin, flatFee.hostingMax)}/mo
-              </strong>{" "}
-              hosting after launch
+              Hosting and maintenance after launch is optional, from{" "}
+              <strong className="font-semibold text-black">{money(customBuild.careFrom)}/mo</strong>.
             </p>
             <Button href="/contact/?plan=flat-fee" variant="black" className="mt-8 hover:bg-tape">
               Request a quote
@@ -120,13 +135,13 @@ export default function PricingPage() {
           </div>
           <div>
             <ul className="type-body grid gap-3">
-              {flatFee.features.map((item) => (
+              {customBuildFeatures.map((item) => (
                 <CheckItem key={item}>{item}</CheckItem>
               ))}
             </ul>
             <p className="type-body mt-7 border-t-2 border-black pt-5">
-              Hosting on the flat-fee plan doesn&rsquo;t include edits. Changes are billed à la carte at{" "}
-              {addOnPrice(editPrice)}.
+              Hosting and maintenance doesn&rsquo;t include content edits. Those are {money(hourlyRate)} an hour, and
+              we&rsquo;ll quote them before we start.
             </p>
           </div>
         </div>
@@ -172,8 +187,8 @@ export default function PricingPage() {
           id="compare"
           size="type-2"
           className="mb-10 sm:mb-12"
-          title="Every plan side by side"
-          lede="All three monthly plans include your custom website build. What changes as you go up is how much ongoing help you get."
+          title="Both plans side by side"
+          lede={`Both monthly plans include your custom website build. ${tierById("growth").name} adds more pages, more edit time, and the setup that helps people nearby find you.`}
         />
         <CompareTable
           caption="Monthly plan comparison"

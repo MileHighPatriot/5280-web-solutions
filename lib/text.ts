@@ -18,3 +18,11 @@ export const curly = (text: string) =>
     .replaceAll('"', "\u201d")
     .replace(/(^|[\s(])'/g, "$1\u2018")
     .replaceAll("'", "\u2019");
+
+/** Small numbers as words: "a six-month commitment". */
+export const inWords = (n: number) =>
+  ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"][n] ??
+  String(n);
+
+/** Starts with a capital letter. */
+export const sentence = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);

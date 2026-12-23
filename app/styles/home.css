@@ -422,6 +422,12 @@
   }
 }
 
+@container (max-width: 20rem) {
+  .price-pull .blade b {
+    font-size: 0.95rem;
+  }
+}
+
 @media (min-width: 64rem) {
   .price-pull {
     --case: 9.5rem;

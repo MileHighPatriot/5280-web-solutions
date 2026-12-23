@@ -9,6 +9,7 @@ import PriceTapes from "@/components/PriceTapes";
 import Rack from "@/components/work/Rack";
 import Button from "@/components/ui/Button";
 import SectionHead from "@/components/ui/SectionHead";
+import { fromPrice } from "@/data/pricing";
 import { listedProjects } from "@/data/projects";
 import { site } from "@/data/site";
 import { pageMeta } from "@/lib/meta";
@@ -17,8 +18,7 @@ export const metadata: Metadata = pageMeta({
   title: {
     absolute: "Denver Web Design for Small Businesses | 5280 Web Solutions",
   },
-  description:
-    "Websites for Denver and Front Range small businesses, built and looked after by a local developer. Plans from $75/mo or a one-time build you own outright.",
+  description: `Websites for Denver and Front Range small businesses, built and looked after by a local developer. Plans from ${fromPrice} or a one-time build you own outright.`,
   path: "/",
 });
 

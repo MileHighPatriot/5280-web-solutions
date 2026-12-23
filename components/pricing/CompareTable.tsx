@@ -1,10 +1,11 @@
+import type { CSSProperties } from "react";
 import { CheckIcon, MinusIcon } from "@/components/ui/icons";
 
 type Column = { id: string; name: string; detail: string };
 type Row = { label: string; values: Record<string, boolean | string> };
 
 /**
- * A comparison table. On a phone each row's label sits above its three answers, so nothing scrolls
+ * A comparison table. On a phone each row's label sits above its answers, so nothing scrolls
  * sideways; the explicit roles keep it a table for screen readers when CSS changes the display.
  */
 export default function CompareTable({
@@ -20,7 +21,7 @@ export default function CompareTable({
   highlight: string;
 }) {
   return (
-    <table role="table" className="compare-table">
+    <table role="table" className="compare-table" style={{ "--columns": columns.length } as CSSProperties}>
       <caption className="sr-only">{caption}</caption>
       <thead role="rowgroup">
         <tr role="row">

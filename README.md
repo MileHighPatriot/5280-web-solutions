@@ -22,7 +22,7 @@ Everything editable lives in `data/`:
 
 | File | What's in it |
 |---|---|
-| `data/pricing.ts` | **All prices**: monthly tiers, setup fees, flat-fee range, hosting, add-ons, à la carte edit rate, "every build includes," comparison table |
+| `data/pricing.ts` | **All prices and terms**: the monthly plans (setup fee, pages, edit minutes), the custom build, hosting, the hourly rate, add-ons, the six-month commitment, the founding client offer, "every build includes," comparison table |
 | `data/site.ts` | Business name, slogan, phone, email, hours, cities served |
 | `data/services.ts` | Services and the 4-step process |
 | `data/projects.ts` | Portfolio / case studies, and the order they show in |
@@ -36,11 +36,11 @@ Everything editable lives in `data/`:
 | `data/road.ts` | Mile markers for the I-25 tape on `/areas/` |
 | `data/og.ts` | Titles and descriptions for links shared on Facebook, in texts, and so on |
 
-Change a number in `data/pricing.ts` and the pricing page, quote builder, homepage, city pages, contact form, FAQ, and Google structured data all update.
+Change a number in `data/pricing.ts` and the pricing page, plan finder, quote builder, homepage, industry and city pages, contact form, FAQ, share text, and Google structured data all update.
 
 Three things to know:
 
-- **What a plan includes** is also written out in `lib/quote.ts`, in a form the quote builder can add up (pages, free add-ons). If you change what's in a plan, change it there too.
+- **Which add-ons a plan includes** is also written out in `lib/quote.ts`, in a form the quote builder can add up. If you change a plan's feature list, change it there too. (Pages, edit minutes, and prices only need changing in `data/pricing.ts`.)
 - **Quotes and apostrophes** can be typed plain (`'` and `"`). The pages print the curly ones.
 - **New towns** go in `site.cities` *and* `data/road.ts`.
 
@@ -50,14 +50,9 @@ Add the project to `data/projects.ts` with `client: true`, then add its slug to 
 
 Each project needs four screenshots in `public/work/`: `-desktop` (1280 × 800), `-mobile` (600 × 1298), and a `-full-desktop` and `-full-mobile` capture of the whole page.
 
-### When the launch offer ends
+### When the founding client spots are gone
 
-Search the project for `month-to-month` to find every mention:
-
-- `app/pricing/page.tsx`: the yellow band under the headline, and the first two check marks under it
-- `components/PriceTapes.tsx`: the line under the price tapes on the homepage, city, and industry pages
-- `data/faq.ts`: "Is there a minimum term?"
-- `app/industries/hvac/page.tsx` and `app/industries/roofing/page.tsx`: the pricing paragraph on each
+Set `open: false` under `foundingOffer` in `data/pricing.ts`, then deploy. The yellow band on the pricing page and every other mention of the offer come off the site, and the standard setup fees stay.
 
 ## Contact forms
 

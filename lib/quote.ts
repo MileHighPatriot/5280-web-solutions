@@ -1,19 +1,20 @@
 import {
   addOns,
   type AddOn,
+  customBuild,
   extraPagePrice,
-  flatFee,
+  money,
   moneyRange,
-  monthlyTerms,
+  tierById,
   tiers,
   type TierId,
 } from "@/data/pricing";
 
 /**
  * The arithmetic behind the quote builder on /pricing/ and the quote attached to the contact form.
- * Every price comes from data/pricing.ts. What a plan already includes is spelled out in the plan
- * feature lists there and repeated below in a form a computer can add up, so if a plan's features
- * change, change these too.
+ * Every price comes from data/pricing.ts. Which add-ons a plan already includes is spelled out in
+ * the plan feature lists there and repeated below in a form a computer can add up, so if a plan's
+ * features change, change these too.
  */
 export type PlanId = TierId | "flat-fee";
 
@@ -21,43 +22,51 @@ export type Quote = {
   plan: PlanId;
   /** Null means "whatever the plan includes". */
   pages: number | null;
-  /** How many of each add-on, by id. */
+  /** How many of each add-on, by id. Extra work is counted in hours a month. */
   picks: Record<string, number>;
 };
 
-export type Range = { min: number; max: number };
+/** `from` marks a starting price: `min` is known, and the real figure can be higher. */
+export type Range = { min: number; max: number; from?: boolean };
 
 export const planIds: PlanId[] = [...tiers.map((tier) => tier.id), "flat-fee"];
 export const isPlan = (value: string | null | undefined): value is PlanId => planIds.includes(value as PlanId);
 export const tierOf = (plan: PlanId) => tiers.find((tier) => tier.id === plan);
-export const planName = (plan: PlanId) => tierOf(plan)?.name ?? "Flat-fee build";
+export const planName = (plan: PlanId) => tierOf(plan)?.name ?? "Custom build";
 
-/** "Up to 5 pages", "Up to 8", "Up to 12". A flat-fee build is up to 5. */
-export const pagesIncluded: Record<PlanId, number> = { basic: 5, growth: 8, premium: 12, "flat-fee": 5 };
+export const pagesIncluded: Record<PlanId, number> = {
+  basic: tierById("basic").pages,
+  growth: tierById("growth").pages,
+  "flat-fee": customBuild.pages,
+};
 
 /** Add-ons that come with the plan. */
 const included: Record<PlanId, string[]> = {
-  basic: [],
-  growth: ["google-business-profile", "directory-listings"],
-  premium: ["google-business-profile", "directory-listings", "social-profiles", "domain-email", "local-seo-boost"],
+  basic: ["care"],
+  growth: ["care", "google-business-profile", "directory-listings"],
   "flat-fee": [],
 };
 
-/** "1 site feature set up free" on Growth, 3 on Premium, chosen from featureIds. */
-export const freeFeatures: Record<PlanId, number> = { basic: 0, growth: 1, premium: 3, "flat-fee": 0 };
+/** "1 site feature set up free" on Growth, chosen from featureIds. */
+export const freeFeatures: Record<PlanId, number> = { basic: 0, growth: 1, "flat-fee": 0 };
 export const featureIds = ["online-booking", "events-calendar", "online-giving", "newsletter", "custom-form"];
 
-/** Extra pages are set with the page counter, and extra edits are billed as they happen. */
-export const pickable = addOns.filter((addOn) => addOn.id !== "extra-page" && addOn.id !== "extra-edits");
+/** Extra pages are set with the page counter. */
+export const pickable = addOns.filter((addOn) => addOn.id !== "extra-page");
 
+const isMonthly = (addOn: AddOn) => addOn.unit === "/mo" || addOn.unit === "/hour";
+/** Add-ons you can have more than one of. */
+export const isCounted = (addOn: AddOn) => addOn.unit === "each" || addOn.unit === "/hour";
 export const isIncluded = (plan: PlanId, id: string) => included[plan].includes(id);
 export const pageCount = (quote: Quote) => quote.pages ?? pagesIncluded[quote.plan];
 
 const zero: Range = { min: 0, max: 0 };
-const add = (a: Range, b: Range): Range => ({ min: a.min + b.min, max: a.max + b.max });
-const times = (range: Range, n: number): Range => ({ min: range.min * n, max: range.max * n });
-const priceOf = (addOn: AddOn): Range => ({ min: addOn.min, max: addOn.max ?? addOn.min });
-export const showRange = (range: Range) => moneyRange(range.min, range.max);
+const add = (a: Range, b: Range): Range => ({ min: a.min + b.min, max: a.max + b.max, from: a.from || b.from });
+const times = ({ min, max, from }: Range, n: number): Range => (n ? { min: min * n, max: max * n, from } : zero);
+const priceOf = (addOn: AddOn): Range => ({ min: addOn.min, max: addOn.max ?? addOn.min, from: addOn.from });
+export const showRange = ({ min, max, from }: Range) => (from ? `from ${money(min)}` : moneyRange(min, max));
+
+const find = (id: string) => addOns.find((addOn) => addOn.id === id)!;
 
 /** How many of each picked feature the plan sets up free. The dearest ones go first, in the client's favour. */
 export function freeCounts({ plan, picks }: Quote): Record<string, number> {
@@ -70,8 +79,6 @@ export function freeCounts({ plan, picks }: Quote): Record<string, number> {
   return counts;
 }
 
-const find = (id: string) => addOns.find((addOn) => addOn.id === id)!;
-
 export type Line = {
   id: string;
   label: string;
@@ -81,7 +88,14 @@ export type Line = {
   free?: string;
 };
 
-export type Total = { lines: Line[]; once: Range; monthly: Range; firstYear: Range };
+export type Total = {
+  lines: Line[];
+  once: Range;
+  monthly: Range;
+  firstYear: Range;
+  /** The first year for a founding client, whose setup is free. Only on a monthly plan. */
+  founding?: Range;
+};
 
 export function priceQuote(quote: Quote): Total {
   const tier = tierOf(quote.plan);
@@ -97,10 +111,9 @@ export function priceQuote(quote: Quote): Total {
     : [
         {
           id: "setup",
-          label: "Flat-fee build, yours outright",
-          price: { min: flatFee.buildMin, max: flatFee.buildMax },
+          label: "Custom build, yours outright",
+          price: { min: customBuild.from, max: customBuild.from, from: true },
         },
-        { id: "plan", label: "Hosting", price: { min: flatFee.hostingMin, max: flatFee.hostingMax }, monthly: true },
       ];
 
   const extraPages = Math.max(0, pageCount(quote) - pagesIncluded[quote.plan]);
@@ -115,15 +128,18 @@ export function priceQuote(quote: Quote): Total {
   const free = freeCounts(quote);
   for (const addOn of pickable) {
     const count = quote.picks[addOn.id] ?? 0;
-    const comesWith = isIncluded(quote.plan, addOn.id);
-    if (!count || comesWith) continue;
+    if (!count || isIncluded(quote.plan, addOn.id)) continue;
     const freeOnes = free[addOn.id] ?? 0;
-    const label = count > 1 ? `${addOn.name} × ${count}` : addOn.name;
     lines.push({
       id: addOn.id,
-      label,
+      label:
+        addOn.unit === "/hour"
+          ? `${count} extra ${count === 1 ? "hour" : "hours"} a month`
+          : count > 1
+            ? `${addOn.name} × ${count}`
+            : addOn.name,
       price: times(priceOf(addOn), count - freeOnes),
-      monthly: addOn.unit === "/mo",
+      monthly: isMonthly(addOn),
       free: freeOnes
         ? freeOnes === count
           ? `Free with ${planName(quote.plan)}`
@@ -136,29 +152,36 @@ export function priceQuote(quote: Quote): Total {
     lines.filter((line) => Boolean(line.monthly) === monthly).reduce((total, line) => add(total, line.price), zero);
   const once = sum(false);
   const monthly = sum(true);
-  return { lines, once, monthly, firstYear: add(once, times(monthly, monthlyTerms.minimumMonths)) };
+  const firstYear = add(once, times(monthly, 12));
+  return {
+    lines,
+    once,
+    monthly,
+    firstYear,
+    founding: tier && add(firstYear, { min: -tier.setupFee, max: -tier.setupFee }),
+  };
 }
 
 /**
- * A bigger monthly plan that would cost less in the first year for the same list. Each plan includes
+ * The next plan up, when it would cost less in the first year for the same list. Each plan includes
  * everything in the one before it, so moving up is a true like-for-like; moving down never is,
- * because it drops things the list doesn't show.
+ * because it drops things the list doesn't show. The bigger plan's extra edit time replaces the
+ * extra hours it covers.
  */
-export function betterPlan(quote: Quote): { plan: TierId; saves: number } | null {
+export function betterPlan(quote: Quote): { quote: Quote; saves: number } | null {
   const at = tiers.findIndex((tier) => tier.id === quote.plan);
-  if (at < 0) return null;
-  const middle = (range: Range) => (range.min + range.max) / 2;
-  // Compare the same number of pages on every plan.
-  const same = { ...quote, pages: pageCount(quote) };
-  const now = middle(priceQuote(same).firstYear);
-  const [best] = tiers
-    .slice(at + 1)
-    .map((tier) => ({ plan: tier.id, saves: now - middle(priceQuote({ ...same, plan: tier.id }).firstYear) }))
-    .sort((a, b) => b.saves - a.saves);
-  return best && best.saves > 0 ? best : null;
+  const next = at < 0 ? undefined : tiers[at + 1];
+  if (!next) return null;
+  const { "extra-work": hours = 0, ...picks } = quote.picks;
+  const hoursLeft = hours - Math.floor((next.editMinutes - tiers[at].editMinutes) / 60);
+  if (hoursLeft > 0) picks["extra-work"] = hoursLeft;
+  const moved: Quote = { plan: next.id, pages: pageCount(quote), picks };
+  const middle = ({ firstYear }: Total) => (firstYear.min + firstYear.max) / 2;
+  const saves = middle(priceQuote(quote)) - middle(priceQuote(moved));
+  return saves > 0 ? { quote: moved, saves } : null;
 }
 
-/* A quote as a link: ?plan=growth&pages=10&add=online-booking,custom-form*2 */
+/* A quote as a link: ?plan=growth&pages=12&add=online-booking,custom-form*2 */
 
 export function quoteParams(quote: Quote): string {
   const picks = pickable.filter((addOn) => quote.picks[addOn.id]);
@@ -182,7 +205,7 @@ export function readQuote(params: URLSearchParams): Quote | null {
   for (const part of (params.get("add") ?? "").split(",")) {
     const [id, count] = part.split("*");
     const addOn = pickable.find((item) => item.id === id);
-    if (addOn) picks[id] = addOn.unit === "each" ? clamp(Number(count) || 1, 1, MAX_EACH) : 1;
+    if (addOn) picks[id] = isCounted(addOn) ? clamp(Number(count) || 1, 1, MAX_EACH) : 1;
   }
   const wanted = Number.isFinite(pages) && pages > 0 ? clamp(pages, 1, MAX_PAGES) : null;
   return { plan, pages: wanted === pagesIncluded[plan] ? null : wanted, picks };
@@ -201,7 +224,7 @@ export function quoteText(quote: Quote): string {
           `${line.label}: ${line.price.max ? `${showRange(line.price)}${line.monthly ? "/mo" : ""}` : line.free}`,
       ),
     `One time: ${showRange(once)}`,
-    `Monthly: ${showRange(monthly)}`,
+    ...(monthly.max ? [`Monthly: ${showRange(monthly)}`] : []),
     `Full first year: ${showRange(firstYear)}`,
   ].join("\n");
 }

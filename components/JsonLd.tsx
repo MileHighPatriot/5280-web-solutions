@@ -1,4 +1,4 @@
-import { tiers, flatFee } from "@/data/pricing";
+import { customBuild, tiers } from "@/data/pricing";
 import { site } from "@/data/site";
 
 export default function JsonLd({ data }: { data: object }) {
@@ -61,11 +61,10 @@ export function businessJsonLd() {
         })),
         {
           "@type": "Offer",
-          name: "Flat-fee website build",
+          name: "Custom website build, paid once",
           priceSpecification: {
             "@type": "PriceSpecification",
-            minPrice: flatFee.buildMin,
-            maxPrice: flatFee.buildMax,
+            minPrice: customBuild.from,
             priceCurrency: "USD",
           },
         },

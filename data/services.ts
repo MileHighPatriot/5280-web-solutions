@@ -40,7 +40,7 @@ export const services: Service[] = [
       "Fast, secure hosting with SSL included",
       "Domain renewals handled so it never lapses",
       "Uptime monitoring: if the site goes down, we know first",
-      "Edits and updates on Growth and Premium plans",
+      "Content edits included every month, on both plans",
     ],
   },
   {
@@ -49,7 +49,7 @@ export const services: Service[] = [
     short: "Show up when locals search for what you do, on Google Maps and in AI answers. We set up the basics that put you on the map.",
     body: "For a local business, Google Maps and your Business Profile often matter as much as the website. More people now ask Google's AI answers or ChatGPT for a recommendation, too. We set everything up so search engines and AI tools can tell exactly what you do and where, and send calls your way.",
     points: [
-      "Google Business Profile setup (included on Growth and Premium)",
+      "Google Business Profile setup (included on Growth)",
       "Local SEO basics: titles, descriptions, and service areas",
       "Business info that matches everywhere it's listed",
       "Business details marked up in the format Google and AI tools read",
@@ -77,6 +77,6 @@ export const steps = [
   {
     step: "04",
     title: "Launch & care",
-    body: "Your site goes live. On a monthly plan we keep it running and updated. On a flat-fee build you own it outright.",
+    body: "Your site goes live. On a monthly plan we keep it running and updated. On a custom build you own it outright.",
   },
 ];
