@@ -19,6 +19,11 @@
   mask-image: linear-gradient(#000 84%, transparent);
 }
 
+/* Until there's glass, and again if it has to stop, the words show on their own. */
+.glass-word:not([data-drawn]) canvas {
+  visibility: hidden;
+}
+
 .glass-word p {
   max-width: 88cqw;
   max-height: 100%;

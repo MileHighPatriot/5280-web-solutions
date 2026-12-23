@@ -115,6 +115,10 @@
   pointer-events: none;
 }
 
+.opening:not([data-drawn]) .op-glass {
+  visibility: hidden;
+}
+
 /* Clear panes: one with the words, one with everything you can press. */
 .op-words::before,
 .op-press::before {

@@ -177,8 +177,10 @@ let tooSlow = false;
  * performance caveat", so go by the names of the programs that stand in for a chip.
  */
 function isSoftware(gl: WebGL2RenderingContext) {
-  const info = gl.getExtension("WEBGL_debug_renderer_info");
-  const name = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+  let name = String(gl.getParameter(gl.RENDERER));
+  // Chrome only says "WebKit WebGL" here. Firefox gives the name, and grumbles if you ask the longer way.
+  const info = name === "WebKit WebGL" && gl.getExtension("WEBGL_debug_renderer_info");
+  if (info) name = String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL));
   if (!/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name)) return false;
   gl.getExtension("WEBGL_lose_context")?.loseContext();
   return true;
