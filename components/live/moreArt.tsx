@@ -403,7 +403,7 @@ function Victorian({ x, wall, roof, door }: { x: number; wall: string; roof: str
   );
 }
 
-/** Real estate: one block at dusk. */
+/** Real estate: two blocks at dusk. A tall window shows the last few houses, a wide one the whole street. */
 export function StreetArt() {
   const tree = (x: number, r: number, h: number) => (
     <g key={x}>
@@ -413,8 +413,17 @@ export function StreetArt() {
     </g>
   );
   return (
-    <svg viewBox="0 0 1360 340" preserveAspectRatio="xMaxYMax slice" className="lv-ground lv-street">
+    <svg viewBox="-1360 0 2720 340" preserveAspectRatio="xMaxYMax slice" className="lv-ground lv-street">
       <circle cx="1010" cy="96" r="78" fill="#ffe3b0" />
+      {tree(-1182, 44, 92)}
+      {tree(-662, 42, 104)}
+      {tree(-8, 46, 100)}
+      <Victorian x={-1340} wall={plaster} roof={dusk} door={mustard} />
+      <Foursquare x={-1138} wall={pine} roof={brick} door={mustard} />
+      <Bungalow x={-918} wall={plaster} roof={pine} door={brick} />
+      <Victorian x={-624} wall={brick} roof={dusk} door={lit} />
+      <Foursquare x={-452} wall={mustard} roof={pine} door={dusk} />
+      <Bungalow x={-236} wall={brick} roof={dusk} door={plaster} />
       {tree(250, 44, 92)}
       {tree(674, 50, 112)}
       {tree(1096, 40, 86)}
@@ -425,10 +434,10 @@ export function StreetArt() {
       <Victorian x={948} wall={brick} roof={dusk} door={lit} />
       <Foursquare x={1140} wall={plaster} roof={pine} door={brick} />
       {tree(1352, 46, 100)}
-      <path d="M0 298h1360v42H0z" fill="#3f8a5c" />
-      <path d="M0 316h1360v24H0z" fill={dusk} />
+      <path d="M-1360 298h2720v42h-2720z" fill="#3f8a5c" />
+      <path d="M-1360 316h2720v24h-2720z" fill={dusk} />
       <path
-        d="M118 298h42v20h-42zM372 298h34v20h-34zM566 298h42v20h-42zM822 298h34v20h-34zM1028 298h34v20h-34zM1250 298h42v20h-42z"
+        d="M-1262 298h34v20h-34zM-1030 298h42v20h-42zM-822 298h34v20h-34zM-546 298h34v20h-34zM-344 298h42v20h-42zM-140 298h34v20h-34zM118 298h42v20h-42zM372 298h34v20h-34zM566 298h42v20h-42zM822 298h34v20h-34zM1028 298h34v20h-34zM1250 298h42v20h-42z"
         fill="#cfd5ef"
       />
     </svg>

@@ -5,7 +5,9 @@
      --w   the site's width on screen
      --in  one inch on screen, which is also the site's font-size, so the site is drawn to scale
    On a wide page the scale is fixed and the site simply gets wider. On a phone there isn't room,
-   so the view also zooms out as the tape comes out (--wmin sets how much). */
+   so the view also zooms out as the tape comes out (--wmin sets how much). A short window zooms
+   a little too: at phone size it's never wider than 0.8 of its height, so it stays phone-shaped
+   and the site has room for its picture under the words. */
 
 @property --len {
   syntax: "<number>";
@@ -40,7 +42,7 @@
 .stage-pull {
   --len: 24.375;
   --max: calc(100cqi - var(--case));
-  --wmin: calc(var(--max) * 0.76);
+  --wmin: min(var(--max) * 0.76, (var(--tall) - 1.75rem) * 0.8);
   --t: calc((var(--len) - 24.375) / 55.625);
   --w: calc(var(--wmin) + (var(--max) - var(--wmin)) * var(--t));
   --in: calc(var(--w) / var(--len));
@@ -72,7 +74,8 @@
   display: flex;
   flex-direction: column;
   width: var(--w);
-  height: calc(var(--tall) + (var(--short) - var(--tall)) * var(--t));
+  /* --short is the least a desktop gets. A big one needs more, or it's all width and no page. */
+  height: calc(var(--tall) + (max(var(--short), var(--max) * 0.36) - var(--tall)) * var(--t));
   /* Phones have rounder corners than laptops. */
   border-radius: calc(1.5rem - 1rem * var(--t)) calc(1.5rem - 1rem * var(--t)) 0 0;
   overflow: hidden;
@@ -187,8 +190,11 @@
   }
 }
 
-/* Zoomed out on a phone, there's only room for the stud marks. */
-@container tape (max-width: 40rem) and (min-width: 30em) {
+/* Under 8px to the inch there's only room for the stud marks. 1em is an inch here, so each line is
+   a reading and the width it needs. */
+@container tape ((min-width: 30em) and (max-width: 15rem)) or ((min-width: 40em) and (max-width: 20rem)) or
+  ((min-width: 50em) and (max-width: 25rem)) or ((min-width: 60em) and (max-width: 30rem)) or
+  ((min-width: 70em) and (max-width: 35rem)) or ((min-width: 79em) and (max-width: 39.9rem)) {
   .stage-tape .blade b:not(.stud) {
     display: none;
   }
@@ -342,7 +348,7 @@
   .stage-pull {
     --len: 80;
     /* Fixed scale: a phone is 24.375 of the 80 inches. */
-    --wmin: calc(var(--max) * 0.3046875);
+    --wmin: min(var(--max) * 0.3046875, (var(--stage-h, 26rem) - 1.75rem) * 0.8);
     height: auto;
     animation: pull-tape 1.7s 0.5s var(--ease-pull) backwards;
   }

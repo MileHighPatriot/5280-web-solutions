@@ -31,12 +31,13 @@ export function HouseArt() {
   const green = "#123a33";
   return (
     <>
-      <svg viewBox="0 0 1280 300" preserveAspectRatio="xMaxYMax slice" className="lv-ground lv-hills">
+      {/* The left half is only ground, so a narrower screen can shrink the peaks behind the house and off the words. */}
+      <svg viewBox="-640 0 1920 300" preserveAspectRatio="xMaxYMax slice" className="lv-ground lv-hills">
         <g transform="translate(0 -180)">
           <path d="M380 430 560 268l58 46 96-118 92 104 70-62 142 126 92-70 170 136Z" fill="#a5cbd8" />
           <path d="m714 196 40 45-22 16-20-12-24 14-16-14ZM560 268l27 21-20 14-22-6-13-4Z" fill="#fff" />
-          <path d="M0 430c160-46 300-52 470-34 220 24 420 18 810-6v90H0Z" fill="#5d9a72" />
-          <path d="M0 446h1280v34H0Z" fill="#3f7d5a" />
+          <path d="M-640 404c180-20 440 72 640 26 160-46 300-52 470-34 220 24 420 18 810-6v90H-640Z" fill="#5d9a72" />
+          <path d="M-640 446h1920v34H-640Z" fill="#3f7d5a" />
         </g>
       </svg>
       <svg viewBox="640 108 640 372" className="lv-piece lv-house">

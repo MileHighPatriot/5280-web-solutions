@@ -86,7 +86,7 @@
 .lv-copy {
   position: relative;
   z-index: 1;
-  padding: 1.25em 1.25em 0;
+  padding: 1.25em 1.25em 1em;
 }
 
 .lv-h {
@@ -128,12 +128,18 @@
   box-shadow: inset 0 0 0 0.125em currentColor;
 }
 
+/* On a phone the picture stands in the room left under the words, and nothing in it is taller than
+   that, so the two never meet. Wider sites give it the whole screen and put it beside the words. */
 .lv-art-box {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  order: 1;
+  flex: 1;
+  min-height: 6em;
 }
 
 .lv-art {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
@@ -158,6 +164,10 @@
 @container live (min-width: 48em) {
   .lv-page {
     --nav: 4.5em;
+  }
+  .lv-art-box {
+    position: absolute;
+    inset: 0;
   }
   .lv-nav {
     padding-inline: 2.25em;
@@ -241,6 +251,23 @@
   }
 }
 
+/* These keep the picture under the words at every width. */
+@container live (min-width: 48em) {
+  :is([data-live="churches"], [data-live="retail"], [data-live="pet-services"], [data-live="real-estate"]) {
+    .lv-copy {
+      padding-bottom: 1em;
+    }
+    .lv-art-box {
+      position: relative;
+      inset: auto;
+    }
+  }
+}
+
+/* The rest put it to the right of them. In the heights below, "100cqb - n" keeps it under the menu
+   and "(100cqi - n) / ratio" keeps it beside the words, which matters most on a laptop: big type,
+   and not much width to share. */
+
 /* ---------- Contractor: sky, timber, one orange door ---------- */
 [data-live="contractors"] {
   --paper: #cfe6ee;
@@ -256,18 +283,18 @@
 }
 
 .lv-hills {
-  height: 11em;
+  height: min(100% + 1em, 11em);
 }
 
 .lv-house {
   right: -0.5em;
-  height: clamp(9em, 100cqb - 23.5em, 15em);
+  height: min(100%, clamp(9em, 100cqb - 23.5em, 15em));
   aspect-ratio: 640 / 372;
 }
 
 @container live (min-width: 48em) {
   .lv-hills {
-    height: 13em;
+    height: clamp(8em, 31cqi - 7em, 13em);
   }
   .lv-house {
     right: -5.5em;
@@ -281,12 +308,12 @@
   }
   .lv-hills {
     /* A short window sinks the hills so they stay out of the copy. */
-    height: 18.75em;
+    height: clamp(12em, 42cqi - 14.9em, 18.75em);
     bottom: clamp(-4.2em, 100cqb - 25.5em, 0em);
   }
   .lv-house {
     right: 0.5em;
-    height: clamp(12em, 100cqb - 5.5em, 24em);
+    height: min(clamp(12em, 100cqb - 5.5em, 24em), (100cqi - 37em) / 1.72);
   }
 }
 
@@ -381,7 +408,7 @@
     top: 1.5em;
   }
 
-  @container screen (min-height: 30em) {
+  @container screen (min-height: 33em) {
     .lv-dish-e {
       display: block;
       width: 15em;
@@ -402,10 +429,13 @@
 }
 
 @container live (max-width: 47.99em) {
-  @container screen (max-height: 32em) {
+  @container screen (max-height: 40em) {
     [data-live="restaurants"] .lv-h {
       font-size: 2.3em;
     }
+  }
+
+  @container screen (max-height: 33em) {
     .lv-dish-a {
       width: 11.5em;
       bottom: -4.5em;
@@ -436,7 +466,7 @@
   }
   .lv-dish-b {
     width: 24em;
-    right: -6.5em;
+    right: clamp(-11em, 28cqi - 29em, -6.5em);
     top: 1em;
   }
   .lv-dish-c {
@@ -490,13 +520,13 @@
 }
 
 .lv-ridges {
-  height: 14em;
+  height: min(100% + 1em, 14em);
 }
 
 .lv-chapel {
   left: 50%;
   bottom: 0.9em;
-  height: clamp(7em, 100cqb - 20em, 15em);
+  height: min(100% - 0.9em, clamp(7em, 100cqb - 20em, 15em));
   aspect-ratio: 280 / 300;
   translate: -50% 0;
 }
@@ -515,10 +545,10 @@
     }
   }
   .lv-ridges {
-    height: 15em;
+    height: min(100% + 1em, 15em);
   }
   .lv-chapel {
-    height: clamp(8em, 100cqb - 17em, 15em);
+    height: min(100% - 0.9em, 15em);
   }
 }
 
@@ -527,10 +557,10 @@
     font-size: 5em;
   }
   .lv-ridges {
-    height: 16em;
+    height: min(100% + 1em, 16em);
   }
   .lv-chapel {
-    height: clamp(8em, 100cqb - 20em, 17em);
+    height: min(100% - 0.9em, clamp(8em, 100cqb - 20em, 17em));
   }
 
   @container screen (max-height: 30em) {
@@ -550,6 +580,7 @@
         justify-content: flex-start;
       }
       .lv-art-box {
+        position: absolute;
         inset: 0 3.5em 0 auto;
         width: 27em;
         overflow: hidden;
@@ -581,8 +612,8 @@
   --p4: #ffe2dc;
 
   .lv-art-box {
-    top: auto;
-    height: clamp(7em, 100cqb - 23em, 20em);
+    max-height: clamp(7em, 100cqb - 23em, 20em);
+    margin-top: auto;
   }
 }
 
@@ -591,11 +622,14 @@
     .lv-art-box {
       inset: 0 auto 0 0;
       width: 46%;
-      height: auto;
+      max-height: none;
     }
     .lv-copy {
       margin-left: 46%;
       padding: 1.5em 2.25em 0 2.75em;
+    }
+    .lv-h {
+      font-size: min(4em, 7cqi);
     }
     .lv-nav {
       background: var(--paper);
@@ -604,14 +638,19 @@
 
   @container screen (max-height: 28em) {
     [data-live="salons-barbers"] .lv-h {
-      font-size: 3.6em;
+      font-size: min(3.6em, 7cqi);
     }
   }
 }
 
 @container live (min-width: 64em) {
-  [data-live="salons-barbers"] .lv-copy {
-    padding-top: 2.5em;
+  [data-live="salons-barbers"] {
+    .lv-copy {
+      padding-top: 2.5em;
+    }
+    .lv-h {
+      font-size: min(5em, 7.1cqi);
+    }
   }
 
   @container screen (max-height: 28em) {
@@ -650,7 +689,7 @@
 
 .lv-bell {
   right: -2em;
-  height: clamp(10em, 100cqb - 25em, 17em);
+  height: min(100%, clamp(10em, 100cqb - 25em, 17em));
   aspect-ratio: 440 / 500;
 }
 
@@ -662,29 +701,36 @@
     .lv-bell {
       right: -3em;
       bottom: -5em;
-      height: 12em;
+      height: min(100% + 5em, 12em);
     }
   }
 }
 
+/* Behind everything, words included. */
 .lv-contour {
   position: absolute;
-  inset: 0;
+  inset: auto 0 0;
   width: 100%;
-  height: 100%;
+  height: calc(100cqb - var(--nav, 3.75em));
 }
 
+/* The headline grows with the screen and keeps to two lines, and the bell takes what it leaves. */
 @container live (min-width: 48em) {
+  [data-live="fitness"] {
+    --h-short: 4.4em;
+  }
   [data-live="fitness"] .lv-h {
-    font-size: 5.1em;
+    font-size: calc(5cqi + 1.6em);
     max-width: 9.5em;
   }
   .lv-bell {
     right: -1em;
-    height: clamp(14em, 100cqb - 7em, 24em);
+    height: min(100cqb - 6em, max(100cqb - 15.5em, 61cqi - 17.5em), 24em);
   }
+}
 
-  @container screen (max-height: 28em) {
+@container live (min-width: 48em) and (max-width: 63.99em) {
+  @container screen (max-height: 23.5em) {
     [data-live="fitness"] .lv-h {
       font-size: 4em;
     }
@@ -692,21 +738,9 @@
 }
 
 @container live (min-width: 64em) {
-  [data-live="fitness"] .lv-h {
-    font-size: 6.4em;
-  }
   .lv-bell {
-    right: 3em;
-    height: clamp(14em, 100cqb - 5.5em, 28em);
-  }
-
-  @container screen (max-height: 28em) {
-    [data-live="fitness"] {
-      --h-short: 4.4em;
-    }
-    [data-live="fitness"] .lv-h {
-      font-size: 5.2em;
-    }
+    right: calc(25cqi - 17em);
+    height: min(100cqb - 5.5em, 34cqi - 1.3em);
   }
 }
 
@@ -733,7 +767,7 @@
 .lv-crate {
   left: 50%;
   translate: -50% 0;
-  height: clamp(7.5em, 100cqb - 22em, 17em);
+  height: min(100%, clamp(7.5em, 100cqb - 22em, 17em));
   aspect-ratio: 580 / 450;
 }
 
@@ -764,15 +798,18 @@
   }
   .lv-crate {
     right: 4em;
-    height: clamp(12em, 100cqb - 5.5em, 26em);
+    height: min(clamp(12em, 100cqb - 5.5em, 26em), (100cqi - 30.5em) / 1.29);
   }
 
-  @container screen (max-height: 28em) {
+  @container screen (max-height: 33em) {
     [data-live="nonprofits"] .lv-copy {
       max-width: 52em;
     }
     [data-live="nonprofits"] .lv-h {
       font-size: 4.1em;
+    }
+    .lv-crate {
+      height: min(clamp(12em, 100cqb - 5.5em, 26em), (100cqi - 39em) / 1.29);
     }
   }
 }
@@ -807,7 +844,7 @@
 }
 
 [data-live="auto-shops"] .lv-page {
-  --truck: clamp(8em, 100cqb - 24em, 11em);
+  --truck: min(100%, clamp(8em, 100cqb - 24em, 11em));
 }
 
 .lv-truck {
@@ -828,7 +865,7 @@
 
 @container live (min-width: 64em) {
   [data-live="auto-shops"] .lv-page {
-    --truck: clamp(12em, 100cqb - 5em, 24.5em);
+    --truck: min(clamp(12em, 100cqb - 5em, 24.5em), (100cqi - 10.5em) / 2.84);
   }
   [data-live="auto-shops"] .lv-copy {
     max-width: 44em;
@@ -862,9 +899,10 @@
 }
 
 .lv-shelf {
+  --shelf: min((100% - 1.7em) / 0.855, clamp(9em, 100cqb - 21em, 13em));
   left: 1em;
-  height: clamp(9em, 100cqb - 21em, 13em);
-  bottom: calc(1.7em - clamp(9em, 100cqb - 21em, 13em) * 0.145);
+  height: var(--shelf);
+  bottom: calc(1.7em - var(--shelf) * 0.145);
   aspect-ratio: 960 / 276;
 }
 
@@ -891,9 +929,8 @@
     height: 2.4em;
   }
   .lv-shelf {
-    --shelf: clamp(8em, 100cqb - 13.5em, 13em);
+    --shelf: min((100% - 2.4em) / 0.855, 13em);
     left: 2.25em;
-    height: var(--shelf);
     bottom: calc(2.4em - var(--shelf) * 0.145);
   }
 }
@@ -903,7 +940,7 @@
     font-size: 6.2em;
   }
   .lv-shelf {
-    --shelf: clamp(8em, 100cqb - 14em, 21em);
+    --shelf: min((100% - 2.4em) / 0.855, 21em);
     left: 3.5em;
   }
 

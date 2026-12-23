@@ -112,12 +112,13 @@
   --case: 4rem;
   --case-h: 3.9rem;
   --blade: 2rem;
-  --tall: 13rem;
-  --short: 13rem;
 }
 
 .story .stage-pull {
-  --wmin: calc(var(--max) * 0.36);
+  /* Tall enough for a desktop this wide, and short enough to leave the step you're reading clear. */
+  --tall: clamp(10rem, max(13rem, var(--max) * 0.36 + 1.75rem), 60svh - var(--header) - 4.25rem);
+  --short: var(--tall);
+  --wmin: min(var(--max) * 0.36, (var(--tall) - 1.75rem) * 0.8);
   animation: none;
   transition: --len 1.1s var(--ease-pull);
 }
@@ -150,11 +151,12 @@
   border-top: 2px solid rgb(255 255 255 / 0.35);
 }
 
-@media (min-width: 64rem) {
+/* The steps with the site beside them, on wide screens and on phones held sideways. */
+@media (min-width: 64rem), ((min-width: 34rem) and (max-height: 32rem)) {
   .story-grid {
     display: grid;
-    grid-template-columns: minmax(0, 25rem) minmax(0, 1fr);
-    column-gap: 4.5rem;
+    grid-template-columns: minmax(0, min(25rem, 34vw)) minmax(0, 1fr);
+    column-gap: clamp(1.5rem, 5vw, 4.5rem);
   }
 
   .story-title {
@@ -166,32 +168,15 @@
     grid-column: 2;
     grid-row: 2;
     align-self: start;
-    top: calc(var(--header) + max(1.5rem, (100svh - var(--header) - 32rem) / 2));
+    top: calc(var(--header) + max(1rem, (100svh - var(--header) - 32rem) / 2));
     margin: 0;
     padding: 0;
     background: none;
   }
 
-  .story .stage {
-    --case: 6.25rem;
-    --case-h: 5.5rem;
-    --blade: 3rem;
-    --stage-h: min(27rem, 100svh - 13rem);
-  }
-
-  .story .stage-device {
-    font-size: 1.5rem;
-  }
-
   .story .stage-pull {
-    --wmin: calc(var(--max) * 0.3046875);
-  }
-
-  /* The numbers are bigger here, so they run out of room sooner. */
-  @container tape (max-width: 10.5rem) {
-    .story .stage-tape .blade b:nth-of-type(odd) {
-      display: none;
-    }
+    --tall: calc(100svh - var(--header) - var(--blade) - 2rem);
+    --wmin: min(var(--max) * 0.3046875, (var(--stage-h, var(--tall)) - 1.75rem) * 0.8);
   }
 
   .story-steps {
@@ -226,6 +211,26 @@
   .story-end {
     grid-column: 1;
     margin-top: 0;
+  }
+}
+
+@media (min-width: 64rem) {
+  .story .stage {
+    --case: 6.25rem;
+    --case-h: 5.5rem;
+    --blade: 3rem;
+    --stage-h: min(27rem, 100svh - 13rem);
+  }
+
+  .story .stage-device {
+    font-size: 1.5rem;
+  }
+
+  /* The numbers are bigger here, so they run out of room sooner. */
+  @container tape (max-width: 10.5rem) {
+    .story .stage-tape .blade b:nth-of-type(odd) {
+      display: none;
+    }
   }
 }
 
@@ -359,7 +364,7 @@
     );
 }
 
-/* 1em here is 15 of the site's, so the letters come out big. */
+/* 1em here is 15 of the site's, so the letters come out big. Less in a short window, so they fit. */
 [data-build="design"] .lv-hero::after {
   content: "Aa";
   right: 0.24em;
@@ -371,7 +376,7 @@
     0.62em no-repeat;
   color: var(--ink);
   font:
-    400 15em / 0.95 var(--lv-font),
+    400 min(15em, (100cqb - 4.75em) * 0.53) / 0.95 var(--lv-font),
     var(--font-text);
 }
 

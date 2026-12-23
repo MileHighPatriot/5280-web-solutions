@@ -107,6 +107,15 @@
   --nav: 0em;
 }
 
+/* The picture stands below where the words would end, the same as on the site. */
+.poster .lv-hero {
+  padding-top: 19em;
+}
+
+.poster .lv-contact {
+  top: 4em;
+}
+
 .poster-tape {
   --in: 1em;
   position: absolute;
