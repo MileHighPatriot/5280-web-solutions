@@ -222,7 +222,9 @@ export function runOpening(section: HTMLElement) {
       const { style } = sheets.get(name)!;
       style.transform = flat ? "none" : `translateZ(${z.toFixed(2)}px)`;
       style.opacity = String(1 - gone);
-      style.visibility = gone > 0.995 || (level < 0 && p.open < 0.02) ? "hidden" : "visible";
+      // The words and buttons fade but stay put for a screen reader, and for someone tabbing back to them.
+      style.pointerEvents = gone > 0.5 ? "none" : "";
+      style.visibility = level < 0 && (gone > 0.995 || p.open < 0.02) ? "hidden" : "visible";
     });
 
     // The caption for this stop, and how far along it is.
@@ -266,7 +268,14 @@ export function runOpening(section: HTMLElement) {
   }
 
   const stopClock = addMover((dt, now) => {
-    if (!seen || !poses.length) return false;
+    if (!poses.length) return false;
+    if (!seen) {
+      // Someone jumped past it. Finish out of sight, so it isn't left half apart.
+      if (at === goal) return false;
+      at = goal;
+      place(0);
+      return false;
+    }
     at = calm ? Math.round(goal) : Math.abs(goal - at) < 0.0004 ? goal : mix(at, goal, ease(dt, 8));
     const x = calm ? 0 : pointer.x;
     const y = calm ? 0 : pointer.y;
