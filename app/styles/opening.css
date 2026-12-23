@@ -493,6 +493,13 @@
   .opening {
     --below: calc(100lvh - 100svh + 3.5rem);
   }
+
+  /* Solid glass this size comes forward enough to look bigger, so leave room for that. */
+  @container op-room (max-aspect-ratio: 169 / 100) {
+    .op-number {
+      font-size: min(59cqw, 51cqh);
+    }
+  }
 }
 
 /* ---------- A phone on its side: one line of words under the number, captions beside the page ---------- */

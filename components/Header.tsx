@@ -30,7 +30,8 @@ export default function Header() {
   }, [open]);
 
   // Dark sections turn the bar dark while they're under it. The observer watches one line across the
-  // middle of the bar, so it only has something to say when a section reaches it.
+  // middle of the bar, so it only has something to say when a section reaches it. A dark card on a
+  // light page is still a light page, so only what's as wide as the window counts.
   useEffect(() => {
     const root = document.documentElement;
     const under = new Set<Element>();
@@ -46,7 +47,9 @@ export default function Header() {
         },
         { rootMargin: `-${line}px 0px ${line + 1 - window.innerHeight}px 0px` },
       );
-      document.querySelectorAll(":is(main, footer) .night, footer.night").forEach((el) => observer.observe(el));
+      for (const room of document.querySelectorAll<HTMLElement>(":is(main, footer) .night, footer.night")) {
+        if (room.offsetWidth >= root.clientWidth) observer.observe(room);
+      }
     };
     watch();
     window.addEventListener("resize", watch);

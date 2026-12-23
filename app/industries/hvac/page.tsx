@@ -92,7 +92,7 @@ export default function HvacPage() {
       </section>
 
       <section aria-labelledby="concept" className="bg-stone">
-        <div className="wrap section grid gap-x-20 gap-y-14 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-center">
+        <div className="wrap section grid grid-cols-[minmax(0,1fr)] gap-x-20 gap-y-14 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-center">
           <Phone className="phone-cut [--phone:27rem]">
             <Image
               {...phoneShot}

@@ -28,7 +28,7 @@ function Plan({ tier }: { tier: Tier }) {
             <span className="text-[1.0625rem] font-semibold tracking-normal text-accent">{tier.highlight}</span>
           ) : null}
         </h3>
-        <p className="type-num mt-4 text-[clamp(6.5rem,15vw,15rem)] leading-[0.88] whitespace-nowrap">
+        <p className="type-num mt-4 text-[clamp(min(6.5rem,27vw),15vw,15rem)] leading-[0.88] whitespace-nowrap">
           {money(tier.monthly)}
           <small className="ml-[0.1em] text-[0.18em] tracking-[-0.02em]">a month</small>
         </p>

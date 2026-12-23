@@ -84,7 +84,7 @@
 /* Type scale. One family: size, weight and tight setting do the work. */
 @utility type-hero {
   font-weight: 560;
-  font-size: clamp(2.9rem, 6.7vw, 7rem);
+  font-size: clamp(min(2.9rem, 12.8vw), 6.7vw, 7rem);
   line-height: 0.97;
   letter-spacing: -0.042em;
 }

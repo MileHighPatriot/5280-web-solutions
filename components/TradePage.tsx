@@ -32,7 +32,7 @@ export function TradeActions() {
 /** The question, and beside it a phone. */
 export function TradeHead({ title, lede, children }: { title: string; lede: string; children: ReactNode }) {
   return (
-    <header className="wrap grid gap-x-16 gap-y-14 pt-10 pb-20 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:pb-28">
+    <header className="wrap grid grid-cols-[minmax(0,1fr)] gap-x-16 gap-y-14 pt-10 pb-20 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:pb-28">
       <div>
         <h1 className="type-hero max-w-[12ch]">{title}</h1>
         <p className="type-lede mt-8 max-w-[52ch]">{curly(lede)}</p>

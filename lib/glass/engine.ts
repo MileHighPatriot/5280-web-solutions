@@ -12,6 +12,8 @@ import { type ShapeJob, solve } from "./shape";
 
 /** How tall a capital letter is, as a share of the font size, in the typeface the glass is made of. */
 export const CAP = 0.729;
+/** Half the depth of the glass, in capital-letter heights. */
+export const THICK = 0.21;
 /** Space between lines and between letters, in capital-letter heights. */
 const GAP = 0.12;
 const TIGHT = -0.01;
@@ -431,5 +433,5 @@ export class Glass {
 /** Glass letters on one canvas, or null where 3D isn't available. */
 export function createGlass(canvas: HTMLCanvasElement, options: Options) {
   const shop = shopFor(canvas);
-  return shop && new Glass(canvas, shop, { thick: 0.21, bevel: 0.2, tint: [3.9, 2.5, 0.08], ...options });
+  return shop && new Glass(canvas, shop, { thick: THICK, bevel: 0.2, tint: [3.9, 2.5, 0.08], ...options });
 }

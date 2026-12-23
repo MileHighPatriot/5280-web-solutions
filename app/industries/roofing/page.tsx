@@ -95,7 +95,7 @@ export default function RoofingPage() {
             an answer. I work from Fort Collins to Colorado Springs, 19 cities in all.
           </p>
         </div>
-        <div className="grid gap-x-16 gap-y-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,32rem)]">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-x-16 gap-y-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,32rem)]">
           <div>
             <ul className="grid gap-6">
               {townPages.map((page) => (

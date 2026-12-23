@@ -1,5 +1,5 @@
 import { addMover, clamp, ease, followPointer, isCalm, mix, pointer, smooth, wake } from "@/lib/motion";
-import { CAP, createGlass, fontReady, type Glass, type Size, sizeOf } from "./engine";
+import { CAP, createGlass, fontReady, type Glass, type Size, sizeOf, THICK } from "./engine";
 import { createPace } from "./pace";
 
 /**
@@ -28,7 +28,7 @@ type Room = { x: number; y: number; w: number; h: number };
 
 const stops: Stop[] = [
   { rx: 0, rz: 0, open: 0 },
-  { rx: 58, rz: -34, open: 1, from: -2, to: 3.25 },
+  { rx: 58, rz: -34, open: 1, from: -2, to: 3 },
   { rx: 54, rz: -28, open: 1, from: -0.6, to: 2 },
   { rx: 47, rz: -22, open: 1, from: -0.4, to: 1 },
   { rx: 40, rz: -17, open: 1, from: -1.3, to: -1 },
@@ -46,8 +46,9 @@ const layers = [
   { name: "glass", level: 3, leaves: 1 },
 ] as const;
 
-/** How the glass leans back to face you once it's up, in degrees. */
+/** How the glass leans back to face you once it's up, in degrees, and how far that lifts it, in capital heights. */
 const LEAN = [34, 6, 8] as const;
+const LIFT = 0.12;
 /** Milliseconds the light inside keeps drifting after the last thing that moved. Then everything rests. */
 const DRIFT = 3000;
 /** How long the glass takes to come up out of the page the first time, in seconds. */
@@ -108,10 +109,10 @@ export function runOpening(section: HTMLElement) {
       const m = new DOMMatrix(stance(pose));
       const edge = { l: 1e9, t: 1e9, r: -1e9, b: -1e9 };
       for (const level of [from, to]) {
+        const top = level === layers.at(-1)!.level;
         const z = level * gap * open;
-        // The glass is smaller than the page, and leans back.
-        const top = level > 2.5;
-        const plane = top ? m.translate(...middle, z).rotate(-LEAN[0], LEAN[1], LEAN[2]) : m;
+        // The glass is smaller than the page, and leans back. Its front face is the one that counts.
+        const plane = top ? m.translate(...middle, z + (THICK + LIFT) * unit).rotate(-LEAN[0], LEAN[1], LEAN[2]) : m;
         const [hw, hh] = top ? [(size[0] * unit) / 2, (size[1] * unit) / 2] : [W / 2, H / 2];
         for (const [sx, sy] of [
           [-1, -1],
@@ -119,7 +120,7 @@ export function runOpening(section: HTMLElement) {
           [1, 1],
           [-1, 1],
         ]) {
-          const point = plane.transformPoint(new DOMPoint(sx * hw, sy * hh, top ? 0 : z));
+          const point = plane.transformPoint(new DOMPoint(sx * hw, sy * hh, top ? THICK * unit : z));
           const near = eye / (eye - point.z);
           const x = point.x * near + W / 2;
           const y = point.y * near + H / 2;
@@ -242,7 +243,7 @@ export function runOpening(section: HTMLElement) {
     const face = smooth(0.35, 1, at) * (1 - smooth(5, 5.6, at));
     const base = flat ? new DOMMatrix() : new DOMMatrix(how);
     glass.matrix = base
-      .translate(...middle, lift.glass.z + (glass.thick * up + tip * 0.1 * up + face * 0.12) * unit)
+      .translate(...middle, lift.glass.z + (glass.thick * up + tip * 0.1 * up + face * LIFT) * unit)
       .rotate(lean.y * -7 * tip - face * LEAN[0], lean.x * 7 * tip + face * LEAN[1], face * LEAN[2])
       .scale(unit, unit, unit);
     glass.sheet = base.translate(0, 0, lift.press.z * (1 - lift.press.gone));

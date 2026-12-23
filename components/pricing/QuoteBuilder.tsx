@@ -140,7 +140,6 @@ export default function QuoteBuilder({ quote, onChange }: { quote: Quote; onChan
             </section>
           ))}
         </div>
-
       </div>
       <Receipt quote={quote} better={better} onChange={onChange} />
     </div>
@@ -317,12 +316,17 @@ function Receipt({
 
 function Sum({ label, range, big = false }: { label: string; range: Range; big?: boolean }) {
   return (
-    <div className="flex items-baseline justify-between gap-4">
+    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
       <dt>{label}</dt>
-      <dd className={`type-num leading-none ${big ? "text-[2.5rem]" : "text-[1.65rem]"}`}>{showRange(range)}</dd>
+      <dd
+        className={`type-num ml-auto leading-none whitespace-nowrap ${big ? "text-[2.25rem] sm:text-[2.5rem]" : "text-[1.65rem]"}`}
+      >
+        {showRange(range)}
+      </dd>
     </div>
   );
 }
 
-/** The first year as it's cut in glass. A price range goes on two lines, so its figures stay large. */
-const glassPrice = ({ min, max }: Range) => (min === max ? money(min) : `${money(min)}\u2013 ${money(max)}`);
+/** The first year as it's cut in glass. The same as showRange, but a price range can break in the middle. */
+const glassPrice = (range: Range) =>
+  range.from || range.min === range.max ? showRange(range) : `${money(range.min)}\u2013 ${money(range.max)}`;
