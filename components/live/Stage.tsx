@@ -72,7 +72,7 @@ export default function Stage() {
                 value={option.slug}
                 checked={preset.slug === option.slug}
                 onChange={() => setVisitor({ type: option.slug })}
-                className="sr-only"
+                className="pick-input"
               />
               <span>{option.chip}</span>
             </label>

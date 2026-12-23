@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ViewTransition } from "react";
 import { Blade, Hook } from "@/components/tape/Tape";
+import ScrollView from "@/components/work/ScrollView";
 import type { Project } from "@/data/projects";
 
 /**
@@ -19,7 +20,7 @@ export default function Showcase({ project }: { project: Project }) {
               <div className="window-bar" aria-hidden="true">
                 <span>{domain}</span>
               </div>
-              <div className="show-view">
+              <ScrollView label={`${project.name} on a desktop`}>
                 <Image
                   src={project.images.fullDesktop}
                   alt={`The ${project.name} homepage on a desktop screen`}
@@ -30,7 +31,7 @@ export default function Showcase({ project }: { project: Project }) {
                   fetchPriority="high"
                   className="show-page"
                 />
-              </div>
+              </ScrollView>
               <div className="show-tape" aria-hidden="true">
                 <Hook />
                 <Blade max={80} />
@@ -38,7 +39,7 @@ export default function Showcase({ project }: { project: Project }) {
             </figure>
           </ViewTransition>
           <figure className="show show-phone">
-            <div className="show-view">
+            <ScrollView label={`${project.name} on a phone`}>
               <Image
                 src={project.images.fullMobile}
                 alt={`The ${project.name} homepage on a phone`}
@@ -48,7 +49,7 @@ export default function Showcase({ project }: { project: Project }) {
                 loading="eager"
                 className="show-page"
               />
-            </div>
+            </ScrollView>
             <div className="show-tape" aria-hidden="true">
               <Hook />
               <Blade max={24.375} />

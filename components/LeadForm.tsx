@@ -42,7 +42,7 @@ function findProblems(values: Values, isCheck: boolean): Problems {
   if (!values.name?.trim()) problems.name = "Add your name so I know who I’m talking to.";
   if (isCheck && !values.business?.trim()) problems.business = "Add your business name so I can look it up.";
   if (phone && phone.length < 10) problems.phone = "That number looks short. Include the area code.";
-  if (email && !/^\S+@\S+\.\S+$/.test(email)) problems.email = "That email doesn’t look right. Check it for a typo.";
+  if (email && !/^\S+@\S+\.\S+$/.test(email)) problems.email = "That email doesn’t look right.";
   // A phone number or an email is enough; with neither there's no way to reply.
   if (!phone && !email) problems.phone = "Add a phone number or an email so I can reach you.";
   else if (values.reply_by === "Email" && !email) problems.email = "You asked for an email back, so add your address.";
@@ -149,22 +149,31 @@ export default function LeadForm({
     }
   }
 
-  /** Clears a field's message once it's fixed, and tidies a finished phone number. */
+  /**
+   * Takes a message away the moment it stops being true. Waiting until they leave the field would
+   * move the form up in the middle of their next click, and the click would miss.
+   */
+  function handleInput(event: FormEvent<HTMLFormElement>) {
+    if (!Object.keys(problems).length) return;
+    const now = findProblems(Object.fromEntries(new FormData(event.currentTarget)) as Values, isCheck);
+    const still = Object.entries(problems).filter(([name, message]) => now[name as keyof Problems] === message);
+    setProblems(Object.fromEntries(still));
+  }
+
+  /**
+   * Tidies a finished phone number, and points out a typo straight away. An empty field can wait
+   * until they send. Both messages take the place of a hint that's at least as long, so nothing
+   * below them moves.
+   */
   function handleBlur(event: FocusEvent<HTMLFormElement>) {
     const field = event.target as unknown as HTMLInputElement;
     if (field.name === "phone") {
       const number = digits(field.value).replace(/^1(?=\d{10}$)/, "");
       if (number.length === 10) field.value = `${number.slice(0, 3)}-${number.slice(3, 6)}-${number.slice(6)}`;
     }
-    const values = Object.fromEntries(new FormData(event.currentTarget)) as Values;
-    const now = findProblems(values, isCheck);
-    setProblems((shown) => {
-      const next = Object.fromEntries(Object.entries(shown).filter(([name]) => name in now));
-      // A typo is worth pointing out straight away; an empty field isn't until they send.
-      if (field.name === "phone" && field.value && now.phone) next.phone = now.phone;
-      if (field.name === "email" && field.value && now.email) next.email = now.email;
-      return next as Problems;
-    });
+    if ((field.name !== "phone" && field.name !== "email") || !field.value) return;
+    const typo = findProblems(Object.fromEntries(new FormData(event.currentTarget)) as Values, isCheck)[field.name];
+    if (typo) setProblems((shown) => ({ ...shown, [field.name]: typo }));
   }
 
   if (status === "sent") {
@@ -198,6 +207,7 @@ export default function LeadForm({
       method="post"
       noValidate={hydrated}
       onSubmit={handleSubmit}
+      onInput={handleInput}
       onBlur={handleBlur}
       className="grid gap-6"
     >
@@ -291,7 +301,7 @@ export default function LeadForm({
         <div className="choices">
           {["Call", "Text", "Email"].map((way) => (
             <label key={way}>
-              <input type="radio" name="reply_by" value={way} className="sr-only" />
+              <input type="radio" name="reply_by" value={way} className="pick-input" />
               <span>{way}</span>
             </label>
           ))}
@@ -443,7 +453,7 @@ function Field({
   optional?: boolean;
   /** Small helper line under the label. */
   hint?: string;
-  /** What's wrong with it, if anything. */
+  /** What's wrong with it, if anything. Shown in place of the hint. */
   problem?: string;
   autoComplete?: string;
   placeholder?: string;
@@ -451,13 +461,12 @@ function Field({
   inputMode?: "url";
 }) {
   const id = `field-${name}`;
-  const describedBy = [hint && `${id}-hint`, problem && `${id}-problem`].filter(Boolean).join(" ") || undefined;
   const props = {
     id,
     name,
     required,
     "aria-invalid": problem ? true : undefined,
-    "aria-describedby": describedBy,
+    "aria-describedby": problem ? `${id}-problem` : hint ? `${id}-hint` : undefined,
     className: "input",
     ...input,
   };
@@ -467,15 +476,19 @@ function Field({
         {label}
         {optional ? <span className="font-normal text-quiet"> (optional)</span> : null}
       </label>
-      {hint ? (
-        <p id={`${id}-hint`} className="field-hint">
-          {hint}
-        </p>
-      ) : null}
-      {problem ? (
-        <p id={`${id}-problem`} className="field-error">
-          {problem}
-        </p>
+      {problem || hint ? (
+        <div className="field-note">
+          {hint ? (
+            <p id={`${id}-hint`} className="field-hint">
+              {hint}
+            </p>
+          ) : null}
+          {problem ? (
+            <p id={`${id}-problem`} className="field-error">
+              {problem}
+            </p>
+          ) : null}
+        </div>
       ) : null}
       {multiline ? <textarea rows={5} {...props} /> : <input type={type} {...props} />}
     </div>

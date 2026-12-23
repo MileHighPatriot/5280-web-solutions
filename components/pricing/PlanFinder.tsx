@@ -144,7 +144,7 @@ function Question<T extends string>({
               value={option.value}
               checked={value === option.value}
               onChange={() => onChange(option.value)}
-              className="peer sr-only"
+              className="peer pick-input"
             />
             <span className="block h-full rounded-sm bg-graphite p-4 text-chalkdust transition-colors duration-150 peer-checked:bg-tape peer-checked:text-black peer-focus-visible:outline-3 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-tape hover:bg-[#333330] peer-checked:hover:bg-tape">
               <span className={`block font-semibold ${value === option.value ? "text-black" : "text-white"}`}>

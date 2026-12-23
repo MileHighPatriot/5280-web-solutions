@@ -53,6 +53,19 @@ select.input {
   box-shadow: inset 0.3rem 0 0 var(--color-stud);
 }
 
+/* A message goes where the hint was and leaves the hint's space alone, so the form stays put. */
+.field-note {
+  display: grid;
+}
+
+.field-note > * {
+  grid-area: 1 / 1;
+}
+
+.field-note > .field-hint:not(:only-child) {
+  visibility: hidden;
+}
+
 .field-error {
   color: var(--color-stud);
   font-size: 0.9375rem;

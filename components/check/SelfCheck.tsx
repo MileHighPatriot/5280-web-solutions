@@ -60,7 +60,7 @@ export default function SelfCheck({
                       name={`check-${id}`}
                       checked={answers[id] === yes}
                       onChange={() => onAnswer(id, yes)}
-                      className="sr-only"
+                      className="pick-input"
                     />
                     <span>{yes ? "Yes" : "No"}</span>
                   </label>

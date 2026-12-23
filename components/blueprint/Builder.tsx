@@ -184,7 +184,7 @@ export default function Builder({
                         name="bp-view"
                         checked={view === option}
                         onChange={() => setView(option)}
-                        className="sr-only"
+                        className="pick-input"
                       />
                       <span>
                         <span className="max-sm:sr-only">{views[option]}</span>

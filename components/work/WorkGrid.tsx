@@ -48,7 +48,7 @@ export default function WorkGrid({ projects }: { projects: Project[] }) {
                 name="work-view"
                 checked={picked === option}
                 onChange={() => setPicked(option)}
-                className="sr-only"
+                className="pick-input"
               />
               <span className="capitalize">{option}</span>
             </label>

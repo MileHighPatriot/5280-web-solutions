@@ -4,6 +4,7 @@ import { type ReactNode, useEffect } from "react";
 import LiveSections from "@/components/live/LiveSections";
 import LiveSite, { presetFor, siteDomain } from "@/components/live/LiveSite";
 import { Blade, Hook } from "@/components/tape/Tape";
+import ScrollView from "@/components/work/ScrollView";
 import { aNoun, blocksFor } from "@/data/blueprint";
 import { setVisitor, useVisitor } from "@/lib/visitor";
 
@@ -53,11 +54,13 @@ export default function LiveShowcase({ type, title }: { type: string; title: Rea
           </div>
           <div className="showcase-row">
             <figure className="show show-desk">
-              <div role="img" aria-label={`${name}: ${aNoun(preset)} website on a desktop`}>
+              <div>
                 <div className="window-bar" aria-hidden="true">
                   <span>{siteDomain(name)}</span>
                 </div>
-                <div className="show-view">{page}</div>
+                <ScrollView role="img" label={`${name}: ${aNoun(preset)} website on a desktop`}>
+                  {page}
+                </ScrollView>
               </div>
               <div className="show-tape" aria-hidden="true">
                 <Hook />
@@ -65,9 +68,9 @@ export default function LiveShowcase({ type, title }: { type: string; title: Rea
               </div>
             </figure>
             <figure className="show show-phone">
-              <div role="img" aria-label="The same website on a phone">
-                <div className="show-view">{page}</div>
-              </div>
+              <ScrollView role="img" label="The same website on a phone">
+                {page}
+              </ScrollView>
               <div className="show-tape" aria-hidden="true">
                 <Hook />
                 <Blade max={24.375} />

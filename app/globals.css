@@ -162,6 +162,18 @@
   letter-spacing: 0;
 }
 
+/* The real radio under a button-shaped one. You can't see it, but it's as big as its label, so
+   someone exploring the screen by touch with a screen reader finds it where it looks like it is. */
+@utility pick-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
 @utility link {
   color: var(--color-chalk);
   text-decoration: underline;

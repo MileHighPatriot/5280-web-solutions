@@ -103,7 +103,7 @@ function BeforeSite() {
           </p>
           <div className="grid grid-cols-[1fr_1.4fr] gap-[2cqw] p-[2cqw]">
             <div>
-              <p className="font-bold text-[#c00] [font-size:2.2cqw]">HOT SPECIALS!!!</p>
+              <p className="font-bold text-[#b00000] [font-size:2.2cqw]">HOT SPECIALS!!!</p>
               <div className="mt-[1cqw] flex aspect-[4/3] items-center justify-center border-[0.3cqw] border-dashed border-[#999] bg-[repeating-linear-gradient(45deg,#c4c4c4,#c4c4c4_1cqw,#b9b9b9_1cqw,#b9b9b9_2cqw)] text-[#666]">
                 [image not found]
               </div>

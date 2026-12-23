@@ -28,7 +28,7 @@ export default function TownSearch() {
                 name="town"
                 checked={town === option}
                 onChange={() => setTown(option)}
-                className="sr-only"
+                className="pick-input"
               />
               <span>{option}</span>
             </label>

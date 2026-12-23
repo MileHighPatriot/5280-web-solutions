@@ -78,7 +78,7 @@ export default function QuoteBuilder({ quote, onChange }: { quote: Quote; onChan
                       name="quote-plan"
                       checked={quote.plan === id}
                       onChange={() => setPlan(id)}
-                      className="peer sr-only"
+                      className="peer pick-input"
                     />
                     <span className="block h-full rounded-sm bg-primer p-4 transition-colors duration-150 peer-checked:bg-black peer-checked:text-white peer-focus-visible:outline-3 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-chalk hover:bg-primer-2 peer-checked:hover:bg-black">
                       <span className="block font-semibold">{planName(id)}</span>
