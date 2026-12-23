@@ -34,7 +34,9 @@ export function Mist({ className = "" }: { className?: string }) {
 export function Treeline({ className = "", far = false }: { className?: string; far?: boolean }) {
   return (
     <>
-      {far ? <div aria-hidden="true" className={`treeline treeline-far ${className} !bg-pine origin-bottom scale-y-[1.3]`} /> : null}
+      {far ? (
+        <div aria-hidden="true" className={`treeline treeline-far ${className} !bg-pine origin-bottom scale-y-[1.3]`} />
+      ) : null}
       <div aria-hidden="true" className={`treeline ${className}`} />
     </>
   );
@@ -86,7 +88,10 @@ export function Range({ className = "" }: { className?: string }) {
  */
 export function Lake({ className = "", moonAt = "right-[14%]" }: { className?: string; moonAt?: string }) {
   return (
-    <div aria-hidden="true" className={`lake pointer-events-none absolute inset-x-0 bottom-0 overflow-hidden ${className}`}>
+    <div
+      aria-hidden="true"
+      className={`lake pointer-events-none absolute inset-x-0 bottom-0 overflow-hidden ${className}`}
+    >
       <span className={`moonpath ${moonAt}`} />
     </div>
   );

@@ -1,18 +1,17 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ConceptBadge } from "@/components/ProjectCard";
 import {
-  TradeActions,
   TradeCallBar,
-  TradeCards,
   TradeCta,
   TradeFaq,
+  TradeHead,
   TradeIncludes,
+  TradePoints,
   TradeSteps,
 } from "@/components/TradePage";
-import Blueprint from "@/components/ui/Blueprint";
+import PhoneOnTape from "@/components/tape/PhoneOnTape";
+import { Blade, Case, Hook } from "@/components/tape/Tape";
 import Button from "@/components/ui/Button";
-import HeaderArt from "@/components/ui/HeaderArt";
 import { pageMeta } from "@/lib/meta";
 
 // Not in data/industries.ts on purpose: this page is reachable by URL and the sitemap only.
@@ -24,47 +23,34 @@ const description =
 export const metadata: Metadata = pageMeta({ title: { absolute: title }, description, path: "/industries/hvac/" });
 
 const conceptUrl = "https://milehighpatriot.github.io/quality-air/";
-const phoneShot = {
-  src: "/work/quality-air-mobile.jpg",
-  alt: "Quality Air concept site on a phone, with a call bar pinned to the bottom of the screen",
-  width: 780,
-  height: 1688,
-};
+const phoneShot = { src: "/work/quality-air-mobile.jpg", width: 780, height: 1688 };
+const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 export default function HvacPage() {
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-navy text-cream">
-        <HeaderArt route="/industries/hvac/" />
-        <div className="container-x grid items-center gap-12 pt-14 pb-20 sm:pt-20 sm:pb-24 lg:grid-cols-12 lg:gap-10">
-          <div className="min-w-0 lg:col-span-7">
-            <h1 className="t-h1 fade-up max-w-[16ch] text-balance">Can a customer call you with one tap?</h1>
-            <p className="t-lede fade-up mt-6 max-w-2xl text-pretty text-mist" style={{ animationDelay: "60ms" }}>
-              {
-                "When the furnace quits, people grab their phone and call whoever's easiest to reach. If your number is just text on the page, that's one more step between them and you."
-              }
-            </p>
-            <div className="fade-up mt-8" style={{ animationDelay: "120ms" }}>
-              <TradeActions dark />
-              <p className="mt-5 text-mist">Free full website report plus a quick 15-20 minute call.</p>
-            </div>
-          </div>
-          <figure className="fade-up min-w-0 lg:col-span-5" style={{ animationDelay: "160ms" }}>
-            <PhoneFrame priority />
-            <figcaption className="mt-4 text-center text-sm text-mist">
-              On the phone: Quality Air, a concept project
-            </figcaption>
-          </figure>
-        </div>
-      </section>
+      <TradeHead
+        title="Can a customer call you with one tap?"
+        lede="When the furnace quits, people grab their phone and call whoever's easiest to reach. If your number is just text on the page, that's one more step between them and you."
+      >
+        <PhoneOnTape caption="On the phone: Quality Air, a concept project">
+          <Image
+            {...phoneShot}
+            alt="Quality Air concept site on a phone, with a call bar pinned to the bottom of the screen"
+            sizes="(min-width: 24rem) 304px, 92vw"
+            loading="eager"
+            fetchPriority="high"
+          />
+        </PhoneOnTape>
+      </TradeHead>
 
-      <section aria-labelledby="no-heat" className="moonlit text-cream">
-        <div className="container-x py-16 sm:py-20">
-          <h2 id="no-heat" className="t-h2 text-balance">
+      <section aria-labelledby="no-heat" className="on-chalk bg-chalk text-white">
+        <div className="wrap section">
+          <h2 id="no-heat" className="type-1 mb-14">
             Built for the no-heat call.
           </h2>
-          <TradeCards
-            cards={[
+          <TradePoints
+            points={[
               {
                 title: "Emergency service up top.",
                 body: "If you take emergency calls, it's the first thing people see, not buried on page three.",
@@ -82,12 +68,13 @@ export default function HvacPage() {
         </div>
       </section>
 
-      <section aria-labelledby="problems" className="container-x section-y">
-        <h2 id="problems" className="t-h2 max-w-3xl text-balance">
+      <section aria-labelledby="problems" className="wrap section">
+        <h2 id="problems" className="type-1 mb-14 max-w-[18ch]">
           What I keep running into on HVAC sites
         </h2>
-        <TradeCards
-          cards={[
+        <TradePoints
+          wrong
+          points={[
             {
               title: "The number can't be tapped.",
               body: "It's on the page, but on a phone it's just text. People have to copy it or type it in.",
@@ -104,47 +91,63 @@ export default function HvacPage() {
         />
       </section>
 
-      <section aria-labelledby="concept" className="relative isolate overflow-hidden bg-navy text-cream">
-        <Blueprint className="opacity-50" />
-        <div className="container-x section-y grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="min-w-0 lg:col-span-5">
-            <PhoneFrame />
-          </div>
-          <div className="min-w-0 lg:col-span-7">
-            <ConceptBadge className="!bg-gold !px-3 !text-xs !text-navy" />
-            <h2 id="concept" className="t-h2 mt-5 text-balance">
+      <section aria-labelledby="concept" className="bg-primer">
+        <div className="wrap section grid gap-x-20 gap-y-14 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-center">
+          <PhoneOnTape className="[--phone:27rem]">
+            <Image
+              {...phoneShot}
+              alt="The bottom of the Quality Air site on a phone: a call button that stays put and reads “After hours: emergency line on”"
+              sizes="(min-width: 30rem) 432px, 92vw"
+              className="aspect-[780/860] object-cover object-bottom"
+            />
+          </PhoneOnTape>
+          <div>
+            <h2 id="concept" className="type-1">
               Quality Air Heating &amp; Cooling
             </h2>
-            <p className="t-lede mt-5 max-w-2xl text-pretty text-mist">
-              {
-                'Quality Air is a concept site I built to show what an HVAC site can do. It\'s not a real company. On a phone, the call button stays pinned to the bottom of the screen and says whether the office is open. A live card shows tonight\'s low in Aurora and what it means for the furnace. There\'s a quick "repair or replace?" tool, a no-heat checklist, and a price page.'
-              }
+            <p className="mt-4 text-quiet">Concept project</p>
+            <p className="type-lede mt-6 max-w-[56ch]">
+              Quality Air is a concept site I built to show what an HVAC site can do. It&rsquo;s not a real company. On
+              a phone, the call button stays pinned to the bottom of the screen and says whether the office is open. A
+              live card shows tonight&rsquo;s low in Aurora and what it means for the furnace. There&rsquo;s a quick
+              &ldquo;repair or replace?&rdquo; tool, a no-heat checklist, and a price page.
             </p>
-            <Button href={conceptUrl} variant="outline-light" className="mt-8">
-              See the concept site
-            </Button>
+            <div className="mt-8">
+              <Button href={conceptUrl}>See the concept site</Button>
+            </div>
           </div>
         </div>
       </section>
 
-      <section aria-labelledby="plans" className="container-x section-y">
-        <h2 id="plans" className="t-h2 max-w-3xl text-balance">
-          Turn one‑time calls into yearly plans
-        </h2>
-        <p className="t-lede mt-5 max-w-2xl text-pretty text-stone">
-          I can build a page that sells your maintenance plans, so a tune-up customer becomes a customer for years.
-        </p>
-        <TradeCards
-          cards={[
+      <section aria-labelledby="plans" className="wrap section">
+        <div className="mb-12 grid gap-x-16 gap-y-6 lg:grid-cols-[1.35fr_1fr] lg:items-end">
+          <h2 id="plans" className="type-1">
+            Turn one&#8209;time calls into yearly plans
+          </h2>
+          <p className="type-lede">
+            I can build a page that sells your maintenance plans, so a tune-up customer becomes a customer for years.
+          </p>
+        </div>
+        <div className="year-tape" aria-hidden="true">
+          <Hook />
+          <Blade max={12} every={1} studs={[5, 9]} label={(n) => months[n - 1]} />
+          <Case>
+            <span className="text-[1.75rem]">1 year</span>
+          </Case>
+        </div>
+        <ul className="mt-10 grid gap-x-12 gap-y-8 md:grid-cols-3">
+          {[
             { title: "Fall furnace check.", body: "One visit before the first cold snap." },
             { title: "Spring AC check.", body: "One visit before the first hot week." },
-            {
-              title: "Both, plus priority.",
-              body: "Two tune-ups a year and first in line when something breaks.",
-            },
-          ]}
-        />
-        <p className="mt-6 text-stone">These are examples. Your site shows your plans and your prices, not ours.</p>
+            { title: "Both, plus priority.", body: "Two tune-ups a year and first in line when something breaks." },
+          ].map((plan) => (
+            <li key={plan.title}>
+              <h3 className="type-3">{plan.title}</h3>
+              <p className="type-body mt-2">{plan.body}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-10 text-quiet">These are examples. Your site shows your plans and your prices, not ours.</p>
       </section>
 
       <TradeIncludes />
@@ -182,23 +185,5 @@ export default function HvacPage() {
       />
       <TradeCallBar />
     </>
-  );
-}
-
-/** The Quality Air phone screenshot in a phone bezel (same frame as the work pages). */
-function PhoneFrame({ priority = false }: { priority?: boolean }) {
-  return (
-    <div className="mx-auto w-[min(15rem,68vw)] rounded-[2.2rem] bg-[#0b1117] p-2.5 shadow-2xl shadow-black/40 ring-1 ring-white/15 lg:w-[18rem]">
-      <Image
-        src={phoneShot.src}
-        alt={phoneShot.alt}
-        width={phoneShot.width}
-        height={phoneShot.height}
-        sizes="(min-width: 1024px) 288px, 240px"
-        loading={priority ? "eager" : undefined}
-        fetchPriority={priority ? "high" : undefined}
-        className="h-auto w-full rounded-[1.7rem]"
-      />
-    </div>
   );
 }

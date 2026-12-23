@@ -1,46 +1,42 @@
-/** The 5280 mountain mark, redrawn from the brand icon as SVG. */
-export function LogoMark({
-  className = "",
-  tile = false,
-  draw = false,
-}: {
-  className?: string;
-  /** Draw the navy rounded-square app tile behind the mark. */
-  tile?: boolean;
-  /** Let the strokes animate in (used by the Backdrop art). */
-  draw?: boolean;
-}) {
-  const len = draw ? { pathLength: 1 } : {};
-  const drawn = draw ? "bd-draw " : "";
+/**
+ * The logo is a cut of tape with the company's number printed on it.
+ * Sized by font-size: the tab is 1.5em tall.
+ */
+export default function Logo({ className = "" }: { className?: string }) {
   return (
-    <svg
-      viewBox={tile ? "60 60 240 240" : "92 112 170 150"}
-      className={className}
-      aria-hidden="true"
-      fill="none"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      {tile ? <rect x="60" y="60" width="240" height="240" rx="52" className="fill-navy" /> : null}
-      <path {...len} className={`${drawn}stroke-gold`} d="M104 219 149 167 178 202" strokeWidth="13" />
-      <path {...len} className={drawn} d="M143 219 192 142 242 219" stroke="currentColor" strokeWidth="13" />
-      <path {...len} className={drawn} d="M175 176 186 168 193 177 201 168 210 176" stroke="currentColor" strokeWidth="8" />
-      <circle className={`${draw ? "bd-fade " : ""}fill-gold`} cx="226" cy="133" r="12.5" />
-      <path {...len} className={`${drawn}stroke-gold`} d="M212 246h33" strokeWidth="13" />
+    <span className={`type-num inline-flex items-center gap-[0.3em] text-[1.75rem] leading-none sm:text-[1.9rem] ${className}`}>
+      <span className="relative flex h-[1.52em] items-start bg-tape px-[0.3em] pt-[0.17em] text-black">
+        5280
+        <LogoTicks />
+      </span>{" "}
+      <span className="whitespace-nowrap">Web Solutions</span>
+    </span>
+  );
+}
+
+function LogoTicks() {
+  // Fifteen marks: tall every fourth, short between.
+  return (
+    <svg viewBox="0 0 64 10" preserveAspectRatio="none" aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[0.3em] w-full">
+      {Array.from({ length: 15 }, (_, i) => {
+        const n = i + 1;
+        const h = n % 4 === 0 ? 10 : n % 2 === 0 ? 6.5 : 4;
+        return <rect key={n} x={n * 4 - 0.55} y={10 - h} width="1.1" height={h} fill="currentColor" />;
+      })}
     </svg>
   );
 }
 
-export default function Logo({ className = "" }: { className?: string }) {
+/** The square mark (favicon, app icon): the old twin peaks, with ruler marks cut into the base. */
+export function LogoMark({ className = "" }: { className?: string }) {
   return (
-    <span className={`flex items-center gap-2.5 ${className}`}>
-      <LogoMark className="h-9 w-auto sm:h-10" />
-      <span className="flex flex-col leading-none">
-        <span className="text-[1.45rem] font-black tracking-[-0.03em] sm:text-[1.6rem]">5280</span>{" "}
-        <span className="mt-1 font-mono text-[0.56rem] font-medium tracking-[0.3em] text-ice sm:text-[0.6rem]">
-          WEB SOLUTIONS
-        </span>
-      </span>
-    </span>
+    <svg viewBox="0 0 32 32" aria-hidden="true" className={className}>
+      <rect width="32" height="32" rx="5" className="fill-tape" />
+      <path d="M0 26 10.5 9l5 8 5-11L32 25v2a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5Z" fill="#000" />
+      <path
+        d="M4 27.5h1.7V32H4zM8.4 24.5h1.7V32H8.4zM12.8 27.5h1.7V32h-1.7zM17.2 24.5h1.7V32h-1.7zM21.6 27.5h1.7V32h-1.7zM26 24.5h1.7V32H26z"
+        className="fill-tape"
+      />
+    </svg>
   );
 }

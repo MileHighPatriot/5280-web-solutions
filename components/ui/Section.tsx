@@ -34,15 +34,11 @@ export function SectionHeading({
 }) {
   return (
     <div className={`${reveal ? "reveal " : ""}${center ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}`}>
-      <Eyebrow className={`${dark ? "text-mist" : "text-stone"} ${center ? "justify-center" : ""}`}>
-        {eyebrow}
-      </Eyebrow>
+      <Eyebrow className={`${dark ? "text-mist" : "text-stone"} ${center ? "justify-center" : ""}`}>{eyebrow}</Eyebrow>
       <Heading id={id} className={`t-h2 mt-5 text-balance ${reveal ? "wipe" : ""}`}>
         {title}
       </Heading>
-      {lede ? (
-        <p className={`t-lede mt-5 text-pretty ${dark ? "text-mist" : "text-stone"}`}>{lede}</p>
-      ) : null}
+      {lede ? <p className={`t-lede mt-5 text-pretty ${dark ? "text-mist" : "text-stone"}`}>{lede}</p> : null}
     </div>
   );
 }

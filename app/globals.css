@@ -1,408 +1,302 @@
 @import "tailwindcss";
+@import "./styles/tape.css" layer(components);
+@import "./styles/live.css" layer(components);
+@import "./styles/live-more.css" layer(components);
+@import "./styles/live-sections.css" layer(components);
+@import "./styles/industries.css" layer(components);
+@import "./styles/areas.css" layer(components);
+@import "./styles/stage.css" layer(components);
+@import "./styles/home.css" layer(components);
+@import "./styles/pricing.css" layer(components);
+@import "./styles/forms.css" layer(components);
+@import "./styles/work.css" layer(components);
+@import "./styles/services.css" layer(components);
+@import "./styles/about.css" layer(components);
+@import "./styles/blueprint.css" layer(components);
 
-/* Brand tokens, "Moonlight" scheme, taken from the hero photo: a deep teal-navy night sky, snow
-   white for text, pine green for the tree line, and two quiet accents.
-   - Moon gold is the action colour: buttons, badges, progress and the logo's moon. Dark text on it.
-   - Icy blue is the reading accent: links, highlighted words, small labels, outlines, focus rings.
-   Both pass WCAG AA on every dark surface here (gold 11:1 and ice 12:1 on navy). On the few light
-   surfaces left, small accent text uses ice-deep instead.
-   The navy and cream names are kept from the earlier palettes so every component follows along. */
-@theme inline {
-  --color-navy: #06121f;
-  --color-navy-2: #0a1b2d;
-  --color-navy-3: #12283f;
-  /* Lake water at night: the darkest surface. */
-  --color-navy-ink: #030b14;
-  --color-slate: #1b3350;
-  /* Moonlight at full strength, for glows and the moon itself. */
-  --color-glow: #f3d6a4;
-  --color-moon: #f3d6a4;
-  --color-mist: #a9bcd0;
-  /* Muted moon gold, and its brighter hover step. */
-  --color-gold: #e3c590;
-  --color-gold-soft: #f2ddb6;
-  /* Icy blue, its brighter hover step, and the deep version for small text on light surfaces. */
-  --color-ice: #a9d6f2;
-  --color-ice-soft: #d3ebfa;
-  --color-ice-deep: #1c5a85;
-  /* Snow: the main text colour. */
-  --color-cream: #f1f4f7;
-  /* Card surface, one step up from the page. */
-  --color-paper: #0a1a2b;
-  --color-sand: #14293f;
-  --color-line: #1c3249;
-  /* Secondary text on dark. */
-  --color-stone: #9db1c6;
-  /* Secondary text on the few light surfaces left. */
-  --color-slate-ink: #475569;
-  /* Pine green, for the far row of trees. */
-  --color-pine: #143629;
+/* 5280 Web Solutions: "16 on center".
 
-  --font-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, "SF Mono", Menlo, monospace;
-  --font-display: var(--font-syne), var(--font-onest), ui-sans-serif, system-ui, sans-serif;
+   The company is named after a number of feet and Kohlton framed houses for twelve years, so the
+   site is built on a framer's tape measure. Framers set a stud every 16 inches and tapes print
+   those marks in red. The web's base unit is 16 pixels. Call one inch 16px and the red stud marks
+   at 48, 64 and 80 inches are 768, 1024 and 1280px: tablet, laptop, desktop.
 
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+   The tape is the one loud idea, and it always measures something real: how wide a site is, how
+   far down the page you are, what a plan costs, how far apart two towns are. Everything around it
+   stays quiet: white, black type, flat blocks of colour, no shadows or gradients. */
+
+@theme {
+  /* Only the colours below exist, so nothing off-palette can sneak in. */
+  --color-*: initial;
+  --color-white: #fff;
+  --color-black: #000;
+  /* Tape yellow: the action colour. Black text on it (13:1). Never yellow text on white. */
+  --color-tape: #ffcd1c;
+  --color-tape-deep: #f3b900;
+  /* Behind a picked row or column. */
+  --color-tape-pale: #fff2bd;
+  /* Stud red: current values and marks on the tape. White text on it (5.4:1). */
+  --color-stud: #cb2519;
+  /* Chalk-line blue: links, focus, and the blueprint. White text on it (8:1). */
+  --color-chalk: #1747c8;
+  --color-chalk-deep: #0f3396;
+  --color-chalk-pale: #dfe7fb;
+  /* Primer grey: the second surface. */
+  --color-primer: #f1f2ef;
+  --color-primer-2: #e3e5e0;
+  --color-line: #cfd1cb;
+  /* Text. */
+  --color-body: #2a2a27;
+  --color-quiet: #595a55;
+  /* Text on black. */
+  --color-chalkdust: #c9cac5;
+  --color-graphite: #1c1c1a;
+
+  --font-sans: var(--font-text), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-tall), "Arial Narrow", ui-sans-serif, sans-serif;
+
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 16px;
+
+  --ease-pull: cubic-bezier(0.22, 0.9, 0.24, 1);
 }
 
-@utility container-x {
+@utility wrap {
   width: 100%;
-  max-width: 1280px;
+  max-width: calc(80rem + 2 * var(--gutter));
   margin-inline: auto;
-  padding-inline: clamp(1rem, 4vw, 3rem);
+  padding-inline: var(--gutter);
 }
 
-/* Blueprint grid for navy areas: fine 48px cells with a stronger line every fourth,
-   faded out toward the edges so it reads as texture, not a pattern. */
-@utility blueprint {
-  background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--color-mist) 14%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--color-mist) 14%, transparent) 1px, transparent 1px),
-    linear-gradient(to right, color-mix(in srgb, var(--color-mist) 6%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--color-mist) 6%, transparent) 1px, transparent 1px);
-  background-size:
-    192px 192px,
-    192px 192px,
-    48px 48px,
-    48px 48px;
-  mask-image: radial-gradient(ellipse 80% 70% at 70% 35%, black 25%, transparent 80%);
+@utility section {
+  padding-block: clamp(4.5rem, 9vw, 8.5rem);
 }
 
-/* Icy-blue copy of the blueprint grid that only shows in a circle around the cursor
-   (see components/ui/Blueprint.tsx and PointerGlow.tsx). */
-@utility blueprint-spot {
-  background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--color-ice) 45%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--color-ice) 45%, transparent) 1px, transparent 1px),
-    linear-gradient(to right, color-mix(in srgb, var(--color-ice) 20%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--color-ice) 20%, transparent) 1px, transparent 1px);
-  background-size:
-    192px 192px,
-    192px 192px,
-    48px 48px,
-    48px 48px;
-  mask-image: radial-gradient(
-    220px circle at var(--mx, -999px) var(--my, -999px),
-    black 0%,
-    color-mix(in srgb, black 35%, transparent) 45%,
-    transparent 75%
-  );
-  opacity: 0;
-  transition: opacity 0.5s ease;
-}
-
-@utility section-y {
-  padding-block: clamp(4rem, 9vw, 8rem);
-}
-
-/* Syne runs wide, so the display sizes sit a notch below a typical grotesk's. */
-@utility t-display {
+/* Type scale. Headings are the tall condensed face at one weight; size does the work. */
+@utility type-hero {
   font-family: var(--font-display);
-  font-variant-numeric: lining-nums;
-  font-weight: 800;
-  font-size: clamp(2.4rem, 6vw, 5rem);
-  line-height: 0.96;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  font-size: var(--hero-type, clamp(3.9rem, 8.6vw, 9rem));
+  line-height: 0.86;
+  letter-spacing: -0.012em;
 }
 
-@utility t-h1 {
+@utility type-1 {
   font-family: var(--font-display);
-  font-variant-numeric: lining-nums;
-  font-weight: 800;
-  font-size: clamp(1.7rem, 4.8vw, 4rem);
-  line-height: 1;
-  letter-spacing: -0.03em;
-}
-
-@utility t-h2 {
-  font-family: var(--font-display);
-  font-variant-numeric: lining-nums;
-  font-weight: 800;
-  font-size: clamp(1.75rem, 3.4vw, 2.8rem);
-  line-height: 1.04;
-  letter-spacing: -0.025em;
-}
-
-@utility t-h3 {
-  font-family: var(--font-display);
-  font-variant-numeric: lining-nums;
-  font-weight: 700;
-  font-size: clamp(1.2rem, 1.6vw, 1.45rem);
-  line-height: 1.25;
+  font-weight: 400;
+  font-size: clamp(3.35rem, 8vw, 7.5rem);
+  line-height: 0.88;
   letter-spacing: -0.01em;
 }
 
-@utility t-lede {
-  font-size: clamp(1.075rem, 1.4vw, 1.3rem);
-  line-height: 1.55;
-}
-
-@utility t-body {
-  font-size: 1.0625rem;
-  line-height: 1.7;
-}
-
-/* Small uppercase label for eyebrows and captions. */
-@utility t-mono {
+@utility type-2 {
   font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.7rem, 5.6vw, 5.25rem);
+  line-height: 0.92;
+  letter-spacing: -0.008em;
+}
+
+@utility type-3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.85rem, 2.7vw, 2.5rem);
+  line-height: 1;
+  letter-spacing: -0.003em;
+}
+
+@utility type-4 {
+  font-weight: 650;
+  font-size: 1.1875rem;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+}
+
+@utility type-lede {
+  font-size: clamp(1.1875rem, 1.55vw, 1.4375rem);
+  line-height: 1.45;
+  letter-spacing: -0.005em;
+}
+
+@utility type-body {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+@utility type-small {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+/* Numerals set in the tape's own face. */
+@utility type-num {
+  font-family: var(--font-display);
+  font-weight: 400;
   font-variant-numeric: lining-nums;
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  letter-spacing: 0;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background: var(--color-navy);
-  color: var(--color-cream);
-  font-family: var(--font-sans);
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-
-::selection {
-  background: var(--color-gold);
-  color: var(--color-navy);
-}
-
-:focus-visible {
-  outline: 2px solid var(--color-ice);
-  outline-offset: 3px;
-}
-
-/* On a gold fill the ring goes dark, so it stays visible against the light surface. */
-.bg-gold :focus-visible {
-  outline-color: var(--color-navy-ink);
-}
-
-.skip-link {
-  position: absolute;
-  left: 1rem;
-  top: -100px;
-  z-index: 100;
-  background: var(--color-gold);
-  color: var(--color-navy);
-  padding: 0.65rem 1rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  border-radius: 0.5rem;
-}
-
-.skip-link:focus {
-  top: 1rem;
-}
-
-/* Section anchors land below the fixed header. */
-[id] {
-  scroll-margin-top: 6rem;
-}
-
-/* Device screens that scroll through a full-page capture. 100cqh = the screen's height. */
-.screen-scroll,
-.screen-loop {
-  container-type: size;
-  overflow: hidden;
-}
-
-.screen-scroll img {
-  transition: transform 1.2s var(--ease-out-expo);
-}
-
-.group:hover .screen-scroll img {
-  transform: translateY(calc(-100% + 100cqh));
-  transition: transform 9s cubic-bezier(0.45, 0, 0.55, 1);
-}
-
-.screen-loop img {
-  animation: screen-loop 18s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
-}
-
-.screen-loop-phone img {
-  animation-duration: 15s;
-  animation-delay: -3s;
-}
-
-/* Touch devices: the loop holds still off screen, or when the visitor taps Pause. */
-.device-showcase[data-paused] .screen-loop img {
-  animation-play-state: paused;
-}
-
-@keyframes screen-loop {
-  0%,
-  8% {
-    transform: none;
-  }
-  92%,
-  100% {
-    transform: translateY(calc(-100% + 100cqh));
+@utility link {
+  color: var(--color-chalk);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-thickness 0.12s;
+  &:hover {
+    text-decoration-thickness: 3px;
   }
 }
 
-.fade-up {
-  animation: fade-up 0.8s var(--ease-out-expo) both;
-}
-
-/* Blueprint builder (components/BlueprintBuilder.tsx): drafting-paper sheet and its linework. */
-.bp-sheet {
-  background-color: #0b3563;
-  background-image:
-    linear-gradient(to right, rgb(245 243 238 / 0.1) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(245 243 238 / 0.1) 1px, transparent 1px),
-    linear-gradient(to right, rgb(245 243 238 / 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(245 243 238 / 0.045) 1px, transparent 1px);
-  background-size:
-    96px 96px,
-    96px 96px,
-    24px 24px,
-    24px 24px;
-}
-
-.bp-tag {
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: rgb(245 243 238 / 0.8);
-}
-
-.bp-pin {
-  display: inline-flex;
-  min-width: 1.4rem;
-  padding-inline: 0.25rem;
-  height: 1.4rem;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  border-radius: 999px;
-  background: var(--color-gold);
-  color: var(--color-navy-ink);
-  font: 700 0.7rem/1 var(--font-mono);
-}
-
-.bp-bar {
-  display: block;
-  height: 5px;
-  border-radius: 3px;
-  background: rgb(245 243 238 / 0.28);
-}
-
-/* Dimension line with end ticks. */
-.bp-dim {
-  position: relative;
-  height: 1px;
-  background: var(--color-ice);
-}
-
-.bp-dim::before,
-.bp-dim::after {
-  content: "";
-  position: absolute;
-  top: -4px;
-  width: 1px;
-  height: 9px;
-  background: var(--color-ice);
-}
-
-.bp-dim::before {
-  left: 0;
-}
-
-.bp-dim::after {
-  right: 0;
-}
-
-/* Sections draw in left to right when a blueprint is drawn; a new one flashes icy blue. */
-.bp-draw {
-  animation: bp-draw 0.55s var(--ease-out-expo) both;
-}
-
-.bp-new {
-  animation: bp-new 1.4s ease-out both;
-}
-
-@keyframes bp-draw {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
+/* Same behaviour for links on black or yellow, where blue wouldn't read. */
+@utility link-plain {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+  &:hover {
+    text-decoration-thickness: 3px;
   }
 }
 
-@keyframes bp-new {
-  from {
-    box-shadow: 0 0 0 2px var(--color-ice);
+@layer base {
+  :root {
+    --gutter: clamp(1.125rem, 4.4vw, 3.5rem);
+    --header: 4rem;
   }
-  to {
-    box-shadow: 0 0 0 2px transparent;
-  }
-}
 
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* Scroll-driven reveals: pure CSS, and browsers without support simply show the content. */
-@keyframes reveal {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes timeline-fill {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 5% entry 55%;
-    }
-
-    .timeline-fill {
-      transform-origin: left;
-      animation: timeline-fill linear both;
-      animation-timeline: view();
-      animation-range: cover 25% cover 60%;
+  @media (min-width: 64rem) {
+    :root {
+      --header: 4.75rem;
     }
   }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header) + 1.5rem);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-white);
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-black);
+    text-wrap: balance;
+  }
+
+  :is(.on-black, .on-chalk) :is(h1, h2, h3, h4) {
+    color: var(--color-white);
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-tape);
+    color: var(--color-black);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-chalk);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .on-black :focus-visible,
+  .on-chalk :focus-visible {
+    outline-color: var(--color-tape);
+  }
+
+  .on-tape :focus-visible {
+    outline-color: var(--color-black);
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -100px;
+    z-index: 100;
+    background: var(--color-black);
+    color: var(--color-white);
+    padding: 0.75rem 1.1rem;
+    font-weight: 600;
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+  }
 }
 
-/* FAQ disclosure built on <details>, no JavaScript. */
-details > summary {
-  list-style: none;
+@layer components {
+  /* The ink that marks inches: ticks along an edge. --in is one inch, --deep the height of a full tick. */
+  .ticks {
+    --t: min(1.5px, var(--in) * 0.18);
+    background-image:
+      linear-gradient(90deg, currentColor var(--t), transparent var(--t)),
+      linear-gradient(90deg, currentColor var(--t), transparent var(--t));
+    background-size:
+      calc(var(--in) * 4) 100%,
+      var(--in) 45%;
+    background-position:
+      calc(var(--t) / -2) 100%,
+      calc(var(--t) / -2) 100%;
+    background-repeat: repeat-x;
+  }
+
+  /* The square behind a check mark: yellow, or black where the page itself is yellow. */
+  .tick {
+    background: var(--color-tape);
+    color: var(--color-black);
+  }
+
+  .on-tape .tick {
+    background: var(--color-black);
+    color: var(--color-tape);
+  }
+
+  /* A number worth noticing: a strip of tape behind the words, kept inside its own line. */
+  .mark {
+    padding: 0 0.1em 0 0.12em;
+    background: linear-gradient(var(--color-tape) 0 0) 0 62% / 100% 0.96em no-repeat;
+    font-weight: inherit;
+    white-space: nowrap;
+  }
 }
 
-details > summary::-webkit-details-marker {
-  display: none;
+/* Page changes cross-fade; a project's screenshot travels from the list to its page. */
+::view-transition-group(root) {
+  animation-duration: 0.2s;
 }
 
-details[open] .faq-icon-v {
-  transform: scaleY(0);
+::view-transition-old(.page),
+::view-transition-new(.page) {
+  animation-duration: 0.18s;
+}
+
+::view-transition-group(.shot) {
+  animation-duration: 0.5s;
+  animation-timing-function: var(--ease-pull);
+}
+
+/* The header holds still while the page under it changes. */
+.site-header {
+  view-transition-name: site-header;
+}
+
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 10;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -410,1127 +304,19 @@ details[open] .faq-icon-v {
     scroll-behavior: auto;
   }
 
-  .screen-scroll img,
-  .screen-loop img {
-    transform: none !important;
-    animation: none !important;
-  }
-
   *,
-  *::before,
-  *::after {
+  ::before,
+  ::after {
     animation-duration: 0.01ms !important;
-    animation-delay: 0ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-}
-
-/* ---------- Backdrop art (components/ui/Backdrop.tsx) ----------
-   Page headers draw in on load; in-page backdrops draw as they scroll into view.
-   Without motion (or scroll-timeline support) everything simply shows, fully drawn. */
-@keyframes bd-draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes bd-fade {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes bd-rise {
-  from {
-    opacity: 0;
-    translate: 0 8%;
-  }
-}
-
-@keyframes bd-wipe {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-}
-
-@keyframes bd-pop {
-  0%,
-  55% {
-    opacity: 0;
-    scale: 0;
-  }
-  80% {
-    scale: 1.35;
-  }
-  100% {
-    opacity: 1;
-    scale: 1;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .bd-load .bd-draw {
-    stroke-dasharray: 1;
-    animation: bd-draw 2.8s cubic-bezier(0.55, 0, 0.25, 1) both;
-    animation-delay: calc(var(--i, 0) * 35ms + 200ms);
+    transition-delay: 0s !important;
   }
 
-  .bd-load .bd-rise {
-    animation: bd-rise 1.6s var(--ease-out-expo) 200ms both;
-  }
-
-  .bd-load .bd-fade,
-  .bd-load .bd-pop {
-    animation: bd-fade 1s ease 1.4s both;
-  }
-}
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .bd-scroll {
-      view-timeline: --bd block;
-    }
-
-    .bd-scroll .bd-draw {
-      stroke-dasharray: 1;
-      animation: bd-draw linear both;
-      animation-timeline: --bd;
-      animation-range: entry 0% cover 35%;
-    }
-
-    .bd-scroll .bd-rise {
-      animation: bd-rise linear both;
-      animation-timeline: --bd;
-      animation-range: entry 5% cover 30%;
-    }
-
-    .bd-scroll .bd-fade {
-      animation: bd-fade linear both;
-      animation-timeline: --bd;
-      animation-range: cover 15% cover 35%;
-    }
-
-    /* The ridge sits at the bottom of its section, so it follows its own position instead. */
-    .bd-ridge {
-      view-timeline: --ridge block;
-    }
-
-    .bd-scroll .bd-wipe {
-      animation: bd-wipe linear both;
-      animation-timeline: --ridge;
-      animation-range: entry 0% cover 60%;
-    }
-
-    .bd-scroll .bd-ridge .bd-fade {
-      animation-timeline: --ridge;
-      animation-range: cover 30% cover 70%;
-    }
-
-    .bd-scroll .bd-ridge .bd-pop {
-      animation: bd-pop linear both;
-      animation-timeline: --ridge;
-      animation-range: entry 40% cover 70%;
-    }
-  }
-}
-
-/* ---------- Page transitions (React <ViewTransition default="page"> in app/layout.tsx) ---------- */
-@keyframes page-out {
-  to {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
-}
-
-@keyframes page-in {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-}
-
-::view-transition-group(.page) {
-  animation-duration: 420ms;
-}
-
-::view-transition-old(.page) {
-  animation: page-out 160ms ease-in both;
-}
-
-::view-transition-new(.page) {
-  animation: page-in 420ms var(--ease-out-expo) 90ms both;
-}
-
-@media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation: none !important;
-  }
-}
-
-/* ---------- Hero: the photo drifts slower than the page, and the copy eases away ---------- */
-@keyframes hero-drift {
-  to {
-    transform: translateY(24%) scale(1.06);
-  }
-}
-
-@keyframes hero-copy-out {
-  to {
-    opacity: 0.15;
-    transform: translateY(-40px);
-  }
-}
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .hero-timeline {
-      view-timeline: --hero block;
-    }
-
-    .hero-drift {
-      animation: hero-drift linear both;
-      animation-timeline: --hero;
-      animation-range: exit 0% exit 100%;
-    }
-
-    .hero-copy {
-      animation: hero-copy-out linear both;
-      animation-timeline: --hero;
-      animation-range: exit 0% exit 70%;
-    }
-  }
-}
-
-/* ---------- Spinner (used by the launch log terminal below) ---------- */
-@keyframes spin {
-  to {
-    rotate: 360deg;
-  }
-}
-
-/* ---------- Reading progress: a thin gold line along the bottom of the header ---------- */
-.scroll-progress {
-  scale: 0 1;
-}
-
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .scroll-progress {
-      animation: scroll-progress linear both;
-      animation-timeline: scroll(root block);
-    }
-  }
-}
-
-@keyframes scroll-progress {
-  to {
-    scale: 1 1;
-  }
-}
-
-/* ---------- Cursor effects (PointerGlow feeds --mx / --my) ---------- */
-[data-glow]:hover > .blueprint-spot {
-  opacity: 1;
-}
-
-/* A soft moonlight that follows the cursor across a card. --glow-a sets its strength. */
-.glow-card {
-  isolation: isolate;
-}
-
-.glow-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background: radial-gradient(
-    380px circle at var(--mx, 50%) var(--my, 50%),
-    rgb(243 214 164 / var(--glow-a, 0.08)),
-    transparent 65%
-  );
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  pointer-events: none;
-}
-
-.glow-card:hover::before {
-  opacity: 1;
-}
-
-/* ---------- Launch log terminal (components/LaunchLog.tsx) ---------- */
-@keyframes caret-blink {
-  50% {
-    opacity: 0;
-  }
-}
-
-.terminal-caret {
-  display: inline-block;
-  width: 0.55em;
-  height: 1.1em;
-  margin-left: 0.15em;
-  vertical-align: text-bottom;
-  background: var(--color-ice);
-  animation: caret-blink 1s steps(1) infinite;
-}
-
-.terminal-spin {
-  display: inline-block;
-  animation: spin 0.8s linear infinite;
-}
-
-/* Showcase screenshots fade in when they arrive after page load. */
-.fade-in {
-  animation: bd-fade 0.6s ease both;
-}
-
-/* Hero showcase (components/HeroShowcase.tsx): the active site's bar fills, then the next site
-   shows. Hover or keyboard focus pauses it. With reduced motion the bar sits full and still,
-   so the showcase only changes when someone clicks a bar. */
-.showcase-progress {
-  transform: scaleX(1);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .showcase-progress {
-    animation: showcase-progress 5.5s linear both;
-  }
-
-  .showcase:hover .showcase-progress,
-  .showcase:focus-within .showcase-progress {
-    animation-play-state: paused;
-  }
-}
-
-@keyframes showcase-progress {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-/* Joe's CarWash mockup in the before/after slider: a band of light crossing the tunnel. */
-@keyframes joes-sweep {
-  0% {
-    transform: translateX(-120%) skewX(-14deg);
-  }
-  55%,
-  100% {
-    transform: translateX(680%) skewX(-14deg);
-  }
-}
-
-/* Homepage hero headline: the slogan, set over the photo. The soft dark halo keeps it readable
-   wherever a bright patch of the picture (snow, cloud, moonlit water) ends up behind a letter. */
-.hero-title {
-  font-family: var(--font-display);
-  font-weight: 800;
-  /* Sized so the longest line, "Websites that", stays on one line down to 340px phones. */
-  font-size: clamp(1.7rem, 8vw, 3.4rem);
-  line-height: 0.98;
-  letter-spacing: -0.035em;
-  filter: drop-shadow(0 2px 18px rgb(3 11 20 / 0.75));
-}
-
-@media (min-width: 1024px) {
-  .hero-title {
-    font-size: clamp(2.3rem, 3.55vw, 3.6rem);
-  }
-}
-
-/* Outline buttons over the photo get a dark glass backing, so their label never sits on bare sky. */
-.hero-ghost {
-  background: rgb(3 11 20 / 0.45);
-  backdrop-filter: blur(6px);
-}
-
-/* ---------- Service demos (components/ServicePanels.tsx) ----------
-   Each loops on a 7s cycle. The resting styles are the finished state, so reduced motion
-   (and browsers that skip the animation) show the completed picture. */
-.svc-build i {
-  position: absolute;
-  border-radius: 3px;
-}
-
-.svc-wipe {
-  clip-path: inset(0 55% 0 0);
-}
-
-.svc-handle {
-  transform: translateX(45%);
-}
-
-.svc-ring {
-  stroke-dashoffset: 4;
-}
-
-@keyframes svc-build {
-  0%,
-  6% {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  16%,
-  88% {
-    opacity: 1;
-    transform: none;
-  }
-  100% {
-    opacity: 0;
-    transform: none;
-  }
-}
-
-@keyframes svc-wipe {
-  0%,
-  100% {
-    clip-path: inset(0 22% 0 0);
-  }
-  50% {
-    clip-path: inset(0 78% 0 0);
-  }
-}
-
-@keyframes svc-handle {
-  0%,
-  100% {
-    transform: translateX(78%);
-  }
-  50% {
-    transform: translateX(22%);
-  }
-}
-
-@keyframes svc-ring {
-  0%,
-  8% {
-    stroke-dashoffset: 100;
-  }
-  45%,
-  100% {
-    stroke-dashoffset: 4;
-  }
-}
-
-@keyframes svc-pin {
-  0%,
-  10% {
-    opacity: 0;
-    transform: translateY(-160%) rotate(-45deg);
-  }
-  24% {
-    opacity: 1;
-    transform: translateY(0) rotate(-45deg);
-  }
-  30% {
-    transform: translateY(-22%) rotate(-45deg);
-  }
-  36%,
-  100% {
-    opacity: 1;
-    transform: translateY(0) rotate(-45deg);
-  }
-}
-
-@keyframes svc-listing {
-  0%,
-  34% {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  46%,
-  100% {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .svc-build i {
-    animation: svc-build 7s var(--ease-out-expo) infinite both;
-  }
-  .svc-build i:nth-child(2) {
-    animation-delay: 0.25s;
-  }
-  .svc-build i:nth-child(3) {
-    animation-delay: 0.5s;
-  }
-  .svc-build i:nth-child(4) {
-    animation-delay: 0.75s;
-  }
-  .svc-build i:nth-child(5) {
-    animation-delay: 1s;
-  }
-  .svc-wipe {
-    animation: svc-wipe 7s ease-in-out infinite;
-  }
-  .svc-handle {
-    animation: svc-handle 7s ease-in-out infinite;
-  }
-  .svc-ring {
-    animation: svc-ring 7s var(--ease-out-expo) infinite;
-  }
-  .svc-pin {
-    animation: svc-pin 7s ease-out infinite both;
-  }
-  .svc-listing {
-    animation: svc-listing 7s ease-out infinite both;
-  }
-}
-
-/* ---------- Night sections: moonlight falling from one top corner, so dark bands read as lit.
-   A small warm core (the moon) inside a wide cool haze (the sky around it). ---------- */
-@utility lit-left {
-  background-image:
-    radial-gradient(34% 38% at 6% 0%, rgb(243 214 164 / 0.1), transparent 70%),
-    radial-gradient(70% 75% at 6% 0%, rgb(86 140 196 / 0.16), transparent 70%);
-}
-
-@utility lit-right {
-  background-image:
-    radial-gradient(34% 38% at 94% 0%, rgb(243 214 164 / 0.1), transparent 70%),
-    radial-gradient(70% 75% at 94% 0%, rgb(86 140 196 / 0.16), transparent 70%);
-}
-
-/* ====================================================================================
-   Scenery (components/ui/Scenery.tsx): the moonlit-mountain pieces shared by the hero,
-   page headers, section edges, the footer and the 404 page. Everything here is a still
-   picture first; the motion is added further down, only when the visitor allows it.
-   ==================================================================================== */
-
-/* Night sky, lighter toward the horizon the way haze catches moonlight. */
-@utility sky {
-  background-image: linear-gradient(180deg, #030b14 0%, #06182b 48%, #0c2741 100%);
-}
-
-/* Stars: three tiled layers of dots, thinning out toward the horizon. The ::after layer is the
-   one that twinkles. */
-.stars,
-.stars::after {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.stars {
-  background-image:
-    radial-gradient(1px 1px at 22px 34px, rgb(255 255 255 / 0.9) 50%, transparent 51%),
-    radial-gradient(1px 1px at 141px 92px, rgb(255 255 255 / 0.7) 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 198px 171px, rgb(214 230 255 / 0.85) 50%, transparent 51%),
-    radial-gradient(1px 1px at 76px 203px, rgb(255 255 255 / 0.55) 50%, transparent 51%),
-    radial-gradient(1px 1px at 251px 21px, rgb(255 244 222 / 0.75) 50%, transparent 51%),
-    radial-gradient(1px 1px at 301px 132px, rgb(255 255 255 / 0.5) 50%, transparent 51%);
-  background-size: 331px 257px;
-  mask-image: linear-gradient(180deg, #000 0%, #000 35%, transparent 88%);
-}
-
-.stars::after {
-  content: "";
-  background-image:
-    radial-gradient(1.5px 1.5px at 61px 47px, #fff 50%, transparent 51%),
-    radial-gradient(2px 2px at 233px 149px, rgb(255 244 222 / 0.95) 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 377px 88px, rgb(214 230 255 / 0.95) 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 149px 263px, #fff 50%, transparent 51%);
-  background-size: 463px 311px;
-  opacity: 0.75;
-}
-
-/* The moon: a pale gold disc with soft maria and a halo. `font-size` sets its size (1em across). */
-.moon {
-  position: absolute;
-  width: 1em;
-  height: 1em;
-  border-radius: 50%;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 34% 38%, rgb(150 124 92 / 0.34) 0 9%, transparent 16%),
-    radial-gradient(circle at 60% 62%, rgb(150 124 92 / 0.28) 0 11%, transparent 19%),
-    radial-gradient(circle at 66% 30%, rgb(150 124 92 / 0.2) 0 6%, transparent 12%),
-    radial-gradient(circle at 42% 40%, #fdf3df 0%, #f3d6a4 58%, #dcb37e 100%);
-  box-shadow:
-    0 0 0.12em rgb(253 243 223 / 0.9),
-    0 0 0.6em rgb(243 214 164 / 0.45);
-}
-
-.moon::before {
-  content: "";
-  position: absolute;
-  inset: -1.6em;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(243 214 164 / 0.22), rgb(120 160 210 / 0.1) 45%, transparent 72%);
-}
-
-/* Mist: two soft bands lying across the tree line. */
-.mist {
-  position: absolute;
-  inset-inline: -25%;
-  pointer-events: none;
-  background:
-    radial-gradient(36% 46% at 22% 52%, rgb(190 212 236 / 0.2), transparent 100%),
-    radial-gradient(40% 42% at 66% 46%, rgb(190 212 236 / 0.15), transparent 100%),
-    radial-gradient(28% 38% at 90% 56%, rgb(190 212 236 / 0.13), transparent 100%);
-}
-
-/* Pine tree line: a repeating silhouette used as a mask, so its colour comes from a bg-* class.
-   Sits along the bottom edge of a section, in the colour of whatever comes next. */
-.treeline {
-  position: absolute;
-  inset-inline: 0;
-  bottom: -1px;
-  pointer-events: none;
-  --pines: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='100' viewBox='0 0 640 100'%3E%3Cpath d='M0 100L22 63L45 100ZM5 83L22 46L39 83ZM11 66L22 27L34 66ZM25 100L43 72L61 100ZM29 87L43 59L56 87ZM34 74L43 44L52 74ZM51 100L72 65L94 100ZM56 84L72 48L89 84ZM61 67L72 30L84 67ZM74 100L101 54L128 100ZM81 79L101 33L121 79ZM87 57L101 9L115 57ZM117 100L137 67L157 100ZM122 85L137 52L152 85ZM126 70L137 35L147 70ZM143 100L168 57L194 100ZM149 80L168 37L187 80ZM155 60L168 14L181 60ZM185 100L200 77L216 100ZM189 89L200 66L212 89ZM192 78L200 54L209 78ZM208 100L226 72L244 100ZM212 87L226 60L239 87ZM217 74L226 45L235 74ZM238 100L255 75L271 100ZM242 88L255 63L267 88ZM246 76L255 49L263 76ZM264 100L285 65L307 100ZM269 84L285 49L302 84ZM274 68L285 31L296 68ZM289 100L304 78L319 100ZM293 90L304 67L316 90ZM296 79L304 55L312 79ZM319 100L347 52L375 100ZM325 78L347 29L368 78ZM332 55L347 4L361 55ZM350 100L371 67L391 100ZM355 84L371 51L386 84ZM360 69L371 33L382 69ZM391 100L408 74L425 100ZM395 88L408 61L421 88ZM399 75L408 47L417 75ZM415 100L437 64L459 100ZM420 83L437 47L454 83ZM426 66L437 27L449 66ZM452 100L470 71L489 100ZM456 87L470 58L484 87ZM461 73L470 42L480 73ZM474 100L502 51L530 100ZM480 77L502 29L523 77ZM487 55L502 3L517 55ZM514 100L532 72L550 100ZM519 87L532 60L546 87ZM523 74L532 45L541 74ZM542 100L561 70L580 100ZM547 86L561 56L576 86ZM551 72L561 39L571 72ZM564 100L589 57L615 100ZM570 80L589 37L609 80ZM576 60L589 15L603 60ZM598 100L618 69L637 100ZM603 86L618 55L632 86ZM608 71L618 38L628 71ZM619 100L630 53L640 100ZM622 78L630 31L638 78ZM624 56L630 6L635 56Z'/%3E%3Cpath d='M0 97H640V100H0Z'/%3E%3C/svg%3E");
-  -webkit-mask: var(--pines) repeat-x left bottom / auto 100%;
-  mask: var(--pines) repeat-x left bottom / auto 100%;
-}
-
-/* A second row behind the first, shifted so the two don't line up. */
-.treeline-far {
-  -webkit-mask-position: -11rem bottom;
-  mask-position: -11rem bottom;
-}
-
-/* A lit band for the one section per page that should stand apart (featured work, a key promise):
-   lake blue with moonlight coming in from the top right, in place of a flat colour fill. */
-@utility moonlit {
-  background-color: #0d2238;
-  background-image:
-    radial-gradient(38% 60% at 88% 0%, rgb(243 214 164 / 0.16), transparent 70%),
-    linear-gradient(160deg, #15324f 0%, #0d2238 48%, #081828 100%);
-}
-
-/* Scrim over a page-header photo (components/ui/HeaderArt.tsx). Phones: the copy runs the full
-   width, so the whole photo is dimmed, most at the bottom. Desktop: night holds the left, where
-   the copy sits, and the right stays clear for the landscape. Both fade into the page below. */
-.header-scrim {
-  background:
-    linear-gradient(0deg, var(--color-navy) 0%, rgb(6 18 31 / 0.72) 16%, rgb(6 18 31 / 0) 46%),
-    linear-gradient(180deg, rgb(3 11 20 / 0.74), rgb(3 11 20 / 0.68));
-}
-
-@media (min-width: 1024px) {
-  .header-scrim {
-    background:
-      linear-gradient(0deg, var(--color-navy) 0%, rgb(6 18 31 / 0.6) 14%, rgb(6 18 31 / 0) 40%),
-      linear-gradient(90deg, rgb(3 11 20 / 0.9) 0%, rgb(3 11 20 / 0.78) 30%, rgb(3 11 20 / 0.56) 55%, rgb(3 11 20 / 0.24) 80%, rgb(3 11 20 / 0.14) 100%),
-      linear-gradient(180deg, rgb(3 11 20 / 0.5) 0%, rgb(3 11 20 / 0) 22%);
-  }
-}
-
-/* Headlines over a header photo get a soft dark halo, for the long ones that reach the lit side. */
-.over-photo {
-  filter: drop-shadow(0 2px 14px rgb(3 11 20 / 0.7));
-}
-
-/* Lake: still water that picks up the sky, with the moon's path of light laid across it. */
-@utility lake {
-  background-image: linear-gradient(180deg, #0a2038 0%, #061525 45%, var(--color-navy-ink) 100%);
-}
-
-.moonpath {
-  position: absolute;
-  inset-block: 0;
-  width: 7rem;
-  pointer-events: none;
-  background:
-    repeating-linear-gradient(180deg, rgb(227 197 144 / 0.45) 0 2px, transparent 2px 9px),
-    repeating-linear-gradient(180deg, rgb(243 214 164 / 0.8) 0 1px, transparent 1px 5px);
-  background-size:
-    100% 27px,
-    100% 20px;
-  mask-image:
-    radial-gradient(50% 100% at 50% 0%, #000 0%, transparent 100%), linear-gradient(180deg, #000, transparent 92%);
-  mask-composite: intersect;
-  opacity: 0.9;
-}
-
-@keyframes twinkle {
-  0%,
-  100% {
-    opacity: 0.85;
-  }
-  50% {
-    opacity: 0.2;
-  }
-}
-
-@keyframes mist-drift {
-  from {
-    translate: -6% 0;
-  }
-  to {
-    translate: 6% 0;
-  }
-}
-
-@keyframes moon-breathe {
-  from {
-    opacity: 0.7;
-    scale: 0.96;
-  }
-  to {
-    opacity: 1;
-    scale: 1.05;
-  }
-}
-
-@keyframes moonpath-ripple {
-  to {
-    background-position:
-      0 27px,
-      0 -20px;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .stars::after {
-    animation: twinkle 7s ease-in-out infinite;
-  }
-
-  .mist {
-    animation: mist-drift 46s ease-in-out infinite alternate;
-  }
-
-  .moon::before {
-    animation: moon-breathe 9s ease-in-out infinite alternate;
-  }
-
-  .moonpath {
-    animation: moonpath-ripple 5s linear infinite;
-  }
-}
-
-/* ====================================================================================
-   Motion pass. Every rule below follows one pattern: the plain style is the finished
-   picture, and the animation is added only when the visitor hasn't asked for reduced
-   motion (and, for scroll-driven effects, only where the browser supports them).
-   ==================================================================================== */
-
-/* ---------- Opening sequence (homepage hero) ---------- */
-.line-mask {
-  display: block;
-  overflow: hidden;
-  /* Room for descenders, so the mask doesn't shave the "g" in "ring". */
-  padding-bottom: 0.14em;
-  margin-bottom: -0.14em;
-}
-
-.line-rise {
-  display: block;
-}
-
-@keyframes line-rise {
-  from {
-    transform: translateY(112%);
-  }
-}
-
-/* `scale` and `translate` are separate from `transform`, so these stack with the
-   scroll-driven hero-drift and the pointer tilt instead of overriding them. */
-@keyframes hero-push {
-  from {
-    scale: 1.09;
-  }
-}
-
-@keyframes device-rise {
-  from {
-    opacity: 0;
-    transform: perspective(1400px) translateY(52px) rotateX(13deg) rotateY(-11deg) scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: perspective(1400px);
-  }
-}
-
-@keyframes hero-devices-out {
-  to {
-    translate: 0 -46px;
-  }
-}
-
-/* ---------- Devices that follow the cursor (components/HeroShowcase.tsx sets --tx / --ty, -1 to 1) ---------- */
-.tilt-stage {
-  perspective: 1400px;
-}
-
-.tilt {
-  transform: rotateY(calc(var(--tx, 0) * 7deg)) rotateX(calc(var(--ty, 0) * -5deg));
-  transition: transform 0.6s var(--ease-out-expo);
-}
-
-.tilt-near {
-  translate: calc(var(--tx, 0) * -12px) calc(var(--ty, 0) * -8px);
-  transition: translate 0.6s var(--ease-out-expo);
-}
-
-.sheen {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(115deg, transparent 36%, rgb(255 255 255 / 0.13) 50%, transparent 64%);
-  translate: calc(var(--tx, 0) * 42%) 0;
-  transition: translate 0.6s var(--ease-out-expo);
-}
-
-/* ---------- Travelling border light ---------- */
-@property --orbit {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 40deg;
-}
-
-.orbit {
-  position: relative;
-}
-
-.orbit::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1.5px;
-  pointer-events: none;
-  background: conic-gradient(
-    from var(--orbit),
-    transparent 0 64%,
-    var(--color-ice) 84%,
-    var(--color-glow) 93%,
-    transparent 100%
-  );
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#000 0 0) content-box exclude,
-    linear-gradient(#000 0 0);
-}
-
-@keyframes orbit {
-  to {
-    --orbit: 400deg;
-  }
-}
-
-/* ---------- Footer numerals: "5280" fills with moon gold as the page reaches the bottom ---------- */
-@property --fill {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 100%;
-}
-
-.footer-5280 {
-  color: transparent;
-  -webkit-text-stroke: 1px rgb(245 243 238 / 0.2);
-  background: linear-gradient(0deg, var(--color-gold) var(--fill), transparent var(--fill));
-  -webkit-background-clip: text;
-  background-clip: text;
-}
-
-@keyframes footer-fill {
-  from {
-    --fill: 0%;
-  }
-}
-
-/* ---------- Heading wipe ---------- */
-@keyframes wipe {
-  from {
-    clip-path: inset(-12% 100% -12% 0);
-  }
-  to {
-    clip-path: inset(-12% 0 -12% 0);
-  }
-}
-
-/* ---------- Ticker (components/Ticker.tsx) ---------- */
-@keyframes ticker {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-/* ---------- Build story (components/BuildStory.tsx): resting state is the finished site ---------- */
-.build-wire,
-.build-color {
-  opacity: 0;
-}
-
-.build-rail {
-  display: none;
-}
-
-@keyframes build-step-1 {
-  0%,
-  19% {
-    opacity: 1;
-    transform: none;
-  }
-  25%,
-  100% {
-    opacity: 0;
-    transform: translateY(-14px);
-  }
-}
-
-@keyframes build-step-2 {
-  0%,
-  21% {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  27%,
-  44% {
-    opacity: 1;
-    transform: none;
-  }
-  50%,
-  100% {
-    opacity: 0;
-    transform: translateY(-14px);
-  }
-}
-
-@keyframes build-step-3 {
-  0%,
-  46% {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  52%,
-  69% {
-    opacity: 1;
-    transform: none;
-  }
-  75%,
-  100% {
-    opacity: 0;
-    transform: translateY(-14px);
-  }
-}
-
-@keyframes build-step-4 {
-  0%,
-  71% {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  77%,
-  100% {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes build-wire {
-  0%,
-  17% {
-    opacity: 1;
-  }
-  30%,
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes build-color {
-  0%,
-  100% {
-    opacity: 1;
-  }
-}
-
-@keyframes build-shot {
-  0%,
-  45% {
-    opacity: 0;
-    clip-path: inset(0 0 100% 0);
-  }
-  47% {
-    opacity: 1;
-    clip-path: inset(0 0 100% 0);
-  }
-  64%,
-  100% {
-    opacity: 1;
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-@keyframes build-phone {
-  0%,
-  71% {
-    opacity: 0;
-    transform: translate(34%, 12%) rotate(7deg);
-  }
-  90%,
-  100% {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* ---------- Shared-element page transitions: a project's screenshot grows into its case study ---------- */
-::view-transition-group(.morph) {
-  animation-duration: 520ms;
-  animation-timing-function: var(--ease-out-expo);
-  z-index: 2;
-}
-
-::view-transition-old(.morph),
-::view-transition-new(.morph) {
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .line-rise {
-    animation: line-rise 0.95s var(--ease-out-expo) both;
-    animation-delay: var(--d, 0ms);
-  }
-
-  .hero-push {
-    animation: hero-push 2.2s var(--ease-out-expo) both;
-  }
-
-  .device-rise {
-    animation: device-rise 1.25s var(--ease-out-expo) 0.3s both;
-  }
-
-  .orbit::before {
-    animation: orbit 5.5s linear infinite;
-  }
-
-  .ticker-track {
-    animation: ticker 80s linear infinite;
-  }
-
-  .ticker-reverse {
-    animation-direction: reverse;
-    animation-duration: 65s;
-  }
-
-  .ticker:hover .ticker-track {
-    animation-play-state: paused;
-  }
-
-  [data-magnet] {
-    transition-property: background-color, border-color, color, box-shadow, translate;
-  }
-}
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .hero-devices {
-      animation: hero-devices-out linear both;
-      animation-timeline: --hero;
-      animation-range: exit 0% exit 90%;
-    }
-
-    .wipe {
-      animation: wipe linear both;
-      animation-timeline: view();
-      animation-range: entry 12% entry 80%;
-    }
-
-    .footer-5280 {
-      animation: footer-fill linear both;
-      animation-timeline: view();
-      animation-range: entry 10% cover 55%;
-    }
-
-    /* Three screens of scrolling, with the stage pinned for the middle two. */
-    .build-story {
-      height: 300vh;
-      view-timeline: --build block;
-    }
-
-    .build-stage {
-      position: sticky;
-      top: 4rem;
-      display: flex;
-      align-items: center;
-      height: calc(100svh - 4rem);
-    }
-
-    .build-rail {
-      display: block;
-    }
-
-    .build-steps {
-      display: block;
-      position: relative;
-      min-height: 10.5rem;
-    }
-
-    .build-step {
-      position: absolute;
-      inset: 0 0 auto 0;
-    }
-
-    .build-step,
-    .build-rail-fill,
-    .build-wire,
-    .build-color,
-    .build-shot,
-    .build-phone {
-      animation-duration: auto;
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-timeline: --build;
-      animation-range: contain 0% contain 100%;
-    }
-
-    .build-step-1 {
-      animation-name: build-step-1;
-    }
-    .build-step-2 {
-      animation-name: build-step-2;
-    }
-    .build-step-3 {
-      animation-name: build-step-3;
-    }
-    .build-step-4 {
-      animation-name: build-step-4;
-    }
-    .build-rail-fill {
-      animation-name: timeline-fill;
-    }
-    .build-wire {
-      animation-name: build-wire;
-    }
-    .build-color {
-      animation-name: build-color;
-    }
-    .build-shot {
-      animation-name: build-shot;
-    }
-    .build-phone {
-      animation-name: build-phone;
-    }
-
-    @media (min-width: 640px) {
-      .build-stage {
-        top: 5rem;
-        height: calc(100svh - 5rem);
-      }
-    }
-
-    /* Phones get a shorter hold, so the story doesn't add too much scrolling. */
-    @media (max-width: 639px) {
-      .build-story {
-        height: 230vh;
-      }
-    }
   }
 }

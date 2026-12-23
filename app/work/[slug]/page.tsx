@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ViewTransition } from "react";
-import DeviceShowcase from "@/components/DeviceShowcase";
-import { ConceptBadge } from "@/components/ProjectCard";
-import Button, { Check } from "@/components/ui/Button";
-import { Eyebrow } from "@/components/ui/Section";
+import { buttonClass } from "@/components/ui/Button";
+import CheckItem from "@/components/ui/CheckItem";
+import PageHead from "@/components/ui/PageHead";
+import Showcase from "@/components/work/Showcase";
 import { listedProjects, projects } from "@/data/projects";
 import { pageMeta } from "@/lib/meta";
 
@@ -30,96 +30,103 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
 
 export default async function ProjectPage({ params }: PageProps<"/work/[slug]">) {
   const { slug } = await params;
-  const index = projects.findIndex((item) => item.slug === slug);
-  if (index === -1) notFound();
-  const project = projects[index];
+  const project = projects.find((item) => item.slug === slug);
+  if (!project) notFound();
   // "Next project" cycles through the listed projects; archived pages point to the first one.
   const listed = listedProjects.findIndex((item) => item.slug === slug);
   const next = listedProjects[(listed + 1) % listedProjects.length];
 
   return (
     <article>
-      <header className="bg-navy pt-14 pb-10 text-cream sm:pt-20">
-        <div className="container-x">
-          <Link href="/work/" className="t-mono text-mist hover:text-cream">
-            ← All work
-          </Link>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Eyebrow className="text-mist">
-              {project.industry} · {project.location}
-            </Eyebrow>
-            <ConceptBadge className="!bg-gold !text-navy" />
-          </div>
-          <h1 className="t-h1 mt-5 max-w-[18ch] text-balance">{project.name}</h1>
-          <p className="t-lede mt-6 max-w-2xl text-mist">{project.summary}</p>
+      <PageHead title={project.name} lede={project.summary} className="lg:pb-12">
+        <p className="type-body mb-6 text-quiet">
+          Concept project. {project.industry}, {project.location}
+        </p>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
           {project.archived ? (
-            <p className="t-mono mt-8 text-mist">Retired concept · the live demo is no longer online</p>
+            <p className="font-semibold text-black">Retired concept. The live demo is no longer online.</p>
           ) : (
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button href={project.url}>Visit the live site</Button>
-            </div>
+            <a href={project.url} target="_blank" rel="noopener" className={buttonClass("primary")}>
+              Visit the live site
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
           )}
+          <Link href="/work/" className="link font-semibold">
+            All work
+          </Link>
         </div>
-      </header>
+      </PageHead>
 
-      <div className="bg-navy pb-16 sm:pb-24">
-        <div className="container-x">
-          <ViewTransition name={`project-${project.slug}`} share="morph" default="none">
-            <div className="mx-auto max-w-5xl">
-              <DeviceShowcase project={project} mode="loop" priority sizes="(min-width: 1024px) 900px, 100vw" />
-            </div>
-          </ViewTransition>
-        </div>
-      </div>
+      <Showcase project={project} />
 
-      <div className="container-x section-y grid gap-14 lg:grid-cols-12 lg:gap-16">
-        <section aria-labelledby="goal" className="lg:col-span-7">
-          <h2 id="goal" className="t-h2">
-            The goal
-          </h2>
-          <p className="t-body mt-5 text-stone">{project.goal}</p>
-
-          <h2 className="t-h2 mt-14">Design decisions</h2>
-          <div className="mt-6 grid gap-4">
-            {project.decisions.map((decision) => (
-              <div key={decision.title} className="rounded-2xl bg-paper p-6 ring-1 ring-cream/10">
-                <h3 className="t-h3">{decision.title}</h3>
-                <p className="mt-2 leading-relaxed text-stone">{decision.body}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <aside className="lg:col-span-5">
-          <div className="sticky top-28 rounded-2xl bg-navy p-7 text-cream">
-            <h2 className="t-mono text-mist">What&rsquo;s built in</h2>
-            <ul className="mt-5 grid gap-3">
-              {project.features.map((feature) => (
-                <li key={feature} className="flex gap-2.5">
-                  <Check className="mt-0.5 text-ice" />
-                  {feature}
-                </li>
+      <div className="wrap section grid gap-x-16 gap-y-14 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
+        <div>
+          <section aria-labelledby="goal">
+            <h2 id="goal" className="type-2">
+              The goal
+            </h2>
+            <p className="type-lede mt-6 max-w-[58ch]">{project.goal}</p>
+          </section>
+          <section aria-labelledby="decisions" className="mt-16">
+            <h2 id="decisions" className="type-2">
+              Design decisions
+            </h2>
+            <dl className="mt-7 border-t-2 border-black">
+              {project.decisions.map((decision) => (
+                <div
+                  key={decision.title}
+                  className="grid gap-x-8 gap-y-2 border-b border-line py-6 sm:grid-cols-[minmax(0,14rem)_minmax(0,1fr)]"
+                >
+                  <dt className="type-4">{decision.title}</dt>
+                  <dd className="type-body">{decision.body}</dd>
+                </div>
               ))}
-            </ul>
-            <p className="mt-5 text-sm text-mist">
-              A concept project: a fictional business designed as a portfolio piece. Names, people,
-              reviews, and contact details on the site are illustrative.
-            </p>
-          </div>
+            </dl>
+          </section>
+        </div>
+
+        <aside className="self-start bg-primer p-6 sm:p-9 lg:sticky lg:top-[calc(var(--header)+2.5rem)]">
+          <h2 className="type-3">What&rsquo;s built in</h2>
+          <ul className="type-body mt-5 grid gap-3">
+            {project.features.map((feature) => (
+              <CheckItem key={feature}>{feature}</CheckItem>
+            ))}
+          </ul>
+          <p className="mt-6 border-t border-line pt-5">
+            A concept project: a fictional business designed as a portfolio piece. Names, people, reviews, and contact
+            details on the site are illustrative.
+          </p>
         </aside>
       </div>
 
-      <nav aria-label="Next project" className="border-t border-cream/10 bg-paper/70">
-        <div className="container-x flex flex-col items-start justify-between gap-6 py-14 sm:flex-row sm:items-center">
-          <div>
-            <p className="t-mono text-stone">Next project</p>
-            <Link href={`/work/${next.slug}/`} className="t-h2 mt-2 block hover:text-ice">
-              {next.name} →
+      <nav aria-label="Next project" className="on-tape bg-tape text-black">
+        <div className="wrap grid items-end gap-x-16 gap-y-8 pt-12 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+          <div className="pb-2 lg:pb-16">
+            <p className="type-lede">Next project</p>
+            <p className="type-1 mt-2 text-black">
+              <Link href={`/work/${next.slug}/`} className="underline-offset-8 hover:underline hover:decoration-4">
+                {next.name}
+              </Link>
+            </p>
+            <Link href="/free-website-check/" className={buttonClass("black", "lg", "mt-8")}>
+              Start your project
             </Link>
           </div>
-          <Button href="/free-website-check/" variant="dark">
-            Start your project
-          </Button>
+          <Link
+            href={`/work/${next.slug}/`}
+            tabIndex={-1}
+            aria-hidden="true"
+            className="block overflow-hidden rounded-t-lg"
+          >
+            <Image
+              src={next.images.desktop}
+              alt=""
+              width={1280}
+              height={800}
+              sizes="(min-width: 64rem) 640px, 92vw"
+              className="block h-auto w-full"
+            />
+          </Link>
         </div>
       </nav>
     </article>

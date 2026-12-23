@@ -1,0 +1,529 @@
+/* The sections under a preview site's hero (components/live/LiveSections.tsx). Each site brings its
+   own colors, corners and headline face from live.css; these rules only lay the parts out. */
+
+.lv-more {
+  height: auto;
+}
+
+.lv-more p {
+  text-wrap: pretty;
+}
+
+.lv-sec {
+  display: grid;
+  gap: 1.5em;
+  padding: 3em 1.25em;
+  background: var(--paper);
+}
+
+.lv-sec[data-tone="card"] {
+  background: var(--card);
+  color: var(--card-ink, var(--ink));
+}
+
+.lv-sec[data-tone="band"] {
+  --accent: var(--band-accent, var(--band-ink));
+  --accent-ink: var(--band-accent-ink, var(--band));
+  background: var(--band);
+  color: var(--band-ink);
+}
+
+.lv-h2 {
+  max-width: 13em;
+  font-family: var(--lv-font);
+  font-size: 2.1em;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.live .lv-h2,
+.live .lv-h3 {
+  text-wrap: balance;
+}
+
+[data-live="fitness"] .lv-h2 {
+  font-size: 1.75em;
+  text-transform: uppercase;
+}
+
+.lv-h3 {
+  font-family: var(--lv-font);
+  font-size: 1.3em;
+  line-height: 1.15;
+}
+
+.lv-line {
+  margin-top: 0.6em;
+  max-width: 30em;
+  font-size: 1.0625em;
+  line-height: 1.45;
+}
+
+.lv-banner {
+  padding: 0.7em 1.25em;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  text-align: center;
+}
+
+.lv-btn-big {
+  display: inline-block;
+  padding: 1em 1.6em;
+  font-size: 1.15em;
+}
+
+/* Photos-to-be: four flat pictures made of the site's colors. */
+.lv-tile,
+.lv-face {
+  --a: var(--p2);
+  --b: var(--p3);
+  --c: var(--p4);
+  display: block;
+  aspect-ratio: 4 / 3;
+  border-radius: min(var(--round, 0.3em), 1em);
+  background:
+    radial-gradient(circle at 68% 42%, var(--b) 0 21%, transparent 21.6%), linear-gradient(var(--a) 64%, var(--c) 64%);
+}
+
+.lv-tile[data-art="1"] {
+  background: conic-gradient(from 135deg at 50% 24%, var(--a) 90deg, transparent 0), linear-gradient(var(--c) 0 0);
+}
+
+.lv-tile[data-art="2"] {
+  background: repeating-linear-gradient(90deg, var(--b) 0 12.5%, var(--a) 12.5% 25%);
+}
+
+.lv-tile[data-art="3"] {
+  background:
+    radial-gradient(circle at 50% 50%, var(--c) 0 26%, transparent 26.6%),
+    linear-gradient(var(--c) 0 0) 50% 100% / 39% 50% no-repeat,
+    var(--a);
+}
+
+.lv-face {
+  width: 7em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 40%, var(--b) 0 24%, transparent 24.6%),
+    radial-gradient(circle at 50% 108%, var(--b) 0 46%, transparent 46.6%), var(--a);
+}
+
+.lv-face[data-art="1"] {
+  --a: var(--p3);
+  --b: var(--p2);
+}
+
+.lv-face[data-art="2"] {
+  --a: var(--p4);
+  --b: var(--p2);
+}
+
+.lv-three {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75em;
+}
+
+.lv-three .lv-h3 {
+  font-size: 1.05em;
+}
+
+.lv-four,
+.lv-mosaic {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5em;
+}
+
+.lv-card {
+  display: grid;
+  align-content: start;
+  gap: 0.6em;
+}
+
+.lv-item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 0.75em;
+  margin-top: 0.6em;
+  font-weight: 600;
+}
+
+.lv-person {
+  display: grid;
+  justify-items: center;
+  gap: 0.6em;
+  text-align: center;
+}
+
+.lv-lines p {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5em;
+  padding-block: 0.85em;
+  border-bottom: 0.0625em solid color-mix(in srgb, currentColor 35%, transparent);
+  font-size: 1.0625em;
+}
+
+.lv-lines p:first-child {
+  border-top: 0.0625em solid color-mix(in srgb, currentColor 35%, transparent);
+}
+
+.lv-lines span:first-child {
+  font-weight: 600;
+}
+
+.lv-lines span:last-child {
+  text-align: right;
+}
+
+.lv-form {
+  display: grid;
+  gap: 0.75em;
+}
+
+.lv-form .lv-btn {
+  justify-self: start;
+}
+
+.lv-form-row {
+  grid-template-columns: 1fr auto;
+}
+
+.lv-input {
+  padding: 0.85em 1em;
+  border: 0.125em solid currentColor;
+  border-radius: min(var(--round, 0.3em), 1.5em);
+}
+
+.lv-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625em;
+}
+
+.lv-chips span {
+  padding: 0.75em 1.25em;
+  border-radius: min(var(--round, 0.3em), 2em);
+  box-shadow: inset 0 0 0 0.125em currentColor;
+  font-size: 1.0625em;
+  font-weight: 600;
+}
+
+.lv-chips [data-on] {
+  background: var(--accent);
+  box-shadow: none;
+  color: var(--accent-ink);
+}
+
+.lv-big {
+  display: block;
+  font-family: var(--lv-font);
+  font-size: 2.75em;
+  line-height: 1.05;
+}
+
+.lv-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1em 2.5em;
+}
+
+.lv-step span:last-child {
+  display: block;
+  margin-top: 0.25em;
+  font-weight: 600;
+}
+
+.lv-quote p:last-child {
+  margin-top: 0.9em;
+}
+
+.lv-quote .lv-h3 {
+  max-width: 20em;
+  font-size: 1.6em;
+}
+
+.lv-video {
+  position: relative;
+}
+
+.lv-video .lv-tile,
+.lv-split .lv-tile {
+  aspect-ratio: 16 / 9;
+}
+
+.lv-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4.5em;
+  height: 4.5em;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background:
+    conic-gradient(from 60deg at 68% 50%, transparent 180deg, var(--accent-ink) 0 240deg, transparent 0) 50% / 34% 40%
+      no-repeat,
+    var(--accent);
+}
+
+/* Blocks, two roads and a river: any town, seen from above. */
+.lv-map {
+  position: relative;
+  overflow: hidden;
+  min-height: 15em;
+  border-radius: min(var(--round, 0.3em), 1em);
+  background:
+    linear-gradient(64deg, transparent 46%, var(--p3) 46% 49.5%, transparent 49.5%),
+    linear-gradient(-18deg, transparent 58%, var(--p4) 58% 65%, transparent 65%),
+    repeating-linear-gradient(90deg, transparent 0 2.7em, color-mix(in srgb, var(--ink) 22%, transparent) 2.7em 2.85em),
+    repeating-linear-gradient(0deg, transparent 0 2.7em, color-mix(in srgb, var(--ink) 22%, transparent) 2.7em 2.85em),
+    var(--card);
+  color: var(--ink);
+}
+
+.lv-pin {
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  padding: 0.55em 1em;
+  translate: -50% -50%;
+  border-radius: min(var(--round, 0.3em), 2em);
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.lv-pin::after {
+  content: "";
+  position: absolute;
+  top: 98%;
+  left: 50%;
+  width: 0.9em;
+  height: 0.6em;
+  translate: -50% 0;
+  background: inherit;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.lv-map p {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 0.7em 1em;
+  background: var(--card);
+  color: var(--card-ink, var(--ink));
+}
+
+.lv-logos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75em 2.25em;
+  font-family: var(--lv-font);
+  font-size: 1.4em;
+}
+
+.lv-compare {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.lv-compare .lv-tile {
+  aspect-ratio: 1;
+  border-radius: 0;
+}
+
+.lv-compare .lv-tile:first-child {
+  filter: grayscale(1) contrast(0.6);
+}
+
+.lv-compare > span:not(.lv-tile) {
+  position: absolute;
+  bottom: 0;
+  padding: 0.5em 0.9em;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+}
+
+.lv-compare > span:last-child {
+  right: 0;
+}
+
+.lv-chat {
+  display: grid;
+  gap: 0.625em;
+  max-width: 26em;
+}
+
+.lv-chat p {
+  width: max-content;
+  max-width: 88%;
+  padding: 0.75em 1.1em;
+  border-radius: 1.2em 1.2em 1.2em 0.2em;
+  box-shadow: inset 0 0 0 0.125em currentColor;
+}
+
+.lv-chat p:last-child {
+  justify-self: end;
+  border-radius: 1.2em 1.2em 0.2em;
+  background: var(--accent);
+  box-shadow: none;
+  color: var(--accent-ink);
+}
+
+.lv-cal {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.3em;
+}
+
+.lv-cal span {
+  display: grid;
+  aspect-ratio: 1;
+  place-items: center;
+  font-weight: 600;
+}
+
+.lv-cal [data-on] {
+  border-radius: min(var(--round, 0.3em), 2em);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.lv-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em 1.75em;
+  padding: 2em 1.25em;
+  background: var(--foot, var(--ink));
+  color: var(--foot-ink, var(--paper));
+  font-weight: 600;
+}
+
+[data-live="fitness"] {
+  --foot: var(--band);
+  --foot-ink: var(--band-ink);
+}
+
+/* Sections side by side. Each cell is a container of its own, so what's in it lays itself out for the
+   room it has and not for the whole page. */
+.lv-cell {
+  container: live / inline-size;
+  display: grid;
+}
+
+.lv-cell .lv-sec {
+  align-content: center;
+}
+
+.lv-cell .lv-banner {
+  display: grid;
+  place-content: center;
+}
+
+@container live (min-width: 48em) {
+  .lv-row {
+    display: grid;
+    grid-template-columns: var(--cols);
+  }
+}
+
+@container live (min-width: 30em) and (max-width: 47.99em) {
+  .lv-cell .lv-sec {
+    padding: 4em 3.5em;
+  }
+
+  .lv-cell .lv-h2 {
+    font-size: 2.6em;
+  }
+}
+
+@container live (min-width: 48em) {
+  .lv-sec {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 2em 4em;
+    padding: 4em 2.25em;
+  }
+
+  /* Pictures want the whole width, with the heading on top. */
+  .lv-sec:is(.lv-sec-cards, .lv-sec-gallery, .lv-sec-social, .lv-sec-products) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lv-h2 {
+    font-size: 2.9em;
+  }
+
+  [data-live="fitness"] .lv-h2 {
+    font-size: 2.4em;
+  }
+
+  .lv-three {
+    gap: 1.5em;
+  }
+
+  .lv-three .lv-h3 {
+    font-size: 1.5em;
+  }
+
+  .lv-person .lv-h3 {
+    font-size: 1.2em;
+  }
+
+  .lv-face {
+    width: 8.5em;
+  }
+
+  .lv-four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1em;
+  }
+
+  .lv-mosaic {
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 1em;
+  }
+
+  .lv-mosaic .lv-tile:first-child {
+    grid-row: span 2;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .lv-mosaic .lv-tile:last-child {
+    grid-column: span 2;
+    aspect-ratio: 8 / 3;
+  }
+
+  .lv-form:not(.lv-form-row) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .lv-foot {
+    padding-inline: 2.25em;
+  }
+}
+
+@container live (min-width: 64em) {
+  .lv-sec {
+    padding: 5em 3.5em;
+  }
+
+  .lv-foot {
+    padding-inline: 3.5em;
+  }
+
+  .lv-h2 {
+    font-size: 3.25em;
+  }
+
+  [data-live="fitness"] .lv-h2 {
+    font-size: 2.75em;
+  }
+}

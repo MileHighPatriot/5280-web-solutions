@@ -1,0 +1,913 @@
+/* The blueprint (components/blueprint/). White lines on blue, drawn to scale: --in is one inch of
+   the tape under the sheet, and a section at 2 inches that's 37 wide really is, against the tape. */
+.bp {
+  color: var(--color-white);
+  background:
+    linear-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1px) 50% 0 / 3rem 3rem,
+    linear-gradient(90deg, rgb(255 255 255 / 0.09) 1px, transparent 1px) 50% 0 / 3rem 3rem,
+    var(--color-chalk);
+  padding-bottom: clamp(3.5rem, 6vw, 5.5rem);
+}
+
+.bp-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.bp .field-label {
+  color: var(--color-white);
+}
+
+.bp .bp-form .input {
+  border-color: var(--color-white);
+}
+
+.bp-desk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3rem 2.5rem;
+  margin-top: 1.75rem;
+}
+
+/* ---------- Plan, desktop, phone ---------- */
+.bp-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.bp-views {
+  display: flex;
+  gap: 0.375rem;
+}
+
+.bp-views label {
+  position: relative;
+}
+
+.bp-views input + span {
+  display: flex;
+  align-items: center;
+  height: 2.75rem;
+  padding-inline: 0.875rem;
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.5);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.bp-views label:hover input + span {
+  box-shadow: inset 0 0 0 2px var(--color-white);
+}
+
+.bp-views input:checked + span {
+  background: var(--color-tape);
+  box-shadow: none;
+  color: var(--color-black);
+}
+
+.bp-views input:focus-visible + span {
+  outline: 3px solid var(--color-white);
+  outline-offset: 3px;
+}
+
+.bp-acts {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.bp-acts button {
+  min-height: 2.75rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.bp-acts button:hover {
+  text-decoration-thickness: 3px;
+}
+
+.bp-help {
+  margin-top: 1rem;
+  font-size: 0.9375rem;
+}
+
+/* ---------- The sheet on its tape ---------- */
+.bp .stage {
+  --case: 0px;
+}
+
+.bp .stage-pull {
+  --len: 24.375;
+  --wmin: var(--max);
+  height: auto;
+  animation: none;
+  transition: --len 0.9s var(--ease-pull);
+}
+
+.bp .stage-pull[data-view="desktop"] {
+  --len: 80;
+}
+
+.bp .stage-window {
+  height: auto;
+}
+
+.bp .stage-tape .tape-case {
+  display: none;
+}
+
+.bp-board {
+  display: none;
+}
+
+.bp-built {
+  font-size: var(--in);
+}
+
+.bp-built > .lv-screen {
+  height: calc(var(--in) * 46);
+}
+
+@media (min-width: 48rem) {
+  .bp-form {
+    grid-template-columns: 1.2fr 1fr 1fr;
+  }
+
+  .bp .stage {
+    --case: 4.5rem;
+    --case-h: 4.25rem;
+    --blade: clamp(2rem, calc(100vw / 36), 2.5rem);
+  }
+
+  .bp .stage-pull {
+    --wmin: calc(var(--max) * 0.44);
+  }
+
+  .bp .stage-pull[data-view="plan"] {
+    --len: 80;
+  }
+
+  .bp .stage-tape {
+    position: sticky;
+    z-index: 5;
+    bottom: 0;
+  }
+
+  .bp .stage-tape .tape-case {
+    display: flex;
+  }
+
+  .bp .stage-device {
+    font-size: 1.0625rem;
+  }
+
+  .bp-list {
+    display: none;
+  }
+
+  .bp-board {
+    --text: max(0.75rem, calc(var(--in) * 1.3));
+    display: block;
+    position: relative;
+    height: calc(var(--tall) * var(--in));
+    overflow: hidden;
+    /* Ruled every four inches, where the tape prints its numbers. */
+    background:
+      linear-gradient(rgb(255 255 255 / 0.13) 1px, transparent 1px) 0 -1px / 100% calc(var(--in) * 4),
+      linear-gradient(90deg, rgb(255 255 255 / 0.13) 1px, transparent 1px) -1px 0 / calc(var(--in) * 4) 100%,
+      var(--color-chalk-deep);
+  }
+
+  .bp-board > * {
+    position: absolute;
+    left: calc(var(--left) * var(--in));
+    top: calc(var(--top) * var(--in));
+    width: calc(var(--wide) * var(--in));
+    height: calc(var(--high) * var(--in));
+  }
+}
+
+@media (min-width: 80rem) {
+  .bp-desk {
+    grid-template-columns: minmax(0, 1fr) 21.5rem;
+    align-items: start;
+  }
+}
+
+/* ---------- Its parts ---------- */
+.bp-fixed,
+.bp-part {
+  border: 1.5px solid var(--color-white);
+  background: var(--color-chalk);
+  line-height: 1.35;
+}
+
+.bp-fixed {
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+}
+
+.bp-part {
+  --pad: 0.7rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  overflow: hidden;
+  padding: var(--pad);
+  border-style: dashed;
+}
+
+.bp-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  font-size: calc(var(--text) * 1.2);
+  font-weight: 650;
+  line-height: 1.15;
+}
+
+.bp-num {
+  flex-shrink: 0;
+  min-width: 1.45em;
+  padding: 0.14em 0.3em 0.1em;
+  background: var(--color-stud);
+  font: 400 1.15em / 1 var(--font-display);
+  text-align: center;
+}
+
+.bp-legend {
+  font-size: var(--text);
+  line-height: 1.35;
+}
+
+.bp-sketch {
+  margin-top: auto;
+  font-size: max(0.6875rem, calc(var(--text) * 0.92));
+  line-height: 1.2;
+}
+
+@media (min-width: 48rem) {
+  .bp-part {
+    position: absolute;
+    cursor: grab;
+    user-select: none;
+    transition:
+      left 0.3s var(--ease-pull),
+      top 0.3s var(--ease-pull),
+      width 0.3s var(--ease-pull),
+      height 0.3s var(--ease-pull);
+  }
+
+  .bp-fixed {
+    transition: top 0.3s var(--ease-pull);
+  }
+
+  .bp-part .bp-title {
+    padding-right: 1.75rem;
+    touch-action: none;
+  }
+
+  .bp-part:hover {
+    border-style: solid;
+  }
+
+  .bp-part[data-held] {
+    z-index: 3;
+    border: 2px solid var(--color-tape);
+    cursor: grabbing;
+    transition: none;
+  }
+
+  .bp-part:focus-visible {
+    z-index: 2;
+    outline-offset: -1px;
+  }
+
+  .bp-landing {
+    border: 2px dashed var(--color-tape);
+    background: rgb(255 205 28 / 0.18);
+  }
+}
+
+.bp-x {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.5rem;
+  cursor: pointer;
+}
+
+.bp-x:hover {
+  background: var(--color-white);
+  color: var(--color-chalk);
+}
+
+.bp-x:focus-visible {
+  outline-offset: -3px;
+}
+
+.bp-corner {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  cursor: nwse-resize;
+  touch-action: none;
+  background: linear-gradient(135deg, transparent calc(100% - 0.8rem), var(--color-white) 0);
+}
+
+.bp-part[data-held] .bp-corner {
+  background: linear-gradient(135deg, transparent calc(100% - 0.8rem), var(--color-tape) 0);
+}
+
+/* Drawn one after another, each from its left edge, when the visitor asks for a new plan. */
+[data-drawn] :is(.bp-part) {
+  animation: bp-draw 0.5s var(--ease-pull) backwards;
+}
+
+@keyframes bp-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+/* ---------- The line drawings ---------- */
+.bp-box,
+.bp-photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 0.4em 0.6em;
+  border: 1px dashed rgb(255 255 255 / 0.75);
+  text-align: center;
+}
+
+.bp-box[data-solid] {
+  border: 1.5px solid var(--color-white);
+  font-weight: 600;
+}
+
+.bp-photo {
+  --line: rgb(255 255 255 / 0.75);
+  padding: 0;
+  border-style: solid;
+  border-color: var(--line);
+  background:
+    linear-gradient(
+      to top right,
+      transparent calc(50% - 0.6px),
+      var(--line) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    ),
+    linear-gradient(
+      to bottom right,
+      transparent calc(50% - 0.6px),
+      var(--line) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    );
+}
+
+.bp-photo span {
+  padding: 0.2em 0.6em;
+  background: var(--color-chalk);
+}
+
+.bp-wide {
+  height: 3.6em;
+}
+
+.bp-tall {
+  height: 4.2em;
+}
+
+.bp-line {
+  display: block;
+  height: 1.5px;
+  background: rgb(255 255 255 / 0.75);
+}
+
+.bp-lines {
+  display: grid;
+  align-content: center;
+  gap: 0.6em;
+}
+
+.bp-rows > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  padding-block: 0.3em;
+  border-top: 1px dashed rgb(255 255 255 / 0.6);
+}
+
+.bp-even {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 0.5em;
+}
+
+.bp-joined {
+  gap: 0;
+}
+
+.bp-flow,
+.bp-form-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+}
+
+.bp-form-line {
+  flex-wrap: nowrap;
+}
+
+.bp-form-line .bp-box {
+  white-space: nowrap;
+}
+
+.bp-form-line .bp-box:not([data-solid]) {
+  flex: 1;
+  justify-content: flex-start;
+}
+
+.bp-stats {
+  gap: 0.25em 1.75em;
+}
+
+.bp-stats b {
+  font: 400 1.7em / 1 var(--font-display);
+}
+
+.bp-steps {
+  display: flex;
+  gap: 1.75em;
+  counter-reset: step;
+}
+
+.bp-steps > span {
+  position: relative;
+  counter-increment: step;
+}
+
+.bp-steps > span::before {
+  content: counter(step);
+  display: inline-block;
+  margin-right: 0.4em;
+  padding: 0.1em 0.45em;
+  border: 1.5px solid var(--color-white);
+}
+
+.bp-faces > span {
+  display: grid;
+  justify-items: center;
+  gap: 0.5em;
+}
+
+.bp-face {
+  width: 2.4em;
+  height: 2.4em;
+  border: 1.5px solid var(--color-white);
+  border-radius: 50%;
+}
+
+.bp-map {
+  display: grid;
+  height: 3.8em;
+  border: 1px solid rgb(255 255 255 / 0.75);
+}
+
+.bp-map svg {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+}
+
+.bp-map path {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.75);
+  vector-effect: non-scaling-stroke;
+}
+
+.bp-map .bp-map-pin {
+  place-self: center;
+  width: auto;
+  height: 2.2em;
+}
+
+.bp-map .bp-map-pin path {
+  fill: var(--color-white);
+}
+
+.bp-stars {
+  display: block;
+  height: 1.3em;
+  fill: none;
+  stroke: var(--color-white);
+  stroke-width: 1.4;
+}
+
+.bp-talk .bp-box {
+  width: max-content;
+}
+
+.bp-talk .bp-box[data-solid] {
+  justify-self: end;
+}
+
+.bp-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.25em;
+}
+
+.bp-days span {
+  height: 1.9em;
+  border: 1px dashed rgb(255 255 255 / 0.6);
+}
+
+.bp-days [data-solid] {
+  border: 0;
+  background: var(--color-white);
+}
+
+/* The menu, first screen, and footer every site has. */
+.bp-menu,
+.bp-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5em;
+  min-width: 0;
+  height: 100%;
+  padding-inline: 1.25em;
+  font-size: var(--text);
+}
+
+.bp-menu b {
+  overflow: hidden;
+  font-size: 1.2em;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bp-menu-links {
+  display: flex;
+  gap: 1.75em;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.bp-menu .bp-box {
+  white-space: nowrap;
+}
+
+.bp-hero-words {
+  display: grid;
+  gap: 1em;
+}
+
+.bp-headline {
+  max-width: 13em;
+  font: 400 calc(var(--in, 1rem) * 5.6) / 0.95 var(--font-display);
+  text-wrap: balance;
+}
+
+.bp-hero-photo {
+  width: calc(var(--in) * 26);
+  height: calc(var(--in) * 16);
+}
+
+.bp-footer {
+  padding-inline: 1.25em;
+  font-size: var(--text);
+}
+
+/* ---------- On a phone ---------- */
+@media (max-width: 47.99rem) {
+  .bp-list {
+    --text: 1rem;
+    display: grid;
+    gap: 0.625rem;
+    padding: 0.625rem;
+    background: var(--color-chalk-deep);
+  }
+
+  .bp-list ol {
+    display: grid;
+    gap: 0.625rem;
+  }
+
+  .bp-list .bp-part {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.5rem 0.25rem;
+    align-items: center;
+    padding: 0.35rem 0 0.875rem 0.75rem;
+  }
+
+  .bp-list .bp-title {
+    font-size: 1.0625rem;
+  }
+
+  .bp-list :is(.bp-legend, .bp-sketch) {
+    grid-column: 1 / -1;
+    margin-right: 0.75rem;
+  }
+
+  .bp-list .bp-sketch {
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+  }
+
+  .bp-row-buttons {
+    display: flex;
+  }
+
+  .bp-row-buttons button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    cursor: pointer;
+  }
+
+  .bp-row-buttons button:disabled {
+    opacity: 0.3;
+  }
+
+  .bp-list .bp-menu {
+    height: 3.5rem;
+    padding-inline: 0.75rem;
+  }
+
+  .bp-menu-links,
+  .bp-hero-photo {
+    display: none;
+  }
+
+  .bp-list .bp-hero {
+    padding: 1.25rem 0.75rem;
+  }
+
+  .bp-headline {
+    font-size: 2.25rem;
+  }
+
+  .bp-list .bp-footer {
+    padding: 0.875rem 0.75rem;
+  }
+}
+
+/* ---------- Everything that could go on it ---------- */
+.bp-features {
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-white);
+  color: var(--color-body);
+}
+
+.bp .bp-features :is(h2, h3) {
+  color: var(--color-black);
+}
+
+.bp-features :focus-visible {
+  outline-color: var(--color-chalk);
+}
+
+.bp-features-head {
+  padding: 1.5rem 1.25rem 1.25rem;
+}
+
+.bp-features .input {
+  min-height: 3rem;
+  padding-block: 0.5rem;
+}
+
+.bp-features summary {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1.25rem;
+  border-top: 1px solid var(--color-line);
+  color: var(--color-black);
+  list-style: none;
+  cursor: pointer;
+}
+
+.bp-features summary::-webkit-details-marker {
+  display: none;
+}
+
+.bp-features summary:hover {
+  background: var(--color-primer);
+}
+
+.bp-features summary > :first-child {
+  flex: 1;
+}
+
+.bp-features details[open] summary svg {
+  rotate: 180deg;
+}
+
+.bp-features :is(summary, .bp-feature):focus-visible {
+  outline-offset: -3px;
+}
+
+.bp-features ul {
+  padding-bottom: 0.75rem;
+}
+
+.bp-feature {
+  display: flex;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.6rem 1.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+
+.bp-feature:hover {
+  background: var(--color-tape-pale);
+}
+
+.bp-feature > :first-child {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 1.625rem;
+  height: 1.625rem;
+  border-radius: 2px;
+}
+
+.bp-feature > :first-child:not(.tick) {
+  box-shadow: inset 0 0 0 2px var(--color-black);
+  color: var(--color-black);
+}
+
+.bp-feature strong {
+  display: block;
+  color: var(--color-black);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+@media (min-width: 48rem) and (max-width: 79.99rem) {
+  .bp-features ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 80rem) {
+  .bp-features {
+    position: sticky;
+    top: calc(var(--header) + 2rem);
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100svh - var(--header) - 4rem);
+  }
+
+  .bp-features-list {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+/* ---------- Pages and title block ---------- */
+.bp-sheet {
+  display: grid;
+  gap: 2.5rem 4rem;
+  margin-top: 3.5rem;
+}
+
+/* A sitemap: every page hangs off one line from Home, however many rows that takes. */
+.bp-home,
+.bp-tree span {
+  display: block;
+  width: fit-content;
+  height: 2.5rem;
+  padding-inline: 0.875rem;
+  border: 1.5px solid var(--color-white);
+  background: var(--color-chalk);
+  font-weight: 600;
+  line-height: 2.35rem;
+  white-space: nowrap;
+}
+
+.bp-home {
+  margin-top: 1.25rem;
+}
+
+.bp-tree {
+  --drop: 1.125rem;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.875rem;
+  overflow: hidden;
+  margin-left: 1.25rem;
+  padding-top: var(--drop);
+}
+
+.bp-tree li {
+  position: relative;
+  padding-top: var(--drop);
+}
+
+.bp-tree::before,
+.bp-tree li::before,
+.bp-tree li::after {
+  content: "";
+  position: absolute;
+  background: var(--color-white);
+}
+
+.bp-tree::before {
+  top: 0;
+  bottom: calc(2.5rem + var(--drop) - 1.5px);
+  left: 0;
+  width: 1.5px;
+}
+
+.bp-tree li::before {
+  top: 0;
+  right: calc(100% - 1.25rem);
+  width: 100vw;
+  height: 1.5px;
+}
+
+.bp-tree li::after {
+  top: 0;
+  left: 1.25rem;
+  width: 1.5px;
+  height: var(--drop);
+}
+
+.bp-block {
+  align-self: end;
+  border: 1.5px solid var(--color-white);
+  background: var(--color-chalk);
+}
+
+.bp-block > div {
+  padding: 0.7rem 1rem 0.8rem;
+}
+
+.bp-block > div + div {
+  border-top: 1.5px solid var(--color-white);
+}
+
+.bp-block dt {
+  font-size: 0.9375rem;
+}
+
+.bp-block dd {
+  font-size: 1.125rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+@media (min-width: 48rem) {
+  .bp-sheet {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+  }
+
+  .bp-block {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+  }
+
+  .bp-block > div + div {
+    border-top: 0;
+  }
+
+  .bp-block > div:nth-child(even) {
+    border-left: 1.5px solid var(--color-white);
+  }
+
+  .bp-block > div:nth-child(n + 3) {
+    border-top: 1.5px solid var(--color-white);
+  }
+}

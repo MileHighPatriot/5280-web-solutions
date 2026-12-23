@@ -15,6 +15,7 @@ export const site = {
   phone: "7202606089",
   phoneDisplay: "720-260-6089",
   phoneHref: "tel:+17202606089",
+  smsHref: "sms:+17202606089",
   email: "kohlton@5280webs.com",
   emailHref: "mailto:kohlton@5280webs.com",
   // The footer shows the address capitalized; everything else still uses email/emailHref above.

@@ -3,12 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import ServiceIcon from "@/components/ServiceIcon";
+import { navItem } from "@/components/Header";
+import { ChevronIcon } from "@/components/ui/icons";
 import { industries, menuIndustries } from "@/data/industries";
 import { services } from "@/data/services";
 
 /**
- * Desktop "Services" dropdown: the services, the industry pages, and service areas.
+ * Desktop "Services" panel: the services, the industry pages, and service areas.
  * Opens on hover (with a short grace period) or click, closes on Escape, outside
  * click, or navigation.
  */
@@ -71,101 +72,70 @@ export default function ServicesMenu({ active }: { active: boolean }) {
   return (
     <div
       ref={wrapRef}
-      className="relative"
+      className="flex"
       onPointerEnter={(event) => event.pointerType === "mouse" && show()}
       onPointerLeave={(event) => event.pointerType === "mouse" && hide()}
       onBlur={(event) => !event.currentTarget.contains(event.relatedTarget as Node) && setOpen(false)}
     >
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-controls="services-menu"
-        onClick={toggle}
-        className={`relative flex items-center gap-1.5 py-2 text-[0.95rem] font-medium transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-gold after:transition-transform after:duration-300 ${
-          active || open
-            ? "text-cream after:scale-x-100"
-            : "text-cream/75 after:scale-x-0 hover:text-cream hover:after:scale-x-100"
-        }`}
-      >
+      <button type="button" aria-expanded={open} aria-controls="services-menu" onClick={toggle} className={navItem(active || open)}>
         Services
-        <svg
-          viewBox="0 0 12 12"
-          aria-hidden="true"
-          className={`h-3 w-3 transition-transform duration-300 ${open ? "rotate-180" : ""}`}
-        >
-          <path
-            d="m2.5 4.5 3.5 3.5 3.5-3.5"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-          />
-        </svg>
+        <ChevronIcon className={`h-3.5 w-3.5 ${open ? "rotate-180" : ""}`} />
       </button>
 
       <div
         id="services-menu"
         inert={!open}
-        className={`absolute top-full left-1/2 z-50 w-[46rem] -translate-x-1/2 pt-5 transition-[opacity,translate] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-          open ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0"
+        className={`on-black absolute inset-x-0 top-full z-50 bg-black text-white transition-[clip-path,visibility] duration-300 ease-pull ${
+          open ? "visible [clip-path:inset(0)]" : "invisible [clip-path:inset(0_0_100%_0)]"
         }`}
       >
-        <div className="relative isolate overflow-clip rounded-2xl bg-navy-2 text-cream shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)] ring-1 ring-cream/10">
-          <div aria-hidden="true" className="blueprint absolute inset-0 -z-10 opacity-60" />
-          <div className="grid grid-cols-[1fr_1.1fr]">
-            <div className="p-6">
-              <p className="t-mono text-mist">What we do</p>
-              <ul className="mt-3 grid gap-1">
-                {services.map((service) => (
-                  <li key={service.id}>
-                    <Link
-                      href={`/services/#${service.id}`}
-                      className="group flex items-center gap-3 rounded-xl p-2.5 transition-colors hover:bg-cream/[0.06]"
-                    >
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-navy ring-1 ring-cream/10 transition-colors group-hover:ring-ice/60">
-                        <ServiceIcon id={service.id} className="h-6 w-6 text-cream" />
-                      </span>
-                      <span className="font-semibold">{service.title}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="border-l border-cream/10 p-6">
-              <p className="t-mono text-mist">Who we help</p>
-              <ul className="mt-3 grid gap-0.5">
-                {menuIndustries.map((industry) => (
-                  <li key={industry.slug}>
-                    <Link
-                      href={`/industries/${industry.slug}/`}
-                      className="group flex items-center justify-between rounded-lg px-2.5 py-2 text-[0.95rem] text-cream/85 transition-colors hover:bg-cream/[0.06] hover:text-cream"
-                    >
-                      {industry.label}
-                      <span
-                        aria-hidden="true"
-                        className="text-ice opacity-0 transition-[opacity,translate] group-hover:translate-x-0.5 group-hover:opacity-100"
-                      >
-                        →
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+        <div className="wrap grid grid-cols-[1.35fr_1fr] gap-x-12 pt-10 pb-8 xl:gap-x-20">
+          <div>
+            <h2 className="type-small font-normal text-chalkdust">What we do</h2>
+            <ul className="mt-4 grid grid-cols-2 gap-x-10 gap-y-7">
+              {services.map((service) => (
+                <li key={service.id}>
+                  <Link href={`/services/#${service.id}`} className="group block">
+                    <span className="type-3 block decoration-tape decoration-4 underline-offset-4 group-hover:underline">
+                      {service.title}
+                    </span>
+                    <span className="type-small mt-1.5 block text-chalkdust">{service.short}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
-          <div className="flex items-center justify-between gap-4 border-t border-cream/10 bg-navy/60 px-6 py-3.5 text-sm">
-            <Link href="/services/" className="font-bold hover:text-ice">
-              All services →
-            </Link>
-            <div className="flex gap-5">
-              <Link href="/industries/" className="text-cream/80 hover:text-ice">
-                All {industries.length} industries
-              </Link>
-              <Link href="/areas/" className="text-cream/80 hover:text-ice">
-                Service areas
-              </Link>
-            </div>
+          <div>
+            <h2 className="type-small font-normal text-chalkdust">Who we help</h2>
+            <ul className="mt-3 grid grid-cols-2 gap-x-8">
+              {menuIndustries.map((industry) => (
+                <li key={industry.slug}>
+                  <Link
+                    href={`/industries/${industry.slug}/`}
+                    className="flex min-h-11 items-center leading-tight font-medium decoration-tape decoration-2 underline-offset-4 hover:underline"
+                  >
+                    {industry.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
+        </div>
+        <div className="bg-tape text-black">
+          <ul className="wrap flex gap-9 text-[1rem] font-semibold">
+            {[
+              ["/services/", "All services"],
+              ["/industries/", `All ${industries.length} industries`],
+              ["/areas/", "Service areas"],
+              ["/blueprint/", "Website blueprint"],
+            ].map(([href, label]) => (
+              <li key={href}>
+                <Link href={href} className="flex min-h-12 items-center underline-offset-4 hover:underline">
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </div>

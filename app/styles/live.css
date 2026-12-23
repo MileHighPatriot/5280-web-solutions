@@ -1,0 +1,914 @@
+/* The live preview sites (components/live/LiveSite.tsx).
+
+   Units: 1em = 16px of the site being shown = one inch of tape. The site is a size container, and
+   its breakpoints are written in em, so they fire at the site's own 768 and 1024px however small
+   it's drawn. Whatever holds a site is a size container called "screen" (.lv-screen); short
+   screens get tighter type so the buttons always show. */
+
+.lv-screen {
+  container: screen / size;
+  overflow: hidden;
+}
+
+.live {
+  container: live / inline-size;
+  height: 100%;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-text), sans-serif;
+  line-height: 1.4;
+  user-select: none;
+}
+
+.lv-page {
+  display: flex;
+  flex-direction: column;
+}
+
+.live p {
+  text-wrap: balance;
+}
+
+/* ---------- Menu ---------- */
+.lv-nav {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 1.5em;
+  height: var(--nav, 3.75em);
+  padding-inline: 1.25em;
+}
+
+.lv-logo {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--lv-font);
+  font-size: 1.25em;
+  line-height: 1.3;
+}
+
+.lv-links,
+.lv-nav-btn {
+  display: none;
+}
+
+.lv-links span {
+  font-size: 1em;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.lv-burger {
+  width: 1.5em;
+  height: 1em;
+  flex-shrink: 0;
+  background: linear-gradient(currentColor 0 0) 0 0 / 100% 0.14em no-repeat,
+    linear-gradient(currentColor 0 0) 0 50% / 100% 0.14em no-repeat,
+    linear-gradient(currentColor 0 0) 0 100% / 100% 0.14em no-repeat;
+}
+
+/* ---------- Hero ---------- */
+.lv-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100cqb - var(--nav, 3.75em));
+  overflow: hidden;
+}
+
+.lv-copy {
+  position: relative;
+  z-index: 1;
+  padding: 1.25em 1.25em 0;
+}
+
+.lv-h {
+  font-family: var(--lv-font);
+  font-size: 2.75em;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+}
+
+.lv-sub {
+  margin-top: 0.8em;
+  max-width: 26em;
+  font-size: 1.0625em;
+  line-height: 1.45;
+}
+
+.lv-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625em;
+  margin-top: 1.25em;
+}
+
+.lv-btn {
+  padding: 0.8em 1.15em;
+  border-radius: var(--round, 0.3em);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 1em;
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.lv-btn-2 {
+  background: none;
+  color: inherit;
+  box-shadow: inset 0 0 0 0.125em currentColor;
+}
+
+.lv-art-box {
+  position: absolute;
+  inset: 0;
+}
+
+.lv-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Ground runs edge to edge along the bottom. A piece stands on it and is sized by the room left
+   over, so nothing gets its roof cut off in a short window. */
+.lv-ground {
+  position: absolute;
+  inset: auto 0 0;
+  display: block;
+  width: 100%;
+}
+
+.lv-piece {
+  position: absolute;
+  bottom: 0;
+  display: block;
+  overflow: visible;
+}
+
+@container live (min-width: 48em) {
+  .lv-page {
+    --nav: 4.5em;
+  }
+  .lv-nav {
+    padding-inline: 2.25em;
+    gap: 1.25em;
+  }
+  .lv-logo {
+    font-size: 1.3em;
+  }
+  .lv-links {
+    display: flex;
+    gap: 1.25em;
+  }
+  .lv-nav-btn {
+    display: block;
+  }
+  .lv-burger {
+    display: none;
+  }
+  .lv-copy {
+    padding: 2em 2.25em 0;
+  }
+  .lv-h {
+    font-size: 4em;
+  }
+  .lv-sub {
+    font-size: 1.1875em;
+  }
+
+  @container screen (max-height: 28em) {
+    .lv-page {
+      --nav: 4em;
+    }
+    .lv-copy {
+      padding-top: 1.1em;
+    }
+    .lv-sub {
+      margin-top: 0.6em;
+      font-size: 1.125em;
+    }
+    .lv-btns {
+      margin-top: 1em;
+    }
+  }
+}
+
+@container live (min-width: 64em) {
+  .lv-nav,
+  .lv-copy {
+    padding-inline: 3.5em;
+  }
+  .lv-h {
+    font-size: 5em;
+  }
+  .lv-logo {
+    font-size: 1.5em;
+  }
+  .lv-nav,
+  .lv-links {
+    gap: 1.75em;
+  }
+
+  @container screen (max-height: 28em) {
+    .lv-h {
+      font-size: 4.25em;
+    }
+  }
+
+  @container screen (max-height: 23.5em) {
+    .lv-page {
+      --nav: 3.75em;
+    }
+    .lv-nav-btn {
+      padding-block: 0.65em;
+    }
+    .lv-screen .live .lv-copy {
+      padding-top: 0.75em;
+    }
+    .lv-screen .live .lv-h {
+      font-size: var(--h-short, 3.75em);
+    }
+  }
+}
+
+/* ---------- Contractor: sky, timber, one orange door ---------- */
+[data-live="contractors"] {
+  --paper: #cfe6ee;
+  --ink: #123a33;
+  --accent: #f0662a;
+  --accent-ink: #1b0d04;
+  --card: #fff;
+  --band: #123a33;
+  --band-ink: #fff;
+  --p2: #f0662a;
+  --p3: #ffd676;
+  --p4: #5f9a72;
+}
+
+.lv-hills {
+  height: 11em;
+}
+
+.lv-house {
+  right: -0.5em;
+  height: clamp(9em, 100cqb - 23.5em, 15em);
+  aspect-ratio: 640 / 372;
+}
+
+@container live (min-width: 48em) {
+  .lv-hills {
+    height: 13em;
+  }
+  .lv-house {
+    right: -5.5em;
+    height: clamp(12em, 100cqb - 13em, 19em);
+  }
+}
+
+@container live (min-width: 64em) {
+  [data-live="contractors"] .lv-h {
+    max-width: 8.5em;
+  }
+  .lv-hills {
+    /* A short window sinks the hills so they stay out of the copy. */
+    height: 18.75em;
+    bottom: clamp(-4.2em, 100cqb - 25.5em, 0em);
+  }
+  .lv-house {
+    right: 0.5em;
+    height: clamp(12em, 100cqb - 5.5em, 24em);
+  }
+}
+
+/* ---------- Restaurant: a full table on a spruce-green cloth ---------- */
+[data-live="restaurants"] {
+  --paper: #10403c;
+  --ink: #ffe9b8;
+  --accent: #ff7043;
+  --accent-ink: #250b02;
+  --round: 99em;
+  --card: #1a524d;
+  --band: #ffe9b8;
+  --band-ink: #10403c;
+  --p2: #ff7043;
+  --p3: #8fb74c;
+  --p4: #7fb3a4;
+
+  .lv-copy {
+    text-align: center;
+  }
+  .lv-sub {
+    margin-inline: auto;
+  }
+  .lv-btns {
+    justify-content: center;
+  }
+  .lv-h {
+    line-height: 1;
+  }
+}
+
+.lv-dish {
+  position: absolute;
+}
+
+.lv-dish-a {
+  width: 13em;
+  left: -2.5em;
+  bottom: -4em;
+}
+
+.lv-dish-b {
+  width: 17em;
+  right: -5.5em;
+  bottom: 3.2em;
+  rotate: -14deg;
+}
+
+.lv-dish-c {
+  width: 9em;
+  right: 1.2em;
+  bottom: -5em;
+}
+
+.lv-dish-d {
+  width: 5.5em;
+  left: 1.5em;
+  bottom: 9.6em;
+}
+
+.lv-dish-e {
+  display: none;
+}
+
+@container live (min-width: 48em) {
+  [data-live="restaurants"] .lv-copy {
+    width: 33em;
+    margin-inline: auto;
+    padding-inline: 0;
+  }
+  .lv-dish-a {
+    width: 17em;
+    left: -5em;
+    bottom: -3em;
+  }
+  .lv-dish-b {
+    width: 21em;
+    right: -9em;
+    bottom: auto;
+    top: 0.5em;
+    rotate: -24deg;
+  }
+  .lv-dish-c {
+    width: 14em;
+    right: -2.5em;
+    bottom: -6em;
+  }
+  .lv-dish-d {
+    width: 7em;
+    left: 1em;
+    bottom: auto;
+    top: 1.5em;
+  }
+
+  @container screen (min-height: 30em) {
+    .lv-dish-e {
+      display: block;
+      width: 15em;
+      left: 50%;
+      bottom: 0.5em;
+      margin-left: -7.5em;
+    }
+  }
+
+  @container screen (max-height: 28em) {
+    [data-live="restaurants"] .lv-h {
+      font-size: 3.1em;
+    }
+    .lv-dish-b {
+      right: -12.5em;
+    }
+  }
+}
+
+@container live (max-width: 47.99em) {
+  @container screen (max-height: 32em) {
+    [data-live="restaurants"] .lv-h {
+      font-size: 2.3em;
+    }
+    .lv-dish-a {
+      width: 11.5em;
+      bottom: -4.5em;
+    }
+    .lv-dish-c {
+      width: 10em;
+      right: 1.5em;
+      bottom: -4.5em;
+    }
+    .lv-dish-b,
+    .lv-dish-d {
+      display: none;
+    }
+  }
+}
+
+@container live (min-width: 64em) {
+  [data-live="restaurants"] .lv-copy {
+    width: 43em;
+  }
+  [data-live="restaurants"] .lv-h {
+    font-size: 4.4em;
+  }
+  .lv-dish-a {
+    width: 21em;
+    left: -3.5em;
+    bottom: -4em;
+  }
+  .lv-dish-b {
+    width: 24em;
+    right: -6.5em;
+    top: 1em;
+  }
+  .lv-dish-c {
+    right: 5em;
+  }
+  .lv-dish-d {
+    left: 5em;
+  }
+
+  @container screen (max-height: 28em) {
+    .lv-dish-a {
+      width: 18em;
+    }
+    .lv-dish-b {
+      width: 20em;
+      right: -5.5em;
+      top: 0;
+    }
+    [data-live="restaurants"] .lv-h {
+      font-size: 4em;
+    }
+  }
+}
+
+/* ---------- Church: first light. Centred, until a wide, short screen puts it in a chapel window ---------- */
+[data-live="churches"] {
+  --paper: #ffcfa3;
+  --ink: #241f57;
+  --accent: #241f57;
+  --accent-ink: #fff3df;
+  --round: 0.15em;
+  --card: #fff3df;
+  --band: #2c2662;
+  --band-ink: #fff3df;
+  --p2: #a2638f;
+  --p3: #e98f72;
+  --p4: #ffcf6b;
+
+  .lv-copy {
+    text-align: center;
+  }
+  .lv-h {
+    letter-spacing: -0.03em;
+  }
+  .lv-sub {
+    margin-inline: auto;
+  }
+  .lv-btns {
+    justify-content: center;
+  }
+}
+
+.lv-ridges {
+  height: 14em;
+}
+
+.lv-chapel {
+  left: 50%;
+  bottom: 0.9em;
+  height: clamp(7em, 100cqb - 20em, 15em);
+  aspect-ratio: 280 / 300;
+  translate: -50% 0;
+}
+
+@container live (min-width: 48em) {
+  [data-live="churches"] {
+    .lv-copy {
+      padding-top: 0.75em;
+    }
+    .lv-h {
+      font-size: 4.25em;
+    }
+    .lv-sub {
+      max-width: none;
+      font-size: 1.125em;
+    }
+  }
+  .lv-ridges {
+    height: 15em;
+  }
+  .lv-chapel {
+    height: clamp(8em, 100cqb - 17em, 15em);
+  }
+}
+
+@container live (min-width: 64em) {
+  [data-live="churches"] .lv-h {
+    font-size: 5em;
+  }
+  .lv-ridges {
+    height: 16em;
+  }
+  .lv-chapel {
+    height: clamp(8em, 100cqb - 20em, 17em);
+  }
+
+  @container screen (max-height: 30em) {
+    [data-live="churches"] {
+      .lv-copy {
+        padding-top: 2em;
+        text-align: left;
+      }
+      .lv-h {
+        font-size: 4.4em;
+      }
+      .lv-sub {
+        margin-inline: 0;
+        font-size: 1.1875em;
+      }
+      .lv-btns {
+        justify-content: flex-start;
+      }
+      .lv-art-box {
+        inset: 0 3.5em 0 auto;
+        width: 27em;
+        overflow: hidden;
+        border-radius: 13.5em 13.5em 0 0;
+        background: #ffb27d;
+      }
+    }
+    .lv-chapel {
+      height: clamp(10em, 100cqb - 6.5em, 18em);
+    }
+    .lv-ridges {
+      height: 11em;
+    }
+  }
+}
+
+/* ---------- Salon: hair, and nothing else ---------- */
+[data-live="salons-barbers"] {
+  --paper: #f8c3ba;
+  --ink: #4a0f22;
+  --accent: #4a0f22;
+  --accent-ink: #ffe9e3;
+  --round: 99em;
+  --card: #ffe2dc;
+  --band: #4a0f22;
+  --band-ink: #ffe2dc;
+  --p2: #a93350;
+  --p3: #d8606a;
+  --p4: #ffe2dc;
+
+  .lv-art-box {
+    top: auto;
+    height: clamp(7em, 100cqb - 23em, 20em);
+  }
+}
+
+@container live (min-width: 48em) {
+  [data-live="salons-barbers"] {
+    .lv-art-box {
+      inset: 0 auto 0 0;
+      width: 46%;
+      height: auto;
+    }
+    .lv-copy {
+      margin-left: 46%;
+      padding: 1.5em 2.25em 0 2.75em;
+    }
+    .lv-nav {
+      background: var(--paper);
+    }
+  }
+
+  @container screen (max-height: 28em) {
+    [data-live="salons-barbers"] .lv-h {
+      font-size: 3.6em;
+    }
+  }
+}
+
+@container live (min-width: 64em) {
+  [data-live="salons-barbers"] .lv-copy {
+    padding-top: 2.5em;
+  }
+
+  @container screen (max-height: 28em) {
+    [data-live="salons-barbers"] .lv-h {
+      font-size: 4.6em;
+    }
+  }
+}
+
+/* ---------- Gym: the headline is the poster ---------- */
+[data-live="fitness"] {
+  --paper: #e5203a;
+  --ink: #fff;
+  --accent: #fff;
+  --accent-ink: #b00d24;
+  --round: 0;
+  --card: #c4142c;
+  --band: #140003;
+  --band-ink: #fff;
+  --p2: #140003;
+  --p3: #5d0a18;
+  --p4: #b90f28;
+
+  .lv-h {
+    font-size: 3em;
+    line-height: 0.98;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    text-wrap: wrap;
+  }
+  .lv-logo {
+    text-transform: uppercase;
+    font-size: 1.05em;
+  }
+}
+
+.lv-bell {
+  right: -2em;
+  height: clamp(10em, 100cqb - 25em, 17em);
+  aspect-ratio: 440 / 500;
+}
+
+@container live (max-width: 47.99em) {
+  @container screen (max-height: 32em) {
+    [data-live="fitness"] .lv-h {
+      font-size: 2.6em;
+    }
+    .lv-bell {
+      right: -3em;
+      bottom: -5em;
+      height: 12em;
+    }
+  }
+}
+
+.lv-contour {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@container live (min-width: 48em) {
+  [data-live="fitness"] .lv-h {
+    font-size: 5.1em;
+    max-width: 9.5em;
+  }
+  .lv-bell {
+    right: -1em;
+    height: clamp(14em, 100cqb - 7em, 24em);
+  }
+
+  @container screen (max-height: 28em) {
+    [data-live="fitness"] .lv-h {
+      font-size: 4em;
+    }
+  }
+}
+
+@container live (min-width: 64em) {
+  [data-live="fitness"] .lv-h {
+    font-size: 6.4em;
+  }
+  .lv-bell {
+    right: 3em;
+    height: clamp(14em, 100cqb - 5.5em, 28em);
+  }
+
+  @container screen (max-height: 28em) {
+    [data-live="fitness"] {
+      --h-short: 4.4em;
+    }
+    [data-live="fitness"] .lv-h {
+      font-size: 5.2em;
+    }
+  }
+}
+
+/* ---------- Food share: a full crate ---------- */
+[data-live="nonprofits"] {
+  --paper: #dff0c2;
+  --ink: #1c3f1a;
+  --accent: #1c3f1a;
+  --accent-ink: #f3ffe0;
+  --round: 0.8em;
+  --card: #f6fde9;
+  --band: #ff8a1f;
+  --band-ink: #2a1300;
+  --p2: #e23f2c;
+  --p3: #ff8a1f;
+  --p4: #ffcf3b;
+
+  .lv-h {
+    letter-spacing: -0.02em;
+    line-height: 0.98;
+  }
+}
+
+.lv-crate {
+  left: 50%;
+  translate: -50% 0;
+  height: clamp(7.5em, 100cqb - 22em, 17em);
+  aspect-ratio: 580 / 450;
+}
+
+@container live (min-width: 48em) {
+  [data-live="nonprofits"] .lv-copy {
+    max-width: 30em;
+  }
+  .lv-crate {
+    left: auto;
+    right: 0.5em;
+    translate: none;
+    height: clamp(12em, 100cqb - 13em, 17em);
+  }
+
+  @container screen (max-height: 28em) {
+    [data-live="nonprofits"] .lv-copy {
+      max-width: 44em;
+    }
+    [data-live="nonprofits"] .lv-h {
+      font-size: 3.6em;
+    }
+  }
+}
+
+@container live (min-width: 64em) {
+  [data-live="nonprofits"] .lv-copy {
+    max-width: 40em;
+  }
+  .lv-crate {
+    right: 4em;
+    height: clamp(12em, 100cqb - 5.5em, 26em);
+  }
+
+  @container screen (max-height: 28em) {
+    [data-live="nonprofits"] .lv-copy {
+      max-width: 52em;
+    }
+    [data-live="nonprofits"] .lv-h {
+      font-size: 4.1em;
+    }
+  }
+}
+
+/* ---------- Auto shop: stripes and a two-tone pickup ---------- */
+[data-live="auto-shops"] {
+  --paper: #bfe3df;
+  --ink: #17324d;
+  --accent: #e4572e;
+  --accent-ink: #1c0802;
+  --round: 0.2em;
+  --card: #fff3d9;
+  --band: #17324d;
+  --band-ink: #fff3d9;
+  --p2: #e4572e;
+  --p3: #f3a712;
+  --p4: #fff3d9;
+
+  .lv-h {
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+  }
+  .lv-btn {
+    font-style: italic;
+  }
+}
+
+.lv-road {
+  height: calc(var(--truck) * 40 / 388);
+  background: #17324d;
+}
+
+[data-live="auto-shops"] .lv-page {
+  --truck: clamp(8em, 100cqb - 24em, 11em);
+}
+
+.lv-truck {
+  right: 0;
+  height: var(--truck);
+  aspect-ratio: 1100 / 388;
+}
+
+@container live (min-width: 48em) {
+  [data-live="auto-shops"] .lv-page {
+    --truck: clamp(12em, 100cqb - 13em, 17em);
+  }
+  [data-live="auto-shops"] .lv-copy {
+    max-width: 32em;
+    padding-top: 1em;
+  }
+}
+
+@container live (min-width: 64em) {
+  [data-live="auto-shops"] .lv-page {
+    --truck: clamp(12em, 100cqb - 5em, 24.5em);
+  }
+  [data-live="auto-shops"] .lv-copy {
+    max-width: 44em;
+  }
+}
+
+/* ---------- Shop: one shelf ---------- */
+[data-live="retail"] {
+  --paper: #b9c6a4;
+  --ink: #24261a;
+  --accent: #24261a;
+  --accent-ink: #f4f7ec;
+  --round: 0;
+  --card: #f4f0e6;
+  --band: #a5472c;
+  --band-ink: #fff4ea;
+  --p2: #a5472c;
+  --p3: #e9a826;
+  --p4: #3d5a73;
+
+  .lv-h {
+    font-size: 3.4em;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+  }
+}
+
+.lv-boards {
+  height: 1.7em;
+  background: linear-gradient(#8a5a34 45%, #6b4224 45%);
+}
+
+.lv-shelf {
+  left: 1em;
+  height: clamp(9em, 100cqb - 21em, 13em);
+  bottom: calc(1.7em - clamp(9em, 100cqb - 21em, 13em) * 0.145);
+  aspect-ratio: 960 / 276;
+}
+
+@container live (min-width: 48em) {
+  [data-live="retail"] {
+    .lv-copy {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 0.5em 2em;
+      padding-top: 1em;
+    }
+    .lv-h {
+      grid-column: span 2;
+      font-size: 4.1em;
+      white-space: nowrap;
+    }
+    .lv-sub,
+    .lv-btns {
+      margin-top: 0;
+    }
+  }
+  .lv-boards {
+    height: 2.4em;
+  }
+  .lv-shelf {
+    --shelf: clamp(8em, 100cqb - 13.5em, 13em);
+    left: 2.25em;
+    height: var(--shelf);
+    bottom: calc(2.4em - var(--shelf) * 0.145);
+  }
+}
+
+@container live (min-width: 64em) {
+  [data-live="retail"] .lv-h {
+    font-size: 6.2em;
+  }
+  .lv-shelf {
+    --shelf: clamp(8em, 100cqb - 14em, 21em);
+    left: 3.5em;
+  }
+
+  @container screen (max-height: 28em) {
+    [data-live="retail"] {
+      --h-short: 5em;
+    }
+    [data-live="retail"] .lv-h {
+      font-size: 5.4em;
+    }
+  }
+}

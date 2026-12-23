@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { Unbounded } from "next/font/google";
-import { useEffect, useRef, useState } from "react";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
+import { ChevronIcon } from "@/components/ui/icons";
 
 // Joe's display face. Only the mockup uses it, and it sits below the fold, so it isn't preloaded.
 const unbounded = Unbounded({
@@ -12,112 +13,68 @@ const unbounded = Unbounded({
   preload: false,
 });
 
+/** Where the handle rests: --split's initial value in app/styles/home.css. */
+const START = 38;
+
 /**
- * Drag (or arrow-key) between a dated small-business site and the kind of site
- * I build. Both mockups are built in HTML and sized in container units, so they
- * scale with the frame. The slider nudges itself once when it scrolls into view
- * to show that it moves.
+ * Drag (or arrow-key) between a dated small-business site and the kind of site I build. Both
+ * mockups are built in HTML and sized in container units, so they scale with the frame. The split
+ * is one number, --split; the first time it's on screen a CSS animation moves it once to show it
+ * can (see .compare in app/styles/home.css).
  */
 export default function BeforeAfterSlider() {
-  const [position, setPosition] = useState(50);
-  const touched = useRef(false);
-  const frameRef = useRef<HTMLDivElement>(null);
+  const [split, setSplit] = useState<number | null>(null);
+  const [seen, setSeen] = useState(false);
+  const frame = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const el = frameRef.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches)
-      return;
-    let raf = 0;
+    const el = frame.current;
+    if (!el) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
         observer.disconnect();
-        const start = performance.now();
-        const tick = (now: number) => {
-          if (touched.current) return;
-          const t = Math.min((now - start) / 2200, 1);
-          // 50 → 22 → 78 → 50, eased.
-          const wave = Math.sin(t * Math.PI * 2) * (1 - t * 0.35);
-          setPosition(50 - wave * 28);
-          if (t < 1) raf = requestAnimationFrame(tick);
-          else setPosition(50);
-        };
-        raf = requestAnimationFrame(tick);
+        setSeen(true);
       },
       { threshold: 0.6 },
     );
     observer.observe(el);
-    return () => {
-      observer.disconnect();
-      cancelAnimationFrame(raf);
-    };
+    return () => observer.disconnect();
   }, []);
 
   return (
-    <div className="overflow-hidden rounded-2xl bg-navy shadow-2xl shadow-navy/25 ring-1 ring-cream/20">
-      <div className="flex items-center gap-3 px-4 py-3" aria-hidden="true">
-        <span className="flex gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-cream/25" />
-          <span className="h-2.5 w-2.5 rounded-full bg-cream/25" />
-          <span className="h-2.5 w-2.5 rounded-full bg-cream/25" />
-        </span>
-        <span className="flex-1 truncate rounded-md bg-navy-3 px-3 py-1 text-center font-mono text-xs text-mist">
-          joescarwash.com
-        </span>
+    <div
+      ref={frame}
+      className="compare"
+      data-nudge={(seen && split === null) || undefined}
+      style={split === null ? undefined : ({ "--split": split } as CSSProperties)}
+    >
+      <div className="window-bar bg-primer-2" aria-hidden="true">
+        <span>joescarwash.com</span>
       </div>
-
-      <div
-        ref={frameRef}
-        className="@container relative aspect-[4/5] select-none sm:aspect-[16/10]"
-      >
+      <div className="@container relative aspect-[4/5] select-none sm:aspect-[16/10]">
         <AfterSite />
-        <div
-          className="absolute inset-0"
-          style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
-        >
+        <div className="compare-before">
           <BeforeSite />
         </div>
-
-        <span className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-[#b3261e] px-2.5 py-1 font-mono text-[0.65rem] font-medium uppercase tracking-widest text-white sm:text-xs">
-          Before
-        </span>
-        <span className="pointer-events-none absolute right-3 bottom-3 rounded-full bg-gold px-2.5 py-1 font-mono text-[0.65rem] font-medium uppercase tracking-widest text-navy sm:text-xs">
-          After
-        </span>
-
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-cream shadow-[0_0_0_1px_rgba(20,32,43,0.25)]"
-          style={{ left: `${position}%` }}
-        >
-          <span className="absolute top-1/2 left-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-cream text-navy shadow-lg ring-2 ring-ice">
-            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none">
-              <path
-                d="m9 6-6 6 6 6M15 6l6 6-6 6"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+        <span className="compare-tag left-0 bg-stud text-white">Before</span>
+        <span className="compare-tag right-0 bg-tape text-black">After</span>
+        <div aria-hidden="true" className="compare-handle">
+          <span>
+            <ChevronIcon className="h-5 w-5 rotate-90" />
+            <ChevronIcon className="-ml-1 h-5 w-5 -rotate-90" />
           </span>
         </div>
-
         <input
           type="range"
           min={0}
           max={100}
           step={0.5}
-          value={position}
-          onChange={(event) => {
-            touched.current = true;
-            setPosition(Number(event.target.value));
-          }}
-          onPointerDown={() => {
-            touched.current = true;
-          }}
+          value={split ?? START}
+          onChange={(event) => setSplit(Number(event.target.value))}
+          onPointerDown={() => setSplit((value) => value ?? START)}
           aria-label="Compare the old website with the redesign. Slide left to see more of the redesign."
-          className="absolute inset-0 h-full w-full cursor-ew-resize appearance-none opacity-0"
+          className="compare-range"
         />
       </div>
     </div>

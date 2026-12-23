@@ -1,0 +1,580 @@
+/* Colors and layout for the preview sites drawn in components/live/moreArt.tsx. Units and
+   breakpoints work as in live.css. Most share one arrangement: words at the top left, and the
+   picture standing in the bottom right, as tall as the room left over allows (.lv-more-art). */
+
+:is(.lv-yard, .lv-suds, .lv-lamp, .lv-blocks, .lv-flight, .lv-raft) {
+  right: 50%;
+  translate: 50% 0;
+  height: clamp(9em, 100cqb - 24em, var(--art-m, 14em));
+}
+
+@container live (min-width: 48em) {
+  :is(.lv-yard, .lv-suds, .lv-lamp, .lv-blocks, .lv-flight, .lv-raft) {
+    right: 1em;
+    translate: none;
+    height: clamp(12em, 100cqb - 14em, var(--art-t, 18em));
+  }
+}
+
+@container live (min-width: 64em) {
+  :is(.lv-yard, .lv-suds, .lv-lamp, .lv-blocks, .lv-flight, .lv-raft) {
+    right: 3em;
+    height: clamp(12em, 100cqb - 6em, var(--art-d, 26em));
+  }
+}
+
+/* ---------- Landscaper: the yard from above ---------- */
+[data-live="landscaping"] {
+  --paper: #226b35;
+  --ink: #f6ffe6;
+  --accent: #ffd45c;
+  --accent-ink: #1c2a05;
+  --round: 0.4em;
+  --card: #f1f7e2;
+  --card-ink: #14361c;
+  --band: #14361c;
+  --band-ink: #f1f7e2;
+  --p2: #2f8042;
+  --p3: #f2b8d4;
+  --p4: #8fbf5a;
+  --foot: #14361c;
+  --foot-ink: #f1f7e2;
+
+  .lv-h {
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+  }
+}
+
+.lv-lawn {
+  top: 0;
+  background: repeating-linear-gradient(0deg, #226b35 0 4.5em, #28753c 4.5em 9em);
+}
+
+.lv-yard {
+  --art-m: 18em;
+  --art-t: 26em;
+  --art-d: 38em;
+  aspect-ratio: 640 / 560;
+}
+
+@container live (max-width: 47.99em) {
+  .lv-yard {
+    right: -1px;
+    translate: none;
+    height: clamp(9em, 100cqb - 20em, 19em);
+  }
+}
+
+@container live (min-width: 48em) {
+  .lv-yard {
+    right: -1px;
+    height: clamp(14em, 100cqb - 8em, 26em);
+  }
+  [data-live="landscaping"] .lv-copy {
+    max-width: 30em;
+  }
+}
+
+@container live (min-width: 64em) {
+  .lv-yard {
+    right: -1px;
+    height: clamp(16em, 100cqb, 38em);
+  }
+  [data-live="landscaping"] .lv-copy {
+    max-width: 42em;
+  }
+}
+
+/* ---------- Cleaning ---------- */
+[data-live="cleaning"] {
+  --paper: #2f5fe0;
+  --ink: #fff;
+  --accent: #ffb3cf;
+  --accent-ink: #3b0a21;
+  --round: 99em;
+  --card: #eaf0ff;
+  --card-ink: #12285f;
+  --band: #ffb3cf;
+  --band-ink: #3b0a21;
+  --p2: #6f92f2;
+  --p3: #ff7a45;
+  --p4: #ffb3cf;
+  --foot: #12285f;
+  --foot-ink: #eaf0ff;
+
+  .lv-h {
+    letter-spacing: -0.035em;
+    line-height: 0.98;
+  }
+}
+
+.lv-tiles {
+  height: 3em;
+  background: repeating-conic-gradient(#fff 0 25%, #c9d8ff 0 50%) 0 0 / 3em 3em;
+}
+
+.lv-suds {
+  bottom: 1.6em;
+  aspect-ratio: 620 / 420;
+}
+
+/* ---------- Physical therapy ---------- */
+[data-live="health-wellness"] {
+  --paper: #ddd3f2;
+  --ink: #2a1d52;
+  --accent: #2a1d52;
+  --accent-ink: #f3eeff;
+  --round: 0.35em;
+  --card: #f6f2fd;
+  --band: #2a1d52;
+  --band-ink: #f3eeff;
+  --p2: #7657d4;
+  --p3: #ff9d76;
+  --p4: #c3b1ec;
+
+  .lv-h {
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Lying down on a phone, standing up once there's room. */
+.lv-spine {
+  bottom: auto;
+  top: calc(100% - 9.5em);
+  left: 50%;
+  width: 17em;
+  aspect-ratio: 420 / 640;
+  translate: -50% -50%;
+  rotate: 78deg;
+}
+
+@container live (min-width: 48em) {
+  .lv-spine {
+    top: 50%;
+    left: auto;
+    right: 1em;
+    width: auto;
+    height: calc(100cqb + 4em);
+    translate: 0 -50%;
+    rotate: none;
+  }
+  [data-live="health-wellness"] .lv-copy {
+    max-width: 30em;
+  }
+}
+
+@container live (min-width: 64em) {
+  .lv-spine {
+    right: 6em;
+    rotate: 8deg;
+  }
+  [data-live="health-wellness"] .lv-copy {
+    max-width: 44em;
+    padding-top: 3em;
+  }
+}
+
+/* ---------- Tax and law ---------- */
+[data-live="professional-services"] {
+  --paper: #5b1226;
+  --ink: #fbe9da;
+  --accent: #e9b872;
+  --accent-ink: #2c0a10;
+  --round: 0;
+  --card: #fbe9da;
+  --card-ink: #4a0e1f;
+  --band: #2f0813;
+  --band-ink: #fbe9da;
+  --p2: #1f7a55;
+  --p3: #e9b872;
+  --p4: #c9553f;
+  --foot: #2f0813;
+  --foot-ink: #fbe9da;
+
+  .lv-h {
+    line-height: 0.98;
+  }
+}
+
+.lv-desk {
+  height: 2.6em;
+  background: #2f0813;
+}
+
+.lv-lamp {
+  bottom: 1.6em;
+  aspect-ratio: 640 / 440;
+}
+
+@container live (min-width: 48em) {
+  [data-live="professional-services"] .lv-h {
+    max-width: 8em;
+  }
+}
+
+/* ---------- Groomer: the dog is as long as the screen ---------- */
+[data-live="pet-services"] {
+  --paper: #ff9455;
+  --ink: #2c0f02;
+  --accent: #2c0f02;
+  --accent-ink: #ffe6d2;
+  --round: 99em;
+  --card: #ffe9d8;
+  --band: #1d3f8f;
+  --band-ink: #fff;
+  --p2: #6d3516;
+  --p3: #ffd45c;
+  --p4: #d99a63;
+
+  .lv-h {
+    letter-spacing: -0.01em;
+    line-height: 1;
+  }
+}
+
+.lv-floor {
+  height: 2.75em;
+  background: #ffe9d8;
+}
+
+.lv-dog {
+  --dog: clamp(7em, 100cqb - 27em, 9.5em);
+  position: absolute;
+  bottom: 1em;
+  left: 0.75em;
+  right: 0.5em;
+  display: flex;
+  height: var(--dog);
+}
+
+.lv-dog > svg {
+  display: block;
+  flex-shrink: 0;
+  height: 100%;
+}
+
+/* A pixel of overlap each side, so no gap shows at any zoom. */
+.lv-dog-mid {
+  flex: 1;
+  margin-inline: -1px;
+}
+
+.lv-dog-mid svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@container live (min-width: 48em) {
+  .lv-dog {
+    --dog: clamp(9em, 100cqb - 20em, 16em);
+    left: 2em;
+    right: 1.5em;
+  }
+}
+
+@container live (min-width: 64em) {
+  .lv-dog {
+    --dog: clamp(9em, 100cqb - 20em, 19em);
+    left: 3em;
+    right: 2.5em;
+  }
+
+  @container screen (max-height: 30em) {
+    [data-live="pet-services"] .lv-h {
+      font-size: 4.2em;
+      white-space: nowrap;
+    }
+  }
+}
+
+/* ---------- Preschool ---------- */
+[data-live="childcare-education"] {
+  --paper: #fff;
+  --ink: #1d2b64;
+  --accent: #e5383b;
+  --accent-ink: #fff;
+  --round: 0.9em;
+  --card: #e7f1ff;
+  --band: #ffc933;
+  --band-ink: #1d2b64;
+  --p2: #2f6fed;
+  --p3: #ffc933;
+  --p4: #2fa56a;
+
+  .lv-h {
+    letter-spacing: -0.03em;
+    line-height: 0.98;
+  }
+}
+
+.lv-rug {
+  height: 2em;
+  background: #bfe0ff;
+}
+
+.lv-blocks {
+  bottom: 1.1em;
+  aspect-ratio: 740 / 430;
+}
+
+@container live (min-width: 64em) {
+  [data-live="childcare-education"] .lv-copy {
+    max-width: 38em;
+  }
+}
+
+/* ---------- Real estate ---------- */
+[data-live="real-estate"] {
+  --paper: #94a4ea;
+  --ink: #10153a;
+  --accent: #10153a;
+  --accent-ink: #fff;
+  --round: 0.2em;
+  --card: #eef0fc;
+  --band: #b5452c;
+  --band-ink: #fff4e6;
+  --p2: #1f6f6b;
+  --p3: #e7a62c;
+  --p4: #b5452c;
+
+  .lv-h {
+    letter-spacing: -0.045em;
+    line-height: 1;
+  }
+}
+
+.lv-street {
+  height: clamp(9em, 100cqb - 23em, 15em);
+}
+
+@container live (min-width: 48em) {
+  .lv-street {
+    height: clamp(12em, 100cqb - 20em, 17em);
+  }
+  [data-live="real-estate"] {
+    .lv-copy {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 0.75em 2em;
+    }
+    .lv-h {
+      grid-column: span 2;
+    }
+    .lv-sub,
+    .lv-btns {
+      margin-top: 0;
+    }
+  }
+}
+
+@container live (min-width: 64em) {
+  .lv-street {
+    height: clamp(10em, 100cqb - 20em, 21em);
+  }
+  [data-live="real-estate"] .lv-h {
+    font-size: 6.4em;
+  }
+}
+
+/* ---------- Photographer ---------- */
+[data-live="photographers-events"] {
+  --paper: #000;
+  --ink: #fff;
+  --accent: #ff5148;
+  --accent-ink: #1c0301;
+  --round: 0;
+  --card: #1c1c1a;
+  --card-ink: #fff;
+  --band: #f4f4f2;
+  --band-ink: #000;
+  --band-accent: #000;
+  --band-accent-ink: #fff;
+  --p2: #6b6b6b;
+  --p3: #e8e8e8;
+  --p4: #b5b5b5;
+  --foot: #1c1c1a;
+  --foot-ink: #fff;
+
+  .lv-h {
+    letter-spacing: -0.03em;
+  }
+}
+
+.lv-contact {
+  position: absolute;
+  left: -1em;
+  bottom: -1.5em;
+  display: grid;
+  gap: 0.8em;
+  width: 27em;
+  rotate: -4deg;
+}
+
+.lv-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.45em;
+  padding: 0.95em 0.45em;
+  background:
+    repeating-linear-gradient(90deg, #000 0 0.45em, transparent 0.45em 1.05em) 0 0.28em / 100% 0.4em no-repeat,
+    repeating-linear-gradient(90deg, #000 0 0.45em, transparent 0.45em 1.05em) 0 calc(100% - 0.28em) / 100% 0.4em no-repeat,
+    #3a3a38;
+}
+
+.lv-strip svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lv-keeper {
+  position: relative;
+  z-index: 1;
+  overflow: visible;
+}
+
+@container live (max-width: 47.99em) {
+  @container screen (max-height: 43em) {
+    .lv-strip:first-child {
+      display: none;
+    }
+  }
+  @container screen (max-height: 34em) {
+    .lv-contact {
+      bottom: -4.5em;
+    }
+  }
+}
+
+@container live (min-width: 48em) {
+  .lv-contact {
+    left: auto;
+    right: -3em;
+    bottom: auto;
+    top: 50%;
+    width: 25em;
+    translate: 0 -46%;
+    rotate: 5deg;
+  }
+  [data-live="photographers-events"] .lv-copy {
+    max-width: 26em;
+  }
+}
+
+@container live (min-width: 64em) {
+  .lv-contact {
+    right: 0;
+    width: clamp(28em, 105cqb, 39em);
+  }
+  [data-live="photographers-events"] .lv-copy {
+    max-width: 38em;
+    padding-top: 3em;
+  }
+}
+
+/* ---------- Taproom ---------- */
+[data-live="breweries-bars"] {
+  --paper: #3b2013;
+  --ink: #ffe9c4;
+  --accent: #f5a623;
+  --accent-ink: #2a1303;
+  --round: 0.25em;
+  --card: #52301f;
+  --band: #ffe9c4;
+  --band-ink: #3b2013;
+  --p2: #f5a623;
+  --p3: #fff4de;
+  --p4: #b8431f;
+  --foot: #1c0d06;
+  --foot-ink: #ffe9c4;
+
+  .lv-h {
+    font-size: 2.4em;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+  }
+}
+
+.lv-bar {
+  height: 2.4em;
+  background: #7a4522;
+}
+
+.lv-flight {
+  bottom: 1.2em;
+  aspect-ratio: 660 / 400;
+}
+
+@container live (min-width: 48em) {
+  [data-live="breweries-bars"] .lv-h {
+    font-size: 3.6em;
+  }
+}
+
+@container live (min-width: 64em) {
+  [data-live="breweries-bars"] .lv-h {
+    max-width: 7em;
+    font-size: 4.6em;
+  }
+}
+
+/* ---------- Outfitter ---------- */
+[data-live="outdoor-recreation"] {
+  --paper: #0b7375;
+  --ink: #fff;
+  --accent: #ff7a3c;
+  --accent-ink: #260c00;
+  --round: 0.6em;
+  --card: #e2f5f0;
+  --card-ink: #0a4547;
+  --band: #0a4547;
+  --band-ink: #e2f5f0;
+  --p2: #c96a3b;
+  --p3: #ffd45c;
+  --p4: #2f9c9b;
+  --foot: #06292a;
+  --foot-ink: #e2f5f0;
+
+  .lv-h {
+    letter-spacing: 0;
+    line-height: 1;
+  }
+}
+
+.lv-raft {
+  --art-m: 16em;
+  --art-t: 20em;
+  --art-d: 29em;
+  bottom: 1em;
+  aspect-ratio: 560 / 400;
+}
+
+/* Rapids start below the words on a phone, and keep to the right of them on a desktop. */
+.lv-river {
+  height: calc(100% - 19em);
+}
+
+.lv-rocks {
+  display: none;
+}
+
+@container live (min-width: 64em) {
+  .lv-river {
+    height: 100%;
+  }
+
+  @container screen (min-height: 38em) {
+    .lv-rocks {
+      display: block;
+      right: 0;
+      width: 20em;
+    }
+    .lv-raft {
+      right: 7em;
+      bottom: 4em;
+    }
+  }
+}

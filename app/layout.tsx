@@ -1,39 +1,31 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, Onest, Syne } from "next/font/google";
+import { Special_Gothic, Special_Gothic_Condensed_One } from "next/font/google";
 import { ViewTransition } from "react";
 import Analytics from "@/components/Analytics";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import JsonLd, { businessJsonLd } from "@/components/JsonLd";
 import MobileBar from "@/components/MobileBar";
-import PointerGlow from "@/components/PointerGlow";
 import { openGraphBase, site } from "@/data/site";
 import "./globals.css";
 
 // Body text, buttons, and navigation.
-const onest = Onest({
+const text = Special_Gothic({
   subsets: ["latin"],
-  variable: "--font-onest",
+  variable: "--font-text",
   display: "swap",
 });
 
-// Display face for headlines, card titles, and eyebrow labels. Nothing in the portfolio uses it,
-// so the studio's own site doesn't look like any of its concept sites.
-const syne = Syne({
+// Headlines and every number on a tape. Tall and narrow, like the numerals on a tape measure.
+const tall = Special_Gothic_Condensed_One({
   subsets: ["latin"],
-  variable: "--font-syne",
-  display: "swap",
-});
-
-const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-plex-mono",
+  weight: "400",
+  variable: "--font-tall",
   display: "swap",
 });
 
 export const viewport: Viewport = {
-  themeColor: "#06121f",
+  themeColor: "#ffffff",
 };
 
 export const metadata: Metadata = {
@@ -58,21 +50,20 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${onest.variable} ${syne.variable} ${plexMono.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col bg-navy font-sans text-cream">
+    <html lang="en" className={`${text.variable} ${tall.variable}`}>
+      <body className="flex min-h-dvh flex-col">
         <JsonLd data={businessJsonLd()} />
         <a href="#main" className="skip-link">
           Skip to content
         </a>
         <Header />
-        <main id="main" className="flex-1 pt-16 sm:pt-20">
+        <main id="main" className="flex-1">
           {/* Page changes cross-fade (see ::view-transition rules in globals.css). */}
           <ViewTransition default="page">{children}</ViewTransition>
         </main>
         <Footer />
         <MobileBar />
         <Analytics />
-        <PointerGlow />
       </body>
     </html>
   );

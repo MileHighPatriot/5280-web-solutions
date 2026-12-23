@@ -1,0 +1,371 @@
+/* ---------- I-25 as a tape measure (components/areas/RoadTape.tsx) ---------- */
+@property --mile {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 142;
+}
+
+.road {
+  --tape-w: 3.25rem;
+  --notch: 0.5rem;
+  --reach: 1.75rem;
+  --mile-now: var(--mile-p);
+  position: relative;
+  height: calc(var(--long-phone) + 6rem);
+}
+
+.road-tape {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--tape-w);
+}
+
+.road-blade {
+  --mile-now: var(--mile-p);
+  position: relative;
+  height: calc(var(--mile-now) * 127);
+  border-top: 0.4rem solid var(--color-steel, #8d8f8a);
+  background:
+    linear-gradient(var(--color-black) 0 0) 0 0 / 0 0 no-repeat,
+    repeating-linear-gradient(
+        to bottom,
+        transparent 0 calc(var(--mile-now) - 1px),
+        var(--color-black) calc(var(--mile-now) - 1px) var(--mile-now)
+      )
+      0 0 / 0.5rem 100% no-repeat,
+    repeating-linear-gradient(
+        to bottom,
+        transparent 0 calc(var(--mile-now) - 1px),
+        var(--color-black) calc(var(--mile-now) - 1px) var(--mile-now)
+      )
+      100% 0 / 0.5rem 100% no-repeat,
+    var(--color-tape);
+}
+
+.road-blade b,
+.road-blade i {
+  position: absolute;
+  top: calc(var(--at) * var(--mile-now) - 0.4rem);
+  right: 0;
+  left: 0;
+}
+
+.road-blade b {
+  color: var(--color-black);
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 400;
+  line-height: 1;
+  text-align: center;
+  translate: 0 -50%;
+}
+
+/* A longer mark either side of each printed number. */
+.road-blade b::before,
+.road-blade b::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: var(--notch);
+  height: 2px;
+  margin-top: -1px;
+  background: var(--color-black);
+}
+
+.road-blade b::after {
+  right: 0;
+  left: auto;
+}
+
+/* The towns with a page of their own, marked in red. Where one falls on a printed number, the
+   number turns into a stud mark instead of being struck through. */
+.road-blade i {
+  height: 4px;
+  margin-top: -2px;
+  background:
+    linear-gradient(var(--color-stud) 0 0) 0 0 / var(--notch) 100% no-repeat,
+    linear-gradient(var(--color-stud) 0 0) 100% 0 / var(--notch) 100% no-repeat;
+}
+
+.road-blade b.stud span {
+  padding: 0.05em 0.22em 0.08em;
+  background: var(--color-stud);
+  color: var(--color-white);
+}
+
+/* The case. It stays in view while the road goes by, and covers the tape it hasn't pulled yet. */
+.road-case {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--tape-w) + 1.5rem);
+  height: 5rem;
+  margin-left: -0.75rem;
+}
+
+.road-case p {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border: 0.4rem solid var(--color-black);
+  border-radius: 0.4rem 0.4rem 1.25rem 1.25rem;
+  background: var(--color-tape);
+  color: var(--color-black);
+  font-family: var(--font-display);
+  line-height: 1;
+}
+
+.road-case p::before {
+  content: "Mile";
+  font-family: var(--font-text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.road-mile {
+  font-size: 1.875rem;
+}
+
+.road-mile::before {
+  counter-reset: mile var(--mile);
+  content: counter(mile);
+}
+
+/* ---------- Lines from the marks to the names ---------- */
+.road-lines {
+  position: absolute;
+  top: 0;
+  left: calc(var(--tape-w) + 0.25rem);
+  width: var(--reach);
+  height: var(--long-phone);
+  overflow: visible;
+}
+
+.road-lines path {
+  fill: none;
+  stroke: var(--color-black);
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+
+.road-lines .road-here {
+  stroke: var(--color-stud);
+  stroke-width: 4px;
+}
+
+.road-lines-west,
+.road-lines-east {
+  display: none;
+}
+
+/* ---------- Names ---------- */
+.road li {
+  position: absolute;
+  top: var(--y-phone);
+  right: 0;
+  left: calc(var(--tape-w) + var(--reach) + 0.75rem);
+  color: var(--color-black);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  translate: 0 -0.8rem;
+}
+
+.road h3 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.road a {
+  text-decoration: underline;
+  text-decoration-color: var(--color-tape);
+  text-decoration-thickness: 0.14em;
+  text-underline-offset: 0.16em;
+}
+
+.road a:hover {
+  background: var(--color-tape);
+}
+
+.road-big p {
+  color: var(--color-quiet);
+  font-size: 0.9375rem;
+}
+
+.road h3 + p {
+  margin-top: 0.4rem;
+}
+
+.road-full .road-big {
+  translate: 0 -1rem;
+}
+
+.road-compact .road-big {
+  font-weight: 600;
+}
+
+.road-you {
+  padding: 0.2rem 0.6rem;
+  background: var(--color-stud);
+  color: var(--color-white);
+  font-weight: 600;
+}
+
+/* ---------- Room on both sides: west on the left, east on the right ---------- */
+@media (min-width: 48rem) {
+  .road {
+    --tape-w: 4.5rem;
+    --notch: 0.875rem;
+    --reach: 5rem;
+    height: calc(var(--long) + 6.5rem);
+  }
+
+  .road-blade {
+    --mile-now: var(--mile-w);
+  }
+
+  .road-tape {
+    left: calc(50% - var(--tape-w) / 2);
+  }
+
+  .road-blade b {
+    font-size: 1.75rem;
+  }
+
+  .road-case {
+    height: 6.5rem;
+  }
+
+  .road-mile {
+    font-size: 2.5rem;
+  }
+
+  .road-lines {
+    height: var(--long);
+  }
+
+  .road-lines-phone {
+    display: none;
+  }
+
+  .road-lines-west,
+  .road-lines-east {
+    display: block;
+  }
+
+  .road-lines-west {
+    left: calc(50% - var(--tape-w) / 2 - var(--reach) - 0.25rem);
+  }
+
+  .road-lines-east {
+    left: calc(50% + var(--tape-w) / 2 + 0.25rem);
+  }
+
+  .road li {
+    top: var(--y);
+    left: calc(50% + var(--tape-w) / 2 + var(--reach) + 1rem);
+  }
+
+  .road .road-west {
+    right: calc(50% + var(--tape-w) / 2 + var(--reach) + 1rem);
+    left: 0;
+    text-align: right;
+  }
+
+  .road h3 {
+    font-size: 3.25rem;
+  }
+
+  .road-full .road-big {
+    translate: 0 -1.6rem;
+  }
+
+  .road-big p {
+    font-size: 1rem;
+  }
+
+  .road-full li:not(.road-big) {
+    font-size: 1.1875rem;
+    translate: 0 -0.9rem;
+  }
+
+  .road-compact {
+    --tape-w: 3.5rem;
+    --notch: 0.6rem;
+    --reach: 2.5rem;
+  }
+
+  .road-compact .road-blade b {
+    font-size: 1.25rem;
+  }
+
+  .road-compact li {
+    width: max-content;
+    font-size: 1rem;
+  }
+
+  .road-compact .road-west {
+    left: auto;
+  }
+
+  .road-compact .road-case {
+    height: 5rem;
+  }
+
+  .road-compact .road-mile {
+    font-size: 1.875rem;
+  }
+}
+
+/* The drive: the tape pulls out as the page scrolls, and the case reads the mile it's at. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .road-full .road-tape {
+      --from-top: 58svh;
+      overflow: clip;
+      overflow-clip-margin: 1rem;
+      view-timeline: --road block;
+      view-timeline-inset: var(--from-top) calc(100svh - var(--from-top));
+    }
+
+    .road-full .road-blade {
+      position: absolute;
+      inset: 0 0 auto;
+    }
+
+    .road-full .road-case {
+      position: sticky;
+      top: var(--from-top);
+      animation: drive linear both;
+      animation-timeline: --road;
+      animation-range: cover 0% cover calc(100% - 6.5rem);
+    }
+
+    .road-full .road-case::after {
+      content: "";
+      position: absolute;
+      top: calc(100% - 1.25rem);
+      left: -1rem;
+      z-index: -1;
+      width: calc(100% + 2rem);
+      height: 140rem;
+      background:
+        linear-gradient(var(--color-chalk) 60%, transparent 60%) 50% 0 / 2px 1rem repeat-y,
+        var(--color-white);
+    }
+  }
+}
+
+@keyframes drive {
+  from {
+    --mile: 269;
+  }
+  to {
+    --mile: 142;
+  }
+}

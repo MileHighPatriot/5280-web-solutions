@@ -1,9 +1,14 @@
 "use client";
 
-import { type FormEvent, type ReactNode, useEffect, useRef, useState } from "react";
-import { Arrow } from "@/components/ui/Button";
+import Link from "next/link";
+import { type FocusEvent, type FormEvent, type ReactNode, useRef, useState, useSyncExternalStore } from "react";
+import { flushSync } from "react-dom";
+import { buttonClass } from "@/components/ui/Button";
 import { flatFee, money, moneyRange, tiers } from "@/data/pricing";
 import { site } from "@/data/site";
+import { pageCount, planName, priceQuote, quoteParams, quoteText, readQuote, showRange } from "@/lib/quote";
+import { useSearch } from "@/lib/search";
+import { useVisitor } from "@/lib/visitor";
 
 /**
  * Web3Forms delivers submissions to kohlton@5280webs.com. The key lives in
@@ -11,10 +16,11 @@ import { site } from "@/data/site";
  * falls back to opening the visitor's email app with everything filled in.
  */
 const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || site.web3formsKey;
+const endpoint = "https://api.web3forms.com/submit";
 
 const planOptions = [
   ...tiers.map((tier) => ({
-    value: tier.id,
+    value: tier.id as string,
     label: `${tier.name}: ${money(tier.monthly)}/mo + ${money(tier.setupFee)} setup`,
   })),
   { value: "flat-fee", label: `Flat-fee build: ${moneyRange(flatFee.buildMin, flatFee.buildMax)}` },
@@ -23,63 +29,102 @@ const planOptions = [
 
 type Variant = "contact" | "check";
 type Status = "idle" | "sending" | "sent" | "error";
+type Values = Record<string, string>;
+type Problems = Partial<Record<"name" | "business" | "phone" | "email" | "message", string>>;
 
-export default function LeadForm({ variant = "contact" }: { variant?: Variant }) {
-  const [status, setStatus] = useState<Status>("idle");
-  // Set when the visitor leaves both the phone and the email blank.
-  const [noContact, setNoContact] = useState(false);
-  const [plan, setPlan] = useState("not-sure");
-  const formRef = useRef<HTMLFormElement>(null);
-  const [blueprint, setBlueprint] = useState<{ industry: string; town: string; features: string[] } | null>(null);
+const digits = (value = "") => value.replace(/\D/g, "");
 
-  // Pricing buttons link here with ?plan=growth etc. Read it after hydration so the page stays static.
-  useEffect(() => {
-    /* eslint-disable react-hooks/set-state-in-effect -- one-time sync from the URL */
-    const params = new URLSearchParams(window.location.search);
-    // The blueprint builder on /blueprint/ links here with the business name and the features they picked.
-    const business = params.get("business")?.trim();
-    const field = formRef.current?.elements.namedItem("business");
-    if (business && field instanceof HTMLInputElement && !field.value) field.value = business.slice(0, 80);
-    const features = params.get("blueprint")?.split("|").filter(Boolean).slice(0, 60);
-    if (features?.length) {
-      setBlueprint({ industry: params.get("industry") ?? "", town: params.get("town") ?? "", features });
-    }
-    const requested = params.get("plan");
-    if (requested && planOptions.some((option) => option.value === requested)) {
-      setPlan(requested);
-    }
-    /* eslint-enable react-hooks/set-state-in-effect */
-  }, []);
+/** What's stopping the form from being sent, in the order the fields appear. */
+function findProblems(values: Values, isCheck: boolean): Problems {
+  const problems: Problems = {};
+  const phone = digits(values.phone);
+  const email = values.email?.trim() ?? "";
+  if (!values.name?.trim()) problems.name = "Add your name so I know who I’m talking to.";
+  if (isCheck && !values.business?.trim()) problems.business = "Add your business name so I can look it up.";
+  if (phone && phone.length < 10) problems.phone = "That number looks short. Include the area code.";
+  if (email && !/^\S+@\S+\.\S+$/.test(email)) problems.email = "That email doesn’t look right. Check it for a typo.";
+  // A phone number or an email is enough; with neither there's no way to reply.
+  if (!phone && !email) problems.phone = "Add a phone number or an email so I can reach you.";
+  else if (values.reply_by === "Email" && !email) problems.email = "You asked for an email back, so add your address.";
+  else if (["Call", "Text"].includes(values.reply_by) && !phone) {
+    problems.phone = `You asked for a ${values.reply_by.toLowerCase()} back, so add your number.`;
+  }
+  if (!values.message?.trim()) {
+    problems.message = isCheck ? "Add a line about what you’d like to fix." : "Add a line or two about your business.";
+  }
+  return problems;
+}
 
+const focusOnMount = (node: HTMLElement | null) => node?.focus();
+const useHydrated = () =>
+  useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
+
+export default function LeadForm({
+  variant = "contact",
+  selfCheck = null,
+  onDropSelfCheck,
+}: {
+  variant?: Variant;
+  /** Answers from the self-check on /free-website-check/, if they chose to send them. */
+  selfCheck?: { score: string; text: string } | null;
+  onDropSelfCheck?: () => void;
+}) {
   const isCheck = variant === "check";
+  const [status, setStatus] = useState<Status>("idle");
+  const [problems, setProblems] = useState<Problems>({});
+  const [pickedPlan, setPickedPlan] = useState<string | null>(null);
+  const [dropped, setDropped] = useState<string[]>([]);
+  const formRef = useRef<HTMLFormElement>(null);
+  // The browser's own checks stay on until ours are ready.
+  const hydrated = useHydrated();
+
+  // Buttons all over the site link here with something filled in: ?plan=growth from a price, a whole
+  // quote from the quote builder, or ?business= and ?blueprint= from the blueprint.
+  const params = useSearch();
+  const visitor = useVisitor();
+  const business = (params.get("business")?.trim() || visitor.name).slice(0, 80);
+  const quote = dropped.includes("quote") ? null : readQuote(params);
+  const blueprint = dropped.includes("blueprint") ? null : readBlueprint(params);
+  const asked = params.get("plan");
+  const plan = pickedPlan ?? (planOptions.some((option) => option.value === asked) ? asked! : "not-sure");
+  const drop = (what: string) => setDropped((items) => [...items, what]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
-    const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
-    // A phone number or an email is enough; with neither there's no way to reply.
-    if (!data.phone?.trim() && !data.email?.trim()) {
-      setNoContact(true);
-      const phoneField = form.elements.namedItem("phone");
-      if (phoneField instanceof HTMLInputElement) phoneField.focus();
+    const values = Object.fromEntries(new FormData(form)) as Values;
+    const found = findProblems(values, isCheck);
+    // Draw the messages first, so a screen reader hears one when the focus lands on its field.
+    flushSync(() => setProblems(found));
+    const first = Object.keys(found)[0];
+    if (first) {
+      const field = form.elements.namedItem(first);
+      if (field instanceof HTMLElement) field.focus();
       return;
     }
-    setNoContact(false);
-    const planLabel = planOptions.find((option) => option.value === data.plan)?.label;
+
+    const planLabel = planOptions.find((option) => option.value === values.plan)?.label;
     const subject = isCheck
-      ? `Free website check: ${data.business}`
-      : `New inquiry: ${data.business || data.name}${planLabel ? ` (${planLabel})` : ""}`;
+      ? `Free website check: ${values.business}`
+      : `New inquiry: ${values.business || values.name}${planLabel ? ` (${planLabel})` : ""}`;
 
     if (!accessKey) {
       const body = [
-        `Name: ${data.name}`,
-        `Business: ${data.business || "Not given"}`,
-        `Phone: ${data.phone || "Not given"}`,
-        `Email: ${data.email || "Not given"}`,
-        isCheck ? `Current website: ${data.website || "None yet"}` : `Plan: ${planLabel}`,
-        ...(data.blueprint ? [`Blueprint: ${data.blueprint}`] : []),
+        `Name: ${values.name}`,
+        `Business: ${values.business || "Not given"}`,
+        `Phone: ${values.phone || "Not given"}`,
+        `Email: ${values.email || "Not given"}`,
+        ...(values.reply_by ? [`Reply by: ${values.reply_by}`] : []),
+        isCheck ? `Current website: ${values.website || "None yet"}` : `Plan: ${planLabel}`,
+        ...(values.quote ? ["", values.quote] : []),
+        ...(values.blueprint ? [`Blueprint: ${values.blueprint}`] : []),
+        ...(values.self_check ? ["", values.self_check] : []),
         "",
-        data.message,
+        values.message,
       ].join("\n");
       window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       setStatus("sent");
@@ -89,43 +134,56 @@ export default function LeadForm({ variant = "contact" }: { variant?: Variant })
     setStatus("sending");
     try {
       // Plain form data keeps this a "simple" request, so the browser skips the CORS preflight.
-      const body = new FormData();
-      for (const [key, value] of Object.entries(data)) {
-        // Web3Forms treats "email" as the reply-to address, so a blank one is left out.
-        if (key === "email" && !value.trim()) continue;
-        body.append(key, value);
-      }
-      body.set("plan", planLabel ?? data.plan ?? "");
-      body.append("access_key", accessKey);
-      body.append("subject", subject);
-      body.append("from_name", site.name);
-      const response = await fetch("https://api.web3forms.com/submit", { method: "POST", body });
+      const body = new FormData(form);
+      // Web3Forms treats "email" as the reply-to address, so a blank one is left out.
+      if (!values.email?.trim()) body.delete("email");
+      if (!isCheck) body.set("plan", planLabel ?? values.plan ?? "");
+      body.set("subject", subject);
+      const response = await fetch(endpoint, { method: "POST", body });
       const result = (await response.json()) as { success?: boolean };
       if (!result.success) throw new Error("Submission failed");
-      form.reset();
       setStatus("sent");
     } catch {
       setStatus("error");
     }
   }
 
+  /** Clears a field's message once it's fixed, and tidies a finished phone number. */
+  function handleBlur(event: FocusEvent<HTMLFormElement>) {
+    const field = event.target as unknown as HTMLInputElement;
+    if (field.name === "phone") {
+      const number = digits(field.value).replace(/^1(?=\d{10}$)/, "");
+      if (number.length === 10) field.value = `${number.slice(0, 3)}-${number.slice(3, 6)}-${number.slice(6)}`;
+    }
+    const values = Object.fromEntries(new FormData(event.currentTarget)) as Values;
+    const now = findProblems(values, isCheck);
+    setProblems((shown) => {
+      const next = Object.fromEntries(Object.entries(shown).filter(([name]) => name in now));
+      // A typo is worth pointing out straight away; an empty field isn't until they send.
+      if (field.name === "phone" && field.value && now.phone) next.phone = now.phone;
+      if (field.name === "email" && field.value && now.email) next.email = now.email;
+      return next as Problems;
+    });
+  }
+
   if (status === "sent") {
     return (
-      <div role="status" className="rounded-2xl bg-navy p-8 text-cream sm:p-10">
-        <p className="t-mono text-ice">{isCheck ? "Request received" : "Message received"}</p>
-        <p className="t-h2 mt-4">Thanks, talk soon.</p>
-        <p className="t-lede mt-4 text-mist">
+      <div
+        ref={focusOnMount}
+        tabIndex={-1}
+        role="status"
+        className="on-tape bg-tape p-7 text-black outline-none sm:p-10"
+      >
+        <p className="type-4">{isCheck ? "Request received" : "Message received"}</p>
+        <p className="type-2 mt-2">Thanks, talk soon.</p>
+        <p className="type-lede mt-5 max-w-[52ch]">
           {accessKey
             ? isCheck
-              ? `Thanks. I'll put your report together and email it to you, then we'll set up a quick 15-20 minute call to go over it. Questions before then? Call or text ${site.phoneDisplay}.`
-              : `We'll get back to you within ${site.replyTime}. Need us sooner? Call or text ${site.phoneDisplay}.`
+              ? `Thanks. I’ll put your report together and email it to you, then we’ll set up a quick 15-20 minute call to go over it. Questions before then? Call or text ${site.phoneDisplay}.`
+              : `We’ll get back to you within ${site.replyTime}. Need us sooner? Call or text ${site.phoneDisplay}.`
             : "Your email app should have opened with everything filled in. Just hit send."}
         </p>
-        <button
-          type="button"
-          onClick={() => setStatus("idle")}
-          className="mt-8 text-sm font-semibold text-cream underline underline-offset-4"
-        >
+        <button type="button" onClick={() => setStatus("idle")} className="link-plain mt-7 font-semibold">
           Send another
         </button>
       </div>
@@ -133,68 +191,128 @@ export default function LeadForm({ variant = "contact" }: { variant?: Variant })
   }
 
   return (
-    <form ref={formRef} onSubmit={handleSubmit} className="grid gap-5 rounded-2xl bg-paper p-6 ring-1 ring-cream/10 sm:p-8">
+    <form
+      ref={formRef}
+      action={endpoint}
+      method="post"
+      noValidate={hydrated}
+      onSubmit={handleSubmit}
+      onBlur={handleBlur}
+      className="grid gap-6"
+    >
       <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" />
-
-      {blueprint ? (
-        <div className="rounded-xl bg-navy p-5 text-cream">
-          <p className="t-mono text-ice">Your blueprint is attached</p>
-          <p className="mt-2 font-bold">
-            {[blueprint.industry && `${/^[aeiou]/i.test(blueprint.industry) ? "An" : "A"} ${blueprint.industry} site`, blueprint.town].filter(Boolean).join(" in ")} ·{" "}
-            {blueprint.features.length} features
-          </p>
-          <ul className="mt-3 flex flex-wrap gap-1.5 text-sm">
-            {blueprint.features.map((feature) => (
-              <li key={feature} className="rounded-full px-2.5 py-1 ring-1 ring-cream/25">
-                {feature}
-              </li>
-            ))}
-          </ul>
-          <input
-            type="hidden"
-            name="blueprint"
-            value={`${blueprint.industry}${blueprint.town ? `, ${blueprint.town}` : ""}: ${blueprint.features.join(", ")}`}
-          />
-        </div>
+      {accessKey ? (
+        <>
+          <input type="hidden" name="access_key" value={accessKey} />
+          <input type="hidden" name="from_name" value={site.name} />
+          <input type="hidden" name="subject" value={isCheck ? "Free website check" : "New inquiry"} />
+        </>
       ) : null}
 
-      <div className="grid gap-5 sm:grid-cols-2">
-        <Field label="Your name" name="name" autoComplete="name" required />
-        <Field label="Business name" name="business" autoComplete="organization" required={isCheck} optional={!isCheck} />
+      {quote ? (
+        <Attached
+          title="Your quote is attached"
+          name="quote"
+          value={quoteText(quote)}
+          change={{ href: `/pricing/?${quoteParams(quote)}#quote`, label: "Change it" }}
+          onRemove={() => drop("quote")}
+        >
+          <QuoteSummary quote={quote} />
+        </Attached>
+      ) : null}
+
+      {blueprint ? (
+        <Attached
+          title="Your blueprint is attached"
+          name="blueprint"
+          value={`${blueprint.industry}${blueprint.town ? `, ${blueprint.town}` : ""}: ${blueprint.features.join(", ")}`}
+          change={{ href: "/blueprint/", label: "Change it" }}
+          onRemove={() => drop("blueprint")}
+        >
+          <p>
+            {[
+              blueprint.industry && `${/^[aeiou]/i.test(blueprint.industry) ? "An" : "A"} ${blueprint.industry} site`,
+              blueprint.town,
+            ]
+              .filter(Boolean)
+              .join(" in ") || "A site"}{" "}
+            with {blueprint.features.length} features: {blueprint.features.join(", ")}.
+          </p>
+        </Attached>
+      ) : null}
+
+      {selfCheck ? (
+        <Attached
+          title="Your self-check is attached"
+          name="self_check"
+          value={selfCheck.text}
+          onRemove={onDropSelfCheck}
+        >
+          <p>{selfCheck.score}</p>
+        </Attached>
+      ) : null}
+
+      <div className="grid gap-6 sm:grid-cols-2">
+        <Field label="Your name" name="name" autoComplete="name" required problem={problems.name} />
+        <Field
+          // Remounts when the name they gave elsewhere on the site arrives, so it lands in the box.
+          key={business}
+          label="Business name"
+          name="business"
+          autoComplete="organization"
+          defaultValue={business}
+          required={isCheck}
+          optional={!isCheck}
+          problem={problems.business}
+        />
         <Field
           label="Best number to reach you"
           name="phone"
           type="tel"
           autoComplete="tel"
-          hint="I'll call or text you back within one business day."
+          hint="I’ll call or text you back within one business day."
+          problem={problems.phone}
         />
-        <Field label="Email (optional if you gave a phone number)" name="email" type="email" autoComplete="email" />
+        <Field
+          label="Email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          hint="Optional if you gave a phone number."
+          problem={problems.email}
+        />
       </div>
 
-      {noContact ? (
-        <p role="alert" className="-mt-1 rounded-lg bg-ice/10 px-4 py-3 text-sm text-ice">
-          Add a phone number or an email so I can reach you.
-        </p>
-      ) : null}
+      <fieldset>
+        <legend className="field-label mb-2">
+          How should I get back to you? <span className="font-normal text-quiet">(optional)</span>
+        </legend>
+        <div className="choices">
+          {["Call", "Text", "Email"].map((way) => (
+            <label key={way}>
+              <input type="radio" name="reply_by" value={way} className="sr-only" />
+              <span>{way}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
 
       {isCheck ? (
         <Field
           label="Current website"
           name="website"
-          type="text"
           inputMode="url"
-          placeholder="yourbusiness.com (leave blank if you don't have one)"
+          autoComplete="url"
+          placeholder="yourbusiness.com"
+          hint="Leave this blank if you don’t have one."
           optional
         />
+      ) : quote ? (
+        <input type="hidden" name="plan" value={quote.plan} />
       ) : (
-        <label className="block">
-          <span className="text-sm font-semibold">Which option are you interested in?</span>
-          <select
-            name="plan"
-            value={plan}
-            onChange={(event) => setPlan(event.target.value)}
-            className={`${inputClass} cursor-pointer`}
-          >
+        <label className="field">
+          <span className="field-label">Which option are you interested in?</span>
+          <select name="plan" value={plan} onChange={(event) => setPickedPlan(event.target.value)} className="input">
             {planOptions.map((option) => (
               <option key={option.value} value={option.value}>
                 {option.label}
@@ -205,35 +323,33 @@ export default function LeadForm({ variant = "contact" }: { variant?: Variant })
       )}
 
       <Field
-        label={isCheck ? "What's not working, or what do you want from your website?" : "Tell us about your business"}
+        label={isCheck ? "What’s not working, or what do you want from your website?" : "Tell us about your business"}
         name="message"
-        as="textarea"
+        multiline
         placeholder={
           isCheck
-            ? "e.g. It looks dated, it's hard to use on phones, customers can't find us on Google…"
-            : "What you do, where you work, and what you'd like your website to do."
+            ? "e.g. It looks dated, it’s hard to use on phones, customers can’t find us on Google…"
+            : "What you do, where you work, and what you’d like your website to do."
         }
         required
+        problem={problems.message}
       />
 
-      <div className="flex flex-col gap-4 pt-1 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-x-6 gap-y-3 sm:flex-row sm:items-center">
         <button
           type="submit"
           disabled={status === "sending"}
-          className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-gold px-7 py-4 font-bold text-navy transition-colors hover:bg-gold-soft disabled:opacity-60"
+          className={buttonClass("primary", "lg", "px-8 disabled:opacity-60 max-sm:w-full")}
         >
           {status === "sending" ? "Sending…" : isCheck ? "Get my free report" : "Send message"}
-          <Arrow className="transition-transform duration-300 group-hover:translate-x-0.5" />
         </button>
-        <p className="text-sm text-stone">
-          {isCheck ? "No cost, no spam." : `Reply within ${site.replyTime}. No spam, ever.`}
-        </p>
+        <p className="text-quiet">{isCheck ? "No cost, no spam." : `Reply within ${site.replyTime}. No spam, ever.`}</p>
       </div>
 
       {status === "error" ? (
-        <p role="alert" className="rounded-lg bg-ice/10 px-4 py-3 text-sm text-ice">
+        <p role="alert" className="field-error text-[1.0625rem]">
           Something went wrong sending your message. Please try again, or call or text{" "}
-          <a href={site.phoneHref} className="font-semibold underline">
+          <a href={site.phoneHref} className="link-plain">
             {site.phoneDisplay}
           </a>
           .
@@ -243,57 +359,122 @@ export default function LeadForm({ variant = "contact" }: { variant?: Variant })
   );
 }
 
-const inputClass =
-  "mt-2 block w-full rounded-xl border-0 bg-navy-ink px-4 py-3.5 text-base text-cream ring-1 ring-cream/15 placeholder:text-stone/70 transition-shadow focus:ring-2 focus:ring-ice focus:outline-none";
+/** The blueprint page links here with the features someone picked, separated by |. */
+function readBlueprint(params: URLSearchParams) {
+  const features = params.get("blueprint")?.split("|").filter(Boolean).slice(0, 60);
+  if (!features?.length) return null;
+  return { industry: params.get("industry") ?? "", town: params.get("town") ?? "", features };
+}
+
+function QuoteSummary({ quote }: { quote: NonNullable<ReturnType<typeof readQuote>> }) {
+  const { lines, once, monthly, firstYear } = priceQuote(quote);
+  const pages = pageCount(quote);
+  const extras = lines.filter((line) => !["setup", "plan", "extra-page"].includes(line.id)).map((line) => line.label);
+  return (
+    <>
+      <p>
+        {planName(quote.plan)}, {pages} {pages === 1 ? "page" : "pages"}
+        {extras.length ? `, with ${extras.join(", ")}` : ""}.
+      </p>
+      <p className="mt-1">
+        {showRange(once)} one time, then {showRange(monthly)} a month. Full first year:{" "}
+        <strong className="font-semibold">{showRange(firstYear)}</strong>.
+      </p>
+    </>
+  );
+}
+
+/** Something built elsewhere on the site that goes along with the message. */
+function Attached({
+  title,
+  name,
+  value,
+  change,
+  onRemove,
+  children,
+}: {
+  title: string;
+  name: string;
+  value: string;
+  change?: { href: string; label: string };
+  onRemove?: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <div className="on-tape bg-tape p-5 text-black sm:p-6">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+        <p className="type-4">{title}</p>
+        <p className="flex gap-5 font-semibold">
+          {change ? (
+            <Link href={change.href} className="link-plain">
+              {change.label}
+            </Link>
+          ) : null}
+          <button type="button" onClick={onRemove} className="link-plain">
+            Remove
+          </button>
+        </p>
+      </div>
+      <div className="mt-2">{children}</div>
+      <input type="hidden" name={name} value={value} />
+    </div>
+  );
+}
 
 function Field({
   label,
   name,
   type = "text",
-  as = "input",
+  multiline = false,
   required,
   optional,
-  autoComplete,
-  placeholder,
-  inputMode,
   hint,
+  problem,
+  ...input
 }: {
   label: string;
   name: string;
   type?: string;
-  as?: "input" | "textarea";
+  multiline?: boolean;
   required?: boolean;
   optional?: boolean;
-  autoComplete?: string;
-  placeholder?: string;
-  inputMode?: "url" | "text" | "tel" | "email";
   /** Small helper line under the label. */
   hint?: string;
-  children?: ReactNode;
+  /** What's wrong with it, if anything. */
+  problem?: string;
+  autoComplete?: string;
+  placeholder?: string;
+  defaultValue?: string;
+  inputMode?: "url";
 }) {
+  const id = `field-${name}`;
+  const describedBy = [hint && `${id}-hint`, problem && `${id}-problem`].filter(Boolean).join(" ") || undefined;
+  const props = {
+    id,
+    name,
+    required,
+    "aria-invalid": problem ? true : undefined,
+    "aria-describedby": describedBy,
+    className: "input",
+    ...input,
+  };
   return (
-    // The input sits at the bottom of its cell, so two fields in a row line up even when one label wraps.
-    <label className="flex h-full flex-col">
-      <span className="text-sm font-semibold">
+    <div className="field">
+      <label htmlFor={id} className="field-label">
         {label}
-        {optional ? <span className="ml-1.5 font-normal text-stone">(optional)</span> : null}
-      </span>
-      {hint ? <span className="mt-1 text-sm text-stone">{hint}</span> : null}
-      <span className="mt-auto block">
-        {as === "textarea" ? (
-          <textarea name={name} required={required} rows={5} placeholder={placeholder} className={`${inputClass} resize-y`} />
-        ) : (
-          <input
-            name={name}
-            type={type}
-            required={required}
-            autoComplete={autoComplete}
-            placeholder={placeholder}
-            inputMode={inputMode}
-            className={inputClass}
-          />
-        )}
-      </span>
-    </label>
+        {optional ? <span className="font-normal text-quiet"> (optional)</span> : null}
+      </label>
+      {hint ? (
+        <p id={`${id}-hint`} className="field-hint">
+          {hint}
+        </p>
+      ) : null}
+      {problem ? (
+        <p id={`${id}-problem`} className="field-error">
+          {problem}
+        </p>
+      ) : null}
+      {multiline ? <textarea rows={5} {...props} /> : <input type={type} {...props} />}
+    </div>
   );
 }
