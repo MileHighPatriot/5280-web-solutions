@@ -4,7 +4,7 @@ import CheckItem from "@/components/ui/CheckItem";
 import { foundingOffer, money, planFeatures, type Tier, tiers, yearOne } from "@/data/pricing";
 import { inWords } from "@/lib/text";
 
-/** The monthly plans in full, with the price the largest thing on the page. */
+/** The monthly plans in full. */
 export default function Plans() {
   return (
     <div className="grid gap-20 sm:gap-28">
@@ -28,9 +28,9 @@ function Plan({ tier }: { tier: Tier }) {
             <span className="text-[1.0625rem] font-semibold tracking-normal text-accent">{tier.highlight}</span>
           ) : null}
         </h3>
-        <p className="type-num mt-4 text-[clamp(min(6.5rem,27vw),15vw,15rem)] leading-[0.88] whitespace-nowrap">
+        <p className="type-num mt-4 text-[clamp(4.75rem,8.4vw,8.5rem)] leading-[0.9] whitespace-nowrap">
           {money(tier.monthly)}
-          <small className="ml-[0.1em] text-[0.18em] tracking-[-0.02em]">a month</small>
+          <small className="ml-[0.16em] text-[0.24em] tracking-[-0.02em]">a month</small>
         </p>
 
         <div className="mt-9 flex flex-wrap items-end justify-between gap-x-10 gap-y-6">

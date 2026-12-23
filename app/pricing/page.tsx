@@ -4,10 +4,10 @@ import Faq, { faqJsonLd } from "@/components/Faq";
 import JsonLd from "@/components/JsonLd";
 import CompareTable from "@/components/pricing/CompareTable";
 import Plans from "@/components/pricing/Plans";
+import PriceStage from "@/components/pricing/PriceStage";
 import PricingTools from "@/components/pricing/PricingTools";
 import Button from "@/components/ui/Button";
 import CheckItem from "@/components/ui/CheckItem";
-import PageHead from "@/components/ui/PageHead";
 import SectionHead from "@/components/ui/SectionHead";
 import { foundingQuestion, pricingFaq } from "@/data/faq";
 import {
@@ -45,7 +45,7 @@ export default function PricingPage() {
     <>
       <JsonLd data={faqJsonLd(pricingFaq)} />
 
-      <PageHead
+      <PriceStage
         title="Two ways to work with us."
         lede={
           <>
@@ -57,17 +57,10 @@ export default function PricingPage() {
             .
           </>
         }
-      >
-        <div className="flex flex-wrap gap-3">
-          <Button href="#monthly">Monthly plans</Button>
-          <Button href="#flat-fee" variant="outline">
-            One-time custom build
-          </Button>
-        </div>
-      </PageHead>
+      />
 
       {foundingOffer.open ? (
-        <section aria-label={foundingOffer.label} className="wrap">
+        <section aria-label={foundingOffer.label} className="wrap pt-[clamp(3rem,8vh,5.5rem)]">
           <div className="slab grid gap-x-16 gap-y-5 p-6 sm:p-10 lg:grid-cols-[1fr_1.2fr] lg:items-center">
             <p className="type-2 max-w-[14ch]">Free setup for our first {spots} monthly clients.</p>
             <div>
@@ -118,9 +111,9 @@ export default function PricingPage() {
             <h2 id="flat-fee-title" className="type-2 max-w-[17ch]">
               Prefer to pay once and own it outright?
             </h2>
-            <p className="mt-9 flex flex-wrap items-baseline gap-x-3">
+            <p className="mt-9 flex flex-wrap items-baseline gap-x-3 gap-y-4">
               <span className="type-lede">from</span>
-              <span className="type-num text-[clamp(4.5rem,9.5vw,9.5rem)] leading-[0.9]">{money(customBuild.from)}</span>
+              <span className="type-num text-[clamp(3.75rem,6.4vw,6.5rem)] leading-[0.9]">{money(customBuild.from)}</span>
               <span className="type-lede">for a one-time custom build</span>
             </p>
             <p className="type-lede mt-5">

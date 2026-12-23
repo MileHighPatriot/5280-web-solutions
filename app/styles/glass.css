@@ -19,6 +19,13 @@
   mask-image: linear-gradient(#000 84%, transparent);
 }
 
+/* What the polished floor shows of the glass standing on it. */
+.glass-word .glass-floor {
+  bottom: auto;
+  opacity: 0.5;
+  mask-image: linear-gradient(rgb(0 0 0 / 0.9), transparent 92%);
+}
+
 /* Until there's glass, and again if it has to stop, the words show on their own. */
 .glass-word:not([data-drawn]) canvas {
   visibility: hidden;

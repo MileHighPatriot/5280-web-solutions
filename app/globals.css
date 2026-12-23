@@ -9,6 +9,9 @@
 @import "./styles/made.css" layer(components);
 @import "./styles/compare.css" layer(components);
 @import "./styles/pricing.css" layer(components);
+@import "./styles/price.css" layer(components);
+@import "./styles/call.css" layer(components);
+@import "./styles/ask.css" layer(components);
 @import "./styles/forms.css" layer(components);
 @import "./styles/work.css" layer(components);
 @import "./styles/skyline.css" layer(components);
@@ -323,7 +326,7 @@
 }
 
 /* A page that starts in the dark reaches up behind the bar along the top. */
-main > .under-bar:first-child {
+main > .under-bar:is(:first-child, script + *) {
   margin-top: calc(var(--header) * -1);
   padding-top: var(--header);
 }

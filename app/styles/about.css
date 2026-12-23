@@ -41,18 +41,3 @@
     aspect-ratio: auto;
   }
 }
-
-/* ---------- Contact (app/contact/page.tsx): the number, as wide as the page. ---------- */
-.phone-number {
-  display: block;
-  /* 12 characters, 6.27em wide. */
-  font-size: 15.8cqi;
-  line-height: 0.86;
-  white-space: nowrap;
-  text-decoration-thickness: 0.03em;
-  text-underline-offset: 0.12em;
-}
-
-.phone-number:hover {
-  text-decoration-line: underline;
-}

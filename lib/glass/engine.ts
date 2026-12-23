@@ -23,6 +23,7 @@ const MARGIN = 0.42;
 
 export type Size = [width: number, height: number];
 
+/** A drawn word: its size in pixels, how many go into a capital height, and how far its ink reaches. */
 type Shape = { W: number; H: number; k: number; size: Size; reach: Size };
 
 /* ---- Letters ---- */
@@ -61,7 +62,10 @@ export function sizeOf(lines: string[]) {
   return { wide, W: Math.max(...wide), H: lines.length + GAP * (lines.length - 1) };
 }
 
-/** The way of breaking some words into up to three lines that makes the letters as large as they can be in a box. */
+/**
+ * The way of breaking some words into up to three lines that makes the letters as large as they can be in
+ * a box. When two ways are as good, the narrower one wins.
+ */
 export function linesFor(text: string, w: number, h: number) {
   const words = text.trim().split(/\s+/);
   const options = [[words.join(" ")]];
@@ -74,19 +78,25 @@ export function linesFor(text: string, w: number, h: number) {
   return options
     .map((lines) => {
       const { W, H } = sizeOf(lines);
-      return { lines, unit: Math.min(w / W, h / H) };
+      return { lines, W, unit: Math.min(w / W, h / H) };
     })
-    .reduce((best, option) => (option.unit > best.unit ? option : best));
+    .reduce((best, option) =>
+      option.unit > best.unit || (option.unit === best.unit && option.W < best.W) ? option : best,
+    );
 }
 
-type How = {
+export type How = {
   /** The most pixels the shape can be across or down. */
   most?: number;
   /** The space to fill, in capital heights, so words of different widths can melt into each other. */
   room?: Size;
+  /** How big the letters are in that space. They stand on its floor. */
+  scale?: number;
+  /** Lines start together at the left. */
+  left?: boolean;
 };
 
-function drawLetters(lines: string[], { most = 1300, room }: How) {
+function drawLetters(lines: string[], { most = 1300, room, scale = 1, left = false }: How) {
   const { wide, W: w, H: h } = sizeOf(lines);
   const [w0, h0] = room ?? [w, h];
   const size: Size = [w0 + MARGIN * 2, h0 + MARGIN * 2];
@@ -96,20 +106,29 @@ function drawLetters(lines: string[], { most = 1300, room }: How) {
   const pen = ink();
   pen.canvas.width = W;
   pen.canvas.height = H;
-  pen.font = face(k / CAP);
+  const tall = k * scale;
+  pen.font = face(tall / CAP);
   pen.fillStyle = "#fff";
   lines.forEach((line, i) => {
-    let x = (W - wide[i] * k) / 2;
-    const y = (H - h * k) / 2 + (1 + i * (1 + GAP)) * k;
+    let x = (W - (left ? w : wide[i]) * tall) / 2;
+    const y = (H + h0 * k) / 2 - (h - 1 - i * (1 + GAP)) * tall;
     for (const letter of line) {
       pen.fillText(letter, x, y);
-      x += pen.measureText(letter).width + (TIGHT / CAP) * k;
+      x += pen.measureText(letter).width + (TIGHT / CAP) * tall;
     }
   });
   const { data } = pen.getImageData(0, 0, W, H);
   const mask = new Float32Array(W * H);
-  for (let i = 0; i < mask.length; i++) mask[i] = data[i * 4 + 3] / 255;
-  const shape: Shape = { W, H, k, size: [W / k, H / k], reach: [w0 + 0.06, h0 + 0.06] };
+  // A dollar sign and a comma go past the capitals, so look for where the ink ends.
+  let [across, down] = [0, 0];
+  for (let y = 0, i = 0; y < H; y++) {
+    for (let x = 0; x < W; x++, i++) {
+      if (!(mask[i] = data[i * 4 + 3] / 255)) continue;
+      across = Math.max(across, Math.abs(x + 0.5 - W / 2));
+      down = Math.max(down, Math.abs(y + 0.5 - H / 2));
+    }
+  }
+  const shape: Shape = { W, H, k, size: [W / k, H / k], reach: [(across * 2) / k + 0.06, (down * 2) / k + 0.06] };
   return { mask, shape };
 }
 
@@ -151,6 +170,15 @@ function solved(job: ShapeJob) {
     helper.postMessage({ ...job, id });
     setTimeout(() => waiting.has(id) && !workerReady && withoutWorker(), 4000);
   });
+}
+
+/** A finished shape: on its way to the graphics chip, or there already. */
+type Cut = { shape: Shape; map: Float32Array | WebGLTexture };
+
+/** Draws some words and works out their shape. */
+async function cut(lines: string[], how: How) {
+  const { mask, shape } = drawLetters(lines, how);
+  return { shape, map: await solved({ mask, W: shape.W, H: shape.H, k: shape.k }) };
 }
 
 /* ---- The shared context ---- */
@@ -251,6 +279,8 @@ function shopFor(canvas: HTMLCanvasElement) {
 
 /* ---- A piece of glass ---- */
 
+const nameOf = (lines: string[], how: How) => JSON.stringify([lines, how]);
+
 type Options = {
   /** Half the depth of the letters, and how soon they round off, in capital heights. */
   thick?: number;
@@ -278,9 +308,18 @@ export class Glass {
   eye = 1800;
   readonly thick: number;
 
-  private readonly maps: [WebGLTexture, WebGLTexture];
+  /** Two shapes for words as they come up, and the ones kept ready for when they're needed. */
+  private readonly spare: [WebGLTexture, WebGLTexture];
+  private readonly kept = new Map<string, { shape: Shape; map: WebGLTexture }>();
+  /** The shape it's melting from, and the one it's becoming. */
+  private from: WebGLTexture;
+  private to: WebGLTexture;
   private readonly flat: CanvasRenderingContext2D | null;
   private shape: Shape | null = null;
+  /** How far the word it's melting from reached. */
+  private before: Size = [0, 0];
+  /** What to melt into once it's done with this one. */
+  private next: Cut | null = null;
   private time = 0;
   private change = 1;
   private latest = 0;
@@ -295,7 +334,8 @@ export class Glass {
     private readonly options: Required<Options>,
   ) {
     this.thick = options.thick;
-    this.maps = [shop.gl.createTexture(), shop.gl.createTexture()];
+    this.spare = [shop.gl.createTexture(), shop.gl.createTexture()];
+    [this.from, this.to] = this.spare;
     this.flat = canvas === shop.canvas ? null : canvas.getContext("2d");
     shop.pieces.add(options.gone);
   }
@@ -305,7 +345,7 @@ export class Glass {
   }
 
   get changing() {
-    return this.change < 1;
+    return this.change < 1 || !!this.next;
   }
 
   /**
@@ -314,19 +354,50 @@ export class Glass {
    */
   async say(lines: string[], { flow = false, ...how }: How & { flow?: boolean } = {}) {
     const mine = ++this.latest;
-    const { mask, shape } = drawLetters(lines, how);
-    const map = await solved({ mask, W: shape.W, H: shape.H, k: shape.k });
+    const made = this.kept.get(nameOf(lines, how)) ?? (await cut(lines, how));
     if (!(await this.shop.built) || this.shop.lost || this.removed || mine !== this.latest) return false;
-    if (flow && this.shape) {
-      this.maps.reverse();
-      this.change = 0;
-    } else {
-      this.put(this.maps[0], shape, map);
-      this.change = 1;
-    }
-    this.put(this.maps[1], shape, map);
-    this.shape = shape;
+    this.become(made, flow && !!this.shape);
     return true;
+  }
+
+  private become(made: Cut, melts: boolean) {
+    const { change, shape } = this;
+    // More than halfway to another word: finish that first, or it would jump.
+    if (melts && change >= 0.5 && change < 1) {
+      this.next = made;
+      return;
+    }
+    this.next = null;
+    if (!melts || change === 1) {
+      this.from = this.to;
+      this.before = shape?.reach ?? [0, 0];
+      this.change = melts ? 0 : 1;
+    }
+    if (made.map instanceof Float32Array) {
+      this.to = this.spare.find((map) => map !== this.from)!;
+      this.put(this.to, made.shape, made.map);
+    } else {
+      this.to = made.map;
+    }
+    this.shape = made.shape;
+  }
+
+  /** Works out some words ahead of time, so changing to them later is instant. Lets go of any others it kept. */
+  async keep(words: { lines: string[]; how: How }[]) {
+    const names = words.map(({ lines, how }) => nameOf(lines, how));
+    for (const [name, { map }] of this.kept) {
+      if (names.includes(name) || map === this.from || map === this.to) continue;
+      this.shop.gl.deleteTexture(map);
+      this.kept.delete(name);
+    }
+    for (const [i, { lines, how }] of words.entries()) {
+      if (this.kept.has(names[i])) continue;
+      const { shape, map } = await cut(lines, how);
+      if (this.shop.lost || this.removed) return;
+      const texture = this.shop.gl.createTexture();
+      this.put(texture, shape, map);
+      this.kept.set(names[i], { shape, map: texture });
+    }
   }
 
   /** The size to draw at, in page pixels, and how many real pixels go into each. */
@@ -337,8 +408,8 @@ export class Glass {
   }
 
   draw(dt = 0) {
-    const { shape, w, h, ratio, shop, options, flat } = this;
-    if (!this.ready || !shape || !w || !h) return;
+    const { w, h, ratio, shop, options, flat } = this;
+    if (!this.ready || !w || !h) return;
     const { gl, at, canvas: big } = shop;
     const wide = Math.round(w * ratio);
     const tall = Math.round(h * ratio);
@@ -352,7 +423,9 @@ export class Glass {
     }
     this.time += dt;
     if (this.change < 1) this.change = Math.min(1, this.change + dt * 1.5);
+    else if (this.next) this.become(this.next, true);
 
+    const shape = this.shape!;
     const m = this.matrix;
     const unit = Math.hypot(m.m11, m.m12, m.m13);
     const back = m.inverse();
@@ -364,10 +437,10 @@ export class Glass {
     gl.viewport(0, 0, wide, tall);
     gl.useProgram(shop.program);
     gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, this.maps[0]);
+    gl.bindTexture(gl.TEXTURE_2D, this.from);
     gl.uniform1i(at.a, 0);
     gl.activeTexture(gl.TEXTURE1);
-    gl.bindTexture(gl.TEXTURE_2D, this.maps[1]);
+    gl.bindTexture(gl.TEXTURE_2D, this.to);
     gl.uniform1i(at.b, 1);
     gl.uniformMatrix4fv(at.pane, false, this.sheet.inverse().toFloat32Array());
     gl.uniformMatrix4fv(at.seat, false, seat.toFloat32Array());
@@ -383,7 +456,8 @@ export class Glass {
     gl.uniform1f(at.eye, this.eye);
     gl.uniform1f(at.change, melt);
     gl.uniform2f(at.size, ...shape.size);
-    gl.uniform2f(at.reach, ...shape.reach);
+    const [across, down] = this.change < 1 ? this.before : [0, 0];
+    gl.uniform2f(at.reach, Math.max(across, shape.reach[0]), Math.max(down, shape.reach[1]));
     gl.uniform1f(at.texel, 1 / shape.k);
     gl.uniform1f(at.px, 1 / (unit * ratio));
     gl.uniform1f(at.thick, options.thick);
@@ -422,7 +496,7 @@ export class Glass {
     this.removed = true;
     const { gl, pieces, canvas } = this.shop;
     pieces.delete(this.options.gone);
-    this.maps.forEach((map) => gl.deleteTexture(map));
+    for (const map of [...this.spare, ...[...this.kept.values()].map((word) => word.map)]) gl.deleteTexture(map);
     if (!pieces.size) canvas.width = canvas.height = 1;
   }
 
