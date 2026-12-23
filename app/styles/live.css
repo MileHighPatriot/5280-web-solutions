@@ -48,6 +48,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   font-family: var(--lv-font);
+  font-style: var(--lv-style, normal);
   font-size: 1.25em;
   line-height: 1.3;
 }
@@ -90,6 +91,7 @@
 
 .lv-h {
   font-family: var(--lv-font);
+  font-style: var(--lv-style, normal);
   font-size: 2.75em;
   line-height: 1.02;
   letter-spacing: -0.015em;
@@ -777,6 +779,7 @@
 
 /* ---------- Auto shop: stripes and a two-tone pickup ---------- */
 [data-live="auto-shops"] {
+  --lv-style: italic;
   --paper: #bfe3df;
   --ink: #17324d;
   --accent: #e4572e;

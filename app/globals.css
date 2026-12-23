@@ -209,7 +209,8 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: calc(var(--header) + 1.5rem);
+    /* The header and no more: with extra here, Next thinks a new page's top is hidden and scrolls past it. */
+    scroll-padding-top: var(--header);
     -webkit-text-size-adjust: 100%;
   }
 
@@ -218,6 +219,17 @@
     html {
       scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
     }
+  }
+
+  /* Room above whatever a link or the keyboard lands on. */
+  [id],
+  :focus-visible {
+    scroll-margin-top: 1.5rem;
+  }
+
+  /* A checkbox sits at the top of a whole card here, so bring the rest of the card along. */
+  input:is([type="checkbox"], [type="radio"]):focus-visible {
+    scroll-margin-bottom: 7rem;
   }
 
   body {
@@ -284,15 +296,21 @@
   /* The ink that marks inches: ticks along an edge. --in is one inch, --deep the height of a full tick. */
   .ticks {
     --t: min(1.5px, var(--in) * 0.18);
-    background-image:
-      linear-gradient(90deg, currentColor var(--t), transparent var(--t)),
-      linear-gradient(90deg, currentColor var(--t), transparent var(--t));
+    --x: calc(var(--t) / -2);
+    --tick: linear-gradient(90deg, currentColor var(--t), transparent var(--t));
+    /* A tall tick every fourth inch and three short ones between, all repeating every four inches:
+       Safari rounds what it repeats to whole pixels, so different lengths would drift apart. */
+    background-image: var(--tick), var(--tick), var(--tick), var(--tick);
     background-size:
       calc(var(--in) * 4) 100%,
-      var(--in) 45%;
+      calc(var(--in) * 4) 45%,
+      calc(var(--in) * 4) 45%,
+      calc(var(--in) * 4) 45%;
     background-position:
-      calc(var(--t) / -2) 100%,
-      calc(var(--t) / -2) 100%;
+      var(--x) 100%,
+      calc(var(--x) + var(--in)) 100%,
+      calc(var(--x) + var(--in) * 2) 100%,
+      calc(var(--x) + var(--in) * 3) 100%;
     background-repeat: repeat-x;
   }
 
@@ -316,14 +334,18 @@
   }
 }
 
-/* Page changes cross-fade; a project's screenshot travels from the list to its page. */
-::view-transition-group(root) {
-  animation-duration: 0.2s;
+/*
+ * Page changes: what's on screen cross-fades, and a project's screenshot travels from the list to
+ * its page. React also names every section of a page so each can fade on its own. That made old
+ * and new sections slide over one another, and Safari paints a named section whole, on screen or
+ * not, before it moves on. Unnamed, the page fades as one picture the size of the screen.
+ */
+main > * {
+  view-transition-name: none !important;
 }
 
-::view-transition-old(.page),
-::view-transition-new(.page) {
-  animation-duration: 0.18s;
+::view-transition-group(root) {
+  animation-duration: 0.2s;
 }
 
 ::view-transition-group(.shot) {

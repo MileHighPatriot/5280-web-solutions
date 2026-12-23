@@ -25,20 +25,21 @@
   position: relative;
   height: calc(var(--mile-now) * 127);
   border-top: 0.4rem solid var(--color-steel, #8d8f8a);
+  /* The mile marks, measured from the top of the hook like the numbers are. They repeat five at a
+     time: in one long gradient, Safari drops most of them. */
   background:
-    linear-gradient(var(--color-black) 0 0) 0 0 / 0 0 no-repeat,
     repeating-linear-gradient(
         to bottom,
         transparent 0 calc(var(--mile-now) - 1px),
         var(--color-black) calc(var(--mile-now) - 1px) var(--mile-now)
       )
-      0 0 / 0.5rem 100% no-repeat,
+      0 0 / 0.5rem calc(var(--mile-now) * 5) repeat-y border-box,
     repeating-linear-gradient(
         to bottom,
         transparent 0 calc(var(--mile-now) - 1px),
         var(--color-black) calc(var(--mile-now) - 1px) var(--mile-now)
       )
-      100% 0 / 0.5rem 100% no-repeat,
+      100% 0 / 0.5rem calc(var(--mile-now) * 5) repeat-y border-box,
     var(--color-tape);
 }
 
@@ -132,7 +133,7 @@
 }
 
 .road-mile::before {
-  counter-reset: mile var(--mile);
+  counter-reset: mile calc(var(--mile)); /* calc() rounds it: Safari counts in fractions, then prints 0. */
   content: counter(mile);
 }
 
@@ -325,17 +326,20 @@
 /* The drive: the tape pulls out as the page scrolls, and the case reads the mile it's at. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
+    /* A little wider than the tape, so the case, which is too, isn't cut off with the rest of it. */
     .road-full .road-tape {
       --from-top: 58svh;
+      box-sizing: content-box;
+      margin-left: -1rem;
+      padding-inline: 1rem;
       overflow: clip;
-      overflow-clip-margin: 1rem;
       view-timeline: --road block;
       view-timeline-inset: var(--from-top) calc(100svh - var(--from-top));
     }
 
     .road-full .road-blade {
       position: absolute;
-      inset: 0 0 auto;
+      inset: 0 1rem auto;
     }
 
     .road-full .road-case {

@@ -69,7 +69,7 @@ export default function IndustryPicker({ groups }: { groups: IndustryGroup[] }) 
 
       {shown.map((group) => (
         <section key={group.title} aria-label={group.title} className="picker-group">
-          <h2 className="type-2">{group.title}</h2>
+          <h2 className="type-2 lg:text-[length:clamp(2.5rem,4.2vw,3.75rem)]">{group.title}</h2>
           <ul>
             {group.items.map((item) => (
               <li key={item.slug}>

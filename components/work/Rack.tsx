@@ -32,7 +32,7 @@ export default function Rack({ projects }: { projects: Project[] }) {
           {projects.map((project, i) => (
             <article key={project.slug} className="rack-bay">
               <Link href={`/work/${project.slug}/`} className="rack-screens" aria-label={`${project.name} case study`}>
-                <ViewTransition name={`project-${project.slug}`} share="shot">
+                <ViewTransition name={`project-${project.slug}`} share="shot" default="none">
                   <span className="rack-desk">
                     <Image
                       src={project.images.desktop}

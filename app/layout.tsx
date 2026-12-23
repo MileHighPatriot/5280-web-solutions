@@ -56,7 +56,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${text.variable} ${tall.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${text.variable} ${tall.variable}`}>
       <body className="flex min-h-dvh flex-col">
         <JsonLd data={businessJsonLd()} />
         <a href="#main" className="skip-link">
@@ -64,8 +64,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <Header />
         <main id="main" className="flex-1">
-          {/* Page changes cross-fade (see ::view-transition rules in globals.css). */}
-          <ViewTransition default="page">{children}</ViewTransition>
+          {/* Page changes cross-fade (see the page changes part of globals.css). */}
+          <ViewTransition>{children}</ViewTransition>
         </main>
         <Footer />
         <MobileBar />

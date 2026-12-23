@@ -381,6 +381,7 @@
 
 /* ---------- Photographer ---------- */
 [data-live="photographers-events"] {
+  --lv-style: italic;
   --paper: #000;
   --ink: #fff;
   --accent: #ff5148;

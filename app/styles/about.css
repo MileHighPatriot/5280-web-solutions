@@ -130,3 +130,10 @@
   margin-left: calc(var(--in) * 0.75);
   border-top: 2px solid var(--color-black);
 }
+
+/* On a phone there's room for every other number. */
+@container (max-width: 30rem) {
+  .wall-tape .blade b:nth-of-type(odd) {
+    display: none;
+  }
+}

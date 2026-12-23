@@ -158,7 +158,7 @@ select.input {
   --case: 6.5rem;
   --case-h: 5.5rem;
   --blade: 3rem;
-  /* Eight inches and a stub, so the tape is never quite back in its case. */
+  /* Eight inches, after a stub for the hook: even at zero the tape isn't quite back in its case. */
   --stub: 1.5rem;
   --in: calc((100cqi - var(--case) - var(--stub)) / 8);
   position: relative;
@@ -171,6 +171,11 @@ select.input {
   overflow: hidden;
   background: var(--color-tape);
   transition: width 0.45s var(--ease-pull);
+}
+
+/* The numbers start after the stub, so the case stops right at the score. */
+.score-blade .blade {
+  margin-left: var(--stub);
 }
 
 /* On black the case needs an edge. */
@@ -187,7 +192,7 @@ select.input {
 
 /* Every grade gets the same mark. */
 .grade-tape .ticks {
-  background-size:
-    100% 0,
-    var(--in) 60%;
+  background-image: var(--tick);
+  background-size: var(--in) 60%;
+  background-position: var(--x) 100%;
 }

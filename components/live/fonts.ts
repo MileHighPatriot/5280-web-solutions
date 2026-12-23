@@ -29,6 +29,8 @@ const newsreader = Newsreader({ subsets: ["latin"], weight: "500", variable: "--
 const gloock = Gloock({ subsets: ["latin"], weight: "400", variable: "--lv-font", preload: false });
 const bowlby = Bowlby_One({ subsets: ["latin"], weight: "400", variable: "--lv-font", preload: false });
 const fredoka = Fredoka({ subsets: ["latin"], weight: "600", variable: "--lv-font", preload: false });
+// Kanit and Bodoni Moda are italic only here. Safari skips an italic face unless the text asks for
+// italic, so their themes also set --lv-style (app/styles/live.css and live-more.css).
 const kanit = Kanit({ subsets: ["latin"], weight: "700", style: "italic", variable: "--lv-font", preload: false });
 const instrument = Instrument_Serif({ subsets: ["latin"], weight: "400", variable: "--lv-font", preload: false });
 const bricolage = Bricolage_Grotesque({

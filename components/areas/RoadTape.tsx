@@ -26,9 +26,9 @@ function settle(labels: { at: number; size: number }[]) {
   return settled.map((place, i) => Math.round((Math.max(0, place) + offsets[i]) * 100) / 100);
 }
 
-/** The room each kind of label takes, and rem to the mile, on wide screens and on phones. */
+/** The room each kind of label takes, and rem to the mile, on wide screens and on phones. Five miles is a whole number of pixels, so the marks stay sharp. */
 const layouts = {
-  full: { wide: { mile: 0.8, big: 7.75, small: 2.5 }, phone: { mile: 0.72, big: 4.1, small: 2.25 } },
+  full: { wide: { mile: 0.8, big: 7.75, small: 2.5 }, phone: { mile: 0.7, big: 4.1, small: 2.25 } },
   compact: { wide: { mile: 0.4, big: 2.5, small: 1.9 }, phone: { mile: 0.4, big: 2.5, small: 1.9 } },
 };
 
@@ -127,7 +127,7 @@ export default function RoadTape({ compact = false, here }: { compact?: boolean;
                     <Link href={`/areas/${area.slug}/`}>{area.city}</Link>
                   </h3>
                   <p>{area.region}</p>
-                  <p className="max-sm:hidden">Also serving {area.nearby.slice(0, 3).join(", ")}</p>
+                  <p className="max-md:hidden">Also serving {area.nearby.slice(0, 3).join(", ")}</p>
                 </>
               ) : (
                 label.cities.join(", ")

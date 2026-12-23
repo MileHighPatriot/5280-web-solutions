@@ -172,10 +172,6 @@
     padding-block: 2.25rem 4.5rem;
   }
 
-  .picker-group h2 {
-    font-size: clamp(2.25rem, 3.5vw, 3.125rem);
-  }
-
   .picker-group ul {
     gap: 2.5rem 2rem;
     margin-top: 0;

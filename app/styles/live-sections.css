@@ -31,6 +31,7 @@
 .lv-h2 {
   max-width: 13em;
   font-family: var(--lv-font);
+  font-style: var(--lv-style, normal);
   font-size: 2.1em;
   line-height: 1.05;
   letter-spacing: -0.01em;
@@ -48,6 +49,7 @@
 
 .lv-h3 {
   font-family: var(--lv-font);
+  font-style: var(--lv-style, normal);
   font-size: 1.3em;
   line-height: 1.15;
 }
@@ -222,6 +224,7 @@
 .lv-big {
   display: block;
   font-family: var(--lv-font);
+  font-style: var(--lv-style, normal);
   font-size: 2.75em;
   line-height: 1.05;
 }
@@ -323,6 +326,7 @@
   flex-wrap: wrap;
   gap: 0.75em 2.25em;
   font-family: var(--lv-font);
+  font-style: var(--lv-style, normal);
   font-size: 1.4em;
 }
 

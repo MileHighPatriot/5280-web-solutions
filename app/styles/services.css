@@ -1,6 +1,7 @@
 /* ---------- A phone page with notes (components/services/PhonePlan.tsx) ---------- */
 .phone-plan {
-  --in: 0.62rem;
+  /* Smaller on small phones, so the notes keep 7.25rem and fit on one line. */
+  --in: min(0.62rem, (100vw - 2 * var(--gutter) - 7.25rem) / 24.375);
   --blade: 2rem;
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);

@@ -101,7 +101,8 @@
   text-align: center;
 }
 
-/* Under the header: 5,280 feet from the top of the page to the bottom. */
+/* Under the header: 5,280 feet from the top of the page to the bottom. The marks here and on the
+   last of the tape repeat four at a time: in one long gradient, Safari drops most of them. */
 .scroll-tape {
   display: none;
 }
@@ -126,8 +127,9 @@
           transparent 0 calc(var(--in) - 1px),
           rgb(0 0 0 / 0.75) calc(var(--in) - 1px) var(--in)
         )
-        0 100% / 100% 28% no-repeat,
+        0 100% / calc(var(--in) * 4) 28% repeat-x,
       var(--color-tape);
+    overflow: hidden;
     clip-path: inset(0 100% 0 0);
     animation: tape-out linear both;
     animation-timeline: scroll(root);
@@ -181,12 +183,8 @@
   position: relative;
   height: 3.75rem;
   background:
-    repeating-linear-gradient(
-        90deg,
-        transparent 0 calc(100% / 52.8 - 1.5px),
-        #000 calc(100% / 52.8 - 1.5px) calc(100% / 52.8)
-      )
-      0 100% / 100% 24% no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 calc(25% - 1.5px), #000 calc(25% - 1.5px) 25%) 0 100% /
+      calc(400% / 52.8) 24% repeat-x,
     var(--color-tape);
   color: var(--color-black);
   overflow: hidden;

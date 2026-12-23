@@ -74,7 +74,7 @@ export default function Footer() {
         {[500, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500].map((ft) => (
           <b
             key={ft}
-            className={[1000, 2000, 3000].includes(ft) ? "" : "max-sm:hidden"}
+            className={[1000, 2000, 3000].includes(ft) ? "" : ft === 4500 ? "max-lg:hidden" : "max-sm:hidden"}
             style={{ left: `${(ft / 5280) * 100}%` }}
           >
             {ft.toLocaleString("en-US")}

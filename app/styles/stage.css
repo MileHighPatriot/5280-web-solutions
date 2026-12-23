@@ -180,6 +180,13 @@
   font-size: 1.25rem;
 }
 
+/* A phone-sized reading on a small tape has room for every other number: 8, 16, 24. */
+@container tape (max-width: 8.5rem) {
+  .stage-tape .blade b:nth-of-type(odd) {
+    display: none;
+  }
+}
+
 /* Zoomed out on a phone, there's only room for the stud marks. */
 @container tape (max-width: 40rem) and (min-width: 30em) {
   .stage-tape .blade b:not(.stud) {

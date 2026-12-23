@@ -210,10 +210,6 @@
       font-size: 0.875rem;
     }
 
-    thead th .type-3 {
-      font-size: 1.35rem;
-    }
-
     tbody th {
       grid-column: 1 / -1;
       width: auto;

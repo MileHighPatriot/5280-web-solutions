@@ -187,6 +187,13 @@
     --wmin: calc(var(--max) * 0.3046875);
   }
 
+  /* The numbers are bigger here, so they run out of room sooner. */
+  @container tape (max-width: 10.5rem) {
+    .story .stage-tape .blade b:nth-of-type(odd) {
+      display: none;
+    }
+  }
+
   .story-steps {
     grid-column: 1;
     grid-row: 2;
@@ -215,8 +222,10 @@
     min-height: 60svh;
   }
 
+  /* Beside the preview, which stays on screen to the end of the section and would cover it. */
   .story-end {
-    grid-column: 1 / -1;
+    grid-column: 1;
+    margin-top: 0;
   }
 }
 
@@ -245,6 +254,7 @@
     --round: 0;
     /* The font class on the same element isn't in a layer, so it needs overruling. */
     --lv-font: var(--font-text) !important;
+    --lv-style: normal;
   }
   .lv-nav,
   .lv-h,
