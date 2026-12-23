@@ -230,6 +230,12 @@ export default function PricingPage() {
             Let&rsquo;s talk about your specific business.
           </Link>
         </p>
+        <p className="type-lede mt-4">
+          Looking for social media graphics, a brochure, or a video?{" "}
+          <Link href="/services/#design" className="link font-semibold">
+            See everything else we design.
+          </Link>
+        </p>
       </section>
     </>
   );

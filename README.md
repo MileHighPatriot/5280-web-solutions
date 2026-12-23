@@ -24,7 +24,7 @@ Everything editable lives in `data/`:
 |---|---|
 | `data/pricing.ts` | **All prices and terms**: the monthly plans (setup fee, pages, edit minutes), the custom build, hosting, the hourly rate, add-ons, the six-month commitment, the founding client offer, "every build includes," comparison table |
 | `data/site.ts` | Business name, slogan, phone, email, hours, cities served |
-| `data/services.ts` | Services and the 4-step process |
+| `data/services.ts` | Services, the logos, graphics and video list, and the 4-step process |
 | `data/projects.ts` | Portfolio / case studies, and the order they show in |
 | `data/industries.ts` | The 18 industry pages, and how they're grouped on `/industries/` |
 | `data/areas.ts` | City pages (`/areas/denver/` etc.) |
@@ -49,6 +49,12 @@ Three things to know:
 Add the project to `data/projects.ts` with `client: true`, then add its slug to `listedProjects` at the bottom of the file. Everything without `client: true` is labeled "Concept project", with a note that the business is fictional. Client sites skip the label and the note.
 
 Each project needs four screenshots in `public/work/`: `-desktop` (1280 × 800), `-mobile` (600 × 1298), and a `-full-desktop` and `-full-mobile` capture of the whole page.
+
+### Logos, graphics and video
+
+The list is `designGroups` in `data/services.ts`. The Services page, the contact form's choices, and the business details Google reads all follow it, so to stop offering something, delete its entry. Then search the project for its name: a few sentences, like the FAQ answer, are written by hand.
+
+None of them has a price of its own. Logos, business cards and flyers show the price of the matching add-on in `data/pricing.ts`, for people who are also getting a website. Everything else says to ask, and the link opens the contact form with that service picked.
 
 ### When the founding client spots are gone
 

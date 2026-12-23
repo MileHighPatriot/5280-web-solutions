@@ -128,6 +128,12 @@ export default function QuoteBuilder({ quote, onChange }: { quote: Quote; onChan
                     />
                   ))}
               </ul>
+              {group.id === "design" ? (
+                <p className="mt-4 max-w-[64ch]">
+                  Social media graphics, digital brochures, brand identity, video, podcasts, and 3D are priced one
+                  project at a time. Want one? Say so in the message when you send this quote.
+                </p>
+              ) : null}
             </section>
           ))}
         </div>

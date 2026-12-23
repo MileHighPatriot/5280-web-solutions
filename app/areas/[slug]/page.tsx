@@ -59,7 +59,7 @@ export default async function AreaPage({ params }: PageProps<"/areas/[slug]">) {
             <h3 className="type-2 mt-20">What we can do for your {area.city} business</h3>
             <ul className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2">
               {services.map((service) => (
-                <li key={service.id} className="border-t-2 border-black pt-5">
+                <li key={service.id} className="border-t-2 border-black pt-5 sm:last:odd:col-span-2">
                   <h4 className="type-3">
                     <Link
                       href={`/services/#${service.id}`}

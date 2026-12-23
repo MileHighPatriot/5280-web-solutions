@@ -214,7 +214,7 @@ export const addOns: AddOn[] = [
     unit: "each",
     group: "design",
     description:
-      "Print-ready designs that match your site, with a QR code that links straight to it.",
+      "Designs that match your site, with a QR code that links straight to it. The print shop has to approve the file before anything is printed.",
   },
   {
     id: "extra-blog-post",

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import BeforeAfterSlider from "@/components/BeforeAfterSlider";
+import DesignList from "@/components/services/DesignList";
 import LaunchCard from "@/components/services/LaunchCard";
 import Listing from "@/components/services/Listing";
 import PhonePlan from "@/components/services/PhonePlan";
@@ -12,24 +13,25 @@ import SectionHead from "@/components/ui/SectionHead";
 import { industries } from "@/data/industries";
 import { everyBuild } from "@/data/pricing";
 import { type Service, services, steps } from "@/data/services";
+import { site } from "@/data/site";
 import { pageMeta } from "@/lib/meta";
 import { curly } from "@/lib/text";
 
 export const metadata: Metadata = pageMeta({
   title: "Services",
   description:
-    "New websites, redesigns, hosting and care, and Google Business Profile setup for Front Range small businesses. Built phone-first by a local developer.",
+    "Website design and development, hosting, and Google Business Profile setup, plus logos, graphics, and video, from a local developer on the Front Range.",
   path: "/services/",
 });
 
-const [newSites, redesigns, care, found] = services;
+const [newSites, redesigns, care, found, design] = services;
 
 export default function ServicesPage() {
   return (
     <>
       <PageHead
         title="Built, hosted, and found."
-        lede="New sites, redesigns, hosting, and getting found on Google, all handled by one local developer who explains things in plain English."
+        lede="Website design and development, hosting, and getting found on Google, plus logos, graphics, and video. You’ll work with one local developer who explains everything in plain English."
       >
         <div className="flex flex-wrap gap-3">
           <Button href="/free-website-check/">Get a free full website report</Button>
@@ -84,6 +86,28 @@ export default function ServicesPage() {
         <div className="wrap section grid gap-x-16 gap-y-12 lg:grid-cols-2 lg:items-center">
           <ServiceText service={found} />
           <Listing />
+        </div>
+      </section>
+
+      <section id={design.id} aria-labelledby={`${design.id}-title`} className="on-black bg-black text-white">
+        <div className="wrap section">
+          <h2 id={`${design.id}-title`} className="type-1">
+            {design.title}
+          </h2>
+          <div className="mt-7 mb-12 grid gap-x-16 gap-y-5 sm:mb-16 lg:grid-cols-2">
+            <p className="type-lede">{curly(design.short)}</p>
+            <p className="type-body text-chalkdust">{curly(design.body)}</p>
+          </div>
+          <DesignList />
+          <div className="mt-12 flex flex-wrap items-center justify-between gap-x-16 gap-y-6 sm:mt-16">
+            <p className="type-3 max-w-[24ch]">Want a few of these together, or something that isn&rsquo;t here?</p>
+            <div className="flex flex-wrap gap-3">
+              <Button href="/contact/#request">Tell us what you need</Button>
+              <Button href={site.phoneHref} variant="outline-white">
+                Call {site.phoneDisplay}
+              </Button>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -144,7 +168,7 @@ export default function ServicesPage() {
 function ServiceText({ service, dark = false, wide = false }: { service: Service; dark?: boolean; wide?: boolean }) {
   const points = (
     <ul className={`type-body grid gap-3.5 ${wide ? "" : "mt-8"}`}>
-      {service.points.map((point) => (
+      {service.points?.map((point) => (
         <CheckItem key={point}>{curly(point)}</CheckItem>
       ))}
     </ul>
