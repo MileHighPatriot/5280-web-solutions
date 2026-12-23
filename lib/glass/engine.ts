@@ -7,6 +7,7 @@
  * Browser only, and never needed to read the page: every piece of glass stands in front of the same
  * letters in plain blue, so load this after the page is up (see lib/glass/stand.ts and opening.ts).
  */
+import { isSoftware } from "@/lib/gl";
 import { fragment, vertex } from "./shader";
 import { type ShapeJob, solve } from "./shape";
 
@@ -170,21 +171,6 @@ type Shop = {
 /** null where 3D isn't available. */
 let shop: Shop | null | undefined;
 let tooSlow = false;
-
-/**
- * Whether there's no graphics chip, so the processor would have to draw this while the whole page
- * waits for it. Those computers keep the plain blue letters. Chrome doesn't count this as a "major
- * performance caveat", so go by the names of the programs that stand in for a chip.
- */
-function isSoftware(gl: WebGL2RenderingContext) {
-  let name = String(gl.getParameter(gl.RENDERER));
-  // Chrome only says "WebKit WebGL" here. Firefox gives the name, and grumbles if you ask the longer way.
-  const info = name === "WebKit WebGL" && gl.getExtension("WEBGL_debug_renderer_info");
-  if (info) name = String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL));
-  if (!/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name)) return false;
-  gl.getExtension("WEBGL_lose_context")?.loseContext();
-  return true;
-}
 
 function open(canvas: HTMLCanvasElement): Shop | null {
   const gl = canvas.getContext("webgl2", {

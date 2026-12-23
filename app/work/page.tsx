@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import PageHead from "@/components/ui/PageHead";
-import WorkGrid from "@/components/work/WorkGrid";
+import Skyline from "@/components/work/Skyline";
 import { listedProjects } from "@/data/projects";
 import { pageMeta } from "@/lib/meta";
 
@@ -16,15 +15,5 @@ const lede = listedProjects.some((project) => project.client)
   : "These concept projects show the design, speed, and features we build into every site. Each is a fictional business, created as a portfolio piece. Real client work is added here as it launches.";
 
 export default function WorkPage() {
-  return (
-    <>
-      <PageHead title="The work, up close." lede={lede} />
-      <section aria-labelledby="projects" className="wrap pb-[clamp(5rem,13vh,9.5rem)]">
-        <h2 id="projects" className="sr-only">
-          Projects
-        </h2>
-        <WorkGrid projects={listedProjects} />
-      </section>
-    </>
-  );
+  return <Skyline title="The work, up close." lede={lede} projects={listedProjects} />;
 }

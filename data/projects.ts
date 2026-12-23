@@ -10,9 +10,18 @@ export type Project = {
   features: string[];
   stack: string;
   /** Hero screenshots, plus long captures that scroll inside the device frames. */
-  images: { desktop: string; mobile: string; fullDesktop: string; fullMobile: string };
+  images: {
+    desktop: string;
+    mobile: string;
+    fullDesktop: string;
+    fullMobile: string;
+    /** How long the two long captures are, at 960 and 440 pixels wide. */
+    long: { desktop: number; mobile: number };
+  };
   /** A real client's site. Leave this out and the project is labeled as a concept, everywhere it appears. */
   client?: boolean;
+  /** The light in the room it's shown in: a deep version of one of the site's own colors. */
+  room: string;
   /** Retired from the Work grid. The case study page stays up so old links keep working. */
   archived?: boolean;
   /** Meta description, when `summary` (shown on the page) is too long for search results. */
@@ -27,6 +36,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "helix-frame-siding",
+    room: "#5c3a20",
     name: "Helix Frame & Siding",
     industry: "Framing & siding contractor",
     location: "Denver, CO",
@@ -61,10 +71,12 @@ export const projects: Project[] = [
       mobile: "/work/helix-frame-siding-mobile.jpg",
       fullDesktop: "/work/helix-frame-siding-full-desktop.jpg",
       fullMobile: "/work/helix-frame-siding-full-mobile.jpg",
+      long: { desktop: 3070, mobile: 5864 },
     },
   },
   {
     slug: "summit-frame-build",
+    room: "#55402b",
     name: "Summit Frame & Build",
     industry: "Framing contractor",
     location: "Aurora, CO",
@@ -100,10 +112,12 @@ export const projects: Project[] = [
       mobile: "/work/summit-frame-build-mobile.jpg",
       fullDesktop: "/work/summit-frame-build-full-desktop.jpg",
       fullMobile: "/work/summit-frame-build-full-mobile.jpg",
+      long: { desktop: 3600, mobile: 5866 },
     },
   },
   {
     slug: "platte-river-builders",
+    room: "#5a4522",
     name: "Platte River Builders",
     industry: "General contractor",
     location: "Denver, CO",
@@ -139,10 +153,12 @@ export const projects: Project[] = [
       mobile: "/work/platte-river-builders-mobile.jpg",
       fullDesktop: "/work/platte-river-builders-full-desktop.jpg",
       fullMobile: "/work/platte-river-builders-full-mobile.jpg",
+      long: { desktop: 3600, mobile: 5866 },
     },
   },
   {
     slug: "headgate-plumbing",
+    room: "#0f4f49",
     metaDescription:
       "Headgate is a concept project for a Denver plumber. Customers tap what is wrong, see how urgent it is and the likely cost, and book a two-hour window.",
     name: "Headgate Plumbing & Drain",
@@ -179,10 +195,12 @@ export const projects: Project[] = [
       mobile: "/work/headgate-plumbing-mobile.jpg",
       fullDesktop: "/work/headgate-plumbing-full-desktop.jpg",
       fullMobile: "/work/headgate-plumbing-full-mobile.jpg",
+      long: { desktop: 3600, mobile: 5866 },
     },
   },
   {
     slug: "lamplight-bible-church",
+    room: "#2c2f72",
     name: "Lamplight Bible Church",
     industry: "Church",
     location: "Greenwood Village, CO",
@@ -217,10 +235,12 @@ export const projects: Project[] = [
       mobile: "/work/lamplight-bible-church-mobile.jpg",
       fullDesktop: "/work/lamplight-bible-church-full-desktop.jpg",
       fullMobile: "/work/lamplight-bible-church-full-mobile.jpg",
+      long: { desktop: 3600, mobile: 5866 },
     },
   },
   {
     slug: "ditch-rider-brewing",
+    room: "#64300f",
     name: "Ditch Rider Brewing & Kitchen",
     industry: "Brewpub & restaurant",
     location: "Greenwood Village, CO",
@@ -255,10 +275,12 @@ export const projects: Project[] = [
       mobile: "/work/ditch-rider-brewing-mobile.jpg",
       fullDesktop: "/work/ditch-rider-brewing-full-desktop.jpg",
       fullMobile: "/work/ditch-rider-brewing-full-mobile.jpg",
+      long: { desktop: 3600, mobile: 5866 },
     },
   },
   {
     slug: "quality-air",
+    room: "#17543a",
     name: "Quality Air",
     industry: "Heating & cooling",
     location: "Aurora, CO",
@@ -293,10 +315,12 @@ export const projects: Project[] = [
       mobile: "/work/quality-air-mobile.jpg",
       fullDesktop: "/work/quality-air-full-desktop.jpg",
       fullMobile: "/work/quality-air-full-mobile.jpg",
+      long: { desktop: 3734, mobile: 5867 },
     },
   },
   {
     slug: "lumbre",
+    room: "#1d3f86",
     name: "Lumbre",
     industry: "Mexican restaurant",
     location: "Denver, CO",
@@ -331,10 +355,12 @@ export const projects: Project[] = [
       mobile: "/work/lumbre-mobile.jpg",
       fullDesktop: "/work/lumbre-full-desktop.jpg",
       fullMobile: "/work/lumbre-full-mobile.jpg",
+      long: { desktop: 2741, mobile: 5866 },
     },
   },
   {
     slug: "morainex",
+    room: "#56481c",
     metaDescription:
       "Morainex is a concept project for a Denver-metro electrician: sample prices for each service, an EV charger and panel estimator, and a lighting slider.",
     name: "Morainex",
@@ -371,10 +397,12 @@ export const projects: Project[] = [
       mobile: "/work/morainex-mobile.jpg",
       fullDesktop: "/work/morainex-full-desktop.jpg",
       fullMobile: "/work/morainex-full-mobile.jpg",
+      long: { desktop: 3600, mobile: 5866 },
     },
   },
   {
     slug: "strathvane",
+    room: "#403d84",
     metaDescription:
       "Strathvane is a concept project for a Denver-metro roofer. It opens with a drone inspection, shows a price range up front, and books an inspection window.",
     name: "Strathvane",
@@ -411,10 +439,12 @@ export const projects: Project[] = [
       mobile: "/work/strathvane-mobile.jpg",
       fullDesktop: "/work/strathvane-full-desktop.jpg",
       fullMobile: "/work/strathvane-full-mobile.jpg",
+      long: { desktop: 2259, mobile: 3846 },
     },
   },
   {
     slug: "joes-carwash",
+    room: "#0d4c6b",
     metaDescription:
       "Joe's CarWash is a concept project for a tunnel car wash. It shows the wait time up front, prices every wash, and works out whether a membership pays off.",
     name: "Joe's CarWash",
@@ -451,6 +481,7 @@ export const projects: Project[] = [
       mobile: "/work/joes-carwash-mobile.jpg",
       fullDesktop: "/work/joes-carwash-full-desktop.jpg",
       fullMobile: "/work/joes-carwash-full-mobile.jpg",
+      long: { desktop: 4046, mobile: 6820 },
     },
   },
 ];

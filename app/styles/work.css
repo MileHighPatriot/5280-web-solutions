@@ -1,19 +1,7 @@
-/* ---------- All the projects (components/work/WorkGrid.tsx) ---------- */
-.work-switch {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.25rem 1.5rem;
-  margin-bottom: 2.25rem;
-}
-
+/* ---------- One project in a list (components/work/SiteCard.tsx) ---------- */
 .work-grid {
   display: grid;
   gap: 4rem 1.25rem;
-}
-
-.work-grid[data-view="phone"] {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .work-item {
@@ -58,14 +46,6 @@
   object-position: top;
 }
 
-.work-grid[data-view="phone"] .work-shot {
-  border-radius: 1.75rem;
-}
-
-.work-grid[data-view="phone"] .work-shot img {
-  aspect-ratio: 600 / 1150;
-}
-
 .work-text {
   padding-top: 1.5rem;
 }
@@ -74,54 +54,15 @@
   max-width: 60ch;
 }
 
-.work-grid[data-view="phone"] .work-summary {
-  display: none;
-}
-
-/* The next one: an outline, waiting for a name. */
-.work-empty {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-end;
-  min-height: 18rem;
-  padding: clamp(1.5rem, 3vw, 2.75rem);
-  border: 2px dashed var(--color-edge);
-  border-radius: var(--radius-lg);
-}
-
-.work-yours {
-  grid-column: 1 / -1;
-}
-
 @media (min-width: 48rem) {
   .work-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 5rem clamp(2rem, 4vw, 4rem);
   }
-
-  .work-empty {
-    min-height: 24rem;
-  }
-
-  .work-grid[data-view="phone"] .work-yours {
-    grid-column: 2 / -1;
-  }
 }
 
 @media (min-width: 64rem) {
-  .work-switch {
-    margin-bottom: 2.75rem;
-  }
-
-  .work-grid[data-view="phone"] {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 4.5rem 2.25rem;
-  }
-
-  /* The first one gets the room, and so does one that's on its own. */
-  .work-grid[data-view="desktop"] .work-item:first-child,
+  /* One that's on its own gets the room. */
   .work-one .work-item {
     display: grid;
     grid-column: 1 / -1;

@@ -1,5 +1,4 @@
 import { clamp, isSmall } from "@/lib/motion";
-import type { Glass } from "./engine";
 
 /** Milliseconds a frame can take before it shows, and how long is too long even for the smallest drawing. */
 const SLOW = 24;
@@ -12,8 +11,11 @@ const ENOUGH = 800;
 /** Milliseconds to let pass first, while everything warms up. */
 const WARM = 160;
 
-/** Draws a piece of glass at the sharpest size this device can keep up with. */
-export function createPace(glass: Glass, canvas: HTMLElement) {
+/** Anything that can be drawn at a given size, with so many real pixels to each page pixel. */
+type Drawing = { resize(width: number, height: number, ratio: number): void };
+
+/** Draws something at the sharpest size this device can keep up with. */
+export function createPace(drawing: Drawing, canvas: HTMLElement) {
   let ratio = Math.min(devicePixelRatio || 1, isSmall() ? 2 : 1.75);
   let sharper = ratio;
   let last = 0;
@@ -23,14 +25,14 @@ export function createPace(glass: Glass, canvas: HTMLElement) {
   let settled = false;
   let times: number[] = [];
   let skip = WARM;
-  const fit = () => glass.resize(canvas.clientWidth, canvas.clientHeight, ratio);
+  const fit = () => drawing.resize(canvas.clientWidth, canvas.clientHeight, ratio);
 
   return {
     fit,
     /**
      * Tell it when each frame was, and whether there's another coming. If they take too long it draws
-     * fewer pixels, as many fewer as it needs to. Returns false if that isn't enough, and the glass
-     * should go.
+     * fewer pixels, as many fewer as it needs to. Returns false if that isn't enough, and the
+     * plain version should take over.
      */
     felt(now: number, more: boolean) {
       const took = now - last;
