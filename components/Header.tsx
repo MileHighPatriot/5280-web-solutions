@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Logo from "@/components/Logo";
 import ServicesMenu from "@/components/ServicesMenu";
 import { buttonClass } from "@/components/ui/Button";
@@ -15,6 +15,7 @@ import { site } from "@/data/site";
 export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const row = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -29,9 +30,9 @@ export default function Header() {
     };
   }, [open]);
 
-  // Dark sections turn the bar dark while they're under it. The observer watches one line across the
-  // middle of the bar, so it only has something to say when a section reaches it. A dark card on a
-  // light page is still a light page, so only what's as wide as the window counts.
+  // The bar goes dark over the dark sections. The observer watches one line, just below the bar, so it
+  // only has something to say when a section reaches it. A dark card on a light page is still a light
+  // page, so only what's as wide as the window counts.
   useEffect(() => {
     const root = document.documentElement;
     const under = new Set<Element>();
@@ -39,7 +40,7 @@ export default function Header() {
     const watch = () => {
       observer?.disconnect();
       under.clear();
-      const line = 30;
+      const line = row.current!.offsetHeight + 1;
       observer = new IntersectionObserver(
         (entries) => {
           for (const { target, isIntersecting } of entries) under[isIntersecting ? "add" : "delete"](target);
@@ -67,7 +68,7 @@ export default function Header() {
 
   return (
     <header className="site-header sticky top-0 z-50" data-open={open || undefined}>
-      <div className="wrap flex h-(--header) items-center gap-3 sm:gap-6">
+      <div ref={row} className="wrap flex h-(--header) items-center gap-3 sm:gap-6">
         <Link
           href="/"
           aria-label={`${site.name} home`}

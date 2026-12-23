@@ -277,8 +277,9 @@ export function runOpening(section: HTMLElement) {
     if (stirred || rising) until = now + DRIFT;
     spent = Math.max(0, until - now);
     place(dt);
-    if (glass?.ready) pace?.felt(dt);
-    return stirred || rising || (spent > 0 && !calm && !!glass?.ready);
+    const more = stirred || rising || (spent > 0 && !calm && !!glass?.ready);
+    if (glass?.ready && pace && !pace.felt(now, more)) glass.giveUp();
+    return more;
   });
 
   const onScroll = () => {

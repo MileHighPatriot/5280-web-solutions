@@ -29,6 +29,10 @@
   overflow-wrap: anywhere;
 }
 
+.night .glass-word p {
+  color: #6f88ff;
+}
+
 .glass-word[data-drawn] p {
   opacity: 0;
 }

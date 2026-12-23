@@ -83,8 +83,9 @@ export function stand(slot: HTMLElement, { dark = false, tip = 10, letters }: Op
     pace.fit();
     glass.draw(drifting ? dt : 0);
     slot.dataset.drawn = "";
-    pace.felt(dt);
-    return stirred || drifting;
+    const more = stirred || drifting;
+    if (!pace.felt(now, more)) glass.giveUp();
+    return more;
   });
 
   // A new size means new lines and a new unit. Phones resize the page when their address bar hides,

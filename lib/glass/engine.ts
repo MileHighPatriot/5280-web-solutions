@@ -169,6 +169,20 @@ type Shop = {
 
 /** null where 3D isn't available. */
 let shop: Shop | null | undefined;
+let tooSlow = false;
+
+/**
+ * Whether there's no graphics chip, so the processor would have to draw this while the whole page
+ * waits for it. Those computers keep the plain blue letters. Chrome doesn't count this as a "major
+ * performance caveat", so go by the names of the programs that stand in for a chip.
+ */
+function isSoftware(gl: WebGL2RenderingContext) {
+  const info = gl.getExtension("WEBGL_debug_renderer_info");
+  const name = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+  if (!/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name)) return false;
+  gl.getExtension("WEBGL_lose_context")?.loseContext();
+  return true;
+}
 
 function open(canvas: HTMLCanvasElement): Shop | null {
   const gl = canvas.getContext("webgl2", {
@@ -178,8 +192,9 @@ function open(canvas: HTMLCanvasElement): Shop | null {
     depth: false,
     stencil: false,
     powerPreference: "high-performance",
+    failIfMajorPerformanceCaveat: true,
   });
-  if (!gl) return null;
+  if (!gl || isSoftware(gl)) return null;
 
   const program = gl.createProgram();
   // Lets the browser prepare the program in the background, and say when it's done.
@@ -405,6 +420,14 @@ export class Glass {
     flat.drawImage(big, 0, big.height - tall, wide, tall, 0, 0, wide, tall);
   }
 
+  /** This device is too slow for it. The plain letters come back, here and on every other page. */
+  giveUp() {
+    tooSlow = true;
+    this.shop.lost = true;
+    for (const gone of this.shop.pieces) gone();
+    this.shop.gl.getExtension("WEBGL_lose_context")?.loseContext();
+  }
+
   /** Lets go of everything. The page this was on is gone. */
   remove() {
     if (this.removed) return;
@@ -430,8 +453,8 @@ export class Glass {
   }
 }
 
-/** Glass letters on one canvas, or null where 3D isn't available. */
+/** Glass letters on one canvas, or null where 3D isn't available, or this device can't keep up with it. */
 export function createGlass(canvas: HTMLCanvasElement, options: Options) {
-  const shop = shopFor(canvas);
+  const shop = tooSlow ? null : shopFor(canvas);
   return shop && new Glass(canvas, shop, { thick: THICK, bevel: 0.2, tint: [3.9, 2.5, 0.08], ...options });
 }
