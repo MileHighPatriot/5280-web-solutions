@@ -11,6 +11,9 @@
 @import "./styles/pricing.css" layer(components);
 @import "./styles/forms.css" layer(components);
 @import "./styles/work.css" layer(components);
+@import "./styles/stage.css" layer(components);
+@import "./styles/tour.css" layer(components);
+@import "./styles/spread.css" layer(components);
 @import "./styles/services.css" layer(components);
 @import "./styles/about.css" layer(components);
 @import "./styles/industries.css" layer(components);

@@ -3,12 +3,11 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import DeckStarter from "@/components/home/DeckStarter";
 import { addOnPrice, addOns } from "@/data/pricing";
+import { shown } from "@/data/samples";
 import { designServices } from "@/data/services";
 import { curly } from "@/lib/text";
 
 type Sample = {
-  /** What the picture is. They're all made up to show the idea, so each one says so. */
-  shown: string;
   tone?: "navy" | "stone" | "blue";
   art: ReactNode;
 };
@@ -39,30 +38,24 @@ const wave = Array.from({ length: 27 }, (_, i) => {
 /** One for each of the design services in data/services.ts, by its id. */
 const samples: Record<string, Sample> = {
   "logo-design": {
-    shown: "concept logo for Lumbre",
     tone: "navy",
     art: <Picture src="logo.webp" w={760} h={622} size="w-[46%] h-auto" />,
   },
   "business-cards": {
-    shown: "concept card for Morainex",
     art: <Picture src="card.jpg" w={1400} h={802} size="w-[78%] h-auto" />,
   },
   "brand-identity": {
-    shown: "concept set for Lumbre",
     tone: "stone",
     art: <Picture src="brand-set.webp" w={1600} h={1820} size="h-[88%] w-auto" />,
   },
   "social-graphics": {
-    shown: "concept post for Joe’s CarWash",
     art: <Picture src="social-post.jpg" w={1000} h={1000} size="h-[84%] w-auto" />,
   },
   "brochures-flyers": {
-    shown: "concept flyer for Lumbre",
     tone: "stone",
     art: <Picture src="flyer.jpg" w={900} h={1320} size="h-[90%] w-auto" />,
   },
   "image-optimization": {
-    shown: "a heavy photo, halfway through loading",
     art: (
       <>
         <Whole src="photo.jpg" />
@@ -71,7 +64,6 @@ const samples: Record<string, Sample> = {
     ),
   },
   "promo-videos": {
-    shown: "concept video frame for Joe’s CarWash",
     art: (
       <>
         <Whole src="video.jpg" />
@@ -83,11 +75,9 @@ const samples: Record<string, Sample> = {
     ),
   },
   "animated-logos": {
-    shown: "concept logo for Joe’s CarWash",
     art: <Picture src="logo-3d.webp" w={760} h={655} size="made-sway w-[50%] h-auto" />,
   },
   podcasts: {
-    shown: "a voice, drawn as a wave",
     tone: "blue",
     art: (
       <svg viewBox="0 0 400 160" className="w-[82%]" fill="none" stroke="#fff" strokeWidth="7" strokeLinecap="round">
@@ -96,7 +86,6 @@ const samples: Record<string, Sample> = {
     ),
   },
   "3d-showcases": {
-    shown: "concept mug for Lumbre",
     tone: "stone",
     art: <Picture src="mug.webp" w={720} h={641} size="h-[78%] w-auto" />,
   },
@@ -142,7 +131,7 @@ export default function Made() {
                     {item.addOn.label}: {addOnPrice(addOn)}
                   </p>
                 ) : null}
-                <p className="type-small text-quiet">Shown: {samples[item.id]?.shown}</p>
+                <p className="type-small text-quiet">Shown: {shown[item.id]}</p>
               </li>
             );
           })}

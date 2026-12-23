@@ -1,0 +1,406 @@
+/* The services page's studio (components/services/Tour.tsx). Words on the left scroll by; on the
+   right, one website is built, replaced, kept running and found. lib/tour.ts moves it. Sizes in
+   there are in --u, a hundredth of the studio. */
+
+.tour {
+  position: relative;
+  padding-inline: var(--edge);
+  background: url("./grain.webp") 0 0 / 64px var(--color-ink);
+  overflow: hidden;
+  overflow: clip;
+}
+
+.tour-block {
+  position: relative;
+  z-index: 1;
+}
+
+.tour-stage {
+  --u: 5px;
+  position: sticky;
+  z-index: 2;
+  perspective: calc(var(--u) * 250);
+}
+
+/* The ground is a layer of its own, so whatever stands on it is never cut by it. */
+.tour-world,
+.tour-ground {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.tour-world > *,
+.tour-map {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transform-style: preserve-3d;
+}
+
+.tour-world > [data-gone],
+.tour-map[data-gone] {
+  visibility: hidden;
+}
+
+/* The slider can still be reached by keyboard, which brings it back. */
+.tour-window[data-gone] {
+  visibility: visible;
+  pointer-events: none;
+}
+
+/* The room's light changes with what's in it. */
+.tour-lights i {
+  position: absolute;
+  inset: -20%;
+  opacity: 0;
+  background: radial-gradient(closest-side, var(--light), transparent);
+}
+
+.tour-lights i:first-child {
+  opacity: 1;
+}
+
+.tour-lights :nth-child(1),
+.tour-lights :nth-child(2) {
+  --light: #464b57;
+}
+
+.tour-lights :nth-child(3) {
+  --light: #17424c;
+}
+
+.tour-lights :nth-child(4) {
+  --light: #1d2c78;
+}
+
+.tour-lights :nth-child(5) {
+  --light: #30353f;
+}
+
+/* ---------- The phone, and the page on it ---------- */
+.tour-phone {
+  --deep: calc(var(--u) * 1.5);
+  --side: #3b3e47;
+  width: calc(var(--u) * 37);
+  height: calc(var(--u) * 77);
+  padding: calc(var(--u) * 0.9);
+  border-radius: calc(var(--u) * 5);
+  background: #0b0c0e;
+  box-shadow: inset 0 0 0 1px #6a6e79;
+}
+
+.tour-screen {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: calc(var(--u) * 4.1);
+  background: #17181b;
+}
+
+/* 24.375 of the site's own units across, like a real phone. */
+.tour-page {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  font-size: calc(var(--u) * 35.2 / 24.375);
+}
+
+.tour-page > .lv-screen {
+  flex: 1;
+  min-height: 0;
+}
+
+/* In pieces, only the pieces show. Together, only the page does, so there are no seams. */
+.tour-stage:not([data-whole]) .tour-page[data-cut],
+.tour-stage[data-whole] .tour-cut {
+  visibility: hidden;
+}
+
+/* A piece of the page: a sheet with an edge while it's in the air, part of the page once it lands. */
+.tour-piece {
+  --apart: 0;
+  --told: 0;
+  position: absolute;
+  inset-inline: 0;
+}
+
+/* They're placed by share of the page, so this is the page: the phone without its rim. */
+.tour-pieces {
+  position: absolute;
+  inset: calc(var(--u) * 0.9);
+  transform-style: preserve-3d;
+}
+
+.tour-cut {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: calc(var(--apart) * var(--u) * 1.6);
+  box-shadow: calc(var(--apart) * var(--u) * -0.7) calc(var(--apart) * var(--u) * 1) 0 rgb(8 9 11 / 0.75);
+}
+
+.tour-note {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: max-content;
+  padding: calc(var(--u) * 0.8) 0 0 calc(var(--u) * 5.5);
+  border-top: 2px solid var(--color-sky);
+  color: var(--color-paper);
+  font-size: calc(var(--u) * 2.5);
+  font-weight: 600;
+  line-height: 1.15;
+  text-wrap: balance;
+  opacity: var(--told);
+  transform-origin: left;
+  scale: calc(0.6 + var(--told) * 0.4) 1;
+}
+
+/* ---------- Before and after ---------- */
+.tour-window {
+  --deep: calc(var(--u) * 1.4);
+  width: calc(var(--u) * 94);
+  border-radius: var(--radius-lg);
+}
+
+.tour-window .compare {
+  position: relative;
+  box-shadow: none;
+}
+
+/* ---------- What's under it ---------- */
+.tour-care {
+  --deep: calc(var(--u) * 2.2);
+  --side: #15171c;
+  --on: 0;
+  width: calc(var(--u) * 40);
+  height: calc(var(--u) * 72);
+  border-radius: calc(var(--u) * 4.4);
+  background: linear-gradient(200deg, #474c5a, #24272e 75%);
+  box-shadow:
+    inset 0 0 0 calc(var(--u) * 0.24) rgb(143 165 255 / calc(0.2 + var(--on) * 0.8)),
+    0 0 calc(var(--on) * var(--u) * 7) rgb(43 80 255 / 0.65);
+}
+
+.tour-care > span:last-child {
+  position: absolute;
+  bottom: calc(var(--u) * 1.5);
+  left: calc(var(--u) * 3.2);
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  color: var(--color-paper);
+  font-size: calc(var(--u) * 5);
+  font-weight: 560;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.tour-care > span:last-child::after {
+  content: "";
+  width: 0.36em;
+  height: 0.36em;
+  border-radius: 50%;
+  background: color-mix(in srgb, #8fa5ff calc(var(--on) * 100%), #4a4d56);
+  box-shadow: 0 0 calc(var(--on) * 0.8em) calc(var(--on) * 0.16em) var(--color-blue);
+}
+
+/* ---------- On the map ---------- */
+.tour-map {
+  width: calc(var(--u) * 210);
+  height: calc(var(--u) * 210);
+  -webkit-mask: radial-gradient(closest-side, #000 18%, transparent 84%);
+  mask: radial-gradient(closest-side, #000 18%, transparent 84%);
+}
+
+.tour-map canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The spot, lit up on the ground. */
+.tour-map i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--u) * 34);
+  height: calc(var(--u) * 34);
+  margin: calc(var(--u) * -17);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(120 145 255 / 0.85), rgb(43 80 255 / 0.5) 34%, transparent);
+}
+
+.tour-pin {
+  --down: 0;
+}
+
+/* A line of light from the label down to the spot. */
+.tour-pin i {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: calc(var(--u) * 0.7);
+  height: calc(var(--u) * 20);
+  margin-left: calc(var(--u) * -0.35);
+  border-radius: 99px;
+  background: linear-gradient(#cdd7ff, #5b79ff);
+  box-shadow: 0 0 calc(var(--u) * 3) var(--color-blue);
+  transform: scaleY(var(--down));
+  transform-origin: top;
+}
+
+.tour-pin span {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  max-width: calc(var(--u) * 70);
+  padding: 0.5em 0.95em 0.55em 0.75em;
+  border-radius: 99px;
+  background: var(--color-blue);
+  color: var(--color-white);
+  font-size: calc(var(--u) * 3.6);
+  font-weight: 600;
+  line-height: 1.15;
+  white-space: nowrap;
+  box-shadow: 0 0 calc(var(--u) * 8) rgb(43 80 255 / 0.9);
+}
+
+.tour-listing {
+  width: calc(var(--u) * 62);
+  border-radius: var(--radius-lg);
+  background: var(--color-pane);
+  box-shadow: calc(var(--u) * -0.7) calc(var(--u) * 1) 0 var(--color-edge);
+  font-size: calc(var(--u) * 2.1);
+  line-height: 1.45;
+}
+
+.tour-search {
+  padding: 0.9em 1.3em;
+  border-bottom: 1px solid var(--tone-rule);
+  font-size: 1.12em;
+}
+
+.tour-found {
+  padding: 1.2em 1.3em 1.35em;
+}
+
+.tour-found .type-3 {
+  margin-bottom: 0.2em;
+  font-size: 1.75em;
+}
+
+.tour-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45em;
+  margin-top: 1em;
+}
+
+.tour-actions span {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.55em 1em;
+  border-radius: 99px;
+  background: var(--color-stone);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.tour-actions span:first-child {
+  background: var(--color-ink);
+  color: var(--color-white);
+}
+
+/* Until the script takes over, only the phone is there, standing where it will start from. */
+.tour-stage:not([data-running]) :is(.tour-world > :not(.tour-phone), .tour-map) {
+  visibility: hidden;
+}
+
+.tour-stage:not([data-running]) .tour-phone {
+  transform: translate(-50%, -50%)
+    translate3d(calc(var(--u) * 17), calc(var(--u) * 3), calc(var(--u) * -14)) rotateX(13deg) rotateY(-31deg)
+    rotateZ(6deg) scale(1.1);
+}
+
+/* ---------- Side by side ---------- */
+@media (width > 53.75rem) {
+  .tour {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(1.5rem, 4vw, 4.5rem);
+  }
+
+  .tour-stage {
+    grid-area: 1 / 2 / span 5;
+    --u: min(0.555vw, 1.04vh);
+    top: 0;
+    align-self: start;
+    height: 100vh;
+    margin-top: calc(var(--header) * -1);
+    margin-right: calc(var(--edge) * -0.6);
+  }
+
+  .tour-world,
+  .tour-ground {
+    top: var(--header);
+  }
+
+  .tour-block {
+    grid-column: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 118vh;
+    padding-block: 3rem;
+  }
+
+  .tour-top {
+    min-height: calc(100vh - var(--header));
+  }
+}
+
+/* ---------- Phones, and tablets held upright: the studio stays along the top ---------- */
+@media (width <= 53.75rem) {
+  .tour-stage {
+    --u: min(1vw, 0.489svh);
+    top: var(--header);
+    height: 47svh;
+    margin-inline: calc(var(--edge) * -1);
+    overflow: hidden;
+    overflow: clip;
+    background: url("./grain.webp") 0 0 / 64px var(--color-ink);
+  }
+
+  /* The light fades out before the edges here, so the studio has none. */
+  .tour-lights i {
+    inset: 0;
+  }
+
+  .tour-window {
+    width: calc(var(--u) * 74);
+  }
+
+  .tour-listing {
+    width: calc(var(--u) * 74);
+    font-size: calc(var(--u) * 3);
+  }
+
+  .tour-window .compare > div:nth-child(2) {
+    aspect-ratio: 1;
+  }
+
+  .tour-top {
+    padding-block: 2.5rem 0.5rem;
+  }
+
+  .tour-block:not(.tour-top) {
+    padding-block: 3rem 5rem;
+  }
+}

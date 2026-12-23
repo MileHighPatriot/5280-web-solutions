@@ -65,6 +65,15 @@
   pointer-events: none;
 }
 
+/* Each goes once there's too little of its side left to name. */
+.compare-tag:first-of-type {
+  opacity: calc((var(--split) - 12) / 6);
+}
+
+.compare-tag:last-of-type {
+  opacity: calc((88 - var(--split)) / 6);
+}
+
 .compare-handle {
   position: absolute;
   inset-block: 0;
