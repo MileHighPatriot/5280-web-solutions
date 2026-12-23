@@ -3,7 +3,9 @@ import type { CSSProperties } from "react";
 import { areas } from "@/data/areas";
 import { NORTH, SOUTH, type Stop, stops } from "@/data/road";
 
-const areaFor = (stop: Stop) => areas.find((area) => area.city === stop.cities[0]);
+/** Rem to the mile, and the room a name takes when its town has a page of its own and when it hasn't. */
+const [MILE, BIG, SMALL] = [0.4, 2.5, 1.9];
+const LENGTH = (NORTH - SOUTH) * MILE;
 
 /**
  * Where each label goes so none overlap. Every label wants to sit at its own mile; where they'd
@@ -26,50 +28,38 @@ function settle(labels: { at: number; size: number }[]) {
   return settled.map((place, i) => Math.round((Math.max(0, place) + offsets[i]) * 100) / 100);
 }
 
-/** The room each kind of label takes, and rem to the mile, on wide screens and on phones. */
-const layouts = {
-  full: { wide: { mile: 0.8, big: 7.75, small: 2.5 }, phone: { mile: 0.7, big: 4.1, small: 2.25 } },
-  compact: { wide: { mile: 0.4, big: 2.5, small: 1.9 }, phone: { mile: 0.4, big: 2.5, small: 1.9 } },
-};
+const areaFor = (stop: Stop) => areas.find((area) => area.city === stop.cities[0]);
+const labels = stops.map((stop) => ({ ...stop, area: areaFor(stop), at: (NORTH - stop.mile) * MILE }));
+const place = (list: typeof labels) => settle(list.map(({ at, area }) => ({ at, size: area ? BIG : SMALL })));
+
+/** West on the left and east on the right, or all on one side on a phone. */
+const west = labels.filter((label) => label.side === "west");
+const east = labels.filter((label) => label.side === "east");
+const spots = { west: place(west), east: place(east), phone: place(labels) };
+
+// Several towns share an exit. The road gets one mark for it.
+const exits = [...new Set(labels.map((label) => label.at))];
+const featured = new Set(labels.flatMap((label) => (label.area ? label.at : [])));
 
 /**
- * I-25 drawn to scale, north at the top, with every town we serve at its exit. As you scroll down
- * the page the road fills in beside you and a marker reads the mile (CSS only; see .road in
- * app/styles/areas.css).
- *
- * `compact` is the small one for other pages: names only, and `here` marks one town.
+ * I-25 drawn to scale, north at the top, with every town we serve at its exit. `here` marks one of
+ * them. Styles: app/styles/areas.css.
  */
-export default function Route({ compact = false, here }: { compact?: boolean; here?: string }) {
-  const { wide, phone } = layouts[compact ? "compact" : "full"];
-  const labels = stops.map((stop) => ({ ...stop, area: areaFor(stop), miles: NORTH - stop.mile }));
-  const place = (list: typeof labels, { mile, big, small }: typeof wide) =>
-    settle(list.map(({ miles, area }) => ({ at: miles * mile, size: area ? big : small })));
-
-  const west = labels.filter((label) => label.side === "west");
-  const east = labels.filter((label) => label.side === "east");
-  const spots = { west: place(west, wide), east: place(east, wide), phone: place(labels, phone) };
-  const length = (NORTH - SOUTH) * wide.mile;
-  const phoneLength = (NORTH - SOUTH) * phone.mile;
-  // Several towns share an exit. The road gets one mark for it.
-  const exits = [...new Set(labels.map((label) => label.mile))];
-  const featured = new Set(labels.flatMap((label) => (label.area ? label.mile : [])));
-
-  const lines = (name: "west" | "east" | "phone", list: typeof labels, mile: number, total: number) => (
+export default function Route({ here }: { here?: string }) {
+  const lines = (name: "west" | "east" | "phone", list: typeof labels) => (
     <svg
-      viewBox={`0 0 10 ${total}`}
+      viewBox={`0 0 10 ${LENGTH}`}
       preserveAspectRatio="none"
       aria-hidden="true"
       className={`road-lines road-lines-${name}`}
     >
       {list.map((label, i) => {
-        const [road, text] = name === "west" ? [10, 0] : [0, 10];
-        const bend = name === "west" ? 3 : 7;
-        const [from, to] = [label.miles * mile, spots[name][i]];
+        const [road, bend, text] = name === "west" ? [10, 3, 0] : [0, 7, 10];
         return (
           <path
             key={label.cities[0]}
-            d={`M${road} ${from}L${bend} ${to}H${text}`}
-            className={here === label.area?.slug && here ? "road-here" : undefined}
+            d={`M${road} ${label.at}L${bend} ${spots[name][i]}H${text}`}
+            className={here && here === label.area?.slug ? "road-here" : undefined}
           />
         );
       })}
@@ -77,34 +67,19 @@ export default function Route({ compact = false, here }: { compact?: boolean; he
   );
 
   return (
-    <div
-      className={`road ${compact ? "road-compact" : "road-full"}`}
-      style={
-        {
-          "--long": `${length}rem`,
-          "--long-phone": `${phoneLength}rem`,
-          "--mile-w": `${wide.mile}rem`,
-          "--mile-p": `${phone.mile}rem`,
-        } as CSSProperties
-      }
-    >
-      {lines("west", west, wide.mile, length)}
-      {lines("east", east, wide.mile, length)}
-      {lines("phone", labels, phone.mile, phoneLength)}
+    <div className="road" style={{ "--length": `${LENGTH}rem` } as CSSProperties}>
+      {lines("west", west)}
+      {lines("east", east)}
+      {lines("phone", labels)}
       <div className="road-track" aria-hidden="true">
         <span className="road-line" />
-        {exits.map((mile) => (
+        {exits.map((at) => (
           <i
-            key={mile}
-            className={featured.has(mile) ? "road-stop" : undefined}
-            style={{ "--at": NORTH - mile } as CSSProperties}
+            key={at}
+            className={featured.has(at) ? "road-stop" : undefined}
+            style={{ "--at": `${at}rem` } as CSSProperties}
           />
         ))}
-        {compact ? null : (
-          <p className="road-marker">
-            <span className="road-mile" />
-          </p>
-        )}
       </div>
       <ul>
         {labels.map((label, i) => {
@@ -116,20 +91,12 @@ export default function Route({ compact = false, here }: { compact?: boolean; he
               className={`road-${label.side} ${area ? "road-big" : ""}`}
               style={{ "--y": `${spot}rem`, "--y-phone": `${spots.phone[i]}rem` } as CSSProperties}
             >
-              {area && here === area.slug ? (
-                <strong className="road-you">{area.city}</strong>
-              ) : area && compact ? (
-                <Link href={`/areas/${area.slug}/`}>{area.city}</Link>
-              ) : area ? (
-                <>
-                  <h3>
-                    <Link href={`/areas/${area.slug}/`}>{area.city}</Link>
-                  </h3>
-                  <p>{area.region}</p>
-                  <p className="max-md:hidden">Also serving {area.nearby.slice(0, 3).join(", ")}</p>
-                </>
-              ) : (
+              {!area ? (
                 label.cities.join(", ")
+              ) : here === area.slug ? (
+                <strong className="road-you">{area.city}</strong>
+              ) : (
+                <Link href={`/areas/${area.slug}/`}>{area.city}</Link>
               )}
             </li>
           );

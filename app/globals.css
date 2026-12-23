@@ -26,6 +26,8 @@
 @import "./styles/trade.css" layer(components);
 @import "./styles/phones.css" layer(components);
 @import "./styles/areas.css" layer(components);
+@import "./styles/flight.css" layer(components);
+@import "./styles/city.css" layer(components);
 @import "./styles/blueprint.css" layer(components);
 
 /* 5280 Web Solutions: "Take this page apart".

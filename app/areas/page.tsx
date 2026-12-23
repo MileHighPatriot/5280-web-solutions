@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Route from "@/components/areas/Route";
-import PageHead from "@/components/ui/PageHead";
-import SectionHead from "@/components/ui/SectionHead";
+import Flight from "@/components/areas/Flight";
+import { areas } from "@/data/areas";
+import { site } from "@/data/site";
 import { pageMeta } from "@/lib/meta";
 
 export const metadata: Metadata = pageMeta({
@@ -15,27 +15,34 @@ export const metadata: Metadata = pageMeta({
 export default function AreasPage() {
   return (
     <>
-      <PageHead
+      <Flight
         title="Local websites, up and down I-25."
         lede="We work with small businesses from Fort Collins and Greeley to Colorado Springs, meeting in person or working fully remote, whichever is easier for you."
       />
 
-      <section aria-labelledby="cities" className="wrap pb-[clamp(5rem,13vh,9.5rem)]">
-        <SectionHead
-          id="cities"
-          size="type-2"
-          title="Every city we serve"
-          lede="I-25 to scale, from north to south. Towns off the highway sit at their usual exit, and our featured areas have a page of their own."
-          className="mb-20 border-t border-rule pt-10"
-        />
-        <Route />
-        <p className="type-lede mt-12 max-w-[52ch] sm:mt-16">
-          Outside this list? If you&rsquo;re anywhere along the Front Range,{" "}
-          <Link href="/contact/" className="link font-semibold">
-            reach out
-          </Link>
-          . Remote projects are welcome too.
-        </p>
+      <section aria-labelledby="cities" className="wrap section">
+        <h2 id="cities" className="type-2">
+          Every city we serve
+        </h2>
+        <ul className="city-names">
+          {site.cities.map((city) => {
+            const area = areas.find((it) => it.city === city);
+            return <li key={city}>{area ? <Link href={`/areas/${area.slug}/`}>{city}</Link> : city}</li>;
+          })}
+        </ul>
+        <div className="mt-10 grid gap-x-16 gap-y-4 sm:mt-14 lg:grid-cols-2">
+          <p className="type-lede max-w-[52ch]">
+            Outside this list? If you&rsquo;re anywhere along the Front Range,{" "}
+            <Link href="/contact/" className="link font-semibold">
+              reach out
+            </Link>
+            . Remote projects are welcome too.
+          </p>
+          <p className="max-w-[52ch] text-quiet lg:pt-1.5">
+            They run from north to south, and our featured areas have a page of their own. In the picture above, every
+            town and highway is where it really is. The street lights are made up.
+          </p>
+        </div>
       </section>
     </>
   );

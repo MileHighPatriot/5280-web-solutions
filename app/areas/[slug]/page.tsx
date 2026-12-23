@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import CityTop from "@/components/areas/CityTop";
 import Route from "@/components/areas/Route";
 import PosterRow from "@/components/industries/PosterRow";
 import PriceList from "@/components/PriceList";
 import Button from "@/components/ui/Button";
-import PageHead from "@/components/ui/PageHead";
 import SectionHead from "@/components/ui/SectionHead";
 import { areas, clientPages } from "@/data/areas";
 import { fromPrice } from "@/data/pricing";
@@ -40,14 +40,18 @@ export default async function AreaPage({ params }: PageProps<"/areas/[slug]">) {
 
   return (
     <>
-      <PageHead size="type-1" title={`Web design for ${area.city} small businesses.`} lede={curly(area.intro)}>
+      <CityTop
+        city={area.city}
+        title={`Web design for ${area.city} small businesses.`}
+        lede={curly(area.intro)}
+      >
         <div className="flex flex-wrap gap-3">
           <Button href="/free-website-check/">Get a free full website report</Button>
           <Button href={site.phoneHref} variant="outline">
             Call {site.phoneDisplay}
           </Button>
         </div>
-      </PageHead>
+      </CityTop>
 
       <section aria-labelledby="local" className="bg-stone">
         <div className="wrap section grid gap-x-16 gap-y-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,32rem)]">
@@ -71,7 +75,7 @@ export default async function AreaPage({ params }: PageProps<"/areas/[slug]">) {
             </ul>
           </div>
           <figure>
-            <Route compact here={area.slug} />
+            <Route here={area.slug} />
             <figcaption className="mt-8">
               <p className="text-quiet">
                 I-25 to scale. {area.city} is at mile {mileOf(area.city)}.

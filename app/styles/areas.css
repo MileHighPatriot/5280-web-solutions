@@ -1,21 +1,13 @@
 /* ---------- I-25, to scale (components/areas/Route.tsx) ---------- */
-@property --mile {
-  syntax: "<integer>";
-  inherits: true;
-  initial-value: 142;
-}
-
 .road {
-  /* The marker's size, and the room the road gets. */
-  --track: 4.5rem;
+  /* The room the road gets, and the lines to the names. */
+  --track: 1.375rem;
   --reach: 1.75rem;
-  --now: var(--mile-p);
-  --length: var(--long-phone);
   position: relative;
-  height: calc(var(--length) + 5rem);
+  height: calc(var(--length) + 1rem);
 }
 
-/* From half a marker above the first town to half a marker below the last. */
+/* From half a mark above the first town to half a mark below the last. */
 .road-track {
   position: absolute;
   top: calc(var(--track) / -2);
@@ -35,7 +27,7 @@
 
 .road-track i {
   position: absolute;
-  top: calc(var(--track) / 2 + var(--at) * var(--now));
+  top: calc(var(--track) / 2 + var(--at));
   left: 50%;
   width: 6px;
   height: 6px;
@@ -48,10 +40,6 @@
   width: 1.375rem;
   height: 1.375rem;
   border: 5px solid var(--color-blue);
-}
-
-.road-marker {
-  display: none;
 }
 
 /* ---------- Lines from the road to the names ---------- */
@@ -92,11 +80,8 @@
   translate: 0 -0.8rem;
 }
 
-.road h3 {
-  font-size: 1.75rem;
-  font-weight: 560;
-  line-height: 1;
-  letter-spacing: -0.03em;
+.road-big {
+  font-weight: 600;
 }
 
 .road a {
@@ -111,28 +96,6 @@
   text-decoration-thickness: 3px;
 }
 
-.road-big p {
-  color: var(--tone-quiet);
-  font-size: 0.9375rem;
-}
-
-.road h3 + p {
-  margin-top: 0.4rem;
-}
-
-.road-full .road-big {
-  translate: 0 -0.95rem;
-}
-
-.road-compact {
-  --track: 1.375rem;
-  height: calc(var(--length) + 1rem);
-}
-
-.road-compact .road-big {
-  font-weight: 600;
-}
-
 .road-you {
   padding: 0.25rem 0.875rem 0.3rem;
   border-radius: 99px;
@@ -144,10 +107,8 @@
 /* ---------- Room on both sides: west on the left, east on the right ---------- */
 @media (min-width: 48rem) {
   .road {
-    --track: 6rem;
-    --reach: 5rem;
-    --now: var(--mile-w);
-    --length: var(--long);
+    --track: 1.75rem;
+    --reach: 3rem;
   }
 
   .road-track {
@@ -189,124 +150,13 @@
   .road li {
     top: var(--y);
     left: calc(50% + var(--track) / 2 + var(--reach) + 1rem);
-  }
-
-  .road .road-west {
-    right: calc(50% + var(--track) / 2 + var(--reach) + 1rem);
-    left: 0;
-    text-align: right;
-  }
-
-  .road h3 {
-    font-size: clamp(2.25rem, 3.5vw, 3.25rem);
-  }
-
-  .road-full .road-big {
-    translate: 0 -1.55rem;
-  }
-
-  .road-big p {
-    font-size: 1rem;
-  }
-
-  .road-full li:not(.road-big) {
-    font-size: 1.1875rem;
-    translate: 0 -0.9rem;
-  }
-
-  .road-compact {
-    --track: 1.75rem;
-    --reach: 3rem;
-  }
-
-  .road-compact li {
     width: max-content;
     font-size: 1rem;
   }
 
-  .road-compact .road-west {
+  .road .road-west {
+    right: calc(50% + var(--track) / 2 + var(--reach) + 1rem);
     left: auto;
-  }
-}
-
-/* The drive: the road fills in as the page scrolls, and the marker reads the mile it's at. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .road-full .road-track {
-      --from-top: 58svh;
-      view-timeline: --road block;
-      view-timeline-inset: var(--from-top) calc(100svh - var(--from-top));
-    }
-
-    .road-full .road-line {
-      background: var(--tone-edge);
-    }
-
-    .road-full .road-line::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background: var(--color-blue);
-      transform-origin: top;
-      animation: road-fill linear both;
-      animation-timeline: --road;
-      animation-range: cover calc(0% + var(--track) / 2) cover calc(100% - var(--track) / 2);
-    }
-
-    .road-full .road-track .road-stop {
-      border-color: var(--color-ink);
-    }
-
-    .road-full .road-marker {
-      position: sticky;
-      top: calc(var(--from-top) - var(--track) / 2);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      width: var(--track);
-      height: var(--track);
-      border-radius: 50%;
-      background: var(--color-blue);
-      color: var(--color-white);
-      line-height: 1;
-      animation: drive linear both;
-      animation-timeline: --road;
-      animation-range: cover calc(0% + var(--track) / 2) cover calc(100% - var(--track) / 2);
-    }
-
-    .road-marker::before {
-      content: "Mile";
-      font-size: 0.875rem;
-      font-weight: 600;
-    }
-
-    .road-mile {
-      font-size: calc(var(--track) * 0.36);
-      font-weight: 600;
-      letter-spacing: -0.04em;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .road-mile::before {
-      counter-reset: mile calc(var(--mile)); /* calc() rounds it: Safari counts in fractions, then prints 0. */
-      content: counter(mile);
-    }
-  }
-}
-
-@keyframes road-fill {
-  from {
-    transform: scaleY(0);
-  }
-}
-
-@keyframes drive {
-  from {
-    --mile: 269;
-  }
-  to {
-    --mile: 142;
+    text-align: right;
   }
 }

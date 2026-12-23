@@ -112,7 +112,7 @@ export default function RoofingPage() {
             </ul>
             <p className="mt-6 text-quiet">Example pages. Your site lists the towns you actually work.</p>
           </div>
-          <Route compact />
+          <Route />
         </div>
       </section>
 
