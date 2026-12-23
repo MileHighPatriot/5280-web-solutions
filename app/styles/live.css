@@ -386,7 +386,8 @@
   }
   .lv-dish-a {
     width: 17em;
-    left: -5em;
+    /* Slides off the edge as the window narrows, to stay clear of the longest line. */
+    left: clamp(-7em, 50cqi - 31em, -5em);
     bottom: -3em;
   }
   .lv-dish-b {
