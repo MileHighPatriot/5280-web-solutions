@@ -1,0 +1,415 @@
+/* The top of a trade's page (components/industries/TradeStage.tsx): a room lit in the trade's color, with
+   an example site standing in it. lib/trade.ts turns the site; its picture comes out of the glass. */
+
+.trade {
+  --room: #2f6a80;
+  /* 80 parts of desktop, 5 of gap, 24 and 3/8 of phone. */
+  --margin: clamp(1.25rem, 5vw, 5.5rem);
+  --part: min((100vw - 2 * var(--margin)) / 109.375, 96rem / 109.375, (100svh - var(--header) - 12.5rem) / 50);
+  --bar: 2rem;
+  --rim: clamp(0.375rem, calc(var(--part) * 0.6), 0.625rem);
+  position: relative;
+  overflow: clip;
+  background: radial-gradient(60rem 44rem at 72% 26rem, color-mix(in srgb, var(--room) 84%, transparent), transparent)
+    var(--color-ink);
+}
+
+.trade[data-trade="restaurants"] {
+  --room: #1f7468;
+}
+.trade[data-trade="landscaping"] {
+  --room: #44883a;
+}
+.trade[data-trade="cleaning"] {
+  --room: #2a4fc4;
+}
+.trade[data-trade="breweries-bars"] {
+  --room: #8f571b;
+}
+.trade[data-trade="photographers-events"] {
+  --room: #565a66;
+}
+.trade[data-trade="outdoor-recreation"] {
+  --room: #12807a;
+}
+.trade[data-trade="professional-services"] {
+  --room: #82233e;
+}
+.trade[data-trade="salons-barbers"] {
+  --room: #a0485a;
+}
+.trade[data-trade="fitness"] {
+  --room: #a3182c;
+}
+.trade[data-trade="nonprofits"] {
+  --room: #557f31;
+}
+.trade[data-trade="auto-shops"] {
+  --room: #2d7a7d;
+}
+.trade[data-trade="retail"] {
+  --room: #66744a;
+}
+.trade[data-trade="health-wellness"] {
+  --room: #5f4aa6;
+}
+.trade[data-trade="childcare-education"] {
+  --room: #2f62c4;
+}
+.trade[data-trade="real-estate"] {
+  --room: #4553b2;
+}
+.trade[data-trade="pet-services"] {
+  --room: #a9511a;
+}
+.trade[data-trade="churches"] {
+  --room: #6a4892;
+}
+
+.trade-words {
+  position: relative;
+  z-index: 1;
+  padding-inline: var(--edge);
+}
+
+/* As large as other pages' headlines, until a short screen needs the room. */
+.trade-title {
+  font-weight: 560;
+  font-size: min(clamp(2.3rem, 4.7vw, 4.875rem), 7.4svh);
+  line-height: 1;
+  letter-spacing: -0.037em;
+}
+
+.trade-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+}
+
+.trade-name {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.trade-name label {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.trade-note {
+  color: var(--tone-quiet);
+  font-size: 0.9375rem;
+}
+
+/* ---------- The windows ---------- */
+.trade-row {
+  display: grid;
+  justify-content: center;
+}
+
+/* With less motion or no scripts, each window scrolls by itself. */
+.trade .show-view {
+  overflow: hidden auto;
+}
+
+.trade[data-running] .show-view {
+  overflow: hidden;
+}
+
+.trade-body {
+  --u: calc(var(--part) * 0.8);
+  position: relative;
+  will-change: transform;
+}
+
+.trade-face {
+  position: relative;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.trade-desk .trade-body {
+  --side: color-mix(in srgb, var(--room) 34%, #15161a);
+  width: calc(var(--part) * 80);
+  border-radius: calc(var(--part) * 1.1);
+}
+
+.trade-desk .window-bar {
+  height: var(--bar);
+}
+
+.trade .show-page {
+  animation: none;
+}
+
+.show-live {
+  font-size: calc(100cqi / 80);
+}
+
+.trade-phone .show-live {
+  font-size: calc(100cqi / 24.375);
+}
+
+.show-live > .lv-screen {
+  height: var(--view);
+}
+
+.trade-desk .show-view {
+  --view: calc(var(--part) * 50 - var(--bar));
+}
+
+.trade-phone .trade-body {
+  width: calc(var(--part) * 24.375);
+  border-radius: calc(var(--part) * 3.2);
+}
+
+.trade-phone .trade-face {
+  padding: var(--rim);
+  background: #0c0d0f;
+}
+
+.trade-phone .show-view {
+  --view: calc(var(--part) * 50 - 2 * var(--rim));
+  border-radius: calc(var(--part) * 3.2 - var(--rim));
+}
+
+/* ---------- The picture, out in front ---------- */
+.pop {
+  position: absolute;
+  inset: var(--bar) 0 0;
+  visibility: hidden;
+  font-size: var(--part);
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.trade-phone .pop {
+  inset: var(--rim);
+  font-size: calc((var(--part) * 24.375 - 2 * var(--rim)) / 24.375);
+}
+
+.pop > .lv-screen {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+/* Everything keeps its place, but only the picture shows. */
+.pop :is(.live, .lv-hero) {
+  overflow: visible;
+  background: none;
+}
+
+.trade-body[data-out] .pop :is(.lv-piece, .lv-dish, .lv-dog, .lv-contact, .lv-street, .lv-comb) {
+  visibility: visible;
+}
+
+/* The end of the shop's shelf, which the edge of the screen cuts off. */
+.pop .lv-spare,
+.trade-phone .pop .lv-far {
+  display: none;
+}
+
+/* The ones behind are its sides. */
+.pop > :nth-child(n + 2) {
+  filter: brightness(0.62);
+}
+.pop > :nth-child(2) {
+  transform: translateZ(-0.35em);
+}
+.pop > :nth-child(3) {
+  transform: translateZ(-0.7em);
+}
+.pop > :nth-child(4) {
+  transform: translateZ(-1.05em);
+}
+.pop > :nth-child(5) {
+  transform: translateZ(-1.4em);
+}
+
+/* While it's out, what's left on the glass is its shadow. */
+.trade-body[data-out] .show-page :is(.lv-piece, .lv-dish, .lv-dog, .lv-contact, .lv-street, .lv-comb) {
+  filter: brightness(0) blur(0.7em);
+  opacity: 0.34;
+}
+
+@media (width > 53.75rem) {
+  .trade {
+    display: grid;
+  }
+
+  .trade > * {
+    grid-area: 1 / 1;
+  }
+
+  .trade-words {
+    display: flex;
+    align-items: safe center;
+    width: 44%;
+    height: calc(100svh - var(--header));
+    padding-block: 0 5vh;
+    padding-right: 0;
+
+    :is(h1, p) {
+      max-width: min(34.5vw, 36rem);
+    }
+  }
+
+  .trade-track {
+    height: 300svh;
+  }
+
+  .trade-pin {
+    position: sticky;
+    top: var(--header);
+    display: grid;
+    align-content: center;
+    gap: 1.25rem;
+    height: calc(100svh - var(--header));
+    padding: 1.25rem var(--edge);
+  }
+
+  .trade-row {
+    grid-template-columns: max-content max-content;
+    gap: calc(var(--part) * 5);
+    perspective: calc(var(--part) * 140);
+  }
+
+  .trade-bar {
+    flex-wrap: nowrap;
+  }
+
+  .trade-name .input {
+    width: clamp(12rem, 20vw, 18rem);
+  }
+
+  .trade[data-running] :is(.trade-bar h2, .trade-note) {
+    opacity: var(--facing, 0);
+  }
+}
+
+/* On a phone the computer stands under the words, then its phone comes up and stays while its page
+   goes by. The computer and the note belong to the part that stays, so they sit just outside it. */
+@media (width <= 53.75rem) {
+  .trade {
+    --desk: min((100vw - 2 * var(--margin)) * 0.96 / 80, 72svh / 50);
+    padding-bottom: 7rem;
+  }
+
+  .trade-words {
+    padding-block: 1.75rem calc(var(--desk) * 50 + 6rem);
+  }
+
+  .trade-track {
+    height: 290svh;
+  }
+
+  .trade-pin {
+    position: sticky;
+    top: var(--header);
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+    height: calc(100svh - var(--header));
+    padding: 0.5rem var(--edge) 0;
+  }
+
+  .trade-bar {
+    display: grid;
+  }
+
+  .trade-bar h2 {
+    font-size: 1.125rem;
+  }
+
+  .trade-name {
+    gap: 0.75rem;
+  }
+
+  .trade-name label {
+    font-size: 0.9375rem;
+  }
+
+  .trade-name .input {
+    flex: 1;
+    min-width: 0;
+    padding-inline: 1.125rem;
+    text-overflow: ellipsis;
+  }
+
+  .trade-desk {
+    --part: var(--desk);
+    --bar: 1.25rem;
+    position: absolute;
+    bottom: calc(100% + 3.25rem);
+    left: var(--edge);
+    perspective: calc(var(--desk) * 150);
+
+    .window-bar {
+      font-size: 0.625rem;
+    }
+  }
+
+  .trade-phone {
+    /* Clear of the call bar along the bottom. */
+    --part: min((100vw - 2 * var(--margin)) / 24.375, (100svh - var(--header) - 14rem) / 50);
+    justify-self: center;
+    perspective: calc(var(--part) * 80);
+  }
+
+  .trade-note {
+    position: absolute;
+    top: calc(100% + 1.25rem);
+    padding-inline: var(--edge);
+  }
+}
+
+/* A phone on its side has no height to spare, so the name goes beside its phone. */
+@media (width <= 53.75rem) and (height <= 32.5rem) and (orientation: landscape) {
+  .trade-pin {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2rem;
+    align-content: center;
+    align-items: center;
+  }
+
+  .trade-phone {
+    --part: calc((100svh - var(--header) - 2rem) / 50);
+  }
+}
+
+/* ---------- With less motion, the words come first and the windows follow ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .trade {
+    display: block;
+    padding-bottom: 0;
+  }
+
+  .trade-words {
+    width: auto;
+    max-width: 60rem;
+    height: auto;
+    padding-block: clamp(2rem, 8vh, 6rem) 3rem;
+  }
+
+  .trade :is(.trade-track, .trade-pin) {
+    position: static;
+    height: auto;
+  }
+
+  .trade-pin {
+    padding-bottom: 4rem;
+  }
+
+  .trade :is(.trade-desk, .trade-note) {
+    position: static;
+    padding: 0;
+  }
+
+  .trade-row {
+    gap: 1.5rem;
+  }
+}

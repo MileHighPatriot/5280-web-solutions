@@ -259,7 +259,7 @@ export function HairArt() {
           />
         ))}
       </g>
-      <g transform="translate(330 250) rotate(-24)">
+      <g transform="translate(330 250) rotate(-24)" className="lv-comb">
         <path d="M-160 -30h320a14 14 0 0 1 14 14V6h-348v-22a14 14 0 0 1 14-14Z" fill="#fff4ee" />
         {range(22).map((i) => (
           <path key={i} d={`M${-170 + i * 15.6} 4h9v${i < 2 || i > 19 ? 58 : 66}l-4.5 8-4.5-8Z`} fill="#fff4ee" />
@@ -433,21 +433,21 @@ export function ShelfArt() {
           <path d="M436 172h100c-4 18-12 26-24 26h-52c-12 0-20-8-24-26Z" fill="#3d5a73" />
         </g>
         {/* Framed print */}
-        <g transform="translate(-14)">
+        <g transform="translate(-14)" className="lv-far">
           <path d="M612 92h150v168H612z" fill="#6b4224" />
           <path d="M624 104h126v144H624z" fill="#fbf3e4" />
           <path d="M638 118h98v116h-98z" fill="#cfe0dc" />
           <path d="m638 234 32-58 18 24 24-42 24 44v32Z" fill="#3d5a73" />
           <circle cx="712" cy="138" r="10" fill="#e9a826" />
         </g>
-        {/* Mug */}
-        <g transform="translate(250)">
+        {/* Mug, past the end of all but the widest screens */}
+        <g transform="translate(250)" className="lv-spare">
           <path d="M822 194h74v50c0 10-6 16-16 16h-42c-10 0-16-6-16-16Z" fill="#fbf3e4" />
           <path d="M896 206c30-2 30 38 0 36v-10c14 0 14-16 0-16Z" fill="#fbf3e4" />
           <path d="m838 238 14-22 8 10 8-16 14 28Z" fill="#3d5a73" />
         </g>
         {/* Aspen branch in a jug */}
-        <g transform="translate(-205)">
+        <g transform="translate(-205)" className="lv-far">
           <path d="M1092 260c-32 0-44-20-44-48 0-30 22-36 22-60h56c0 24 22 30 22 60 0 28-10 48-44 48Z" fill="#fbf3e4" />
           <path d="M1068 144h60v13h-60zM1146 178c30-4 34 44-6 48v-13c18-4 18-24 6-24Z" fill="#fbf3e4" />
           <path

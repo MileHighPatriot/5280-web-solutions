@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import LiveShowcase from "@/components/live/LiveShowcase";
+import TradeStage from "@/components/industries/TradeStage";
 import PriceList from "@/components/PriceList";
 import Button from "@/components/ui/Button";
 import CheckItem from "@/components/ui/CheckItem";
 import { CloseIcon } from "@/components/ui/icons";
-import PageHead from "@/components/ui/PageHead";
 import SectionHead from "@/components/ui/SectionHead";
 import SiteCard from "@/components/work/SiteCard";
 import { industries } from "@/data/industries";
@@ -46,7 +45,9 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
 
   return (
     <>
-      <PageHead size="type-1" title={industry.title} lede={curly(industry.intro)}>
+      <TradeStage type={industry.slug} title={<>An example for {industry.audience}</>}>
+        <h1 className="trade-title">{industry.title}</h1>
+        <p className="type-lede mt-6 mb-7">{curly(industry.intro)}</p>
         {industry.slug === "contractors" ? (
           <p className="type-lede mb-7 font-semibold">
             I&rsquo;ve been framing houses around Denver for about 12 years.
@@ -59,9 +60,7 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
             Call {site.phoneDisplay}
           </Button>
         </div>
-      </PageHead>
-
-      <LiveShowcase type={industry.slug} title={<>An example for {industry.audience}</>} />
+      </TradeStage>
 
       <section aria-labelledby="needs" className="wrap section">
         <SectionHead
