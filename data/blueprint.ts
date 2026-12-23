@@ -1,6 +1,6 @@
 /**
- * The blueprint builder on /blueprint/: a visitor types their business name and picks an
- * industry, and we draw the plan for their home page as a blueprint, not a design.
+ * The website planner on /blueprint/: a visitor types their business name and picks an
+ * industry, and we lay out the plan for their home page. It's a plan, not a design.
  * Each industry starts with the features its customers look for (from the must-haves
  * on its industry page), and the visitor can add, remove, and reorder sections.
  * `{town}` is filled in from the form. No pricing here on purpose.
@@ -36,7 +36,7 @@ export type BlockVariant =
 
 export type Block = {
   id: string;
-  /** Short label drawn on the blueprint. */
+  /** Short label on the plan. */
   tag: string;
   /** One line on what it does, in the customer's terms. */
   legend: string;

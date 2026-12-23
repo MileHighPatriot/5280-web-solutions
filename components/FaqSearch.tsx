@@ -82,7 +82,7 @@ export default function FaqSearch({ groups }: { groups: Group[] }) {
         </search>
       </PageHead>
 
-      <div className="wrap grid gap-20 pb-[clamp(4.5rem,9vw,8.5rem)]">
+      <div className="wrap grid gap-20 pb-[clamp(5rem,13vh,9.5rem)]">
         {shown.map((group) => (
           <section
             key={group.id}
@@ -111,17 +111,15 @@ export default function FaqSearch({ groups }: { groups: Group[] }) {
         ))}
 
         {query.length ? (
-          <div className="on-tape bg-tape p-7 text-black sm:p-12">
+          <div className="slab p-7 sm:p-12">
             <p className="type-2 [overflow-wrap:anywhere]">
               {count ? "Not what you were asking?" : <>Nothing here about &ldquo;{text.trim()}&rdquo; yet.</>}
             </p>
-            <p className="type-lede mt-5 max-w-[46ch]">
+            <p className="type-lede mt-5 max-w-[46ch] text-quiet">
               Send us the question. We&rsquo;ll reply within {site.replyTime}, usually sooner.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Button href={`/contact/?ask=${encodeURIComponent(text.trim())}#request`} variant="ink">
-                Send my question
-              </Button>
+              <Button href={`/contact/?ask=${encodeURIComponent(text.trim())}#request`}>Send my question</Button>
               <Button href={site.smsHref} variant="outline">
                 Text it instead
               </Button>

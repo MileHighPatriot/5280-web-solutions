@@ -5,7 +5,7 @@ import Sketch, { FooterDrawing, HeroDrawing, MenuDrawing } from "@/components/bl
 import { ChevronIcon, CloseIcon } from "@/components/ui/icons";
 import type { Block, BlueprintPreset } from "@/data/blueprint";
 
-/** The same plan on a phone, drawn the way a phone would show it: one section after another. */
+/** The same plan on a phone, laid out the way a phone would show it: one section after another. */
 export default function PlanList({
   sections,
   preset,

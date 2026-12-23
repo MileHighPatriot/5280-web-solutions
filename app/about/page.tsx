@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import type { CSSProperties } from "react";
-import { Blade, Case, Hook } from "@/components/tape/Tape";
-import { devices } from "@/components/tape/MeasuredWindow";
+import GlassWord from "@/components/glass/GlassWord";
 import Button from "@/components/ui/Button";
 import SectionHead from "@/components/ui/SectionHead";
 import { site } from "@/data/site";
@@ -14,8 +12,6 @@ export const metadata: Metadata = pageMeta({
   description: `Meet ${site.founder}, the local developer behind ${site.name}. Professional websites for Front Range small businesses, explained in plain English.`,
   path: "/about/",
 });
-
-const YEARS = 12;
 
 const promises = [
   {
@@ -60,28 +56,18 @@ export default function AboutPage() {
             <li className="text-quiet">{site.hours}</li>
           </ul>
         </div>
-        <Image
-          src="/kohlton-luper.jpg"
-          alt={`${site.founder}, ${site.founderTitle} at ${site.name}`}
-          width={724}
-          height={1086}
-          sizes="(min-width: 64rem) 560px, 100vw"
-          loading="eager"
-          fetchPriority="high"
-          className="about-photo"
-        />
-        {/* A tick a month, a number a year. */}
-        <div className="years">
-          <div className="years-pull" aria-hidden="true">
-            <Hook />
-            <Blade max={YEARS * 12} every={12} stud={YEARS * 12} label={(n) => String(n / 12)} />
-            <Case>
-              <span className="text-[2.35rem] lg:text-[3.25rem]">{YEARS}</span>
-              <span className="text-[1.05rem]">years</span>
-            </Case>
-          </div>
-          <p className="type-lede mt-4 text-black">{YEARS} years framing houses around Denver</p>
-        </div>
+        <figure className="about-photo">
+          <Image
+            src="/kohlton-luper.jpg"
+            alt={`${site.founder}, ${site.founderTitle} at ${site.name}`}
+            width={724}
+            height={1086}
+            sizes="(min-width: 64rem) 560px, 100vw"
+            loading="eager"
+            fetchPriority="high"
+          />
+          <figcaption>12 years framing houses around Denver</figcaption>
+        </figure>
       </header>
 
       <section
@@ -110,19 +96,28 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="tape" className="on-tape bg-tape text-black">
-        <div className="wrap pt-[clamp(4rem,8vw,7rem)]">
-          <div className="grid gap-x-16 gap-y-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-end">
-            <h2 id="tape" className="type-2">
-              Why there&rsquo;s a tape measure on this site
+      <section aria-labelledby="glass" className="night night-lit [--lamp:27%_46%]">
+        <div className="wrap grid items-center gap-x-[clamp(1.5rem,5vw,5.5rem)] gap-y-4 py-[clamp(3rem,9vh,6rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <GlassWord text="Hi" dark tip={11} className="glass-hi h-[36svh] lg:h-[62vh]" />
+          <div>
+            <h2 id="glass" className="type-1 max-w-[15ch]">
+              The glass on this site isn&rsquo;t a picture.
             </h2>
-            <p className="type-lede max-w-[56ch]">
-              Framers set a stud every 16 inches, and a tape prints those marks in red so nobody misses one. The web has
-              a 16 of its own: text on a page starts out 16 pixels tall. Let 16 pixels be an inch, and tablets, laptops,
-              and desktops all land right on a stud.
-            </p>
+            <div className="type-lede mt-6 grid max-w-[56ch] gap-5 text-quiet">
+              <p>
+                Your phone or computer draws it while you watch. That&rsquo;s why it leans toward your mouse, changes
+                when you type, and stays sharp on any screen. The code behind it takes up less room than one photo from
+                your phone.
+              </p>
+              <p>
+                Your website doesn&rsquo;t need glass letters. It does need to look like your business and nobody
+                else&rsquo;s.
+              </p>
+            </div>
+            <Button href="/#your-name" variant="outline" className="mt-8">
+              Put your own name in it
+            </Button>
           </div>
-          <StudWall />
         </div>
       </section>
 
@@ -130,9 +125,9 @@ export default function AboutPage() {
         <SectionHead id="promises" title="What you can count on." className="mb-12 sm:mb-16" />
         <ul className="grid gap-x-16 gap-y-12 sm:grid-cols-2">
           {promises.map((item) => (
-            <li key={item.title} className="border-t-2 border-black pt-6">
+            <li key={item.title} className="border-t border-rule pt-6">
               <h3 className="type-3">{curly(item.title)}</h3>
-              <p className="type-body mt-3 max-w-[52ch]">{curly(item.body)}</p>
+              <p className="type-body mt-3 max-w-[52ch] text-quiet">{curly(item.body)}</p>
             </li>
           ))}
         </ul>
@@ -144,34 +139,5 @@ export default function AboutPage() {
         </div>
       </section>
     </>
-  );
-}
-
-/** Eighty inches of framed wall: a stud on every red mark, and the screens that land there. */
-function StudWall() {
-  return (
-    <figure className="wall">
-      <div
-        role="img"
-        aria-label="A framed wall on a tape measure. A phone is 24 inches wide, a tablet 48, a laptop 64, and a desktop 80."
-      >
-        <div className="wall-frame">
-          {[0, 16, 32, 48, 64, 80].map((n) => (
-            <span key={n} className="wall-stud" style={{ "--n": n } as CSSProperties} />
-          ))}
-          {/* Hung like drywall: a sheet has to end on a stud, and so does each screen but the phone. */}
-          <div className="wall-sheets">
-            {devices.map((device) => (
-              <span key={device.name} className="wall-sheet" style={{ "--n": device.at } as CSSProperties}>
-                <b>{device.name}</b>
-              </span>
-            ))}
-          </div>
-        </div>
-        <div className="wall-tape">
-          <Blade max={80} />
-        </div>
-      </div>
-    </figure>
   );
 }

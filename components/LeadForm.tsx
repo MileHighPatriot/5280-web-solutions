@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { type FocusEvent, type FormEvent, type ReactNode, useRef, useState, useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
+import GlassWord from "@/components/glass/GlassWord";
 import { buttonClass } from "@/components/ui/Button";
 import { customBuild, money, tiers } from "@/data/pricing";
 import { designGroups, designServices } from "@/data/services";
@@ -92,16 +93,19 @@ export default function LeadForm({
   const [problems, setProblems] = useState<Problems>({});
   const [pickedPlan, setPickedPlan] = useState<string | null>(null);
   const [dropped, setDropped] = useState<string[]>([]);
+  /** Who it's from, for the thank-you. */
+  const [from, setFrom] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
   // The browser's own checks stay on until ours are ready.
   const hydrated = useHydrated();
 
   // Buttons all over the site link here with something filled in: ?plan=growth from a price,
   // ?plan=logo-design from the services page, a whole quote from the quote builder, ?business= and
-  // ?blueprint= from the blueprint, or ?ask= from the FAQ.
+  // ?blueprint= from the website planner, ?website= from the homepage, or ?ask= from the FAQ.
   const params = useSearch();
   const visitor = useVisitor();
   const business = (params.get("business")?.trim() || visitor.name).slice(0, 80);
+  const website = params.get("website")?.trim().slice(0, 200) ?? "";
   const question = params.get("ask")?.trim().slice(0, 500) ?? "";
   const quote = dropped.includes("quote") ? null : readQuote(params);
   const blueprint = dropped.includes("blueprint") ? null : readBlueprint(params);
@@ -123,6 +127,7 @@ export default function LeadForm({
       if (field instanceof HTMLElement) field.focus();
       return;
     }
+    setFrom((values.business?.trim() || values.name.trim()).replace(/\s+/g, " "));
 
     const planLabel = planOptions.find((option) => option.value === values.plan)?.label;
     const subject = isCheck
@@ -138,7 +143,7 @@ export default function LeadForm({
         ...(values.reply_by ? [`Reply by: ${values.reply_by}`] : []),
         isCheck ? `Current website: ${values.website || "None yet"}` : `Interested in: ${planLabel}`,
         ...(values.quote ? ["", values.quote] : []),
-        ...(values.blueprint ? [`Blueprint: ${values.blueprint}`] : []),
+        ...(values.blueprint ? [`Website plan: ${values.blueprint}`] : []),
         ...(values.self_check ? ["", values.self_check] : []),
         "",
         values.message,
@@ -198,11 +203,12 @@ export default function LeadForm({
         ref={focusOnMount}
         tabIndex={-1}
         role="status"
-        className="on-tape bg-tape p-7 text-black outline-none sm:p-10"
+        className="night night-lit slab p-7 outline-none [--lamp:50%_30%] sm:p-10"
       >
-        <p className="type-4">{isCheck ? "Request received" : "Message received"}</p>
-        <p className="type-2 mt-2">Thanks, talk soon.</p>
-        <p className="type-lede mt-5 max-w-[52ch]">
+        <GlassWord text={from.length > 40 ? "Thanks" : from} dark tip={8} className="-mx-3 -mt-2 mb-4 h-48 sm:h-60" />
+        <p className="text-quiet">{isCheck ? "Request received" : "Message received"}</p>
+        <p className="type-2 mt-1">Thanks, talk soon.</p>
+        <p className="type-lede mt-5 max-w-[52ch] text-quiet">
           {accessKey
             ? isCheck
               ? `Thanks. I’ll put your report together and email it to you, then we’ll set up a quick 15-20 minute call to go over it. Questions before then? Call or text ${site.phoneDisplay}.`
@@ -250,7 +256,7 @@ export default function LeadForm({
 
       {blueprint ? (
         <Attached
-          title="Your blueprint is attached"
+          title="Your website plan is attached"
           name="blueprint"
           value={`${blueprint.industry}${blueprint.town ? `, ${blueprint.town}` : ""}: ${blueprint.features.join(", ")}`}
           change={{ href: "/blueprint/", label: "Change it" }}
@@ -326,8 +332,10 @@ export default function LeadForm({
 
       {isCheck ? (
         <Field
+          key={website}
           label="Current website"
           name="website"
+          defaultValue={website}
           inputMode="url"
           autoComplete="url"
           placeholder="yourbusiness.com"
@@ -395,7 +403,7 @@ export default function LeadForm({
   );
 }
 
-/** The blueprint page links here with the features someone picked, separated by |. */
+/** The website planner (/blueprint/) links here with the features someone picked, separated by |. */
 function readBlueprint(params: URLSearchParams) {
   const features = params.get("blueprint")?.split("|").filter(Boolean).slice(0, 60);
   if (!features?.length) return null;
@@ -437,7 +445,7 @@ function Attached({
   children: ReactNode;
 }) {
   return (
-    <div className="on-tape bg-tape p-5 text-black sm:p-6">
+    <div className="rounded-lg bg-wash p-5 sm:p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
         <p className="type-4">{title}</p>
         <p className="flex gap-5 font-semibold">

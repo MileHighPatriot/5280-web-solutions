@@ -27,7 +27,7 @@ export const landing = (rects: Rects, held: Held | null) =>
   held ? (held.mode === "move" ? dropAt : resize)(rects, held.id, held.rect) : rects;
 
 /**
- * The plan as a drawing you can rearrange, on tablets and up. Drag a section to move it (on a
+ * The plan as loose sheets you can rearrange, on tablets and up. Drag a section to move it (on a
  * touch screen by its title, so a finger anywhere else still scrolls the page), drag its corner to
  * resize it, or do both from the keyboard.
  */
@@ -53,7 +53,7 @@ export default function Board({
   name: string;
   town: string;
   held: Held | null;
-  /** When the whole plan has just been drawn, how long each section waits its turn. */
+  /** When the whole plan has just been laid out, how long each section waits its turn. */
   delays: Map<string, number>;
   onHold: (held: Held | null) => void;
   /** A section was put somewhere new. */
@@ -75,9 +75,9 @@ export default function Board({
 
   function drag(event: PointerEvent<HTMLElement>) {
     if (!held || !board.current) return;
-    const inch = board.current.clientWidth / SHEET;
-    const dx = Math.round((event.pageX - held.grabX) / inch);
-    const dy = Math.round((event.pageY - held.grabY) / inch);
+    const unit = board.current.clientWidth / SHEET;
+    const dx = Math.round((event.pageX - held.grabX) / unit);
+    const dy = Math.round((event.pageY - held.grabY) / unit);
     const { x, y, w, h } = held.start;
     const rect =
       held.mode === "move"
@@ -141,7 +141,7 @@ export default function Board({
             tabIndex={0}
             className="bp-part"
             data-part={id}
-            data-held={inHand || undefined}
+            data-held={inHand ? held.mode : undefined}
             style={{
               ...place(inHand && held.mode === "move" ? held.rect : shown[id]),
               animationDelay: `${delays.get(id) ?? 0}ms`,

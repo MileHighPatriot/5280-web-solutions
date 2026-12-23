@@ -16,12 +16,12 @@ export default function Legal({
   return (
     <>
       <PageHead title={title} lede={`Last updated ${updated}.`} />
-      <div className="wrap grid gap-10 pb-[clamp(4.5rem,9vw,8.5rem)] sm:gap-14">
+      <div className="wrap grid gap-10 pb-[clamp(5rem,13vh,9.5rem)] sm:gap-14">
         <p className="type-lede max-w-[62ch]">{intro}</p>
         {sections.map((section) => (
           <section
             key={section.title}
-            className="grid gap-x-16 gap-y-4 border-t-2 border-black pt-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]"
+            className="grid gap-x-16 gap-y-4 border-t border-rule pt-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]"
           >
             <h2 className="type-3">{section.title}</h2>
             <div className="type-body grid max-w-[68ch] gap-4">{section.body}</div>

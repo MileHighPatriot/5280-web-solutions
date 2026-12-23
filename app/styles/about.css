@@ -1,139 +1,58 @@
 /* ---------- About (app/about/page.tsx) ---------- */
 .about-head {
   display: grid;
-  gap: 2.25rem;
-  padding-block: 2.5rem 0;
+  gap: 2.75rem;
+  padding-block: 3rem 0;
 }
 
-.about-head h1 {
-  --hero-type: clamp(3.9rem, 11.2vw, 11.75rem);
-}
-
-.about-photo {
+/* The photo is a sheet too: it lies on the page with its edge showing. */
+.about-photo img {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 4 / 4.4;
+  border-radius: var(--radius-xl);
+  box-shadow: -9px 13px 0 var(--color-edge);
   object-fit: cover;
   object-position: 50% 22%;
 }
 
-/* The blade lies along the bottom edge of the photo, so the case stands up over its corner. */
-.years {
-  position: relative;
-  container-type: inline-size;
-  margin-top: -4.25rem;
-}
-
-.years-pull {
-  --case: 5.5rem;
-  --case-h: 4.75rem;
-  --blade: 2.75rem;
-  --in: calc((100cqi - var(--case)) / 144);
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-}
-
-.years-pull .blade {
-  flex: 1;
-}
-
-@media (max-width: 47.99rem) {
-  .years-pull .blade b:nth-child(even) {
-    display: none;
-  }
+.about-photo figcaption {
+  margin-top: 1.75rem;
+  color: var(--tone-quiet);
 }
 
 @media (min-width: 64rem) {
   .about-head {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    column-gap: 4rem;
-    row-gap: 0;
-    padding-top: 0;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: end;
+    column-gap: clamp(2rem, 6vw, 7rem);
+    padding-top: 3.5rem;
   }
 
   .about-words {
-    align-self: end;
-    padding-block: 4rem 4.5rem;
+    padding-bottom: 3.25rem;
   }
 
-  .about-photo {
-    align-self: end;
-    height: calc(100svh - var(--header) - 9.5rem);
-    min-height: 30rem;
-    max-height: 44rem;
-    margin-top: 2.5rem;
+  .about-photo img {
+    height: calc(100svh - var(--header) - 11rem);
+    min-height: 28rem;
+    max-height: 46rem;
     aspect-ratio: auto;
   }
-
-  .years {
-    grid-column: 1 / -1;
-    margin-top: -3rem;
-  }
-
-  .years-pull {
-    --case: 8.5rem;
-    --case-h: 6.75rem;
-    --blade: 3.75rem;
-  }
 }
 
-/* A framed wall, drawn to the tape under it. */
-.wall {
-  --blade: clamp(2rem, 4.5vw, 3.75rem);
-  container-type: inline-size;
-  margin-top: clamp(2.5rem, 5vw, 4rem);
+/* ---------- Contact (app/contact/page.tsx): the number, as wide as the page. ---------- */
+.phone-number {
+  display: block;
+  /* 12 characters, 6.27em wide. */
+  font-size: 15.8cqi;
+  line-height: 0.86;
+  white-space: nowrap;
+  text-decoration-thickness: 0.03em;
+  text-underline-offset: 0.12em;
 }
 
-.wall > div {
-  --in: calc(100cqi / 81.5);
-}
-
-.wall-frame {
-  position: relative;
-  height: clamp(11.5rem, 36cqi, 29rem);
-  border-block: calc(var(--in) * 1.5) solid var(--color-black);
-}
-
-/* A stud is an inch and a half, and its middle sits on the mark. */
-.wall-stud {
-  position: absolute;
-  inset-block: 0;
-  left: calc(var(--n) * var(--in));
-  width: calc(var(--in) * 1.5);
-  background: var(--color-black);
-}
-
-.wall-sheets {
-  position: absolute;
-  inset: 0 auto 0 calc(var(--in) * 0.75);
-  display: grid;
-  align-content: end;
-  gap: 2px;
-}
-
-.wall-sheet {
-  display: flex;
-  align-items: center;
-  width: calc(var(--n) * var(--in));
-  height: clamp(2.25rem, 7cqi, 5.5rem);
-  padding-inline: clamp(0.75rem, 1.8cqi, 1.5rem);
-  background: var(--color-white);
-}
-
-.wall-sheet b {
-  font: 400 clamp(1.25rem, 3.6cqi, 2.75rem) / 1 var(--font-display);
-}
-
-.wall-tape {
-  margin-left: calc(var(--in) * 0.75);
-  border-top: 2px solid var(--color-black);
-}
-
-/* On a phone there's room for every other number. */
-@container (max-width: 30rem) {
-  .wall-tape .blade b:nth-of-type(odd) {
-    display: none;
-  }
+.phone-number:hover {
+  text-decoration-line: underline;
 }

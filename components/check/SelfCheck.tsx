@@ -1,13 +1,14 @@
 "use client";
 
-import type { CSSProperties } from "react";
-import { Blade, Case, Hook } from "@/components/tape/Tape";
+import GlassWord from "@/components/glass/GlassWord";
 import { buttonClass } from "@/components/ui/Button";
 import { selfChecks } from "@/data/selfCheck";
 
 export type Answers = Record<string, boolean>;
 
 const total = selfChecks.length;
+/** Every number the glass might have to show. */
+const numerals = Array.from({ length: total + 1 }, (_, i) => i).join("");
 const count = (answers: Answers) => Object.values(answers).filter(Boolean).length;
 
 /** Answers the page's headline: "Is your website costing you customers?" */
@@ -27,7 +28,7 @@ export function selfCheckText(answers: Answers) {
   ].join("\n");
 }
 
-/** Eight yes-or-no statements about their own site. Each yes pulls the tape out an inch. */
+/** Eight yes-or-no statements about their own site. The glass counts every yes. */
 export default function SelfCheck({
   answers,
   onAnswer,
@@ -43,16 +44,16 @@ export default function SelfCheck({
   const misses = selfChecks.filter(({ id }) => answers[id] === false);
 
   return (
-    <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-start">
-      <ul className="border-t border-white/30">
+    <div className="grid gap-x-[clamp(2rem,6vw,7rem)] gap-y-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-start">
+      <ul>
         {selfChecks.map(({ id, statement }) => (
-          <li key={id} className="border-b border-white/30">
+          <li key={id} className="border-t border-rule last:border-b">
             <fieldset className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-4">
               <legend className="sr-only">{statement}</legend>
-              <span aria-hidden="true" className="type-body max-w-[46ch] flex-1 basis-64 text-white">
+              <span aria-hidden="true" className="type-lede max-w-[42ch] flex-1 basis-64">
                 {statement}
               </span>
-              <span className="choices yes-no">
+              <span className="choices">
                 {[true, false].map((yes) => (
                   <label key={String(yes)}>
                     <input
@@ -71,43 +72,41 @@ export default function SelfCheck({
         ))}
       </ul>
 
-      <div className="lg:sticky lg:top-[calc(var(--header)+3rem)]">
-        <div className="score" aria-hidden="true">
-          <div className="score-pull" style={{ "--yes": passed } as CSSProperties}>
-            <Hook />
-            <div className="score-blade">
-              <Blade max={total} every={1} stud={total} />
-            </div>
-            <Case>
-              <span className="text-[2.1rem]">{passed}</span>
-              <span className="text-[1rem]">of {total}</span>
-            </Case>
-          </div>
-        </div>
-        <div aria-live="polite" className="mt-7">
+      <div className="lg:sticky lg:top-[calc(var(--header)+1rem)]">
+        <GlassWord
+          text={String(passed)}
+          letters={numerals}
+          dark
+          tip={9}
+          className="glass-grade h-[15rem] lg:-mt-6 lg:h-[min(40vh,22rem)]"
+        />
+        <div aria-live="polite" className="mt-3">
           {done ? (
             <>
-              <p className="type-3 text-balance text-white">{verdict(passed)}</p>
+              <p className="text-quiet">
+                Yes to {passed} of {total}
+              </p>
+              <p className="type-3 mt-1 text-balance">{verdict(passed)}</p>
               {misses.length ? (
                 <>
-                  <p className="mt-4 font-semibold text-white">Start with {misses.length === 1 ? "this" : "these"}:</p>
+                  <p className="mt-5 font-semibold">Start with {misses.length === 1 ? "this" : "these"}:</p>
                   <ul className="mt-2 grid gap-2">
                     {misses.slice(0, 3).map(({ id, fix }) => (
-                      <li key={id} className="flex gap-3">
-                        <span aria-hidden="true" className="mt-[0.55em] h-2 w-2 shrink-0 bg-stud" />
+                      <li key={id} className="flex gap-3 text-quiet">
+                        <span aria-hidden="true" className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
                         {fix}
                       </li>
                     ))}
                   </ul>
                 </>
               ) : (
-                <p className="mt-3">A full report still digs into what you can’t see from your phone.</p>
+                <p className="mt-3 text-quiet">A full report still digs into what you can’t see from your phone.</p>
               )}
             </>
           ) : (
             <p className="type-lede">
               {answered
-                ? `${answered} of ${total} answered.`
+                ? `Yes to ${passed} so far, with ${total - answered} to go.`
                 : "Open your site on your phone and answer from what you see."}
             </p>
           )}

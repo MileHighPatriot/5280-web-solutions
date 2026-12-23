@@ -317,8 +317,15 @@
   }
 }
 
-/* The bar along the top follows whichever room is under it (components/Header.tsx sets data-bar),
-   and over the homepage's opening it has no background of its own (components/home/opening.ts). */
+/* A page that starts in the dark reaches up behind the bar along the top. */
+main > .under-bar:first-child {
+  margin-top: calc(var(--header) * -1);
+  padding-top: var(--header);
+}
+
+/* The bar follows whichever room is under it. components/Header.tsx sets data-bar; until it has, the
+   top of the page decides. Over the homepage's opening it has no background of its own
+   (lib/glass/opening.ts). */
 .site-header {
   view-transition-name: site-header;
   /* A touch short of solid: Chrome trims a 3D picture by the height of a fully solid bar over it. */
@@ -329,7 +336,7 @@
     color 0.25s;
 }
 
-:root:is([data-bar="night"], [data-opening="night"]) .site-header:not([data-open]) {
+:root:is([data-bar="night"], [data-opening="night"], :not([data-bar]):has(.under-bar)) .site-header:not([data-open]) {
   --tone-ground: var(--color-ink);
   --tone-strong: var(--color-paper);
   --tone-ring: var(--color-sky);

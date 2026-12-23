@@ -36,7 +36,7 @@ export default function Stepper({
       </button>
       <output
         aria-live="polite"
-        className="flex min-w-9 items-center justify-center text-[1.25rem] font-semibold text-strong tabular-nums"
+        className="flex min-w-9 items-center justify-center text-[1.25rem] font-semibold text-strong"
       >
         {value}
       </output>

@@ -13,7 +13,7 @@ const rowTones = ["card", "paper", "band"];
 const toneInRow = (row: number, column: number) => rowTones[(column + 2 * row) % 3];
 
 /**
- * The rest of a preview site's homepage: a real, styled section for each feature on a blueprint.
+ * The rest of a preview site's homepage: a real, styled section for each feature on a website plan (/blueprint/).
  * Same rules as LiveSite (sized in em, laid out by container queries, hidden from screen readers).
  * Goes under a LiveSite of the same type. Styles: app/styles/live-sections.css.
  */

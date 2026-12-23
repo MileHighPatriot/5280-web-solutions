@@ -7,7 +7,6 @@ import Features from "@/components/blueprint/Features";
 import PlanList from "@/components/blueprint/PlanList";
 import LiveSections from "@/components/live/LiveSections";
 import LiveSite, { presetFor, siteDomain } from "@/components/live/LiveSite";
-import { StageTape } from "@/components/tape/MeasuredWindow";
 import Button from "@/components/ui/Button";
 import { aNoun, blocksFor, blueprintPresets } from "@/data/blueprint";
 import { site } from "@/data/site";
@@ -18,9 +17,9 @@ const views = { plan: "Plan", desktop: "On a desktop", phone: "On a phone" };
 type View = keyof typeof views;
 
 /**
- * "Your website blueprint": say what you do and we draw the plan for your home page, then add,
- * remove and rearrange until it fits. The plan stands on a tape measure like every site here, and
- * the switch above it shows the same plan built. "Send me my blueprint" hands it to the report form.
+ * The website planner: say what you do and we lay out the plan for your home page, then add, remove
+ * and rearrange until it fits. The switch above it shows the same plan built. "Send me my website
+ * plan" hands it to the report form.
  */
 export default function Builder({
   groups,
@@ -41,7 +40,7 @@ export default function Builder({
   const plan = saved?.ids.every((id) => blocks.has(id) && saved.rects[id]) ? saved : starterPlan(preset);
   const [held, setHeld] = useState<Held | null>(null);
   const [view, setView] = useState<View>("plan");
-  /** Counts how often the whole plan was redrawn, and what was on it, to play the drawing each time. */
+  /** Counts how often the whole plan was laid out again, and what was on it, to play that each time. */
   const [drawing, setDrawing] = useState({ count: 0, order: [] as string[] });
   const [news, setNews] = useState("");
 
@@ -75,7 +74,7 @@ export default function Builder({
     setVisitor({ type });
     if (type === slug) savePlan(slug);
     setDrawing({ count: drawing.count + 1, order: starterPlan(next).ids });
-    setNews(`Blueprint drawn: ${aNoun(next)} home page.`);
+    setNews(`Here\u2019s the plan for ${aNoun(next)} home page.`);
   }
 
   function change(next: Plan, message: string) {
@@ -129,7 +128,7 @@ export default function Builder({
 
   return (
     <>
-      <div className="on-chalk bp">
+      <div className="under-bar night night-lit bp [--lamp:38%_24rem]">
         {children}
         <div className="wrap">
           <form className="bp-form" onSubmit={(event) => event.preventDefault()}>
@@ -175,7 +174,7 @@ export default function Builder({
           <div className="bp-desk">
             <div className="min-w-0">
               <div className="bp-bar">
-                <fieldset className="bp-views">
+                <fieldset className="tabs">
                   <legend className="sr-only">Show it as</legend>
                   {(Object.keys(views) as View[]).map((option) => (
                     <label key={option}>
@@ -210,11 +209,11 @@ export default function Builder({
                 </div>
               </div>
 
-              <div className="stage">
-                <div className="stage-pull" data-view={view}>
+              <div className="bp-stage">
+                <div className="bp-window" data-view={view}>
                   {view === "plan" ? (
                     <div
-                      className="stage-window"
+                      className="day bp-page"
                       key={`${slug}-${drawing.count}`}
                       data-drawn={drawing.count || undefined}
                     >
@@ -247,7 +246,7 @@ export default function Builder({
                     </div>
                   ) : (
                     <div
-                      className="stage-window"
+                      className="day bp-page"
                       role="img"
                       aria-label={`${name}: your plan as ${aNoun(preset)} website ${views[view].toLowerCase()}`}
                     >
@@ -267,7 +266,6 @@ export default function Builder({
                       </div>
                     </div>
                   )}
-                  <StageTape span={held ? { at: held.rect.x, wide: held.rect.w } : undefined} />
                 </div>
               </div>
 
@@ -292,7 +290,7 @@ export default function Builder({
             <Features preset={preset} blocks={all} placed={new Set(plan.ids)} onToggle={toggle} />
           </div>
 
-          <div className="bp-sheet">
+          <div className="bp-end">
             <div>
               <h2 className="type-3">
                 {pages.length} {pages.length === 1 ? "page" : "pages"} to build
@@ -306,64 +304,37 @@ export default function Builder({
                 ))}
               </ul>
             </div>
-            <TitleBlock
-              rows={[
-                ["Drawn for", name],
-                ["Town", `${visitor.town}, CO`],
-                ["Plan", `${sections.length} features, ${pages.length} pages`],
-                ["Drawn by", site.name],
-              ]}
-            />
+            <section aria-labelledby="bp-ready">
+              <h2 id="bp-ready" className="type-1 max-w-[13ch]">
+                {sections.length ? "Your website plan is ready." : "Pick at least one feature to see your plan."}
+              </h2>
+              <p className="type-lede mt-5 text-quiet">
+                {sections.length ? "The design comes next, made from scratch with you. " : null}
+                <Link href={preset.project ? `/work/${preset.project}/` : "/work/"} className="link">
+                  {preset.project ? `See ${aNoun(preset)} concept we built` : "See the sites we\u2019ve built"}
+                </Link>
+              </p>
+              {sections.length ? (
+                <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
+                  <Button href={send} size="lg">
+                    Send me my website plan
+                  </Button>
+                  <CopyLink
+                    key={`${slug} ${order.join()}`}
+                    params={{ type: slug, name: visitor.name.trim(), town: visitor.town, plan: order.join(".") }}
+                  />
+                </div>
+              ) : null}
+            </section>
           </div>
         </div>
       </div>
-
-      <section aria-labelledby="bp-ready" className="on-tape bg-tape text-black">
-        <div className="wrap grid gap-x-16 gap-y-8 py-[clamp(3.5rem,6vw,5.5rem)] lg:grid-cols-[1.35fr_1fr] lg:items-end">
-          <h2 id="bp-ready" className="type-1 max-w-[13ch]">
-            {sections.length ? "Your blueprint is ready." : "Pick at least one feature to see your blueprint."}
-          </h2>
-          <div>
-            <p className="type-lede text-black">
-              {sections.length ? "The design comes next, drawn from scratch with you. " : null}
-              <Link href={preset.project ? `/work/${preset.project}/` : "/work/"} className="link-plain font-semibold">
-                {preset.project ? `See ${aNoun(preset)} concept we built` : "See the sites we\u2019ve built"}
-              </Link>
-            </p>
-            {sections.length ? (
-              <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
-                <Button href={send} variant="ink">
-                  Send me my blueprint
-                </Button>
-                <CopyLink
-                  key={`${slug} ${order.join()}`}
-                  params={{ type: slug, name: visitor.name.trim(), town: visitor.town, plan: order.join(".") }}
-                />
-              </div>
-            ) : null}
-          </div>
-        </div>
-      </section>
     </>
   );
 }
 
 function focusSoon(selector: string) {
   requestAnimationFrame(() => document.querySelector<HTMLElement>(selector)?.focus());
-}
-
-/** The box in the corner of every set of plans. */
-function TitleBlock({ rows }: { rows: [string, string][] }) {
-  return (
-    <dl className="bp-block">
-      {rows.map(([label, value]) => (
-        <div key={label}>
-          <dt>{label}</dt>
-          <dd>{value}</dd>
-        </div>
-      ))}
-    </dl>
-  );
 }
 
 /** For showing the plan to a partner first. The link carries the whole plan; nothing is stored anywhere. */

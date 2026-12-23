@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { type CSSProperties, useState } from "react";
-import { Blade, Case, Hook } from "@/components/tape/Tape";
+import { useState } from "react";
+import GlassWord from "@/components/glass/GlassWord";
 import { buttonClass } from "@/components/ui/Button";
 import Stepper from "@/components/ui/Stepper";
 import { type AddOn, addOnGroups, addOnPrice, customBuild, extraPagePrice, foundingOffer, money } from "@/data/pricing";
@@ -54,14 +54,17 @@ export default function QuoteBuilder({ quote, onChange }: { quote: Quote; onChan
   };
 
   return (
-    <div className="quote">
-      <QuoteTape range={total.firstYear} />
-
-      <div className="grid gap-x-14 gap-y-12 lg:grid-cols-[minmax(0,1fr)_23.5rem] lg:items-start">
-        <div className="grid gap-12">
+    <div className="grid gap-x-14 gap-y-12 lg:grid-cols-[minmax(0,1fr)_25rem] lg:items-start">
+      <div>
+        {/* On a phone the quote is below the list, so the total comes along while you pick. */}
+        <p className="quote-running" aria-hidden="true">
+          <span>Full first year</span>
+          <span className="type-num">{showRange(total.firstYear)}</span>
+        </p>
+        <div className="grid gap-14">
           <fieldset>
-            <legend className="type-3 text-black">Start with</legend>
-            <div className="mt-4 grid gap-2 sm:grid-cols-3">
+            <legend className="type-3">Start with</legend>
+            <div className="mt-4 grid gap-2.5 sm:grid-cols-3">
               {planIds.map((id) => {
                 const tier = tierOf(id);
                 return (
@@ -73,7 +76,7 @@ export default function QuoteBuilder({ quote, onChange }: { quote: Quote; onChan
                       onChange={() => setPlan(id)}
                       className="peer pick-input"
                     />
-                    <span className="block h-full rounded-sm bg-primer p-4 transition-colors duration-150 peer-checked:bg-black peer-checked:text-white peer-focus-visible:outline-3 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-chalk hover:bg-primer-2 peer-checked:hover:bg-black">
+                    <span className="block h-full rounded-md bg-stone p-4 transition-colors duration-150 peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:outline-3 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-blue hover:bg-[#ddd7c9] peer-checked:hover:bg-ink sm:p-5">
                       <span className="block font-semibold">{planName(id)}</span>
                       <span className="mt-1 block">
                         {tier
@@ -109,12 +112,12 @@ export default function QuoteBuilder({ quote, onChange }: { quote: Quote; onChan
                 {group.title}
               </h3>
               {group.id === "features" && freeFeatures[quote.plan] ? (
-                <p className="mt-2 max-w-[64ch]">
+                <p className="mt-2 max-w-[64ch] text-quiet">
                   {plan} sets up {freeFeatures[quote.plan]} of these free: online booking, events calendar, giving page,
                   newsletter, or custom form.
                 </p>
               ) : null}
-              <ul className="mt-4 border-t-2 border-black">
+              <ul className="mt-4 border-t border-rule">
                 {pickable
                   .filter((addOn) => addOn.group === group.id)
                   .map((addOn) => (
@@ -138,8 +141,8 @@ export default function QuoteBuilder({ quote, onChange }: { quote: Quote; onChan
           ))}
         </div>
 
-        <Receipt quote={quote} better={better} onChange={onChange} />
       </div>
+      <Receipt quote={quote} better={better} onChange={onChange} />
     </div>
   );
 }
@@ -164,7 +167,7 @@ function PickRow({
   const hourly = addOn.unit === "/hour";
   const minutes = tierOf(plan)?.editMinutes;
   return (
-    <li className="-mx-3 flex flex-wrap items-center gap-x-4 border-b border-line px-3 has-[input:checked]:bg-tape-pale">
+    <li className="-mx-3 flex flex-wrap items-center gap-x-4 border-b border-rule px-3 transition-colors duration-150 has-[input:checked]:bg-wash">
       <label className={`flex min-w-0 flex-1 basis-full gap-4 py-4 sm:basis-0 ${comesWith ? "" : "cursor-pointer"}`}>
         <input
           type="checkbox"
@@ -175,8 +178,8 @@ function PickRow({
         />
         <span className="min-w-0 flex-1">
           <span className="flex flex-wrap justify-between gap-x-6">
-            <span className="font-semibold text-black">{addOn.name}</span>
-            <span className="font-semibold text-black">
+            <span className="font-semibold">{addOn.name}</span>
+            <span className="font-semibold">
               {comesWith ? (
                 `Included with ${planName(plan)}`
               ) : allFree ? (
@@ -188,7 +191,7 @@ function PickRow({
               )}
             </span>
           </span>
-          <span className="mt-0.5 block max-w-[60ch]">
+          <span className="mt-0.5 block max-w-[60ch] text-quiet">
             {curly(addOn.description)}
             {hourly
               ? minutes
@@ -240,15 +243,16 @@ function Receipt({
   }
 
   return (
-    <aside aria-label="Your quote" className="quote-receipt on-black bg-black text-white">
+    <aside aria-label="Your quote" className="quote-receipt night night-lit [--lamp:50%_14%]">
+      <GlassWord text={firstYear.max ? glassPrice(firstYear) : ""} dark tip={8} className="quote-glass" />
       <h3 className="type-3">
         {planName(quote.plan)}, {pages} {pages === 1 ? "page" : "pages"}
       </h3>
-      <ul tabIndex={0} aria-label="What it covers" className="mt-4 border-t border-white/30">
+      <ul tabIndex={0} aria-label="What it covers" className="mt-4 border-t border-rule">
         {lines.map((line) => (
-          <li key={line.id} className="flex justify-between gap-4 border-b border-white/20 py-2 text-chalkdust">
+          <li key={line.id} className="flex justify-between gap-4 border-b border-rule py-2 text-quiet">
             <span>{line.label}</span>
-            <span className="text-right whitespace-nowrap text-white">
+            <span className="text-right whitespace-nowrap text-strong">
               {line.price.max ? `${showRange(line.price)}${line.monthly ? "/mo" : ""}` : "Free"}
             </span>
           </li>
@@ -261,14 +265,14 @@ function Receipt({
       </dl>
 
       {founding && foundingOffer.open ? (
-        <p className="mt-4 text-chalkdust">
+        <p className="mt-4 text-quiet">
           One of the first {inWords(foundingOffer.clients)} eligible monthly clients? Setup is free, so your first year
-          is <strong className="font-semibold text-white">{showRange(founding)}</strong>.
+          is <strong className="font-semibold text-strong">{showRange(founding)}</strong>.
         </p>
       ) : null}
 
       {better ? (
-        <p className="mt-5 bg-tape p-4 text-black">
+        <p className="mt-5 rounded-md bg-wash p-4 text-ink">
           {planName(better.quote.plan)} includes everything here and more, for {money(better.saves)} less in the first
           year.{" "}
           <button type="button" onClick={() => onChange(better.quote)} className="link-plain font-semibold">
@@ -278,7 +282,7 @@ function Receipt({
       ) : null}
 
       {quote.plan === "flat-fee" && !quote.picks.care ? (
-        <p className="mt-5 bg-tape p-4 text-black">
+        <p className="mt-5 rounded-md bg-wash p-4 text-ink">
           Want us to keep it online? Hosting and maintenance is optional, from {money(customBuild.careFrom)}/mo.{" "}
           <button
             type="button"
@@ -304,7 +308,7 @@ function Receipt({
           {copied ? "Link copied" : "Copy a link to it"}
         </button>
       </p>
-      <p className="type-small mt-4 text-chalkdust">
+      <p className="type-small mt-4 text-quiet">
         These are starting rates, and sending it doesn&rsquo;t commit you to anything.
       </p>
     </aside>
@@ -320,26 +324,5 @@ function Sum({ label, range, big = false }: { label: string; range: Range; big?:
   );
 }
 
-/** Dollars to the inch: a number every $500, and the red marks at $2,000 and $4,000. */
-const PER_INCH = 125;
-
-/** The full first year as a tape. It pulls out as things are added; a price range shows as a hatched end. */
-function QuoteTape({ range }: { range: Range }) {
-  const style = { "--low": range.min / PER_INCH, "--high": range.max / PER_INCH } as CSSProperties;
-  return (
-    <div className="quote-bar" aria-hidden="true">
-      <div className="quote-pull" style={style}>
-        <Hook />
-        <div className="quote-blade">
-          <Blade max={range.max / PER_INCH} label={(n) => money(n * PER_INCH)} />
-        </div>
-        <Case>
-          <span className="quote-face" data-long={range.from || range.min !== range.max || undefined}>
-            {showRange(range)}
-          </span>
-          <span className="text-[1rem]">first year</span>
-        </Case>
-      </div>
-    </div>
-  );
-}
+/** The first year as it's cut in glass. A price range goes on two lines, so its figures stay large. */
+const glassPrice = ({ min, max }: Range) => (min === max ? money(min) : `${money(min)}\u2013 ${money(max)}`);

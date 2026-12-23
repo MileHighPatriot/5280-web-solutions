@@ -38,13 +38,11 @@ export default function Header() {
     const watch = () => {
       observer?.disconnect();
       under.clear();
-      root.removeAttribute("data-bar");
       const line = 30;
       observer = new IntersectionObserver(
         (entries) => {
           for (const { target, isIntersecting } of entries) under[isIntersecting ? "add" : "delete"](target);
-          root.toggleAttribute("data-bar", false);
-          if (under.size) root.dataset.bar = "night";
+          root.dataset.bar = under.size ? "night" : "day";
         },
         { rootMargin: `-${line}px 0px ${line + 1 - window.innerHeight}px 0px` },
       );

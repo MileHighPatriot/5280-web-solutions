@@ -29,20 +29,20 @@ export default function ContactPage() {
         lede={`Tell us a little about your business and what you need, whether that’s a website, a logo, or a video. We’ll reply within ${site.replyTime}, usually sooner.`}
       />
 
-      <section aria-label="Call or text" className="on-tape overflow-hidden bg-tape text-black">
-        <div className="wrap pt-7 pb-9 sm:pt-10 sm:pb-12">
+      <section aria-label="Call or text" className="night">
+        <div className="wrap pt-8 pb-10 sm:pt-12 sm:pb-14">
           <div className="@container">
-            <a href={site.phoneHref} aria-label={`Call ${site.phoneDisplay}`} className="truck-door">
+            <a href={site.phoneHref} aria-label={`Call ${site.phoneDisplay}`} className="phone-number type-num">
               {site.phoneDisplay}
             </a>
           </div>
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-x-10 gap-y-5 sm:mt-7">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-x-10 gap-y-5 sm:mt-9">
             <div className="flex gap-3">
-              <a href={site.phoneHref} className={buttonClass("ink")}>
+              <a href={site.phoneHref} className={buttonClass("primary", "lg")}>
                 <PhoneIcon />
                 Call
               </a>
-              <a href={site.smsHref} className={buttonClass("ink")}>
+              <a href={site.smsHref} className={buttonClass("outline", "lg")}>
                 <TextIcon />
                 Text
               </a>
@@ -52,7 +52,7 @@ export default function ContactPage() {
                 {site.hours}
                 <OpenNow className="font-normal" />
               </p>
-              <p>Texts after hours are answered the next business day.</p>
+              <p className="text-quiet">Texts after hours are answered the next business day.</p>
             </div>
           </div>
         </div>
@@ -69,10 +69,10 @@ export default function ContactPage() {
         <aside className="grid content-start gap-12" aria-label="What to expect, and other ways to reach us">
           <BookCallCard />
           <div>
-            <h2 className="type-3 mb-6">What happens next</h2>
+            <h2 className="type-3 mb-5">What happens next</h2>
             <Steps steps={next} className="type-body" />
           </div>
-          <div className="border-t-2 border-black pt-6">
+          <div className="border-t border-rule pt-6">
             <h2 className="type-3">Email</h2>
             <p className="type-body mt-2">
               <a href={site.emailHref} className="link font-semibold break-words">
@@ -81,7 +81,7 @@ export default function ContactPage() {
             </p>
           </div>
           {site.googleReviewUrl ? (
-            <div className="border-t-2 border-black pt-6">
+            <div className="border-t border-rule pt-6">
               <h2 className="type-3">Worked with us?</h2>
               <p className="type-body mt-2">
                 <a href={site.googleReviewUrl} className="link font-semibold">
