@@ -254,6 +254,7 @@ export function runOpening(section: HTMLElement) {
     glass.eye = eye;
     glass.rise = up;
     glass.light = [lean.x * 0.9 + Math.sin(at * 1.7) * 0.5, lean.y * 0.7];
+    pace?.refit();
     glass.draw(!calm && spent > 0 ? dt : 0);
     section.dataset.drawn = "";
   }

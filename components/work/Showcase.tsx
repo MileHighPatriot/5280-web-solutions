@@ -6,7 +6,8 @@ import type { Project } from "@/data/projects";
 /**
  * A project's whole homepage at desktop and phone size, side by side at the same scale. As you
  * scroll, both windows scroll together. That's a CSS scroll-driven animation; browsers without it
- * get two windows you can scroll yourself. Styles: app/styles/work.css.
+ * get two windows you can scroll yourself. lib/rollout borrows the two pictures. Styles:
+ * app/styles/work.css.
  */
 export default function Showcase({ project }: { project: Project }) {
   const domain = project.url.replace(/^https:\/\/|\/$/g, "");
@@ -27,8 +28,7 @@ export default function Showcase({ project }: { project: Project }) {
                     width={960}
                     height={3600}
                     sizes="(min-width: 80rem) 1120px, 92vw"
-                    loading="eager"
-                    fetchPriority="high"
+                    data-sheet=""
                     className="show-page"
                   />
                 </ScrollView>
@@ -44,7 +44,7 @@ export default function Showcase({ project }: { project: Project }) {
                   width={440}
                   height={5866}
                   sizes="(min-width: 80rem) 340px, 60vw"
-                  loading="eager"
+                  data-sheet=""
                   className="show-page"
                 />
               </ScrollView>

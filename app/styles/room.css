@@ -1,0 +1,151 @@
+/* The top of a project's page (components/work/Room.tsx): a dark room in the site's own color, with its
+   whole home page rolled out across the floor. lib/rollout draws it. */
+
+.room {
+  position: relative;
+  overflow: hidden;
+  overflow: clip;
+}
+
+.room-behind {
+  position: absolute;
+  inset: 0;
+}
+
+/* The glow is there before the drawing is, and stays when there's no drawing. */
+.room-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  background: radial-gradient(70% 60% at 66% 34%, color-mix(in srgb, var(--room) 72%, transparent), transparent);
+}
+
+.room-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.room[data-running] .room-stage canvas {
+  opacity: 1;
+}
+
+.room-first {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  /* The room can be too bright for a blue link. */
+  --tone-accent: var(--color-pane);
+  min-height: calc(100vh - var(--header));
+  padding-inline: var(--edge);
+}
+
+.room > .showcase {
+  position: relative;
+  background: none;
+}
+
+/* The windows keep their place, so the page is as long as it was. */
+.room[data-running="moving"] > .showcase {
+  height: 250svh;
+  visibility: hidden;
+}
+
+/* With less motion it's a still picture behind the first screen, and the windows follow. */
+.room[data-running="still"] .room-stage {
+  position: absolute;
+  inset: 0 0 auto;
+}
+
+.room[data-running="still"] .room-stage::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 14rem;
+  background: linear-gradient(transparent, var(--color-ink));
+}
+
+.room[data-flat] .room-first {
+  min-height: 0;
+}
+
+.room[data-flat] .room-stage canvas {
+  display: none;
+}
+
+@media (width > 53.75rem) {
+  .room-first {
+    align-items: center;
+    padding-block: 2rem 7vh;
+  }
+
+  .room-words {
+    width: min(37%, 35rem);
+  }
+
+  .room-words h1 {
+    font-size: min(clamp(3.25rem, 5.9vw, 6.5rem), 11.5vh);
+  }
+
+  .room[data-flat] .room-words {
+    width: min(100%, 48rem);
+  }
+}
+
+@media (width <= 53.75rem) {
+  .room-first {
+    min-height: calc(100svh - var(--header) + 12rem);
+    padding-block: 2.25rem;
+  }
+
+  .room-words h1 {
+    font-size: clamp(2.5rem, 11.5vw, 4rem);
+  }
+}
+
+/* ---------- The next project, through the door ---------- */
+.next-room {
+  overflow: hidden;
+  overflow: clip;
+  background:
+    linear-gradient(transparent 62%, var(--color-ink)),
+    radial-gradient(64% 84% at 70% 44%, color-mix(in srgb, var(--room) 78%, transparent), transparent) var(--color-ink);
+}
+
+.next-shot {
+  display: block;
+  perspective: 1500px;
+}
+
+.next-slab {
+  --deep: 1.5rem;
+  --side: color-mix(in srgb, var(--room) 55%, #0c0d10);
+  position: relative;
+  display: block;
+  border-radius: var(--radius-lg);
+  transform: rotateY(-19deg) rotateX(5deg);
+  transition: transform 0.7s var(--ease-settle);
+}
+
+.next-slab img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
+
+/* It turns to face you. */
+@media (hover: hover) {
+  .next-room:has(a[href^="/work/"]:hover) .next-slab {
+    transform: rotateY(-4deg) rotateX(1deg) translateZ(1.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .next-slab {
+    transition: none;
+  }
+}

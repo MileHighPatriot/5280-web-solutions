@@ -12,6 +12,7 @@
 @import "./styles/forms.css" layer(components);
 @import "./styles/work.css" layer(components);
 @import "./styles/skyline.css" layer(components);
+@import "./styles/room.css" layer(components);
 @import "./styles/stage.css" layer(components);
 @import "./styles/tour.css" layer(components);
 @import "./styles/spread.css" layer(components);

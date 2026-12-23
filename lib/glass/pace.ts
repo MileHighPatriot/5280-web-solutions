@@ -25,10 +25,21 @@ export function createPace(drawing: Drawing, canvas: HTMLElement) {
   let settled = false;
   let times: number[] = [];
   let skip = WARM;
-  const fit = () => drawing.resize(canvas.clientWidth, canvas.clientHeight, ratio);
+  let due = false;
+  const fit = () => {
+    due = false;
+    drawing.resize(canvas.clientWidth, canvas.clientHeight, ratio);
+  };
+  // A new size wipes the canvas, so it has to wait until just before the next drawing.
+  const change = (to: number) => {
+    ratio = to;
+    due = true;
+  };
 
   return {
     fit,
+    /** Fits it again, if the sharpness has changed since. Call this before drawing. */
+    refit: () => due && fit(),
     /**
      * Tell it when each frame was, and whether there's another coming. If they take too long it draws
      * fewer pixels, as many fewer as it needs to. Returns false if that isn't enough, and the
@@ -60,8 +71,7 @@ export function createPace(drawing: Drawing, canvas: HTMLElement) {
         // frames whatever's on the page. Unless it's too slow either way, put the sharpness back.
         settled = true;
         if (usual > HOPELESS) return false;
-        ratio = sharper;
-        fit();
+        change(sharper);
         return true;
       }
       if (ratio <= LEAST) {
@@ -70,9 +80,8 @@ export function createPace(drawing: Drawing, canvas: HTMLElement) {
       }
       before = usual;
       sharper = ratio;
-      ratio = Math.max(LEAST, ratio * clamp(Math.sqrt(14 / usual), 0.3, 0.88));
+      change(Math.max(LEAST, ratio * clamp(Math.sqrt(14 / usual), 0.3, 0.88)));
       skip = 30;
-      fit();
       return true;
     },
   };

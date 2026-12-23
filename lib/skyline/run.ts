@@ -1,3 +1,4 @@
+import type { Color, View } from "@/lib/gl";
 import imageLoader from "@/lib/image-loader";
 import { createPace } from "@/lib/glass/pace";
 import {
@@ -14,7 +15,7 @@ import {
   wake,
 } from "@/lib/motion";
 import { along, readingLine } from "@/lib/stage";
-import { type Color, createSkyline, type Tower, type View } from "./draw";
+import { createSkyline, type Tower } from "./draw";
 
 /**
  * The street of websites on the work page (components/work/Skyline.tsx). One number runs it: `at`,

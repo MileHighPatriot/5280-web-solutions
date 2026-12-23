@@ -3,13 +3,8 @@
  * as tall as the page is long, and what isn't up yet is under the floor. lib/skyline/run.ts decides
  * where everything goes. Browser only.
  */
-import { isSoftware, prepare } from "@/lib/gl";
-import { MOST, roomFragment, roomVertex, towerFragment, towerVertex } from "./shader";
-
-export type Color = [red: number, green: number, blue: number];
-
-/** A picture the graphics chip has, and the color it throws on the floor. */
-export type Picture = { texture: WebGLTexture; glow: Color };
+import { type Color, fit, isSoftware, lens, type Picture, pictures, prepare, roomVertex, type View } from "@/lib/gl";
+import { MOST, roomFragment, towerFragment, towerVertex } from "./shader";
 
 /** Sizes are in widths of a computer's page, so a page 960 wide and 3600 long is 3.75 tall. */
 export type Tower = {
@@ -29,21 +24,6 @@ export type Tower = {
   close: Picture | null;
   clear: number;
 };
-
-export type View = {
-  x: number;
-  y: number;
-  z: number;
-  /** Which way it looks: 0 is straight back into the room, more is to the left. */
-  turn: number;
-  /** Half of how much it sees up and down, one page width away. */
-  open: number;
-  /** Slides the picture over without turning, from -1 to 1 across and up. Keeps towers upright. */
-  shift: [number, number];
-};
-
-const NEAR = 0.05;
-const FAR = 80;
 
 /** The corners of a box that's open at the back and bottom: across, up, back, and which side it's on. */
 const box = new Float32Array(
@@ -85,53 +65,25 @@ export async function createSkyline(canvas: HTMLCanvasElement, gone: () => void)
   gl.useProgram(tower.program);
   gl.uniform1i(tower.at.close, 1);
 
-  const sharpen = gl.getExtension("EXT_texture_filter_anisotropic");
-  const most = sharpen ? Math.min(8, gl.getParameter(sharpen.MAX_TEXTURE_MAX_ANISOTROPY_EXT)) : 0;
-  const longest = gl.getParameter(gl.MAX_TEXTURE_SIZE) as number;
-  const pen = document.createElement("canvas").getContext("2d", { willReadFrequently: true })!;
-  pen.canvas.width = pen.canvas.height = 1;
-  pen.imageSmoothingQuality = "high";
-
-  /** Hands a picture to the graphics chip. */
-  function hold(image: ImageBitmap | HTMLCanvasElement): Picture {
-    const texture = gl!.createTexture()!;
-    gl!.activeTexture(gl!.TEXTURE0);
-    gl!.bindTexture(gl!.TEXTURE_2D, texture);
-    gl!.texImage2D(gl!.TEXTURE_2D, 0, gl!.RGB8, gl!.RGB, gl!.UNSIGNED_BYTE, image);
-    gl!.generateMipmap(gl!.TEXTURE_2D);
-    gl!.texParameteri(gl!.TEXTURE_2D, gl!.TEXTURE_MIN_FILTER, gl!.LINEAR_MIPMAP_LINEAR);
-    gl!.texParameteri(gl!.TEXTURE_2D, gl!.TEXTURE_WRAP_S, gl!.CLAMP_TO_EDGE);
-    gl!.texParameteri(gl!.TEXTURE_2D, gl!.TEXTURE_WRAP_T, gl!.CLAMP_TO_EDGE);
-    if (sharpen) gl!.texParameterf(gl!.TEXTURE_2D, sharpen.TEXTURE_MAX_ANISOTROPY_EXT, most);
-    // What the first screen of it comes to, all together.
-    pen.drawImage(image, 0, 0, image.width, Math.min(image.height, image.width), 0, 0, 1, 1);
-    const [r, g, b] = pen.getImageData(0, 0, 1, 1).data;
-    return { texture, glow: [r / 255, g / 255, b / 255] };
-  }
+  const { longest, hold, drop } = pictures(gl);
 
   return {
     longest,
     hold,
-    drop: (picture: Picture | null) => picture && gl.deleteTexture(picture.texture),
-
-    resize(width: number, height: number, ratio: number) {
-      const [w, h] = [Math.round(width * ratio), Math.round(height * ratio)];
-      if (canvas.width !== w || canvas.height !== h) Object.assign(canvas, { width: w, height: h });
-    },
+    drop,
+    resize: (width: number, height: number, ratio: number) => fit(canvas, width, height, ratio),
 
     draw(towers: Tower[], view: View, light: Color, focus: [number, number]) {
-      const wide = canvas.width / canvas.height;
-      const [c, s] = [Math.cos(view.turn), Math.sin(view.turn)];
-      const [ox, oy] = [view.open * wide, view.open];
+      const { matrix, across, above, ahead } = lens(view, canvas.width / canvas.height);
       gl.viewport(0, 0, canvas.width, canvas.height);
 
       // The room, and the light each tower throws on its floor.
       const near = towers.filter(({ page, lit }) => page && lit > 0.01).slice(0, MOST);
       gl.useProgram(room.program);
       gl.disable(gl.DEPTH_TEST);
-      gl.uniform3f(room.at.across, c * ox, 0, -s * ox);
-      gl.uniform3f(room.at.above, 0, oy, 0);
-      gl.uniform3f(room.at.ahead, -s - c * ox * view.shift[0], -oy * view.shift[1], -c + s * ox * view.shift[0]);
+      gl.uniform3f(room.at.across, ...across);
+      gl.uniform3f(room.at.above, ...above);
+      gl.uniform3f(room.at.ahead, ...ahead);
       gl.uniform3f(room.at.eye, view.x, view.y, view.z);
       gl.uniform3f(room.at.room, ...light);
       gl.uniform2f(room.at.focus, ...focus);
@@ -150,21 +102,12 @@ export async function createSkyline(canvas: HTMLCanvasElement, gone: () => void)
       gl.enable(gl.DEPTH_TEST);
 
       // Then the towers: first upside down, as the floor shows them, then themselves.
+      const [c, s] = [Math.cos(view.turn), Math.sin(view.turn)];
       const depth = (x: number, z: number) => -(s * (x - view.x) + c * (z - view.z));
       const order = [...near].sort((a, b) => depth(a.x, a.z) - depth(b.x, b.z)).filter(({ up }) => up > 0.002);
       gl.useProgram(tower.program);
-      const [ex, ey, ez] = [view.x, view.y, view.z];
-      const [k1, k2] = [(FAR + NEAR) / (FAR - NEAR), (2 * FAR * NEAR) / (FAR - NEAR)];
-      const w0 = s * ex + c * ez;
-      const x0 = c * ex - s * ez;
-      const [hx, hy] = view.shift;
-      gl.uniformMatrix4fv(tower.at.view, false, [
-        c / ox - s * hx, -s * hy, -s * k1, -s,
-        0, 1 / oy, 0, 0,
-        -s / ox - c * hx, -c * hy, -c * k1, -c,
-        -x0 / ox + w0 * hx, -ey / oy + w0 * hy, w0 * k1 - k2, w0,
-      ]);
-      gl.uniform3f(tower.at.eye, ex, ey, ez);
+      gl.uniformMatrix4fv(tower.at.view, false, matrix);
+      gl.uniform3f(tower.at.eye, view.x, view.y, view.z);
       gl.enable(gl.BLEND);
       gl.uniform3f(tower.at.haze, 27 / 255 + light[0] * 0.3, 28 / 255 + light[1] * 0.3, 31 / 255 + light[2] * 0.3);
       for (const mirror of [-1, 1]) {

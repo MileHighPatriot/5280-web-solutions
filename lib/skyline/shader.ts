@@ -1,24 +1,7 @@
+import { shared } from "@/lib/gl";
+
 /** How many towers can throw light on the floor at once. */
 export const MOST = 12;
-
-/** The room: a corner-to-corner triangle, with the way each corner looks. */
-export const roomVertex = `#version 300 es
-layout(location = 0) in vec3 corner;
-uniform vec3 ahead, across, above;
-out vec3 ray;
-void main() {
-  vec2 spot = corner.xy;
-  ray = ahead + across * spot.x + above * spot.y;
-  gl_Position = vec4(spot, .9999, 1.);
-}`;
-
-const shared = `
-/* The site's charcoal, so the room has no edges. */
-const vec3 INK = vec3(27., 28., 31.) / 255.;
-
-/* A different value for each pixel, without a pattern anyone can see. */
-float grain(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(.06711056, .00583715)))); }
-`;
 
 export const roomFragment = `#version 300 es
 precision highp float;

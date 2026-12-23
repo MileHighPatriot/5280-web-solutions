@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { CSSProperties } from "react";
+import Sides from "@/components/stage/Sides";
 import { buttonClass } from "@/components/ui/Button";
 import CheckItem from "@/components/ui/CheckItem";
-import PageHead from "@/components/ui/PageHead";
-import Showcase from "@/components/work/Showcase";
-import { kindOf, listedProjects, projects } from "@/data/projects";
+import Room from "@/components/work/Room";
+import { listedProjects, projects } from "@/data/projects";
 import { pageMeta } from "@/lib/meta";
 import { curly } from "@/lib/text";
 
@@ -39,26 +40,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
 
   return (
     <article>
-      <PageHead title={curly(project.name)} lede={curly(project.summary)} className="lg:pb-12">
-        <p className="type-body mb-6 text-quiet">
-          {kindOf(project)}. {project.industry}, {project.location}
-        </p>
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-          {project.archived ? (
-            <p className="font-semibold">Retired concept. The live demo is no longer online.</p>
-          ) : (
-            <a href={project.url} target="_blank" rel="noopener" className={buttonClass("primary")}>
-              Visit the live site
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          )}
-          <Link href="/work/" className="link font-semibold">
-            All work
-          </Link>
-        </div>
-      </PageHead>
-
-      <Showcase project={project} />
+      <Room project={project} />
 
       <div className="wrap section grid gap-x-16 gap-y-14 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
         <div>
@@ -102,33 +84,30 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
         </aside>
       </div>
 
-      <nav aria-label="Next project" className="bg-stone">
-        <div className="wrap section grid items-center gap-x-[clamp(1.75rem,5vw,5.5rem)] gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+      <nav aria-label="Next project" className="next-room night" style={{ "--room": next.room } as CSSProperties}>
+        <div className="wrap section grid items-center gap-x-[clamp(1.75rem,5vw,5.5rem)] gap-y-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
           <div>
-            <p className="type-lede text-quiet">Next project</p>
+            <p className="type-lede">Next project</p>
             <p className="type-1 mt-2">
               <Link href={`/work/${next.slug}/`} className="underline-offset-8 hover:underline hover:decoration-4">
                 {curly(next.name)}
               </Link>
             </p>
-            <Link href="/free-website-check/" className={buttonClass("ink", "lg", "mt-8")}>
+            <Link href="/free-website-check/" className={buttonClass("outline", "lg", "mt-8")}>
               Start your project
             </Link>
           </div>
-          <Link
-            href={`/work/${next.slug}/`}
-            tabIndex={-1}
-            aria-hidden="true"
-            className="lift block overflow-hidden rounded-lg shadow-[-6px_9px_0_var(--tone-edge)]"
-          >
-            <Image
-              src={next.images.desktop}
-              alt=""
-              width={1280}
-              height={800}
-              sizes="(min-width: 64rem) 640px, 92vw"
-              className="block h-auto w-full"
-            />
+          <Link href={`/work/${next.slug}/`} tabIndex={-1} aria-hidden="true" className="next-shot">
+            <span className="next-slab solid">
+              <Sides />
+              <Image
+                src={next.images.desktop}
+                alt=""
+                width={1280}
+                height={800}
+                sizes="(min-width: 64rem) 700px, 92vw"
+              />
+            </span>
           </Link>
         </div>
       </nav>
