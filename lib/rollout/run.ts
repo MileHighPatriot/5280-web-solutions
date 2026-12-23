@@ -201,7 +201,6 @@ export async function runRollout(
   resized.observe(stage);
   resized.observe(words);
   followPointer();
-  addEventListener("scroll", wake, { passive: true });
 
   const pictures = root.querySelectorAll<HTMLImageElement>("[data-sheet]");
   Promise.all([get(wide, computer, 384, pictures[0]), get(slim, phone, 256, pictures[1])]).then((sharpen) => {
@@ -219,7 +218,6 @@ export async function runRollout(
       over = true;
       stop();
       resized.disconnect();
-      removeEventListener("scroll", wake);
       scene.remove();
       delete root.dataset.running;
     },

@@ -326,7 +326,6 @@ export async function runSkyline(root: HTMLElement, sites: Site[], gone: () => v
   const resized = new ResizeObserver(wake);
   resized.observe(stage);
   followPointer();
-  addEventListener("scroll", wake, { passive: true });
 
   // All of them small to begin with, nearest first. The street comes up once the first few are in.
   const small = sites.map((site, i) => get(wides[i], "page", site.computer, 256));
@@ -364,7 +363,6 @@ export async function runSkyline(root: HTMLElement, sites: Site[], gone: () => v
       over = true;
       stop();
       resized.disconnect();
-      removeEventListener("scroll", wake);
       sky.remove();
       delete root.dataset.running;
       delete root.dataset.at;

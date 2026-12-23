@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import IndustryPicker from "@/components/industries/IndustryPicker";
 import Button from "@/components/ui/Button";
-import PageHead from "@/components/ui/PageHead";
-import { industries, industryGroups } from "@/data/industries";
+import { industries, industryGroups, wallIndustries } from "@/data/industries";
 import { site } from "@/data/site";
 import { pageMeta } from "@/lib/meta";
 import { curly } from "@/lib/text";
@@ -31,13 +30,12 @@ export default function IndustriesPage() {
 
   return (
     <>
-      <PageHead
-        size="type-1"
+      <IndustryPicker
         title="Built for how your business gets customers."
         lede="A restaurant, a church, and a roofer need very different websites. Pick yours to see what we build in and the problems we fix most often."
+        groups={groups}
+        wall={wallIndustries}
       />
-
-      <IndustryPicker groups={groups} />
 
       <section aria-labelledby="not-listed" className="bg-stone">
         <div className="wrap section flex flex-col gap-x-16 gap-y-8 lg:flex-row lg:items-end lg:justify-between">

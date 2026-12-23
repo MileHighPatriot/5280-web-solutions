@@ -185,14 +185,12 @@ export function runTour(stage: HTMLElement) {
   changed.observe(find("pieces"), { childList: true });
   if (pieces.length) born = performance.now();
   followPointer();
-  addEventListener("scroll", wake, { passive: true });
   stage.dataset.running = "";
 
   return () => {
     stop();
     resized.disconnect();
     changed.disconnect();
-    removeEventListener("scroll", wake);
     delete stage.dataset.running;
   };
 }

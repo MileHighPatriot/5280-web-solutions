@@ -1,0 +1,269 @@
+/* The top of /industries/ (components/industries/WallStage.tsx): 18 example sites on a curved wall in a
+   dark room. lib/wall draws it and puts the names under the screens. */
+
+.wall {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  overflow: clip;
+  background: radial-gradient(80% 60% at 50% 70%, #2b2e36, transparent) var(--color-ink);
+}
+
+.wall > :not(.wall-stage, .wall-space) {
+  position: relative;
+  z-index: 1;
+}
+
+.wall-space {
+  grid-area: space;
+}
+
+.wall-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.wall-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.wall[data-running] canvas {
+  opacity: 1;
+}
+
+/* ---------- The search ---------- */
+.wall-search {
+  display: grid;
+  grid-area: search;
+  gap: 0.625rem;
+  align-content: start;
+}
+
+.wall-search .input {
+  min-height: 4rem;
+  border-color: transparent;
+  border-radius: 2rem;
+  font-size: 1.1875rem;
+}
+
+.wall-found {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  min-height: 1.6em;
+  padding-left: 1.375rem;
+}
+
+/* ---------- The names, each laid over its screen ---------- */
+.wall-names {
+  display: none;
+}
+
+.wall[data-running] .wall-names {
+  display: block;
+}
+
+.wall-names li {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+
+.wall-names a {
+  display: block;
+  color: var(--color-pane);
+
+  &::before {
+    content: "";
+    display: block;
+    aspect-ratio: 1.6;
+  }
+}
+
+.wall-names span {
+  display: block;
+  opacity: var(--lit, 1);
+  overflow: hidden;
+  padding-top: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wall-names a:hover span {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.wall-names li[data-off] {
+  pointer-events: none;
+}
+
+/* ---------- The one you've gone up to, live and with your name on it ---------- */
+.wall-close {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--near);
+  opacity: 0;
+  transform-origin: 0 0;
+  transition: opacity 0.12s;
+  pointer-events: none;
+
+  &[data-near] {
+    opacity: 1;
+    transition-duration: 0.3s;
+  }
+
+  .lv-screen {
+    height: calc(var(--near) * 0.625);
+    border-radius: calc(var(--near) * 0.028);
+    font-size: calc(var(--near) / 80);
+  }
+
+  > p {
+    padding-top: 0.75rem;
+    text-align: center;
+  }
+}
+
+.wall-note {
+  grid-area: note;
+  color: var(--tone-quiet);
+  font-size: 0.9375rem;
+}
+
+@media (width >= 64rem) {
+  .wall {
+    grid-template:
+      "title search" auto
+      "lede search" auto
+      "space space" 1fr
+      "note note" auto / minmax(0, 1fr) minmax(0, 27rem);
+    column-gap: 3rem;
+    /* On a short screen the bottom row hangs past the edge of it. */
+    min-height: clamp(50rem, 100svh, 72rem);
+    padding-inline: var(--edge);
+  }
+
+  .wall h1 {
+    grid-area: title;
+    padding-top: clamp(1.25rem, 4vh, 2.75rem);
+    font-size: min(clamp(2.3rem, 4.4vw, 4.5rem), 8vh);
+  }
+
+  .wall-lede {
+    grid-area: lede;
+    max-width: 44rem;
+    margin-top: 1rem;
+    font-size: 1.125rem;
+  }
+
+  .wall-search {
+    padding-top: clamp(1.5rem, 4.4vh, 3rem);
+  }
+
+  .wall-space {
+    margin: 2rem calc(var(--edge) * -1) 0;
+  }
+
+  .wall-note {
+    justify-self: center;
+    padding-bottom: 1.25rem;
+  }
+}
+
+@media (width < 64rem) {
+  .wall {
+    grid-template: "title" auto "search" auto "space" clamp(20rem, 52svh, 25rem) "note" auto "lede" auto / minmax(
+        0,
+        1fr
+      );
+  }
+
+  .wall > :is(h1, .wall-search, .wall-lede, .wall-note) {
+    padding-inline: var(--edge);
+  }
+
+  .wall h1 {
+    padding-top: clamp(1.75rem, 4.5vh, 3rem);
+  }
+
+  .wall-search {
+    padding-top: 1.5rem;
+  }
+
+  /* The link says it. */
+  .wall-found:has(a) [role="status"] {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  .wall-lede {
+    grid-area: lede;
+    max-width: calc(40rem + var(--edge) * 2);
+    padding-block: 1.5rem 3rem;
+  }
+}
+
+/* ---------- Without 3D: the same pictures, flat ---------- */
+.wall-names {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.75rem 0.5rem;
+  padding: 2rem var(--edge);
+}
+
+.wall-names a::before {
+  border-radius: 0.5rem;
+}
+
+.wall[data-flat] {
+  grid-template-rows: repeat(5, auto);
+
+  .wall-stage {
+    position: relative;
+    grid-area: space;
+  }
+
+  .wall-stage canvas,
+  .wall-close {
+    display: none;
+  }
+
+  .wall-names {
+    display: grid;
+  }
+
+  .wall-names li {
+    position: static;
+    width: auto;
+    transition: opacity 0.2s;
+
+    &[data-off] {
+      opacity: 0.15;
+    }
+  }
+
+  .wall-names a::before {
+    background: var(--sites) calc(var(--column) * 20%) calc(var(--row) * 50%) / 600%;
+  }
+
+  .wall-names span {
+    white-space: normal;
+  }
+}
+
+@media (width < 64rem) {
+  .wall-names {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

@@ -6,7 +6,7 @@ import { type ComponentType, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import Button from "@/components/ui/Button";
 import { ComputerIcon, MobileIcon, TabletIcon } from "@/components/ui/icons";
-import { addMover, ease, followPointer, isCalm, mix, pointer, wake } from "@/lib/motion";
+import { addMover, ease, followPointer, isCalm, mix, pointer } from "@/lib/motion";
 import { setVisitor, useVisitor } from "@/lib/visitor";
 
 const screens = {
@@ -106,8 +106,7 @@ export default function Screens({ sites, kinds }: { sites: ConceptSite[]; kinds:
     const el = device.current!;
     const lean = { x: 0, y: 0 };
     followPointer();
-    addEventListener("scroll", wake, { passive: true });
-    const stop = addMover((dt) => {
+    return addMover((dt) => {
       const box = el.getBoundingClientRect();
       if (box.bottom < 0 || box.top > innerHeight) return false;
       lean.x = mix(lean.x, pointer.x, ease(dt, 5));
@@ -116,10 +115,6 @@ export default function Screens({ sites, kinds }: { sites: ConceptSite[]; kinds:
       el.style.setProperty("--rx", `${4 - lean.y * 7}deg`);
       return Math.abs(lean.x - pointer.x) + Math.abs(lean.y - pointer.y) > 0.003;
     });
-    return () => {
-      stop();
-      removeEventListener("scroll", wake);
-    };
   }, []);
 
   const change = (patch: { name?: string; type?: string }) => {

@@ -1,4 +1,4 @@
-import { addMover, clamp, ease, isCalm, mix, wake } from "@/lib/motion";
+import { addMover, clamp, ease, isCalm, mix } from "@/lib/motion";
 
 /**
  * A stack of sheets that keeps up with a list. The sheet for whichever line you're reading is on top;
@@ -11,7 +11,7 @@ export function runDeck(root: HTMLElement) {
   const calm = isCalm();
   let at = 0;
 
-  const stop = addMover((dt) => {
+  return addMover((dt) => {
     const box = deck.getBoundingClientRect();
     if (box.bottom < -50 || box.top > innerHeight + 50) return false;
     // The stack is beside the list, or above it on a phone.
@@ -35,12 +35,4 @@ export function runDeck(root: HTMLElement) {
     });
     return at !== to;
   });
-
-  addEventListener("scroll", wake, { passive: true });
-  addEventListener("resize", wake);
-  return () => {
-    stop();
-    removeEventListener("scroll", wake);
-    removeEventListener("resize", wake);
-  };
 }

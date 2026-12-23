@@ -161,7 +161,6 @@ export function stand(slot: HTMLElement, options: Options = {}) {
     say(wanted, false);
   });
   resized.observe(slot);
-  addEventListener("scroll", wake, { passive: true });
 
   const bell = rings ? slot.closest("a") : null;
   const ring = () => {
@@ -183,7 +182,6 @@ export function stand(slot: HTMLElement, options: Options = {}) {
     remove() {
       stop();
       resized.disconnect();
-      removeEventListener("scroll", wake);
       bell?.removeEventListener("pointerenter", ring);
       bell?.removeEventListener("focus", ring);
       glass?.remove();

@@ -27,9 +27,17 @@ export function wake() {
   requestAnimationFrame(tick);
 }
 
+let listening = false;
+
 /** Adds something to the clock. Returns a function that takes it off again. */
 export function addMover(mover: Mover) {
   movers.add(mover);
+  // Scrolling moves nearly everything. This stays on for good, so nothing can turn it off for the rest.
+  if (!listening) {
+    listening = true;
+    addEventListener("scroll", wake, { passive: true });
+    addEventListener("resize", wake);
+  }
   wake();
   return () => void movers.delete(mover);
 }

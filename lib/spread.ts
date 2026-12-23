@@ -140,7 +140,6 @@ export function runSpread(root: HTMLElement) {
       listen,
     );
   }
-  addEventListener("scroll", wake, { passive: true, signal: taken.signal });
 
   const resized = new ResizeObserver(() => {
     fit();
