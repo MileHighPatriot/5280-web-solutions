@@ -333,8 +333,18 @@
   opacity: 1;
   outline: 0.14em dashed rgb(255 255 255 / 0.55);
   background:
-    linear-gradient(to top right, transparent calc(50% - 0.07em), rgb(255 255 255 / 0.4) calc(50% - 0.07em) calc(50% + 0.07em), transparent calc(50% + 0.07em)),
-    linear-gradient(to bottom right, transparent calc(50% - 0.07em), rgb(255 255 255 / 0.4) calc(50% - 0.07em) calc(50% + 0.07em), transparent calc(50% + 0.07em));
+    linear-gradient(
+      to top right,
+      transparent calc(50% - 0.07em),
+      rgb(255 255 255 / 0.4) calc(50% - 0.07em) calc(50% + 0.07em),
+      transparent calc(50% + 0.07em)
+    ),
+    linear-gradient(
+      to bottom right,
+      transparent calc(50% - 0.07em),
+      rgb(255 255 255 / 0.4) calc(50% - 0.07em) calc(50% + 0.07em),
+      transparent calc(50% + 0.07em)
+    );
 }
 
 /* 1em here is 15 of the site's, so the letters come out big. */
@@ -345,9 +355,12 @@
   width: 2.2em;
   height: 1.62em;
   opacity: 1;
-  background: linear-gradient(90deg, var(--ink) 25%, var(--p2) 25% 50%, var(--p3) 50% 75%, var(--p4) 75%) 0 100% / 100% 0.62em no-repeat;
+  background: linear-gradient(90deg, var(--ink) 25%, var(--p2) 25% 50%, var(--p3) 50% 75%, var(--p4) 75%) 0 100% / 100%
+    0.62em no-repeat;
   color: var(--ink);
-  font: 400 15em / 0.95 var(--lv-font), var(--font-text);
+  font:
+    400 15em / 0.95 var(--lv-font),
+    var(--font-text);
 }
 
 /* ---------- Plans as tapes (components/PriceTapes.tsx) ---------- */

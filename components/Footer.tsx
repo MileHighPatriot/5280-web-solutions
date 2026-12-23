@@ -72,7 +72,11 @@ export default function Footer() {
       {/* The bottom of the page is the end of the tape: a mile. */}
       <div aria-hidden="true" className="mile">
         {[500, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500].map((ft) => (
-          <b key={ft} className={[1000, 2000, 3000].includes(ft) ? "" : "max-sm:hidden"} style={{ left: `${(ft / 5280) * 100}%` }}>
+          <b
+            key={ft}
+            className={[1000, 2000, 3000].includes(ft) ? "" : "max-sm:hidden"}
+            style={{ left: `${(ft / 5280) * 100}%` }}
+          >
             {ft.toLocaleString("en-US")}
           </b>
         ))}

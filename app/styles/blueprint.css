@@ -575,6 +575,7 @@
 }
 
 .bp-menu .bp-box {
+  flex: none;
   white-space: nowrap;
 }
 
@@ -585,7 +586,7 @@
 
 .bp-headline {
   max-width: 13em;
-  font: 400 calc(var(--in, 1rem) * 5.6) / 0.95 var(--font-display);
+  font: 400 calc(var(--in, 1rem) * 5.6) / 1 var(--font-display);
   text-wrap: balance;
 }
 
@@ -654,8 +655,19 @@
   }
 
   .bp-list .bp-menu {
-    height: 3.5rem;
+    gap: 0.75rem;
+    height: 3.75rem;
     padding-inline: 0.75rem;
+  }
+
+  /* Room for a long name on two lines before it's cut short. */
+  .bp-list .bp-menu b {
+    display: -webkit-box;
+    font-size: 1.0625rem;
+    line-height: 1.2;
+    white-space: normal;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
   }
 
   .bp-menu-links,

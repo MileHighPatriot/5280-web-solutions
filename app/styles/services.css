@@ -78,8 +78,7 @@
     linear-gradient(3deg, transparent 56%, #fff 56% 59%, transparent 59%),
     linear-gradient(94deg, #c4d3b9 23%, transparent 23%),
     repeating-linear-gradient(90deg, transparent 0 2.4rem, #fff 2.4rem 2.6rem),
-    repeating-linear-gradient(0deg, transparent 0 2.4rem, #fff 2.4rem 2.6rem),
-    #dfe3da;
+    repeating-linear-gradient(0deg, transparent 0 2.4rem, #fff 2.4rem 2.6rem), #dfe3da;
 }
 
 .listing-pin {

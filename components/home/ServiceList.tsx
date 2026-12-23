@@ -11,7 +11,9 @@ export default function ServiceList() {
             href={`/services/#${service.id}`}
             className="group grid gap-x-12 gap-y-2 py-7 transition-colors duration-150 hover:bg-tape sm:py-9 lg:grid-cols-2 lg:items-center"
           >
-            <span className="type-2 text-black transition-[padding] duration-200 ease-pull group-hover:pl-4">{service.title}</span>
+            <span className="type-2 text-black transition-[padding] duration-200 ease-pull group-hover:pl-4">
+              {service.title}
+            </span>
             <span className="type-lede max-w-[52ch] pr-4 group-hover:text-black">{service.short}</span>
           </Link>
         </li>

@@ -15,8 +15,10 @@ export const liveCopy: Record<string, string> = {
   "auto-shops": "Brakes, tires, and tune-ups in {town}, and a straight answer about what can wait.",
   retail: "Candles, pottery, and wool from makers you can meet, right here in {town}.",
   landscaping: "Design, planting, and weekly care for yards in {town}, by a crew that shows up when it said it would.",
-  cleaning: "Homes, offices, and move-outs in {town}. Insured, background-checked, and back every two weeks if you like.",
-  "health-wellness": "One-on-one physical therapy in {town}. We'll find what's causing it, and tell you in plain words.",
+  cleaning:
+    "Homes, offices, and move-outs in {town}. Insured, background-checked, and back every two weeks if you like.",
+  "health-wellness":
+    "One-on-one physical therapy in {town}. We'll find what's causing it, and tell you in plain words.",
   "professional-services": "Taxes, wills, and small-business law in {town}, explained before you sign anything.",
   "pet-services": "Baths, haircuts, and nail trims in {town}, for dogs of every length.",
   "childcare-education": "Play, paint, and plenty of outside time in {town}, for ages one to five.",

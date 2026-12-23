@@ -64,9 +64,7 @@ export default function Rack({ projects }: { projects: Project[] }) {
                       {project.name}
                     </Link>
                   </h3>
-                  <p className="mt-1 text-quiet">
-                    Concept site, {project.industry.charAt(0).toLowerCase() + project.industry.slice(1)}
-                  </p>
+                  <p className="mt-1 text-quiet">Concept project. {project.industry}</p>
                 </div>
                 <div className="max-w-[56ch]">
                   <p>{project.summary}</p>
@@ -92,7 +90,7 @@ export default function Rack({ projects }: { projects: Project[] }) {
           </div>
         </div>
       </div>
-      <div className="wrap mt-6 flex items-center gap-2">
+      <div className="wrap mt-6 flex flex-wrap items-center gap-2">
         <button
           type="button"
           onClick={() => move(-1)}
@@ -112,6 +110,9 @@ export default function Rack({ projects }: { projects: Project[] }) {
         <Link href="/work/" className={buttonClass("primary", "md", "ml-2")}>
           All work
         </Link>
+        <p className="text-quiet max-sm:mt-3 max-sm:basis-full sm:ml-4">
+          Concept projects. Real client work is added as it launches.
+        </p>
       </div>
     </div>
   );

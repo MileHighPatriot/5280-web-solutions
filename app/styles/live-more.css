@@ -305,7 +305,7 @@
 
   .lv-h {
     letter-spacing: -0.03em;
-    line-height: 0.98;
+    line-height: 1.1;
   }
 }
 
@@ -400,6 +400,7 @@
 
   .lv-h {
     letter-spacing: -0.03em;
+    line-height: 1.12;
   }
 }
 
@@ -420,7 +421,8 @@
   padding: 0.95em 0.45em;
   background:
     repeating-linear-gradient(90deg, #000 0 0.45em, transparent 0.45em 1.05em) 0 0.28em / 100% 0.4em no-repeat,
-    repeating-linear-gradient(90deg, #000 0 0.45em, transparent 0.45em 1.05em) 0 calc(100% - 0.28em) / 100% 0.4em no-repeat,
+    repeating-linear-gradient(90deg, #000 0 0.45em, transparent 0.45em 1.05em) 0 calc(100% - 0.28em) / 100% 0.4em
+      no-repeat,
     #3a3a38;
 }
 
@@ -493,7 +495,7 @@
 
   .lv-h {
     font-size: 2.4em;
-    line-height: 1.02;
+    line-height: 1.08;
     letter-spacing: -0.03em;
   }
 }

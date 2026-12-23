@@ -77,7 +77,13 @@ export default function ServicesMenu({ active }: { active: boolean }) {
       onPointerLeave={(event) => event.pointerType === "mouse" && hide()}
       onBlur={(event) => !event.currentTarget.contains(event.relatedTarget as Node) && setOpen(false)}
     >
-      <button type="button" aria-expanded={open} aria-controls="services-menu" onClick={toggle} className={navItem(active || open)}>
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls="services-menu"
+        onClick={toggle}
+        className={navItem(active || open)}
+      >
         Services
         <ChevronIcon className={`h-3.5 w-3.5 ${open ? "rotate-180" : ""}`} />
       </button>

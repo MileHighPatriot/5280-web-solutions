@@ -99,8 +99,8 @@ export default function QuoteBuilder({ quote, onChange }: { quote: Quote; onChan
             <Stepper label="Pages" value={pages} min={1} max={MAX_PAGES} onChange={setPages} />
             <p>
               {extraPages
-                ? `${extraPages} beyond the ${pagesIncluded[quote.plan]} included, at ${addOnPrice(extraPagePrice)}`
-                : `Up to ${pagesIncluded[quote.plan]} are included`}
+                ? `${extraPages} beyond the ${pagesIncluded[quote.plan]} included, at ${addOnPrice(extraPagePrice)}, designed to match the rest of the site.`
+                : `Up to ${pagesIncluded[quote.plan]} are included. Extra pages are ${addOnPrice(extraPagePrice)}, designed to match the rest of the site.`}
             </p>
           </div>
 

@@ -6,7 +6,7 @@ export const selfChecks: { id: string; statement: string; fix: string }[] = [
   {
     id: "fast",
     statement: "It opens in about three seconds on your phone, with Wi-Fi off.",
-    fix: "Oversized photos are the usual cause. Shrink those before anything else.",
+    fix: "Shrink oversized photos before anything else. They’re the usual cause of a slow page.",
   },
   {
     id: "found",
@@ -16,7 +16,7 @@ export const selfChecks: { id: string; statement: string; fix: string }[] = [
   {
     id: "clear",
     statement: "The first screen says what you do and where you work.",
-    fix: "Put both in the headline. Google reads it, and so do customers.",
+    fix: "Put what you do and where you work in the headline. Google reads it, and so do customers.",
   },
   {
     id: "readable",
@@ -26,17 +26,17 @@ export const selfChecks: { id: string; statement: string; fix: string }[] = [
   {
     id: "thumbs",
     statement: "Buttons and menus are easy to hit with your thumb.",
-    fix: "Give each one its own space, at least the size of a fingertip.",
+    fix: "Give each button its own space, at least the size of a fingertip.",
   },
   {
     id: "tap-to-call",
     statement: "Tapping your phone number starts a call.",
-    fix: "Make the number a real link, not part of a picture.",
+    fix: "Make your phone number a real link, not part of a picture.",
   },
   {
     id: "photos",
     statement: "It shows real photos of your work, your place, or your people.",
-    fix: "A few phone photos from last week beat any stock photo.",
+    fix: "Swap in a few phone photos from last week. They beat any stock photo.",
   },
   {
     id: "reviews",

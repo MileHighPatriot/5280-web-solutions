@@ -5,17 +5,10 @@ import { useState } from "react";
 import { liveFonts } from "@/components/live/fonts";
 import LivePoster from "@/components/live/LivePoster";
 import { industryWords } from "@/data/industryWords";
+import { sameWord, words } from "@/lib/text";
 
 type Item = { slug: string; label: string; audience: string; teaser: string };
 export type IndustryGroup = { title: string; items: Item[] };
-
-const words = (text: string) =>
-  text
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f']/g, "")
-    .split(/[^a-z0-9]+/)
-    .filter(Boolean);
 
 // Said about any business, so no help in telling them apart.
 const filler = new Set([
@@ -34,12 +27,9 @@ const filler = new Set([
   "local",
 ]);
 
-/** Every word typed starts a word we know, or is a longer form of one ("plumbers"). */
 function matches(item: Item, query: string[]) {
   const known = words(`${item.label} ${item.audience} ${industryWords[item.slug]}`);
-  return query.every((typed) =>
-    known.some((word) => word.startsWith(typed) || (word.length > 3 && typed.startsWith(word))),
-  );
+  return query.every((typed) => known.some((word) => sameWord(word, typed)));
 }
 
 /** All 18 industries as posters in their own colors, with a search that knows what trades call themselves. */

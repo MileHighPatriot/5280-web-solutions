@@ -9,11 +9,15 @@ import MobileBar from "@/components/MobileBar";
 import { openGraphBase, site } from "@/data/site";
 import "./globals.css";
 
+// Next has no measurements for these two yet, so their stand-ins while they load are in globals.css.
+
 // Body text, buttons, and navigation.
 const text = Special_Gothic({
   subsets: ["latin"],
   variable: "--font-text",
   display: "swap",
+  adjustFontFallback: false,
+  fallback: ["Text Stand-in", "system-ui", "sans-serif"],
 });
 
 // Headlines and every number on a tape. Tall and narrow, like the numerals on a tape measure.
@@ -22,6 +26,8 @@ const tall = Special_Gothic_Condensed_One({
   weight: "400",
   variable: "--font-tall",
   display: "swap",
+  adjustFontFallback: false,
+  fallback: ["Tall Stand-in", "Arial Narrow", "sans-serif"],
 });
 
 export const viewport: Viewport = {

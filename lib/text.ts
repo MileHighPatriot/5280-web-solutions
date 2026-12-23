@@ -1,3 +1,16 @@
+/** The words in some text, for searching: lowercase, without accents or apostrophes. */
+export const words = (text: string) =>
+  text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f'\u2019]/g, "")
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean);
+
+/** Whether what someone typed starts a word we know, or is a longer form of it ("plumbers"). */
+export const sameWord = (known: string, typed: string) =>
+  known.startsWith(typed) || (known.length > 3 && typed.startsWith(known));
+
 /** Data files are typed with straight quotes; the page prints curly ones. */
 export const curly = (text: string) =>
   text

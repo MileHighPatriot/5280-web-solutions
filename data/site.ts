@@ -74,17 +74,5 @@ export const openGraphBase = {
   locale: site.locale,
   type: "website" as const,
   siteName: site.name,
-  images: [{ url: "/og.png", width: 1200, height: 630, alt: `${site.name}: websites for Front Range small businesses` }],
-};
-
-/**
- * Homepage hero, 404 page and share image: a moonlit peak over a pine-ringed lake. Supplied by
- * Kohlton (1672 × 941). The headline is live text laid over it, never part of the picture.
- */
-export const heroPhoto = {
-  src: "/moonlit-peak.jpg",
-  alt: "A snow-capped Colorado peak under a full moon, with pine forest running down to a still lake",
-  // Desktop fills the hero. Phones show a band about 480px tall cropped from the 16:9 photo,
-  // which is roughly 850 CSS px of picture, so ask for that rather than the screen width.
-  sizes: "(min-width: 1024px) 100vw, 850px",
+  images: [{ url: "/og.png", width: 1200, height: 630, alt: `${site.name}: websites that elevate your business` }],
 };

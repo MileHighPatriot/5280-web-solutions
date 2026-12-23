@@ -83,10 +83,11 @@ export default function LeadForm({
   const hydrated = useHydrated();
 
   // Buttons all over the site link here with something filled in: ?plan=growth from a price, a whole
-  // quote from the quote builder, or ?business= and ?blueprint= from the blueprint.
+  // quote from the quote builder, ?business= and ?blueprint= from the blueprint, or ?ask= from the FAQ.
   const params = useSearch();
   const visitor = useVisitor();
   const business = (params.get("business")?.trim() || visitor.name).slice(0, 80);
+  const question = params.get("ask")?.trim().slice(0, 500) ?? "";
   const quote = dropped.includes("quote") ? null : readQuote(params);
   const blueprint = dropped.includes("blueprint") ? null : readBlueprint(params);
   const asked = params.get("plan");
@@ -323,6 +324,8 @@ export default function LeadForm({
       )}
 
       <Field
+        key={`message ${question}`}
+        defaultValue={question}
         label={isCheck ? "What’s not working, or what do you want from your website?" : "Tell us about your business"}
         name="message"
         multiline

@@ -60,8 +60,7 @@
   height: calc(var(--blade, 3.25rem) * 0.6);
   background:
     radial-gradient(circle at 50% 26%, #6a6c65 0.14rem, transparent 0.16rem),
-    radial-gradient(circle at 50% 74%, #6a6c65 0.14rem, transparent 0.16rem),
-    #b7b9b2;
+    radial-gradient(circle at 50% 74%, #6a6c65 0.14rem, transparent 0.16rem), #b7b9b2;
   border-radius: 0 3px 3px 0;
 }
 
@@ -122,7 +121,12 @@
     position: absolute;
     inset: 0;
     background:
-      repeating-linear-gradient(90deg, transparent 0 calc(var(--in) - 1px), rgb(0 0 0 / 0.75) calc(var(--in) - 1px) var(--in)) 0 100% / 100% 28% no-repeat,
+      repeating-linear-gradient(
+          90deg,
+          transparent 0 calc(var(--in) - 1px),
+          rgb(0 0 0 / 0.75) calc(var(--in) - 1px) var(--in)
+        )
+        0 100% / 100% 28% no-repeat,
       var(--color-tape);
     clip-path: inset(0 100% 0 0);
     animation: tape-out linear both;
@@ -177,7 +181,12 @@
   position: relative;
   height: 3.75rem;
   background:
-    repeating-linear-gradient(90deg, transparent 0 calc(100% / 52.8 - 1.5px), #000 calc(100% / 52.8 - 1.5px) calc(100% / 52.8)) 0 100% / 100% 24% no-repeat,
+    repeating-linear-gradient(
+        90deg,
+        transparent 0 calc(100% / 52.8 - 1.5px),
+        #000 calc(100% / 52.8 - 1.5px) calc(100% / 52.8)
+      )
+      0 100% / 100% 24% no-repeat,
     var(--color-tape);
   color: var(--color-black);
   overflow: hidden;

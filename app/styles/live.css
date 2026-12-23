@@ -67,7 +67,8 @@
   width: 1.5em;
   height: 1em;
   flex-shrink: 0;
-  background: linear-gradient(currentColor 0 0) 0 0 / 100% 0.14em no-repeat,
+  background:
+    linear-gradient(currentColor 0 0) 0 0 / 100% 0.14em no-repeat,
     linear-gradient(currentColor 0 0) 0 50% / 100% 0.14em no-repeat,
     linear-gradient(currentColor 0 0) 0 100% / 100% 0.14em no-repeat;
 }
@@ -723,7 +724,7 @@
 
   .lv-h {
     letter-spacing: -0.02em;
-    line-height: 0.98;
+    line-height: 1.05;
   }
 }
 

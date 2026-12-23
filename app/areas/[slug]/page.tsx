@@ -8,7 +8,7 @@ import Button from "@/components/ui/Button";
 import PageHead from "@/components/ui/PageHead";
 import SectionHead from "@/components/ui/SectionHead";
 import { areas, clientPages } from "@/data/areas";
-import { flatFee, money, tiers } from "@/data/pricing";
+import { money, tiers } from "@/data/pricing";
 import { mileOf } from "@/data/road";
 import { services } from "@/data/services";
 import { site } from "@/data/site";
@@ -108,10 +108,6 @@ export default async function AreaPage({ params }: PageProps<"/areas/[slug]">) {
           </div>
         </SectionHead>
         <PriceTapes />
-        <p className="type-lede mt-14 border-t-2 border-black pt-6">
-          Prefer to own it outright? Flat-fee builds from {money(flatFee.buildMin)}, plus {money(flatFee.hostingMin)}/mo
-          hosting.
-        </p>
       </section>
 
       <nav aria-labelledby="others" className="wrap pb-[clamp(4.5rem,9vw,8.5rem)]">

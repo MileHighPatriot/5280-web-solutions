@@ -3,97 +3,102 @@ import path from "node:path";
 import { ImageResponse } from "next/og";
 import { site } from "@/data/site";
 
-
 export const dynamic = "force-static";
 
-const size = { width: 1200, height: 630 };
+const width = 1200;
+const height = 630;
+const tape = "#ffcd1c";
+const stud = "#cb2519";
 
-/** Social share image, exported as a real /og.png file for static hosting. */
+/** 48 inches across, so the red stud marks fall at 16, 32 and the right-hand edge. */
+const inch = width / 48;
+const marks = Array.from({ length: 47 }, (_, i) => i + 1);
+
+/** Social share image, exported as a real /og.png file for static hosting: a cut of tape with the promise on it. */
 export async function GET() {
   const font = (file: string) => readFile(path.join(process.cwd(), "assets/fonts", file));
-  const photo = await readFile(path.join(process.cwd(), "public/moonlit-peak.jpg"));
-  const photoSrc = `data:image/jpeg;base64,${photo.toString("base64")}`;
-  const [regular, extraBold, black, mono] = await Promise.all([
-    font("schibsted-grotesk-400.woff"),
-    font("schibsted-grotesk-800.woff"),
-    font("schibsted-grotesk-900.woff"),
-    font("ibm-plex-mono-500.woff"),
-  ]);
+  const [text, tall] = await Promise.all([font("special-gothic-600.ttf"), font("special-gothic-condensed-one.ttf")]);
 
   return new ImageResponse(
-    (
+    <div
+      style={{
+        position: "relative",
+        display: "flex",
+        flexDirection: "column",
+        width: "100%",
+        height: "100%",
+        padding: "46px 60px",
+        background: tape,
+        color: "#000",
+        fontFamily: "Tall",
+      }}
+    >
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <div style={{ display: "flex", fontSize: 58, lineHeight: 1 }}>{site.name}</div>
+        <div style={{ display: "flex", fontFamily: "Text", fontSize: 30 }}>{site.domain}</div>
+      </div>
       <div
         style={{
-          width: "100%",
-          height: "100%",
           display: "flex",
           flexDirection: "column",
-          position: "relative",
-          background: "#030b14",
-          color: "#f1f4f7",
-          padding: "64px 72px",
-          fontFamily: "Schibsted Grotesk",
+          marginTop: 24,
+          fontSize: 152,
+          lineHeight: 0.86,
+          letterSpacing: -2,
         }}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse renders plain img tags */}
-        <img
-          src={photoSrc}
-          alt=""
-          width={1200}
-          height={630}
-          style={{ position: "absolute", left: 0, top: 0, width: 1200, height: 630, objectFit: "cover", objectPosition: "50% 30%" }}
-        />
+        <div style={{ display: "flex" }}>Websites that</div>
+        <div style={{ display: "flex" }}>elevate your</div>
+        <div style={{ display: "flex" }}>business.</div>
+      </div>
+
+      {marks.map((n) => (
         <div
+          key={n}
           style={{
             position: "absolute",
-            left: 0,
-            top: 0,
-            width: 1200,
-            height: 630,
-            background: "linear-gradient(90deg, rgba(3,11,20,0.94) 0%, rgba(3,11,20,0.8) 42%, rgba(3,11,20,0.15) 78%, rgba(3,11,20,0) 100%)",
+            bottom: 0,
+            left: n * inch - 1.5,
+            width: 3,
+            height: n % 4 === 0 ? 76 : 34,
+            background: "#000",
           }}
         />
-
-        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <svg width="84" height="74" viewBox="92 112 170 150" fill="none" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M104 219 149 167 178 202" stroke="#e3c590" strokeWidth="13" />
-            <path d="M143 219 192 142 242 219" stroke="#f1f4f7" strokeWidth="13" />
-            <path d="M175 176 186 168 193 177 201 168 210 176" stroke="#f1f4f7" strokeWidth="8" />
-            <circle cx="226" cy="133" r="12.5" fill="#e3c590" />
-            <path d="M212 246h33" stroke="#e3c590" strokeWidth="13" />
-          </svg>
-          <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ fontSize: 52, fontWeight: 900, letterSpacing: -2, lineHeight: 1 }}>5280</div>
-            <div style={{ fontSize: 15, letterSpacing: 6, color: "#e3c590", marginTop: 6, fontFamily: "IBM Plex Mono" }}>WEB SOLUTIONS</div>
+      ))}
+      {marks
+        .filter((n) => n % 4 === 0)
+        .map((n) => (
+          <div
+            key={n}
+            style={{
+              position: "absolute",
+              bottom: 38,
+              left: n * inch - 82,
+              display: "flex",
+              justifyContent: "flex-end",
+              width: 80,
+              fontSize: 42,
+              lineHeight: 1,
+            }}
+          >
+            <div
+              style={
+                n % 16 === 0
+                  ? { display: "flex", padding: "0 8px", background: stud, color: "#fff" }
+                  : { display: "flex", paddingRight: 8 }
+              }
+            >
+              {String(n)}
+            </div>
           </div>
-        </div>
-
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            marginTop: 44,
-            fontSize: 74,
-            fontWeight: 800,
-            lineHeight: 1.02,
-            letterSpacing: -3,
-          }}
-        >
-          <div style={{ display: "flex" }}>Websites that elevate</div>
-          <div style={{ display: "flex", color: "#f3d6a4" }}>your business.</div>
-        </div>
-        <div style={{ display: "flex", marginTop: 20, fontSize: 24, color: "#c3d1e0", fontFamily: "IBM Plex Mono" }}>
-          {`Fort Collins to Colorado Springs · ${site.domain}`}
-        </div>
-      </div>
-    ),
+        ))}
+    </div>,
     {
-      ...size,
+      width,
+      height,
       fonts: [
-        { name: "Schibsted Grotesk", data: regular, weight: 400 },
-        { name: "Schibsted Grotesk", data: extraBold, weight: 800 },
-        { name: "Schibsted Grotesk", data: black, weight: 900 },
-        { name: "IBM Plex Mono", data: mono, weight: 500 },
+        { name: "Tall", data: tall, weight: 400 },
+        { name: "Text", data: text, weight: 600 },
       ],
     },
   );

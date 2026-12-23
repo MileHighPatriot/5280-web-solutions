@@ -1,10 +1,11 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import Faq, { faqJsonLd, type LinkedFaqItem } from "@/components/Faq";
+import Faq, { faqJsonLd } from "@/components/Faq";
 import JsonLd from "@/components/JsonLd";
 import StepTape from "@/components/services/StepTape";
 import Button from "@/components/ui/Button";
 import { CheckIcon, CloseIcon, PhoneIcon } from "@/components/ui/icons";
+import type { FaqItem } from "@/data/faq";
 import { site } from "@/data/site";
 import { curly } from "@/lib/text";
 
@@ -123,7 +124,7 @@ export function TradeSteps() {
 }
 
 /** components/Faq plus FAQPage JSON-LD built from the same words. */
-export function TradeFaq({ items }: { items: LinkedFaqItem[] }) {
+export function TradeFaq({ items }: { items: FaqItem[] }) {
   return (
     <section
       aria-labelledby="faq"

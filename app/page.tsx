@@ -9,7 +9,6 @@ import PriceTapes from "@/components/PriceTapes";
 import Rack from "@/components/work/Rack";
 import Button from "@/components/ui/Button";
 import SectionHead from "@/components/ui/SectionHead";
-import { flatFee, money } from "@/data/pricing";
 import { listedProjects } from "@/data/projects";
 import { site } from "@/data/site";
 import { pageMeta } from "@/lib/meta";
@@ -106,10 +105,6 @@ export default function Home() {
           </div>
         </div>
         <PriceTapes />
-        <p className="type-lede mt-14 border-t-2 border-black pt-6">
-          Prefer to own it outright? Flat-fee builds from {money(flatFee.buildMin)}, plus {money(flatFee.hostingMin)}/mo
-          hosting.
-        </p>
       </section>
 
       {/* Referral program. Approved wording: change it only with Kohlton's sign-off. */}
@@ -132,7 +127,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="about" className="section wrap grid gap-x-16 gap-y-12 lg:grid-cols-[0.85fr_1fr] lg:items-center">
+      <section
+        aria-labelledby="about"
+        className="section wrap grid gap-x-16 gap-y-12 lg:grid-cols-[0.85fr_1fr] lg:items-center"
+      >
         <Image
           src="/kohlton-luper.jpg"
           alt={`${site.founder}, ${site.founderTitle} at ${site.name}`}

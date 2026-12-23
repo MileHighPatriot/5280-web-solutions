@@ -145,7 +145,8 @@ export function addTo(plan: Plan, id: string, blocks: Map<string, Block>): Plan 
 }
 
 export function removeFrom(plan: Plan, id: string, blocks: Map<string, Block>): Plan {
-  const { [id]: _, ...rects } = plan.rects;
+  const rects = { ...plan.rects };
+  delete rects[id];
   return {
     ids: plan.ids.filter((other) => other !== id),
     rects: plan.moved ? settle(rects) : tidy(rowsOf(rects).flat(), blocks),
@@ -198,8 +199,10 @@ function subscribe(listener: () => void) {
 
 /** Leave out the plan to go back to the starter. */
 export function savePlan(slug: string, plan?: Plan) {
-  const { [slug]: _, ...others } = read();
-  current = plan ? { ...others, [slug]: plan } : others;
+  const plans = { ...read() };
+  if (plan) plans[slug] = plan;
+  else delete plans[slug];
+  current = plans;
   try {
     sessionStorage.setItem(KEY, JSON.stringify(current));
   } catch {

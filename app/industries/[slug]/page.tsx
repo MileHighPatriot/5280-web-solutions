@@ -10,7 +10,7 @@ import PageHead from "@/components/ui/PageHead";
 import SectionHead from "@/components/ui/SectionHead";
 import SiteCard from "@/components/work/SiteCard";
 import { industries } from "@/data/industries";
-import { flatFee, money, tiers } from "@/data/pricing";
+import { money, tiers } from "@/data/pricing";
 import { projects } from "@/data/projects";
 import { site } from "@/data/site";
 import { pageMeta } from "@/lib/meta";
@@ -157,10 +157,6 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
           </div>
         </div>
         <PriceTapes pick={tier.id} />
-        <p className="type-lede mt-14 border-t-2 border-black pt-6">
-          Prefer to own it outright? Flat-fee builds from {money(flatFee.buildMin)}, plus {money(flatFee.hostingMin)}/mo
-          hosting.
-        </p>
       </section>
 
       <nav aria-labelledby="others" className="wrap pb-[clamp(4.5rem,9vw,8.5rem)]">

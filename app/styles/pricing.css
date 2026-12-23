@@ -105,7 +105,9 @@
 }
 
 .check:checked {
-  background: var(--color-tape) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='square'%3E%3Cpath d='m4 10.5 4 4L16.5 6'/%3E%3C/svg%3E") center / 1.25rem no-repeat;
+  background: var(--color-tape)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='square'%3E%3Cpath d='m4 10.5 4 4L16.5 6'/%3E%3C/svg%3E")
+    center / 1.25rem no-repeat;
 }
 
 .check:disabled {
@@ -236,6 +238,11 @@
 
 .faq summary::-webkit-details-marker {
   display: none;
+}
+
+.faq mark {
+  background: var(--color-tape);
+  color: inherit;
 }
 
 /* A plus that loses its upright when it opens. */

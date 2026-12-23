@@ -13,6 +13,7 @@
 @import "./styles/services.css" layer(components);
 @import "./styles/about.css" layer(components);
 @import "./styles/blueprint.css" layer(components);
+@import "./styles/not-found.css" layer(components);
 
 /* 5280 Web Solutions: "16 on center".
 
@@ -24,6 +25,26 @@
    The tape is the one loud idea, and it always measures something real: how wide a site is, how
    far down the page you are, what a plan costs, how far apart two towns are. Everything around it
    stays quiet: white, black type, flat blocks of colour, no shadows or gradients. */
+
+/* What shows until the real fonts arrive: Arial, sized so the lines break in the same places and
+   nothing on the page moves when they do. Measured on the site's own text. */
+@font-face {
+  font-family: "Text Stand-in";
+  src: local("Arial"), local("Roboto");
+  size-adjust: 94.4%;
+  ascent-override: 107%;
+  descent-override: 31.8%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Tall Stand-in";
+  src: local("Arial"), local("Roboto");
+  size-adjust: 72.7%;
+  ascent-override: 138.9%;
+  descent-override: 41.3%;
+  line-gap-override: 0%;
+}
 
 @theme {
   /* Only the colours below exist, so nothing off-palette can sneak in. */
@@ -52,8 +73,8 @@
   --color-chalkdust: #c9cac5;
   --color-graphite: #1c1c1a;
 
-  --font-sans: var(--font-text), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-tall), "Arial Narrow", ui-sans-serif, sans-serif;
+  --font-sans: var(--font-text);
+  --font-display: var(--font-tall);
 
   --radius-xs: 2px;
   --radius-sm: 4px;
@@ -76,11 +97,13 @@
 }
 
 /* Type scale. Headings are the tall condensed face at one weight; size does the work. */
+/* The tall face needs 0.92 of its size from the top of an "f" to the bottom of a "y", so any line
+   height below that lets letters touch the line above. */
 @utility type-hero {
   font-family: var(--font-display);
   font-weight: 400;
   font-size: var(--hero-type, clamp(3.9rem, 8.6vw, 9rem));
-  line-height: 0.86;
+  line-height: 0.97;
   letter-spacing: -0.012em;
 }
 
@@ -88,7 +111,7 @@
   font-family: var(--font-display);
   font-weight: 400;
   font-size: clamp(3.35rem, 8vw, 7.5rem);
-  line-height: 0.88;
+  line-height: 0.97;
   letter-spacing: -0.01em;
 }
 
@@ -96,7 +119,7 @@
   font-family: var(--font-display);
   font-weight: 400;
   font-size: clamp(2.7rem, 5.6vw, 5.25rem);
-  line-height: 0.92;
+  line-height: 0.98;
   letter-spacing: -0.008em;
 }
 

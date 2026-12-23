@@ -87,7 +87,7 @@ export default function SelfCheck({
         <div aria-live="polite" className="mt-7">
           {done ? (
             <>
-              <p className="type-3 text-white">{verdict(passed)}</p>
+              <p className="type-3 text-balance text-white">{verdict(passed)}</p>
               {misses.length ? (
                 <>
                   <p className="mt-4 font-semibold text-white">Start with {misses.length === 1 ? "this" : "these"}:</p>

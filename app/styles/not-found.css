@@ -1,0 +1,90 @@
+/* The 404 (app/not-found.tsx): a tape run up a mountain, from home to past the last trees. */
+.lost {
+  overflow: hidden;
+}
+
+.lost-grid {
+  display: grid;
+  gap: 2.5rem;
+  padding-top: 3rem;
+}
+
+.lost-scene {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  height: auto;
+  margin-inline: auto;
+  overflow: visible;
+  font: 400 30px / 1 var(--font-display);
+}
+
+.lost-scene text {
+  fill: var(--color-white);
+}
+
+.lost-rock {
+  fill: var(--color-chalk-deep);
+}
+
+.lost-tree {
+  fill: rgb(0 0 0 / 0.42);
+}
+
+.lost-line,
+.lost-page :is(rect, path) {
+  fill: none;
+  stroke: var(--color-white);
+  stroke-width: 2.5;
+  stroke-dasharray: 9 7;
+}
+
+.lost-page rect {
+  fill: var(--color-chalk);
+}
+
+.lost-page text {
+  font-size: 72px;
+}
+
+.lost-tick {
+  stroke: var(--color-black);
+  stroke-width: 2;
+}
+
+.lost-blade text:not(.lost-stud),
+.lost-scene .lost-home {
+  fill: var(--color-black);
+}
+
+/* The tape goes up once, when the page opens. */
+.lost-blade {
+  animation: lost-pull 1.4s 0.15s var(--ease-pull) backwards;
+}
+
+@keyframes lost-pull {
+  from {
+    transform: translateY(600px);
+  }
+}
+
+@media (min-width: 64rem) {
+  .lost-grid {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 3rem;
+    min-height: min(calc(100svh - var(--header)), 58rem);
+    padding-top: 0;
+  }
+
+  .lost-words {
+    align-self: center;
+    padding-block: 4rem;
+  }
+
+  .lost-scene {
+    align-self: end;
+    width: auto;
+    max-width: none;
+    height: min(calc(100svh - var(--header) - 2.5rem), 46rem, 50vw);
+  }
+}

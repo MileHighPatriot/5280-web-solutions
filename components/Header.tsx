@@ -59,7 +59,10 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-1 sm:gap-5">
-          <a href={site.phoneHref} className="hidden font-semibold whitespace-nowrap hover:underline hover:underline-offset-4 xl:inline">
+          <a
+            href={site.phoneHref}
+            className="hidden font-semibold whitespace-nowrap hover:underline hover:underline-offset-4 xl:inline"
+          >
             Call {site.phoneDisplay}
           </a>
           <Link href="/free-website-check/" className={buttonClass("primary", "md", "max-sm:hidden")}>
@@ -113,7 +116,10 @@ export default function Header() {
                     <ul className="mt-1 grid grid-cols-2 gap-x-4">
                       {menuIndustries.map((industry) => (
                         <li key={industry.slug}>
-                          <Link href={`/industries/${industry.slug}/`} className="flex min-h-11 items-center leading-tight">
+                          <Link
+                            href={`/industries/${industry.slug}/`}
+                            className="flex min-h-11 items-center leading-tight"
+                          >
                             {industry.label}
                           </Link>
                         </li>
