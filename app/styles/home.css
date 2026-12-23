@@ -197,12 +197,14 @@
     flex-direction: column;
     justify-content: center;
     min-height: 72svh;
-    opacity: 0.45;
     transition: opacity 0.35s;
   }
 
-  .story-steps li[aria-current] {
-    opacity: 1;
+  /* The step you're on is lit by a script, so without one nothing gets dimmed. */
+  @media (scripting: enabled) {
+    .story-steps li:not([aria-current]) {
+      opacity: 0.45;
+    }
   }
 
   .story-steps li:first-child {
