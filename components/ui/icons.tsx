@@ -32,12 +32,6 @@ export const TextIcon = (props: Props) => (
   </Icon>
 );
 
-export const MailIcon = (props: Props) => (
-  <Icon {...props}>
-    <path d="M2.5 4.5h15v11h-15ZM3 5l7 6 7-6" />
-  </Icon>
-);
-
 export const CheckIcon = (props: Props) => (
   <Icon {...props}>
     <path d="m4 10.5 4 4L16.5 6" />
@@ -59,12 +53,6 @@ export const PlusIcon = (props: Props) => (
 export const CloseIcon = (props: Props) => (
   <Icon {...props}>
     <path d="m5 5 10 10M15 5 5 15" />
-  </Icon>
-);
-
-export const MenuIcon = (props: Props) => (
-  <Icon {...props}>
-    <path d="M2.5 5h15M2.5 10h15M2.5 15h15" />
   </Icon>
 );
 

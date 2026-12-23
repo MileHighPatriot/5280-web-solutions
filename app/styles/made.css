@@ -88,14 +88,6 @@
   max-width: none;
 }
 
-.made-card .made-all {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
 /* Half a photo that hasn't finished loading. */
 .made-rough {
   filter: blur(9px) saturate(0.8);

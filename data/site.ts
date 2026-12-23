@@ -4,11 +4,9 @@ export const site = {
   url: "https://5280webs.com",
   domain: "5280webs.com",
   locale: "en_US",
-  // The slogan. It is the homepage headline, the share image, and the line under the logo in the
-  // footer. Change it here and all three follow. The homepage breaks it into these two lines when
-  // there's room, so change taglineLines with it.
+  // The slogan: the homepage headline and the line under the logo in the footer. It's also part of the
+  // share image (public/og.png), which is a picture, so that needs a new one.
   tagline: "Websites that elevate your business.",
-  taglineLines: ["Websites that elevate", "your business."],
   description:
     "Professional websites for Front Range small businesses, designed, built, and looked after by a local developer. Monthly plans or a one-time build, from Fort Collins to Colorado Springs.",
   founder: "Kohlton Luper",
