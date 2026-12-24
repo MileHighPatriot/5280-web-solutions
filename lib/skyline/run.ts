@@ -182,11 +182,9 @@ export async function runSkyline(root: HTMLElement, sites: Site[], gone: () => v
       blocks.map((block, i) => {
         const { top, height } = block.getBoundingClientRect();
         if (!i) return root.getBoundingClientRect().top;
-        return (
-          top +
-          (beside || !isStacked() ? height / 2 : Math.min(height / 2, 190)) -
-          (isStacked() ? line : innerHeight / 2)
-        );
+        if (beside || !isStacked()) return top + height / 2 - (isStacked() ? line : innerHeight / 2);
+        // However tall the screen, you've only just arrived when a link lands you on one.
+        return top + Math.max(Math.min(height / 2, 190), line - lands) - line;
       }),
     );
   }
@@ -204,7 +202,12 @@ export async function runSkyline(root: HTMLElement, sites: Site[], gone: () => v
   );
   /** Where the words on the first screen end, in pixels from the left. */
   let words = 0;
+  /** Where a link puts the top of a project's words, in pixels down the screen. */
+  let lands = 0;
   function measure() {
+    lands =
+      parseFloat(getComputedStyle(blocks[1]).scrollMarginTop) +
+      parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
     const top = root.getBoundingClientRect().top;
     const range = document.createRange();
     words = 0;
@@ -280,7 +283,7 @@ export async function runSkyline(root: HTMLElement, sites: Site[], gone: () => v
   function place() {
     const seen = born === null ? 0 : (performance.now() - born) / 1000;
     // A page starts to go by once its words are there to read: beside it, or a little later underneath.
-    const [from, to] = isStacked() ? [-0.02, 0.42] : [-0.2, 0.34];
+    const [from, to] = isStacked() ? [0.02, 0.44] : [-0.2, 0.34];
     const read = (off: number) => (calm ? 0 : clamp((off - from) / (to - from)));
     wides.forEach((it, i) => {
       const off = at - 1 - i;
