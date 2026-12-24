@@ -13,11 +13,16 @@ export function runDeck(root: HTMLElement) {
 
   return addMover((dt) => {
     const box = deck.getBoundingClientRect();
-    if (box.bottom < -50 || box.top > innerHeight + 50) return false;
+    const away = box.bottom < -50 || box.top > innerHeight + 50;
+    if (away && Number.isInteger(at)) return false;
     // The stack is beside the list, or above it on a phone.
     const reading = box.left > innerWidth * 0.3 ? innerHeight * 0.46 : box.bottom + 60;
-    const to = Math.max(0, rows.findLastIndex((row) => row.getBoundingClientRect().top <= reading));
-    at = calm || Math.abs(to - at) < 0.002 ? to : mix(at, to, ease(dt, 6.5));
+    const to = Math.max(
+      0,
+      rows.findLastIndex((row) => row.getBoundingClientRect().top <= reading),
+    );
+    // Scrolled past in a hurry, a sheet that's still in the air goes straight down, not over what's next.
+    at = calm || away || Math.abs(to - at) < 0.002 ? to : mix(at, to, ease(dt, 6.5));
 
     const w = box.width;
     cards.forEach((card, i) => {

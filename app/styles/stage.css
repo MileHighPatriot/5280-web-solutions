@@ -46,4 +46,13 @@
   .spread-stage {
     box-shadow: 0 0.75rem 0.75rem var(--color-ink);
   }
+
+  /* The keyboard brings a link out below them, not just onto the screen. */
+  .made-list :focus-visible,
+  .sky-names :focus-visible,
+  .sky-words :focus-visible,
+  .tour-block:not(.tour-top) :focus-visible,
+  .spread-list :focus-visible {
+    scroll-margin-top: 54svh;
+  }
 }
