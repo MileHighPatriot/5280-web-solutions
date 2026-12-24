@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Keep from "@/components/ui/Keep";
 import { curly } from "@/lib/text";
 
 type Step = { title?: string; body: ReactNode };
@@ -14,7 +15,9 @@ export default function Steps({ steps, className = "" }: { steps: Step[]; classN
           </span>
           <div className="pt-0.5">
             {step.title ? <h3 className="type-4">{step.title}</h3> : null}
-            <p className={step.title ? "mt-1 text-quiet" : ""}>{step.body}</p>
+            <p className={step.title ? "mt-1 text-quiet" : ""}>
+              <Keep>{step.body}</Keep>
+            </p>
           </div>
         </li>
       ))}
@@ -37,8 +40,12 @@ export function BigSteps({ steps }: { steps: { title: string; body: string }[] }
             {index + 1}
           </span>
           <div className="lg:mt-6">
-            <h3 className="type-3">{step.title}</h3>
-            <p className="type-body mt-2.5 max-w-[48ch] text-quiet">{curly(step.body)}</p>
+            <h3 className="type-3">
+              <Keep>{step.title}</Keep>
+            </h3>
+            <p className="type-body mt-2.5 max-w-[48ch] text-quiet">
+              <Keep>{curly(step.body)}</Keep>
+            </p>
           </div>
         </li>
       ))}

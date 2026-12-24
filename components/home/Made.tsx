@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import DeckStarter from "@/components/home/DeckStarter";
+import Keep from "@/components/ui/Keep";
 import { addOnPrice, addOns } from "@/data/pricing";
 import { shown } from "@/data/samples";
 import { designServices } from "@/data/services";
@@ -109,8 +110,8 @@ export default function Made() {
           What else do you need made?
         </h2>
         <p className="type-lede mt-5 text-quiet">
-          Logos, social media graphics, brochures, business cards, promotional videos, podcasts, and 3D. Pick one to
-          ask about it, and you&rsquo;ll get a price before any work starts.
+          Logos, social media graphics, brochures, business cards, promotional videos, podcasts, and 3D. Pick one to ask
+          about it, and you&rsquo;ll get a price before any work starts.
         </p>
         <ul>
           {designServices.map((item) => {
@@ -128,7 +129,7 @@ export default function Made() {
                 <p>{curly(item.body)}</p>
                 {item.addOn && addOn ? (
                   <p className="font-semibold">
-                    {item.addOn.label}: {addOnPrice(addOn)}
+                    {item.addOn.label}: <Keep>{addOnPrice(addOn)}</Keep>
                   </p>
                 ) : null}
                 <p className="type-small text-quiet">Shown: {shown[item.id]}</p>

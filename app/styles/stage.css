@@ -38,3 +38,12 @@
 .sides :nth-child(6) {
   transform: translateZ(calc(var(--deep) * -0.1));
 }
+
+/* On a phone these stay along the top. The words fade out as they go under, instead of being cut. */
+@media (width <= 53.75rem) and (not ((width >= 40rem) and (orientation: landscape) and (height <= 32.5rem))) {
+  .sky-stage,
+  .tour-stage,
+  .spread-stage {
+    box-shadow: 0 0.75rem 0.75rem var(--color-ink);
+  }
+}

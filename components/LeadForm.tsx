@@ -5,6 +5,7 @@ import { type FocusEvent, type FormEvent, type ReactNode, useRef, useState, useS
 import { flushSync } from "react-dom";
 import GlassWord from "@/components/glass/GlassWord";
 import { buttonClass } from "@/components/ui/Button";
+import Keep from "@/components/ui/Keep";
 import { customBuild, money, tiers } from "@/data/pricing";
 import { designGroups, designServices } from "@/data/services";
 import { site } from "@/data/site";
@@ -209,11 +210,13 @@ export default function LeadForm({
         <p className="text-quiet">{isCheck ? "Request received" : "Message received"}</p>
         <p className="type-2 mt-1">Thanks, talk soon.</p>
         <p className="type-lede mt-5 max-w-[52ch] text-quiet">
-          {accessKey
-            ? isCheck
-              ? `Thanks. I’ll put your report together and email it to you, then we’ll set up a quick 15-20 minute call to go over it. Questions before then? Call or text ${site.phoneDisplay}.`
-              : `We’ll get back to you within ${site.replyTime}. Need us sooner? Call or text ${site.phoneDisplay}.`
-            : "Your email app should have opened with everything filled in. Just hit send."}
+          <Keep>
+            {accessKey
+              ? isCheck
+                ? `Thanks. I’ll put your report together and email it to you, then we’ll set up a quick 15-20 minute call to go over it. Questions before then? Call or text ${site.phoneDisplay}.`
+                : `We’ll get back to you within ${site.replyTime}. Need us sooner? Call or text ${site.phoneDisplay}.`
+              : "Your email app should have opened with everything filled in. Just hit send."}
+          </Keep>
         </p>
         <button type="button" onClick={() => setStatus("idle")} className="link-plain mt-7 font-semibold">
           Send another

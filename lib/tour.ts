@@ -53,10 +53,18 @@ const cast: Record<"phone" | "window" | "care" | "map" | "pin" | "listing", Pose
   ],
 };
 
-/** Along the top of a phone or a tablet the studio is lower. The pieces that float in it first have to fit its height. */
-const low = (height: number): typeof cast => ({
+/** One of those places moved, and made another size. */
+const instead = (poses: Pose[], stop: number, x: number, y: number, size: number) =>
+  poses.map((pose, i) => (i === stop ? ([x, y, ...pose.slice(2, 6), size, pose[7]] as Pose) : pose));
+
+/** Along the top of a phone or a tablet the studio is lower, and everything has to fit its height. */
+const low = (height: number, frame: number): typeof cast => ({
   ...cast,
-  phone: [[19, 4, -14, 12, -31, 5, height * 0.0098, 1], ...cast.phone.slice(1)],
+  phone: instead(instead(cast.phone, 0, 19, 4, height * 0.0098), 1, -14, -1, height * 0.0105),
+  window: instead(cast.window, 2, 1, 0, Math.min(1, (height - 14) / frame)),
+  map: instead(cast.map, 4, 0, -9, 1),
+  pin: instead(cast.pin, 4, -6, -34, 1),
+  listing: instead(cast.listing, 4, 4, 16, 1),
 });
 
 type Name = keyof typeof cast;
@@ -165,7 +173,7 @@ export function runTour(stage: HTMLElement) {
   function fit() {
     u = Math.min(stage.clientWidth, stage.clientHeight * 1.04) / 100;
     stage.style.setProperty("--u", `${u.toFixed(3)}px`);
-    poses = isStacked() ? low(stage.clientHeight / u) : cast;
+    poses = isStacked() ? low(stage.clientHeight / u, on.window.offsetHeight / u) : cast;
   }
 
   const stop = addMover((dt) => {

@@ -5,6 +5,7 @@ import Grade from "@/components/glass/Grade";
 import JsonLd from "@/components/JsonLd";
 import Button from "@/components/ui/Button";
 import { CheckIcon, CloseIcon, PhoneIcon } from "@/components/ui/icons";
+import Keep from "@/components/ui/Keep";
 import { BigSteps } from "@/components/ui/Steps";
 import type { FaqItem } from "@/data/faq";
 import { site } from "@/data/site";
@@ -39,7 +40,9 @@ export function TradeHead({ title, lede, children }: { title: string; lede: stri
           <p className="type-lede mt-7 max-w-[46ch]">{curly(lede)}</p>
           <div className="mt-7">
             <TradeActions />
-            <p className="mt-4 text-quiet">Free full website report plus a quick 15-20 minute call.</p>
+            <p className="mt-4 text-quiet">
+              <Keep>Free full website report plus a quick 15-20 minute call.</Keep>
+            </p>
           </div>
         </div>
         {children}
@@ -144,7 +147,9 @@ export function TradeCta({ title, line }: { title: string; line: string }) {
           <h2 id="trade-cta" className="type-1 max-w-[13ch]">
             {title}
           </h2>
-          <p className="type-lede mt-6 max-w-[46ch] text-quiet">{line}</p>
+          <p className="type-lede mt-6 max-w-[46ch] text-quiet">
+            <Keep>{line}</Keep>
+          </p>
           <div className="mt-8">
             <TradeActions />
           </div>
@@ -168,9 +173,9 @@ export function TradeCallBar() {
         href={site.phoneHref}
         className="flex min-h-13 items-center justify-center gap-2.5 rounded-full bg-blue px-3 text-[1.0625rem] font-semibold whitespace-nowrap text-white"
       >
-        <PhoneIcon className="h-5 w-5 max-[359px]:hidden" />
+        <PhoneIcon className="h-5 w-5 max-[349px]:hidden" />
         <span>
-          <span className="max-[359px]:hidden">Tap to call </span>
+          <span className="max-[419px]:hidden">Tap to call </span>
           {site.phoneDisplay}
         </span>
       </a>

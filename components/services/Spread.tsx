@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import SpreadStarter from "@/components/services/SpreadStarter";
 import Sides from "@/components/stage/Sides";
+import Keep from "@/components/ui/Keep";
 import { addOnPrice, addOns } from "@/data/pricing";
 import { shown } from "@/data/samples";
 import { designGroups, designServices } from "@/data/services";
@@ -176,7 +177,7 @@ export default function Spread({ children, after }: { children: ReactNode; after
                     <p className="type-body mt-4">{curly(item.body)}</p>
                     {item.addOn && addOn ? (
                       <p className="type-body mt-2 font-semibold">
-                        {item.addOn.label}: {addOnPrice(addOn)}
+                        {item.addOn.label}: <Keep>{addOnPrice(addOn)}</Keep>
                       </p>
                     ) : null}
                     <p className="mt-5">
@@ -185,7 +186,8 @@ export default function Spread({ children, after }: { children: ReactNode; after
                       </Link>
                     </p>
                     <p className="type-small mt-3 text-quiet">
-                      Shown: {item.id === "3d-showcases" ? "concept can for Lumbre. Drag it to turn it" : shown[item.id]}
+                      Shown:{" "}
+                      {item.id === "3d-showcases" ? "concept can for Lumbre. Drag it to turn it" : shown[item.id]}
                     </p>
                   </li>
                 );
@@ -209,7 +211,9 @@ function DeepLogo() {
           <div key={i} className="deep-logo-layer" style={{ "--i": 11 - i } as CSSProperties}>
             <svg viewBox="0 0 40 40">
               <path d="M20 3c6 8 12 13.5 12 21a12 12 0 0 1-24 0c0-7.5 6-13 12-21Z" />
-              {i === 11 ? <path d="M14 25a6 6 0 0 0 6 6" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" /> : null}
+              {i === 11 ? (
+                <path d="M14 25a6 6 0 0 0 6 6" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" />
+              ) : null}
             </svg>
             <b>Joe&rsquo;s</b>
             <b>CarWash</b>
@@ -240,7 +244,7 @@ function Can() {
       <div className="can-lid" />
       <div className="can-label">
         {Array.from({ length: STRIPS }, (_, i) => (
-          <i key={i} style={{ "--i": i, ...canLight(((i * 360) / STRIPS + 90) % 360 - 180) } as CSSProperties} />
+          <i key={i} style={{ "--i": i, ...canLight((((i * 360) / STRIPS + 90) % 360) - 180) } as CSSProperties} />
         ))}
       </div>
     </div>

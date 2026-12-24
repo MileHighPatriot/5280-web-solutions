@@ -30,13 +30,9 @@ export default function YourName() {
           />
         </form>
       </div>
-      <GlassWord
-        text={name || "Your name"}
-        tip={7}
-        className="mt-2 h-[40svh] lg:h-[clamp(16rem,58vh,39rem)]"
-      />
+      <GlassWord text={name || "Your name"} tip={7} className="mt-2 h-[40svh] lg:h-[clamp(16rem,58vh,39rem)]" />
       <div className="wrap flex flex-wrap items-baseline justify-between gap-x-12 gap-y-3">
-        <p className="type-num text-[clamp(2.9rem,6.4vw,6.5rem)]">
+        <p className="type-num text-[clamp(min(2.9rem,13.5vw),6.4vw,6.5rem)]">
           <a
             href={site.phoneHref}
             className="underline decoration-[0.04em] underline-offset-[0.12em] hover:decoration-[0.07em]"
