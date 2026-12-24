@@ -9,6 +9,7 @@ import {
   hasMouse,
   isCalm,
   isSmall,
+  isStacked,
   mix,
   pointer,
   smooth,
@@ -103,13 +104,22 @@ export async function runSkyline(root: HTMLElement, sites: Site[], gone: () => v
     close: null,
     clear: 0,
   });
-  const wides = [...sites.map((site, i) => tower(site.computer, 1, i)), tower({ src: "", width: 640, height: 2240 }, 1, sites.length)];
+  const wides = [
+    ...sites.map((site, i) => tower(site.computer, 1, i)),
+    tower({ src: "", width: 640, height: 2240 }, 1, sites.length),
+  ];
   const slims = sites.map((site, i) => {
     const slim = tower(site.phone, SLIM, i);
     const [c, s] = [Math.cos(slim.turn), Math.sin(slim.turn)];
     // In front of the wide one, off its right-hand corner as you see it from the left.
     const [right, out] = [0.51, 0.36];
-    return { ...slim, x: slim.x + right * c + out * s, z: slim.z - right * s + out * c, turn: slim.turn - 6 * DEG, deep: 0.045 };
+    return {
+      ...slim,
+      x: slim.x + right * c + out * s,
+      z: slim.z - right * s + out * c,
+      turn: slim.turn - 6 * DEG,
+      deep: 0.045,
+    };
   });
   const rooms = [NIGHT, ...sites.map((site) => color(site.room)), OURS];
 
@@ -172,13 +182,17 @@ export async function runSkyline(root: HTMLElement, sites: Site[], gone: () => v
       blocks.map((block, i) => {
         const { top, height } = block.getBoundingClientRect();
         if (!i) return root.getBoundingClientRect().top;
-        return top + (beside || !isSmall() ? height / 2 : Math.min(height / 2, 190)) - (isSmall() ? line : innerHeight / 2);
+        return (
+          top +
+          (beside || !isStacked() ? height / 2 : Math.min(height / 2, 190)) -
+          (isStacked() ? line : innerHeight / 2)
+        );
       }),
     );
   }
 
   function pose(k: number, w: number, h: number): View {
-    const small = isSmall();
+    const small = isStacked();
     if (!k) {
       return small
         ? { x: -1.42, y: 0.4, z: 2.5, turn: 7 * DEG, open: 0.63, shift: [0.16, -0.46] }
@@ -200,13 +214,20 @@ export async function runSkyline(root: HTMLElement, sites: Site[], gone: () => v
     const y = mix(0.55, 0.42, phone);
     // Stands its foot a fifth of the way up the picture.
     const foot = (small ? -0.5 : -0.62) + y / (back * open);
-    return { x: x + Math.sin(turn) * back, y, z: z + Math.cos(turn) * back, turn, open, shift: [small ? -0.06 : 0.36, foot] };
+    return {
+      x: x + Math.sin(turn) * back,
+      y,
+      z: z + Math.cos(turn) * back,
+      turn,
+      open,
+      shift: [small ? -0.06 : 0.36, foot],
+    };
   }
 
   /** The eye for any moment: it rests at each stop, then goes to the next in one move. */
   function eye(w: number, h: number): View {
     const i = clamp(Math.floor(at), 0, last - 1);
-    const t = i ? smooth(isSmall() ? 0.36 : 0.28, 0.74, at - i) : smooth(0.06, 0.74, at);
+    const t = i ? smooth(isStacked() ? 0.36 : 0.28, 0.74, at - i) : smooth(0.06, 0.74, at);
     const [from, to] = [pose(i, w, h), pose(i + 1, w, h)];
     const view = { ...from };
     for (const key of ["x", "y", "z", "turn", "open"] as const) view[key] = mix(from[key], to[key], t);
@@ -233,7 +254,7 @@ export async function runSkyline(root: HTMLElement, sites: Site[], gone: () => v
   function place() {
     const seen = born === null ? 0 : (performance.now() - born) / 1000;
     // A page starts to go by once its words are there to read: beside it, or a little later underneath.
-    const [from, to] = isSmall() ? [-0.02, 0.42] : [-0.2, 0.34];
+    const [from, to] = isStacked() ? [-0.02, 0.42] : [-0.2, 0.34];
     const read = (off: number) => (calm ? 0 : clamp((off - from) / (to - from)));
     wides.forEach((it, i) => {
       const off = at - 1 - i;
@@ -243,11 +264,14 @@ export async function runSkyline(root: HTMLElement, sites: Site[], gone: () => v
       const standing = it.tall * 0.95;
       const going = ours ? START : mix(Math.min(START, standing), Math.min(standing, 3.1), read(off));
       // It comes down to meet you, its page goes by, and then it stands at its full height behind you.
-      it.up = (off < 0 ? mix(standing, going, smooth(-0.8, -0.34, off)) : mix(going, standing, smooth(0.36, 0.8, off))) * rise;
+      it.up =
+        (off < 0 ? mix(standing, going, smooth(-0.8, -0.34, off)) : mix(going, standing, smooth(0.36, 0.8, off))) *
+        rise;
       if (ours) it.up = START * smooth(-1, -0.5, off);
       const others = mix(1, DIM, smooth(0.15, 0.6, at));
       const chosen = picked < 0 || at > 0.5 ? 1 : mix(0.28, 1, answers[i]);
-      it.lit = Math.max(others, here) * mix(1, 0.1, held * here) * chosen * (calm ? 1 : clamp((seen - 0.15 - i * 0.09) / 0.5));
+      it.lit =
+        Math.max(others, here) * mix(1, 0.1, held * here) * chosen * (calm ? 1 : clamp((seen - 0.15 - i * 0.09) / 0.5));
       it.clear = it.close ? clamp(it.clear + 0.08) : 0;
     });
     slims.forEach((it, i) => {
@@ -255,7 +279,7 @@ export async function runSkyline(root: HTMLElement, sites: Site[], gone: () => v
       const here = 1 - smooth(0.36, 0.66, Math.abs(off));
       const tall = Math.min(it.tall, wides[i].tall * 1.1);
       // Up close only so much of it fits, and the top of the page is what has to show.
-      const top = mix(0.86, isSmall() ? 0.5 : 0.66, held);
+      const top = mix(0.86, isStacked() ? 0.5 : 0.66, held);
       it.up = mix(top, Math.min(tall * 0.95, 3.1), read(off)) * here;
       it.lit = here * mix(0.92, 1, held);
     });

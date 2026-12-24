@@ -6,6 +6,7 @@ import {
   followPointer,
   hasMouse,
   isCalm,
+  isSideways,
   isSmall,
   mix,
   pointer,
@@ -67,7 +68,8 @@ export async function runCity(root: HTMLElement, city: string, first: string, go
       return { left: left - box.left, top: top - box.top, width, height };
     };
     [w, h] = [box.width, box.height];
-    small = isSmall();
+    // On a phone on its side the words come after, like on one held upright.
+    small = isSmall() || isSideways();
     name = within(sky);
     taken = [name, ...covers.map(within)];
     const { turn, back } = approaches[city];

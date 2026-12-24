@@ -9,10 +9,6 @@
   overflow: clip;
 }
 
-.call-stage h1 {
-  padding: clamp(1.75rem, 5vh, 3.5rem) var(--edge) 0;
-}
-
 .call-number {
   display: flex;
   flex: 1;
@@ -46,20 +42,25 @@
     min-height: calc(min(100svh, 68rem) - var(--header));
   }
 
-  .call-stage h1 {
-    padding-right: calc(var(--edge) + 31rem);
-    font-size: min(clamp(2.3rem, 4.7vw, 4.875rem), 9vh);
+  .call-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 28rem;
+    gap: 3rem;
+    padding: clamp(1.75rem, 5vh, 3.5rem) var(--edge) 0;
   }
 
-  .call-lede {
-    position: absolute;
-    top: clamp(1.75rem, 5vh, 3.5rem);
-    right: var(--edge);
-    width: 28rem;
+  .call-head h1 {
+    --cap: 9vh;
   }
 
   .call-number {
     margin-top: clamp(-1rem, 1vh, 1rem);
+  }
+
+  /* No wider than leaves its last line clear of the buttons, and too low for three lines. */
+  .call-glass {
+    max-width: calc((90vw - 26.5rem) / 0.663 + 2 * var(--edge));
+    max-height: 44vw;
   }
 
   .call-desk {
@@ -72,6 +73,14 @@
 }
 
 @media (width < 64rem) {
+  .call-head {
+    display: contents;
+  }
+
+  .call-head h1 {
+    padding: clamp(1.75rem, 5vh, 3.5rem) var(--edge) 0;
+  }
+
   .call-glass {
     height: min(84vw, 64svh);
   }
@@ -100,5 +109,38 @@
 
   .call-desk > div > :last-child {
     flex: 1;
+  }
+}
+
+/* A phone on its side: the buttons go beside the number. */
+@media (40rem <= width < 64rem) and (orientation: landscape) and (height <= 32.5rem) {
+  .call-stage {
+    display: grid;
+    grid-template: "title title" auto "number desk" 1fr "lede lede" auto / minmax(0, 1fr) 18.5rem;
+    align-items: center;
+  }
+
+  .call-head h1 {
+    grid-area: title;
+    padding-top: 1.25rem;
+  }
+
+  .call-number {
+    grid-area: number;
+  }
+
+  .call-glass {
+    height: calc(100svh - var(--header) - 5rem);
+    padding-right: 1.5rem;
+  }
+
+  .call-desk {
+    grid-area: desk;
+    padding: 0.75rem var(--edge) 0 0;
+  }
+
+  .call-lede {
+    grid-area: lede;
+    padding-top: 1rem;
   }
 }

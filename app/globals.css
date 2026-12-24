@@ -31,6 +31,9 @@
 @import "./styles/city.css" layer(components);
 @import "./styles/blueprint.css" layer(components);
 
+/* A phone on its side: too short for a column, with room for two things next to each other. */
+@custom-variant sideways (@media (40rem <= width < 64rem) and (orientation: landscape) and (height <= 32.5rem));
+
 /* 5280 Web Solutions: "Take this page apart".
 
    The site is a stack of layers you can see into. One thing is loud: solid blue glass, drawn live in
@@ -95,17 +98,18 @@
   padding-block: clamp(5rem, 13vh, 9.5rem);
 }
 
-/* Type scale. One family: size, weight and tight setting do the work. */
+/* Type scale. One family: size, weight and tight setting do the work. A page can set --cap to keep a
+   heading from getting too big for a short window. */
 @utility type-hero {
   font-weight: 560;
-  font-size: clamp(min(2.9rem, 12.8vw), 6.7vw, 7rem);
+  font-size: min(clamp(min(2.9rem, 12.8vw), 6.7vw, 7rem), var(--cap, 100vw));
   line-height: 0.97;
   letter-spacing: -0.042em;
 }
 
 @utility type-1 {
   font-weight: 560;
-  font-size: clamp(2.3rem, 4.7vw, 4.875rem);
+  font-size: min(clamp(2.3rem, 4.7vw, 4.875rem), var(--cap, 100vw));
   line-height: 1;
   letter-spacing: -0.037em;
 }

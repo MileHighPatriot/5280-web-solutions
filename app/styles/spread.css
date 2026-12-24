@@ -281,12 +281,22 @@
   border-radius: 50%;
   background:
     radial-gradient(closest-side, transparent 80%, #8b909c 81% 84%, #dfe3ec 85% 88%, #9ba1ae 90%),
-    conic-gradient(from 30deg, #aab0bd, #eef1f6 12%, #a4aab7 26%, #d9dde6 44%, #9aa0ae 60%, #edf0f5 74%, #a2a8b5 88%, #aab0bd);
+    conic-gradient(
+      from 30deg,
+      #aab0bd,
+      #eef1f6 12%,
+      #a4aab7 26%,
+      #d9dde6 44%,
+      #9aa0ae 60%,
+      #edf0f5 74%,
+      #a2a8b5 88%,
+      #aab0bd
+    );
   transform: rotateX(90deg);
 }
 
 /* ---------- Side by side ---------- */
-@media (width > 53.75rem) {
+@media (width > 53.75rem), (width >= 40rem) and (orientation: landscape) and (height <= 32.5rem) {
   .spread {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -308,7 +318,7 @@
 }
 
 /* ---------- Phones, and tablets held upright: the table stays along the top ---------- */
-@media (width <= 53.75rem) {
+@media (width <= 53.75rem) and (not ((width >= 40rem) and (orientation: landscape) and (height <= 32.5rem))) {
   .spread {
     display: flex;
     flex-direction: column;

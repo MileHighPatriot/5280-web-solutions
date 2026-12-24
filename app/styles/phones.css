@@ -47,7 +47,7 @@
   letter-spacing: -0.042em;
 }
 
-@media (width > 53.75rem) {
+@media (width > 53.75rem), (width >= 40rem) and (orientation: landscape) and (height <= 32.5rem) {
   .trade-top > header {
     display: grid;
     grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
@@ -58,7 +58,7 @@
   }
 }
 
-@media (width <= 53.75rem) {
+@media (width <= 53.75rem) and (not ((width >= 40rem) and (orientation: landscape) and (height <= 32.5rem))) {
   .trade-top > header {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -436,7 +436,7 @@
   }
 }
 
-@media (width <= 53.75rem) {
+@media (width <= 53.75rem) and (not ((width >= 40rem) and (orientation: landscape) and (height <= 32.5rem))) {
   .tap {
     --tall: min(118vw, 62svh, 36rem);
   }
@@ -592,7 +592,7 @@
   text-align: center;
 }
 
-@media (width <= 53.75rem) {
+@media (width <= 53.75rem) and (not ((width >= 40rem) and (orientation: landscape) and (height <= 32.5rem))) {
   .find .town-search {
     min-height: 40.5rem;
   }
@@ -640,6 +640,18 @@
 @media (width > 53.75rem) and (height < 47rem) {
   .find-stage {
     zoom: 0.8;
+  }
+}
+
+/* A phone on its side. */
+@media (width >= 40rem) and (orientation: landscape) and (height <= 32.5rem) {
+  .trade-top > header {
+    align-items: start;
+    padding-block: 1.25rem 2rem;
+  }
+
+  .find-stage {
+    zoom: 0.7;
   }
 }
 

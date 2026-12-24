@@ -324,13 +324,12 @@
 }
 
 .tour-stage:not([data-running]) .tour-phone {
-  transform: translate(-50%, -50%)
-    translate3d(calc(var(--u) * 17), calc(var(--u) * 3), calc(var(--u) * -14)) rotateX(13deg) rotateY(-31deg)
-    rotateZ(6deg) scale(1.1);
+  transform: translate(-50%, -50%) translate3d(calc(var(--u) * 17), calc(var(--u) * 3), calc(var(--u) * -14))
+    rotateX(13deg) rotateY(-31deg) rotateZ(6deg) scale(1.1);
 }
 
 /* ---------- Side by side ---------- */
-@media (width > 53.75rem) {
+@media (width > 53.75rem), (width >= 40rem) and (orientation: landscape) and (height <= 32.5rem) {
   .tour {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -364,10 +363,14 @@
   .tour-top {
     min-height: calc(100vh - var(--header));
   }
+
+  .tour-top h1 {
+    --cap: 14vh;
+  }
 }
 
 /* ---------- Phones, and tablets held upright: the studio stays along the top ---------- */
-@media (width <= 53.75rem) {
+@media (width <= 53.75rem) and (not ((width >= 40rem) and (orientation: landscape) and (height <= 32.5rem))) {
   .tour-stage {
     --u: min(1vw, 0.489svh);
     top: var(--header);

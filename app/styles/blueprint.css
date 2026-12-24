@@ -352,10 +352,15 @@
 }
 
 /* A phone on its side: the plan next to the form, like on a computer. */
-@media (min-width: 48rem) and (max-width: 63.99rem) and (orientation: landscape) and (height <= 32.5rem) {
+@media (min-width: 40rem) and (max-width: 63.99rem) and (orientation: landscape) and (height <= 32.5rem) {
   .bp-top {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     padding-top: 0.75rem;
+  }
+
+  .bp-intro {
+    display: grid;
+    gap: 1.25rem;
   }
 
   .bp-name {
@@ -363,7 +368,7 @@
   }
 
   .bp-form {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1.3fr 1fr;
     order: 1;
   }
 
@@ -380,8 +385,9 @@
   }
 
   .bp-slot {
+    order: 0;
     height: calc(100svh - var(--header) - 1rem);
-    margin-right: calc(var(--edge) * -1);
+    margin-inline: 0 calc(var(--edge) * -1);
   }
 }
 

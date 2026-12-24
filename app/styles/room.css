@@ -75,7 +75,7 @@
   display: none;
 }
 
-@media (width > 53.75rem) {
+@media (width > 53.75rem), (width >= 40rem) and (orientation: landscape) and (height <= 32.5rem) {
   .room-first {
     align-items: center;
     padding-block: 2rem 7vh;
@@ -86,7 +86,7 @@
   }
 
   .room-words h1 {
-    font-size: min(clamp(3.25rem, 5.9vw, 6.5rem), 11.5vh);
+    --cap: 11.5vh;
   }
 
   .room[data-flat] .room-words {
@@ -94,14 +94,10 @@
   }
 }
 
-@media (width <= 53.75rem) {
+@media (width <= 53.75rem) and (not ((width >= 40rem) and (orientation: landscape) and (height <= 32.5rem))) {
   .room-first {
     min-height: calc(100svh - var(--header) + 12rem);
     padding-block: 2.25rem;
-  }
-
-  .room-words h1 {
-    font-size: clamp(2.5rem, 11.5vw, 4rem);
   }
 }
 

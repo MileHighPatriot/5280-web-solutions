@@ -47,7 +47,7 @@
   padding-inline: 1.375rem;
 }
 
-@media (width > 53.75rem) {
+@media (width > 53.75rem) and (not ((width >= 40rem) and (orientation: landscape) and (height <= 32.5rem))) {
   .city {
     grid-template: 47vh auto 1fr / 35.5vw 1fr;
     align-items: start;
@@ -60,7 +60,7 @@
   }
 
   .city-words h1 {
-    font-size: min(clamp(2.5rem, 4.3vw, 4.5rem), 8.4vh);
+    --cap: 8.4vh;
   }
 
   .city-sky {
@@ -78,7 +78,7 @@
     content: "";
     position: absolute;
     inset: 45vh 0 0;
-    background: linear-gradient(90deg, rgb(13 14 16 / 0.86) 24%, transparent 44%);
+    background: linear-gradient(90deg, rgb(13 14 16 / 0.88) 31%, transparent 49%);
     mask-image: linear-gradient(transparent, #000 5vh);
     pointer-events: none;
   }
@@ -91,7 +91,7 @@
   }
 }
 
-@media (width <= 53.75rem) {
+@media (width <= 53.75rem), (width >= 40rem) and (orientation: landscape) and (height <= 32.5rem) {
   .city {
     grid-template-rows: 18svh 31svh auto auto;
     padding-top: 0.75rem;
@@ -134,7 +134,7 @@
 }
 
 /* A phone on its side. */
-@media (height <= 32.5rem) and (orientation: landscape) and (width <= 53.75rem) {
+@media (width >= 40rem) and (orientation: landscape) and (height <= 32.5rem) {
   .city {
     grid-template-rows: 38svh 44svh auto auto;
     padding-top: 0;
@@ -176,7 +176,7 @@
 }
 
 /* The picture goes under the words. */
-@media (width <= 53.75rem) {
+@media (width <= 53.75rem), (width >= 40rem) and (orientation: landscape) and (height <= 32.5rem) {
   .city[data-flat] .fly-still {
     inset: auto 0 0;
     height: 20rem;

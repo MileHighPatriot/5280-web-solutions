@@ -236,7 +236,7 @@
   opacity: 0.34;
 }
 
-@media (width > 53.75rem) {
+@media (width > 53.75rem), (width >= 40rem) and (orientation: landscape) and (height <= 32.5rem) {
   .trade {
     display: grid;
   }
@@ -293,7 +293,7 @@
 
 /* On a phone the computer stands under the words, then its phone comes up and stays while its page
    goes by. The computer and the note belong to the part that stays, so they sit just outside it. */
-@media (width <= 53.75rem) {
+@media (width <= 53.75rem) and (not ((width >= 40rem) and (orientation: landscape) and (height <= 32.5rem))) {
   .trade {
     --desk: min((100vw - 2 * var(--margin)) * 0.96 / 80, 72svh / 50);
     padding-bottom: 7rem;
@@ -367,8 +367,42 @@
   }
 }
 
-/* A phone on its side has no height to spare, so the name goes beside its phone. */
-@media (width <= 53.75rem) and (height <= 32.5rem) and (orientation: landscape) {
+/* On its side, a phone is too short to have the words in the middle, or the note under the windows. */
+@media (width >= 40rem) and (orientation: landscape) and (height <= 32.5rem) {
+  .trade {
+    --part: min((100vw - 2 * var(--margin) - 12.5rem) / 109.375, (100svh - var(--header) - 6.25rem) / 50);
+    --bar: 1.25rem;
+  }
+
+  .trade-words {
+    padding-top: 1.25rem;
+  }
+
+  .trade-pin {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.625rem 1.5rem;
+    padding-block: 0.625rem;
+  }
+
+  .trade-bar {
+    grid-column: 1 / -1;
+  }
+
+  .trade-bar h2 {
+    font-size: 1.25rem;
+  }
+
+  .trade-row {
+    grid-area: 2 / 2;
+  }
+
+  .trade-note {
+    align-self: end;
+  }
+}
+
+/* A narrower one has no height to spare either, so the name goes beside its phone. */
+@media (width < 40rem) and (orientation: landscape) and (height <= 32.5rem) {
   .trade-pin {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 2rem;

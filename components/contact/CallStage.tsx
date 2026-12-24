@@ -11,8 +11,10 @@ import { site } from "@/data/site";
 export default function CallStage({ title, lede }: { title: string; lede: string }) {
   return (
     <header className="call-stage">
-      <h1 className="type-1">{title}</h1>
-      <p className="call-lede type-lede">{lede}</p>
+      <div className="call-head">
+        <h1 className="type-1">{title}</h1>
+        <p className="call-lede type-lede">{lede}</p>
+      </div>
       <a href={site.phoneHref} aria-label={`Call ${site.phoneDisplay}`} className="call-number">
         <GlassWord main left rings tip={6} text={site.phoneDisplay.replaceAll("-", " ")} className="call-glass" />
       </a>

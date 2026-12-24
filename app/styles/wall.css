@@ -158,7 +158,7 @@
   .wall h1 {
     grid-area: title;
     padding-top: clamp(1.25rem, 4vh, 2.75rem);
-    font-size: min(clamp(2.3rem, 4.4vw, 4.5rem), 8vh);
+    --cap: 8vh;
   }
 
   .wall-lede {
@@ -212,6 +212,32 @@
     grid-area: lede;
     max-width: calc(40rem + var(--edge) * 2);
     padding-block: 1.5rem 3rem;
+  }
+}
+
+/* A phone on its side: the question goes beside the heading, so the wall starts higher up. */
+@media (40rem <= width < 64rem) and (orientation: landscape) and (height <= 32.5rem) {
+  .wall {
+    grid-template:
+      "title search" auto
+      "space space" clamp(18rem, 78svh, 25rem)
+      "note note" auto
+      "lede lede" auto / minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+
+  .wall h1 {
+    --cap: 4vw;
+    grid-area: title;
+    padding: 1.25rem 0 0 var(--edge);
+  }
+
+  .wall-search {
+    padding-top: 1.25rem;
+  }
+
+  /* In the middle, where the names above it aren't hanging down. */
+  .wall-note {
+    justify-self: center;
   }
 }
 

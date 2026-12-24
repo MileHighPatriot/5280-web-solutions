@@ -1,4 +1,4 @@
-import { addMover, clamp, ease, followPointer, hasMouse, isSmall, mix, pointer, smooth, wake } from "@/lib/motion";
+import { addMover, clamp, ease, followPointer, hasMouse, isStacked, mix, pointer, smooth, wake } from "@/lib/motion";
 
 /**
  * The top of a trade's page (components/industries/TradeStage.tsx). An example site stands turned
@@ -44,6 +44,8 @@ export function runTrade(root: HTMLElement) {
 
   let small = false;
   let seen = 1;
+  /** How much of the words doesn't fit in a short window. They scroll that far before anything turns. */
+  let spill = 0;
   /** The room under the name box, where the site stands beside the words: its height, and its middle. */
   let room = 1;
   let middle = 0;
@@ -54,8 +56,9 @@ export function runTrade(root: HTMLElement) {
   const lean = { x: 0, y: 0 };
 
   function measure() {
-    small = isSmall();
+    small = isStacked();
     seen = innerHeight;
+    spill = small ? 0 : Math.max(0, words.scrollHeight - words.clientHeight);
     for (const it of [desk, phone]) {
       const { left, width } = it.box.getBoundingClientRect();
       it.wide = width || 1;
@@ -79,9 +82,10 @@ export function runTrade(root: HTMLElement) {
 
   function place(now: number) {
     const opened = born < 0 ? 0 : (now - born) / 1000 / OPENING;
-    const swing = clamp(at / (seen * SWING));
+    const gone = at - spill;
+    const swing = clamp(gone / (seen * SWING));
     const read = clamp(
-      (at / seen - SWING) / Math.max(0.2, (track.offsetHeight - pin.offsetHeight) / seen - SWING - 0.06),
+      (gone / seen - SWING) / Math.max(0.2, (track.offsetHeight - pin.offsetHeight - spill) / seen - SWING - 0.06),
     );
     const turned = smooth(0, 1, opened) * (1 - smooth(0.06, 0.96, swing));
     const out = OUT * spring(opened * 1.25 - 0.3) * (1 - smooth(0.04, 0.72, swing));
@@ -109,12 +113,13 @@ export function runTrade(root: HTMLElement) {
 
     for (const it of [desk, phone]) it.page.style.transform = `translateY(${(-read * it.long).toFixed(1)}px)`;
     if (!small) {
+      // The words fade but stay put for a screen reader, and for someone tabbing back to them.
       const left = 1 - smooth(0.04, 0.36, swing);
       words.style.opacity = left.toFixed(3);
-      words.style.visibility = left ? "" : "hidden";
+      words.style.pointerEvents = left < 0.5 ? "none" : "";
       root.style.setProperty("--facing", smooth(0.7, 1, swing).toFixed(3));
     } else if (words.style.opacity) {
-      words.style.opacity = words.style.visibility = "";
+      words.style.opacity = words.style.pointerEvents = "";
     }
     return opened < 1.3;
   }
@@ -143,12 +148,17 @@ export function runTrade(root: HTMLElement) {
     wake();
   });
   for (const el of [root, desk.page, phone.page]) resized.observe(el);
+  const back = (event: FocusEvent) => {
+    if (words.style.opacity && (event.target as HTMLElement).matches(":focus-visible")) scrollTo({ top: 0 });
+  };
+  words.addEventListener("focusin", back);
   followPointer();
   root.dataset.running = "";
 
   return () => {
     stop();
     resized.disconnect();
+    words.removeEventListener("focusin", back);
     delete root.dataset.running;
   };
 }

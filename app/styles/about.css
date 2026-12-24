@@ -53,7 +53,7 @@
   color: var(--tone-quiet);
 }
 
-/* A phone on its side. */
+/* A phone on its side. The name is as wide as "Hi", so the comma has somewhere to hang. */
 @media (width < 64rem) and (orientation: landscape) and (height <= 32.5rem) {
   .about-head {
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
@@ -62,7 +62,11 @@
 
   .about-hi {
     height: 46svh;
-    margin-bottom: -7svh;
+    margin-bottom: -5svh;
+  }
+
+  .about-hi + h1 {
+    --cap: 10.2svh;
   }
 }
 
@@ -88,5 +92,31 @@
     min-height: 28rem;
     max-height: 46rem;
     aspect-ratio: auto;
+  }
+}
+
+/* In a short window the whole face still fits, next to the words. */
+@media (min-width: 64rem) and (height <= 52rem) {
+  .about-head {
+    align-items: start;
+    padding-top: 1.5rem;
+  }
+
+  .about-hi {
+    height: 46vh;
+    margin-bottom: -4vh;
+  }
+
+  .about-hi + h1 {
+    --cap: min(5.1vw, 10.2vh);
+  }
+
+  .about-photo {
+    margin-top: 0.75rem;
+  }
+
+  .about-photo img {
+    height: calc(100svh - var(--header) - 5rem);
+    min-height: 20rem;
   }
 }

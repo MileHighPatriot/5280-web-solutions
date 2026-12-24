@@ -102,7 +102,7 @@
   display: none;
 }
 
-@media (width > 53.75rem) {
+@media (width > 53.75rem), (width >= 40rem) and (orientation: landscape) and (height <= 32.5rem) {
   .sky-first {
     display: flex;
     flex-direction: column;
@@ -134,7 +134,7 @@
   }
 
   .sky-top h1 {
-    font-size: min(clamp(3.5rem, 6.7vw, 7rem), 13.5vh);
+    --cap: 13.5vh;
   }
 
   .sky-names {
@@ -203,7 +203,7 @@
   }
 }
 
-@media (width <= 53.75rem) {
+@media (width <= 53.75rem) and (not ((width >= 40rem) and (orientation: landscape) and (height <= 32.5rem))) {
   .sky-first,
   .sky-room {
     display: contents;

@@ -1,7 +1,19 @@
 import type { Color, View } from "@/lib/gl";
 import imageLoader from "@/lib/image-loader";
 import { createPace } from "@/lib/glass/pace";
-import { addMover, clamp, ease, followPointer, hasMouse, isCalm, isSmall, mix, pointer, smooth, wake } from "@/lib/motion";
+import {
+  addMover,
+  clamp,
+  ease,
+  followPointer,
+  hasMouse,
+  isCalm,
+  isStacked,
+  mix,
+  pointer,
+  smooth,
+  wake,
+} from "@/lib/motion";
 import { createRollout, type Sheet } from "./draw";
 
 /**
@@ -125,9 +137,13 @@ export async function runRollout(
   }
 
   function stands(w: number, h: number): Stand[] {
-    if (isSmall()) {
+    if (isStacked()) {
       // Starts under the words, however many there are.
-      const under = clamp((words.getBoundingClientRect().bottom - root.getBoundingClientRect().top + 28) / h, 0.4, 0.66);
+      const under = clamp(
+        (words.getBoundingClientRect().bottom - root.getBoundingClientRect().top + 28) / h,
+        0.4,
+        0.66,
+      );
       const near = w * 0.62;
       return [
         { x: 0.12, z: 0, near, turn: -15 * DEG, y: 1.15, across: 0.4, foot: under + near / h },
@@ -160,7 +176,7 @@ export async function runRollout(
 
   /** How far each has been pulled up the wall, and off its roll. */
   function place(end: number, seen: number) {
-    const small = isSmall();
+    const small = isStacked();
     const down = (late: number, takes: number) => (calm ? 1 : roll(clamp((seen - late) / takes)));
     const [done, from] = small ? [mix(1, end, 0.52), 1.25] : [end - 0.08, 0.3];
     const pull = calm ? 0 : clamp((at - 0.22) / (done - 0.22));
@@ -173,14 +189,22 @@ export async function runRollout(
     for (const it of [wide, slim]) it.clear = it.close ? clamp(it.clear + 0.08) : 0;
   }
 
+  /** How much of the words doesn't fit in a short window, in screens. They scroll that far before anything moves. */
+  const spill = () => {
+    if (calm || isStacked()) return 0;
+    return Math.max(
+      0,
+      (words.getBoundingClientRect().bottom - root.getBoundingClientRect().top) / stage.clientHeight - 1,
+    );
+  };
   /** Where the room's scroll ends, in screens. */
-  const end = () => (root.offsetHeight - stage.clientHeight) / stage.clientHeight;
+  const end = () => (root.offsetHeight - stage.clientHeight) / stage.clientHeight - spill();
 
   const stop = addMover((dt, now) => {
     const box = root.getBoundingClientRect();
     if (box.bottom < -40 || box.top > innerHeight + 40) return false;
     const h = stage.clientHeight;
-    const goal = calm ? 0 : clamp(-box.top / h, 0, end());
+    const goal = calm ? 0 : clamp(-box.top / h - spill(), 0, end());
     at = calm || at < 0 || Math.abs(goal - at) < 0.0005 ? goal : mix(at, goal, ease(dt, 9));
     const live = !calm && hasMouse();
     lean.x = mix(lean.x, live ? pointer.x : 0, ease(dt, 4));

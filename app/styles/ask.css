@@ -7,7 +7,8 @@
   overflow: clip;
   background:
     radial-gradient(38% 46% at var(--lamp, 74%) 74%, rgb(53 72 160 / 0.5), transparent) no-repeat,
-    radial-gradient(60% 80% at var(--lamp, 74%) 56%, #33363f 0%, #24262c 52%, transparent) no-repeat, var(--color-ink);
+    radial-gradient(60% 80% at var(--lamp, 74%) 56%, #33363f 0%, #24262c 52%, transparent) no-repeat,
+    var(--color-ink);
 }
 
 .ask-glass p {
@@ -61,5 +62,31 @@
   .ask-desk {
     position: relative;
     padding: 0 var(--edge) 2.25rem;
+  }
+}
+
+/* A phone on its side: the glass stands beside the search. */
+@media (40rem <= width < 64rem) and (orientation: landscape) and (height <= 32.5rem) {
+  .ask-stage {
+    --lamp: 76%;
+    grid-template: "title glass" auto "desk glass" 1fr / minmax(0, 1.5fr) minmax(0, 1fr);
+    min-height: 100svh;
+  }
+
+  .ask-stage h1 {
+    grid-area: title;
+    padding: 1.75rem 0 0 var(--edge);
+    --cap: 5.4vw;
+  }
+
+  .ask-glass {
+    grid-area: glass;
+    height: auto;
+    margin: 0;
+  }
+
+  .ask-desk {
+    grid-area: desk;
+    padding: 1.75rem 0 1.5rem var(--edge);
   }
 }

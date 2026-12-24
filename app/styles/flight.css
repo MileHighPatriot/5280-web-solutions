@@ -223,7 +223,7 @@
 }
 
 /* Beside the name on a computer, and on a phone on its side. */
-@media (width > 53.75rem), (orientation: landscape) and (height <= 32.5rem) {
+@media (width > 53.75rem), (width >= 40rem) and (orientation: landscape) and (height <= 32.5rem) {
   .flight {
     --fly-line: calc(var(--header) + 5vh);
   }
@@ -238,7 +238,7 @@
   }
 
   .fly-top h1 {
-    font-size: min(clamp(3.5rem, 7vw, 7.5rem), 14vh);
+    --cap: 14vh;
   }
 
   .fly-top a {
@@ -261,7 +261,7 @@
   }
 }
 
-@media (width <= 53.75rem) and (not ((orientation: landscape) and (height <= 32.5rem))) {
+@media (width <= 53.75rem) and (not ((width >= 40rem) and (orientation: landscape) and (height <= 32.5rem))) {
   .flight {
     --fly-line: calc(var(--header) + 21.5svh);
   }
@@ -308,10 +308,16 @@
   }
 }
 
-@media (width <= 53.75rem) and (orientation: landscape) and (height <= 32.5rem) {
+@media (40rem <= width < 64rem) and (orientation: landscape) and (height <= 32.5rem) {
   .fly-top {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
     gap: 2rem;
+    align-items: start;
     padding-top: 1.5rem;
+  }
+
+  .fly-top h1 {
+    --cap: min(14vh, 6vw);
   }
 
   .fly-lede > p {

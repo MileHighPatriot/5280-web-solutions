@@ -21,7 +21,7 @@
 }
 
 /* The light on the wall fades out before the edges. */
-@media (width <= 53.75rem) and (not ((orientation: landscape) and (height <= 32.5rem))) {
+@media (width <= 53.75rem) and (not ((width >= 40rem) and (orientation: landscape) and (height <= 32.5rem))) {
   .making-stage canvas {
     mask-image: linear-gradient(transparent, #000 10%, #000 74%, transparent 98%);
   }
@@ -58,7 +58,7 @@
 }
 
 /* Beside the letters on a computer, and on a phone on its side. */
-@media (width > 53.75rem), (orientation: landscape) and (height <= 32.5rem) {
+@media (width > 53.75rem), (width >= 40rem) and (orientation: landscape) and (height <= 32.5rem) {
   .making-stage {
     height: 100vh;
     margin-bottom: -100vh;
@@ -81,7 +81,7 @@
   }
 }
 
-@media (width <= 53.75rem) and (not ((orientation: landscape) and (height <= 32.5rem))) {
+@media (width <= 53.75rem) and (not ((width >= 40rem) and (orientation: landscape) and (height <= 32.5rem))) {
   .making-stage {
     top: var(--header);
     z-index: 2;
