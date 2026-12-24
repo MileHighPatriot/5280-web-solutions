@@ -5,21 +5,65 @@
   padding-block: 3rem 0;
 }
 
+/* "Hi," in glass, and the rest of the sentence under it. */
+.about-hi {
+  /* The comma hangs below the line, into the room beside the rest of the sentence. */
+  height: 34svh;
+  margin: -1rem calc(var(--edge) * -1) -4svh;
+  padding-left: var(--edge);
+}
+
+/* Its light fades out before the edges of its canvas, and falls behind the words. */
+.about-hi canvas {
+  mask-image: linear-gradient(#000 93%, transparent), linear-gradient(90deg, #000 78%, transparent 98%);
+  mask-composite: intersect;
+}
+
+.about-hi + h1 {
+  position: relative;
+}
+
+.about-hi p {
+  justify-self: start;
+  font-size: min(46cqw, 100cqh);
+  line-height: 0.75;
+}
+
 /* The photo is a sheet too: it lies on the page with its edge showing. */
+.about-photo {
+  --lean-x: 0;
+  --lean-y: 0;
+  perspective: 80rem;
+}
+
 .about-photo img {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 4 / 4.4;
   border-radius: var(--radius-xl);
-  box-shadow: -9px 13px 0 var(--color-edge);
+  box-shadow: calc(-9px - var(--lean-x) * 7px) calc(13px - var(--lean-y) * 6px) 0 var(--color-edge);
   object-fit: cover;
   object-position: 50% 22%;
+  transform: rotateX(calc(var(--lean-y) * -2.6deg)) rotateY(calc(var(--lean-x) * 4deg));
 }
 
 .about-photo figcaption {
   margin-top: 1.75rem;
   color: var(--tone-quiet);
+}
+
+/* A phone on its side. */
+@media (width < 64rem) and (orientation: landscape) and (height <= 32.5rem) {
+  .about-head {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    padding-top: 1rem;
+  }
+
+  .about-hi {
+    height: 46svh;
+    margin-bottom: -7svh;
+  }
 }
 
 @media (min-width: 64rem) {
@@ -32,6 +76,11 @@
 
   .about-words {
     padding-bottom: 3.25rem;
+  }
+
+  .about-hi {
+    height: min(54vh, 34vw);
+    margin: 0 0 -7vh calc(var(--edge) * -1);
   }
 
   .about-photo img {

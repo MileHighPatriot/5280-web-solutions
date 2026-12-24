@@ -54,11 +54,6 @@
   line-height: 0.75;
 }
 
-.glass-hi p {
-  font-size: min(52cqw, 101cqh);
-  line-height: 0.75;
-}
-
 .glass-lost p {
   font-size: min(31cqw, 90cqh);
   line-height: 0.8;

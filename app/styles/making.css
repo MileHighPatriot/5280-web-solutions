@@ -1,0 +1,141 @@
+/* How the glass is made, on the about page (components/about/Making.tsx). The letters stay put while
+   the words about them go by. lib/glass/making.ts draws them. */
+
+.making {
+  position: relative;
+  padding-inline: var(--edge);
+  overflow: hidden;
+  overflow: clip;
+}
+
+.making-stage {
+  position: sticky;
+  top: 0;
+  margin-inline: calc(var(--edge) * -1);
+}
+
+.making-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The light on the wall fades out before the edges. */
+@media (width <= 53.75rem) and (not ((orientation: landscape) and (height <= 32.5rem))) {
+  .making-stage canvas {
+    mask-image: linear-gradient(transparent, #000 10%, #000 74%, transparent 98%);
+  }
+}
+
+.making-stage:not([data-drawn]) canvas {
+  visibility: hidden;
+}
+
+/* Where the letters stand. */
+.making-slot {
+  position: absolute;
+}
+
+.making-steps {
+  position: relative;
+  z-index: 1;
+}
+
+.making-step {
+  display: grid;
+  gap: 1.5rem;
+  align-content: center;
+  justify-items: start;
+}
+
+.making-step > p {
+  max-width: 34ch;
+  text-wrap: pretty;
+}
+
+.making-step > .type-2 {
+  max-width: 20ch;
+}
+
+/* Beside the letters on a computer, and on a phone on its side. */
+@media (width > 53.75rem), (orientation: landscape) and (height <= 32.5rem) {
+  .making-stage {
+    height: 100vh;
+    margin-bottom: -100vh;
+  }
+
+  .making-slot {
+    inset: calc(var(--header) + 5vh) 47vw 9vh var(--edge);
+  }
+
+  .making-steps {
+    margin-left: calc(100vw - var(--edge) - 43vw);
+  }
+
+  .making-step {
+    min-height: 92vh;
+  }
+
+  .making-step:first-child {
+    min-height: 100vh;
+  }
+}
+
+@media (width <= 53.75rem) and (not ((orientation: landscape) and (height <= 32.5rem))) {
+  .making-stage {
+    top: var(--header);
+    z-index: 2;
+    height: 40svh;
+    background: linear-gradient(var(--color-ink) 90%, transparent);
+  }
+
+  .making-slot {
+    inset: 4% var(--edge) 14%;
+  }
+
+  .making-step {
+    min-height: 58svh;
+  }
+}
+
+/* ---------- Without the drawing ---------- */
+.making-still,
+.making-picture {
+  display: none;
+}
+
+.making-still {
+  width: 100%;
+  max-width: 35rem;
+  height: auto;
+  border-radius: var(--radius-xl);
+}
+
+.making[data-flat] :is(.making-still, .making-picture) {
+  display: block;
+}
+
+.making[data-flat] .making-stage {
+  display: none;
+}
+
+.making[data-flat] .making-steps {
+  margin-left: 0;
+}
+
+.making[data-flat] .making-step {
+  min-height: 0;
+  padding-block: 2.5rem;
+}
+
+@media (width > 53.75rem) {
+  .making[data-flat] .making-step:has(.making-still) {
+    grid-template: auto 1fr / minmax(0, 4fr) minmax(0, 7fr);
+    column-gap: 4rem;
+    align-content: start;
+  }
+
+  .making[data-flat] .making-still {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+}

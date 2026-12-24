@@ -83,6 +83,8 @@ export function followPointer() {
 /** Someone who has asked their device for less motion. */
 export const isCalm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 export const isSmall = () => matchMedia("(max-width: 53.75rem)").matches;
+/** A narrow screen, unless it's a phone on its side. That has room to put things next to each other. */
+export const isStacked = () => isSmall() && !matchMedia("(orientation: landscape) and (max-height: 32.5rem)").matches;
 export const hasMouse = () => matchMedia("(hover: hover) and (pointer: fine)").matches;
 
 export const mix = (a: number, b: number, t: number) => a + (b - a) * t;

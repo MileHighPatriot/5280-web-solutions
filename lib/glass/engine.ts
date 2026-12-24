@@ -191,8 +191,12 @@ type Shop = {
   /** Whether the program turned out all right, once it's ready. */
   built: Promise<boolean>;
   lost: boolean;
+  /** For glass with nothing written behind it. */
+  blank: WebGLTexture;
   /** Whichever piece was drawn last. */
   last: Glass | null;
+  /** The piece that lives on this canvas itself. */
+  front: Glass | null;
   pieces: Set<() => void>;
 };
 
@@ -227,13 +231,20 @@ function open(canvas: HTMLCanvasElement): Shop | null {
   gl.bindAttribLocation(program, 0, "p");
   gl.linkProgram(program);
 
+  const blank = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, blank);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, 1, 1, 0, gl.RED, gl.UNSIGNED_BYTE, new Uint8Array(1));
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+
   const made: Shop = {
     canvas,
     gl,
     program,
+    blank,
     at: {},
     lost: false,
     last: null,
+    front: null,
     pieces: new Set(),
     built: new Promise((done) => {
       const look = () => {
@@ -304,6 +315,11 @@ export class Glass {
   matrix = new DOMMatrix();
   sheet = new DOMMatrix();
   half: Size = [1e4, 1e4];
+  /**
+   * For the letters that show how they're made (lib/glass/making.ts): how much is glass yet, how much has
+   * its color, and how much of what's written on the wall behind them shows.
+   */
+  making: { glass: number; color: number; page: number } | null = null;
   /** How far away the viewer is. */
   eye = 1800;
   readonly thick: number;
@@ -315,6 +331,9 @@ export class Glass {
   private from: WebGLTexture;
   private to: WebGLTexture;
   private readonly flat: CanvasRenderingContext2D | null;
+  /** What's written on the wall, and how large the wall is in page pixels. */
+  private page: WebGLTexture | null = null;
+  private span: Size = [1, 1];
   private shape: Shape | null = null;
   /** How far the word it's melting from reached. */
   private before: Size = [0, 0];
@@ -337,6 +356,7 @@ export class Glass {
     this.spare = [shop.gl.createTexture(), shop.gl.createTexture()];
     [this.from, this.to] = this.spare;
     this.flat = canvas === shop.canvas ? null : canvas.getContext("2d");
+    if (!this.flat) shop.front = this;
     shop.pieces.add(options.gone);
   }
 
@@ -400,6 +420,21 @@ export class Glass {
     }
   }
 
+  /** Puts some writing on the wall: white on black, as large as it should be in page pixels. */
+  write(writing: HTMLCanvasElement, span: Size) {
+    const { gl } = this.shop;
+    if (this.shop.lost || this.removed) return;
+    this.page ??= gl.createTexture();
+    this.span = span;
+    gl.activeTexture(gl.TEXTURE2);
+    gl.bindTexture(gl.TEXTURE_2D, this.page);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, writing);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  }
+
   /** The size to draw at, in page pixels, and how many real pixels go into each. */
   resize(w: number, h: number, ratio: number) {
     this.w = w;
@@ -442,6 +477,13 @@ export class Glass {
     gl.activeTexture(gl.TEXTURE1);
     gl.bindTexture(gl.TEXTURE_2D, this.to);
     gl.uniform1i(at.b, 1);
+    gl.activeTexture(gl.TEXTURE2);
+    gl.bindTexture(gl.TEXTURE_2D, this.page ?? shop.blank);
+    gl.uniform1i(at.page, 2);
+    const { glass, color, page } = this.making ?? { glass: 1, color: 1, page: 0 };
+    gl.uniform4f(at.making, glass, color, page, this.making ? 1 : 0);
+    gl.uniformMatrix4fv(at.wall, false, seat.inverse().toFloat32Array());
+    gl.uniform2f(at.span, ...this.span);
     gl.uniformMatrix4fv(at.pane, false, this.sheet.inverse().toFloat32Array());
     gl.uniformMatrix4fv(at.seat, false, seat.toFloat32Array());
     gl.uniform2f(at.half_, ...this.half);
@@ -480,6 +522,9 @@ export class Glass {
     }
     flat.globalCompositeOperation = "copy";
     flat.drawImage(big, 0, big.height - tall, wide, tall, 0, 0, wide, tall);
+    // On a tall window both can be in view, so put back what this canvas was showing.
+    const { top, bottom } = big.getBoundingClientRect();
+    if (shop.front !== this && bottom > 0 && top < innerHeight) shop.front?.draw();
   }
 
   /** This device is too slow for it. The plain letters come back, here and on every other page. */
@@ -496,7 +541,9 @@ export class Glass {
     this.removed = true;
     const { gl, pieces, canvas } = this.shop;
     pieces.delete(this.options.gone);
-    for (const map of [...this.spare, ...[...this.kept.values()].map((word) => word.map)]) gl.deleteTexture(map);
+    if (this.shop.front === this) this.shop.front = null;
+    for (const map of [this.page, ...this.spare, ...[...this.kept.values()].map((word) => word.map)])
+      gl.deleteTexture(map);
     if (!pieces.size) canvas.width = canvas.height = 1;
   }
 

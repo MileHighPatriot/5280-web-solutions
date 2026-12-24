@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Making from "@/components/about/Making";
+import Portrait from "@/components/about/Portrait";
 import GlassWord from "@/components/glass/GlassWord";
 import Button from "@/components/ui/Button";
 import SectionHead from "@/components/ui/SectionHead";
@@ -37,7 +39,10 @@ export default function AboutPage() {
     <>
       <header className="wrap about-head">
         <div className="about-words">
-          <h1 className="type-hero">Hi, I&rsquo;m Kohlton.</h1>
+          <GlassWord text="Hi," left tip={9} face={-12} className="about-hi" />
+          <h1 className="type-hero">
+            <span className="sr-only">Hi, </span>I&rsquo;m Kohlton.
+          </h1>
           <p className="type-lede mt-7 max-w-[36ch]">
             I build websites for small businesses up and down the Front Range, and I take care of them after launch so
             you don&rsquo;t have to.
@@ -56,7 +61,7 @@ export default function AboutPage() {
             <li className="text-quiet">{site.hours}</li>
           </ul>
         </div>
-        <figure className="about-photo">
+        <Portrait>
           <Image
             src="/kohlton-luper.jpg"
             alt={`${site.founder}, ${site.founderTitle} at ${site.name}`}
@@ -67,7 +72,7 @@ export default function AboutPage() {
             fetchPriority="high"
           />
           <figcaption>12 years framing houses around Denver</figcaption>
-        </figure>
+        </Portrait>
       </header>
 
       <section
@@ -96,30 +101,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="glass" className="night night-lit [--lamp:27%_46%]">
-        <div className="wrap grid items-center gap-x-[clamp(1.5rem,5vw,5.5rem)] gap-y-4 py-[clamp(3rem,9vh,6rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-          <GlassWord text="Hi" dark tip={11} className="glass-hi h-[36svh] lg:h-[62vh]" />
-          <div>
-            <h2 id="glass" className="type-1 max-w-[15ch]">
-              The glass on this site isn&rsquo;t a picture.
-            </h2>
-            <div className="type-lede mt-6 grid max-w-[56ch] gap-5 text-quiet">
-              <p>
-                Your phone or computer draws it while you watch. That&rsquo;s why it leans toward your mouse, changes
-                when you type, and stays sharp on any screen. The code behind it takes up less room than one photo from
-                your phone.
-              </p>
-              <p>
-                Your website doesn&rsquo;t need glass letters. It does need to look like your business and nobody
-                else&rsquo;s.
-              </p>
-            </div>
-            <Button href="/#your-name" variant="outline" className="mt-8">
-              Put your own name in it
-            </Button>
-          </div>
-        </div>
-      </section>
+      <Making />
 
       <section aria-labelledby="promises" className="wrap section">
         <SectionHead id="promises" title="What you can count on." className="mb-12 sm:mb-16" />

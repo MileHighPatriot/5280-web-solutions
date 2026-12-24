@@ -6,7 +6,7 @@ import {
   followPointer,
   hasMouse,
   isCalm,
-  isSmall,
+  isStacked,
   mix,
   pointer,
   smooth,
@@ -104,8 +104,7 @@ export async function runFlight(root: HTMLElement, cities: { name: string; mile:
 
   function measure() {
     [w, h] = [stage.clientWidth, stage.clientHeight];
-    // A phone on its side has the words beside the name, like a computer.
-    small = isSmall() && !matchMedia("(orientation: landscape) and (max-height: 32.5rem)").matches;
+    small = isStacked();
     line = parseFloat(getComputedStyle(words[1]).top) || 0;
     const { left, width } = heading.getBoundingClientRect();
     const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);

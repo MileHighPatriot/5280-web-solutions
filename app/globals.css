@@ -21,6 +21,7 @@
 @import "./styles/spread.css" layer(components);
 @import "./styles/services.css" layer(components);
 @import "./styles/about.css" layer(components);
+@import "./styles/making.css" layer(components);
 @import "./styles/industries.css" layer(components);
 @import "./styles/wall.css" layer(components);
 @import "./styles/trade.css" layer(components);
