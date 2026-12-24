@@ -188,6 +188,9 @@ export default function OneTap() {
           {say[call]}
         </p>
         <p className="type-small text-quiet">On the phone: Quality Air, a concept project</p>
+        <noscript>
+          <style>{".tap-say{display:none}"}</style>
+        </noscript>
       </figcaption>
     </figure>
   );

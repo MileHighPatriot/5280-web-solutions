@@ -18,8 +18,10 @@
   margin-bottom: -6.5rem;
 }
 
+/* On the same floor as the glass (its place is set in the component), so the one turns into the other. */
 .price-glass p {
-  margin-bottom: 20%;
+  align-self: end;
+  margin-bottom: 28cqh;
   font-size: min(25cqw, 74cqh);
   line-height: 0.8;
 }
@@ -108,7 +110,7 @@
   }
 
   .price-head h1 {
-    --cap: 8.2vh;
+    --cap: min(8.2vh, 4.4vw);
   }
 
   .price-desk {
@@ -144,7 +146,7 @@
   }
 
   .price-head h1 {
-    padding: clamp(1.75rem, 4.5vh, 3rem) var(--edge) 0;
+    padding: clamp(1.75rem, 4.5vh, 3rem) var(--edge) 0.75rem;
   }
 
   .price-lede {

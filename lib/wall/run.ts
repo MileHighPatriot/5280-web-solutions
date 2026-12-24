@@ -377,6 +377,8 @@ export async function runWall(root: HTMLElement, gone: () => void) {
       removeEventListener("pointerup", letGo);
       removeEventListener("pointercancel", letGo);
       wall.remove();
+      // The flat wall lays the names out itself.
+      for (const { style } of names) for (const set of ["width", "transform", "--lit"]) style.removeProperty(set);
       delete root.dataset.running;
     },
   };

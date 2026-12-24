@@ -11,7 +11,6 @@ import {
   TradeSteps,
 } from "@/components/TradePage";
 import Button from "@/components/ui/Button";
-import Phone from "@/components/ui/Phone";
 import { contractQuestion, costQuestion } from "@/data/faq";
 import { pageMeta } from "@/lib/meta";
 
@@ -87,15 +86,15 @@ export default function HvacPage() {
       </section>
 
       <section aria-labelledby="concept">
-        <div className="wrap section grid grid-cols-[minmax(0,1fr)] gap-x-20 gap-y-14 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-center">
-          <Phone className="phone-cut [--phone:27rem]">
+        <div className="wrap section grid grid-cols-[minmax(0,1fr)] gap-x-20 gap-y-14 pt-0 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-center">
+          <div className="phone">
             <Image
               {...phoneShot}
               alt="The bottom of the Quality Air site on a phone: a call button that stays put and reads “After hours: emergency line on”"
               sizes="(min-width: 30rem) 432px, 92vw"
-              className="aspect-[780/860] object-cover object-bottom"
+              className="aspect-[780/1180] w-full object-cover object-bottom"
             />
-          </Phone>
+          </div>
           <div>
             <h2 id="concept" className="type-1">
               Quality Air Heating &amp; Cooling
