@@ -49,6 +49,7 @@ export async function runFlight(root: HTMLElement, cities: { name: string; mile:
   const words = [heading, ...root.querySelectorAll<HTMLElement>(".fly-words")];
   const tags = createTags(stage);
   const [mileText, upText] = [".fly-mile", ".fly-up"].map((part) => stage.querySelector(part)!);
+  const where = stage.querySelector<HTMLElement>(".fly-where")!;
   const calm = isCalm();
   const last = cities.length;
 
@@ -172,6 +173,8 @@ export async function runFlight(root: HTMLElement, cities: { name: string; mile:
       taken.push({ left: left - box.left, top: top - box.top, width, height });
     }
     if (here && spelled(here - 1) > 0.1) taken.push(name);
+    const { offsetLeft: left, offsetTop: top, offsetWidth: width, offsetHeight: height } = where;
+    if (width) taken.push({ left, top, width, height });
     const inLights = cities.filter((_, k) => spelled(k) > 0.04).map((city) => city.name);
     tags.place(view, [w, h], { on, taken, without: inLights });
   }

@@ -396,8 +396,9 @@
     display: block;
   }
 
+  /* Smaller on a short screen, so the number above still has room. */
   .op-tell h1 {
-    font-size: min(11.8vw, 8vh);
+    font-size: min(11.8vw, max(8.9vw, 12.5svh - 2.3rem));
   }
 
   .op-tell p {

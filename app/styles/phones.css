@@ -42,7 +42,7 @@
 
 .trade-top h1 {
   font-weight: 560;
-  font-size: min(clamp(2.75rem, 5.7vw, 6.25rem), 11.5svh);
+  font-size: min(clamp(min(2.75rem, 12.2vw), 5.7vw, 6.25rem), 11.5svh);
   line-height: 0.97;
   letter-spacing: -0.042em;
 }
@@ -67,8 +67,21 @@
   .trade-top > header {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 2.75rem;
-    padding-block: 2rem 4.5rem;
+    padding-block: min(2rem, 2.6svh) 4.5rem;
+  }
+
+  /* The question, what answers it, and then the rest of the words. */
+  .trade-top > header > div {
+    display: contents;
+  }
+
+  .trade-top :is(.tap, .find) {
+    order: 1;
+    margin-block: 1.375rem 0.5rem;
+  }
+
+  .trade-top h1 ~ * {
+    order: 2;
   }
 }
 
@@ -442,8 +455,9 @@
 }
 
 @media (width <= 53.75rem) and (not ((width >= 40rem) and (orientation: landscape) and (height <= 32.5rem))) {
+  /* Fits between the question and the call bar, so the first screen shows the whole call. */
   .tap {
-    --tall: min(118vw, 62svh, 36rem);
+    --tall: clamp(16.5rem, 100svh - 19.5rem, min(118vw, 36rem));
   }
 
   .tap-stage {

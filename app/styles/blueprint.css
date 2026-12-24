@@ -29,7 +29,7 @@
 
 .bp-name {
   max-width: 13ch;
-  font-size: clamp(2.375rem, min(10.4vw, 5.6svh), 3.25rem);
+  font-size: clamp(min(2.375rem, 9.6vw), min(10.4vw, 5.6svh), 3.25rem);
   font-weight: 560;
   letter-spacing: -0.04em;
   line-height: 1;
@@ -75,7 +75,7 @@
   /* Pick what you do, and the plan above changes in front of you. */
   .bp-slot {
     order: 1;
-    margin-inline: calc(var(--edge) * -1);
+    margin: 0.75rem calc(var(--edge) * -1) 0;
   }
 
   .bp-form {

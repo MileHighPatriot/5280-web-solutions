@@ -3,6 +3,7 @@
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import Sides from "@/components/stage/Sides";
 import { leanWithMouse } from "@/lib/lean";
+import { isCalm } from "@/lib/motion";
 
 const towns = ["Longmont", "Aurora", "Castle Rock"];
 const others = [
@@ -15,14 +16,39 @@ const others = [
 /**
  * A search for a roofer in one town, before and after the roofer's site has a page for it. Until it
  * does, your place in the list is a card outside the phone. Then it turns over and drops into line.
- * Styles: app/styles/phones.css.
+ * It shows that once by itself. Styles: app/styles/phones.css.
  */
 export default function TownSearch() {
   const stage = useRef<HTMLElement>(null);
+  const showing = useRef(0);
   const [town, setTown] = useState(towns[0]);
   const [hasPage, setHasPage] = useState(false);
+  const [touched, setTouched] = useState(false);
+
+  /** From here on it's in the visitor's hands. */
+  function take() {
+    clearTimeout(showing.current);
+    setTouched(true);
+  }
 
   useEffect(() => leanWithMouse(stage.current!), []);
+
+  useEffect(() => {
+    if (isCalm()) return;
+    const seen = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        seen.disconnect();
+        showing.current = window.setTimeout(() => setHasPage(true), 3000);
+      },
+      { threshold: 0.4 },
+    );
+    seen.observe(stage.current!);
+    return () => {
+      seen.disconnect();
+      clearTimeout(showing.current);
+    };
+  }, []);
 
   return (
     <figure ref={stage} className="find" data-in={hasPage || undefined}>
@@ -38,7 +64,10 @@ export default function TownSearch() {
                     type="radio"
                     name="town"
                     checked={town === option}
-                    onChange={() => setTown(option)}
+                    onChange={() => {
+                      take();
+                      setTown(option);
+                    }}
                     className="pick-input"
                   />
                   <span>{option}</span>
@@ -46,7 +75,7 @@ export default function TownSearch() {
               ))}
             </fieldset>
             <p className="town-search-bar">roofer in {town}</p>
-            <ul aria-live="polite">
+            <ul aria-live={touched ? "polite" : "off"}>
               {others.flatMap(([name, work], i) => [
                 i === 1 ? (
                   <li key="you" className="find-you" aria-hidden={!hasPage || undefined}>
@@ -76,7 +105,15 @@ export default function TownSearch() {
               )}
             </ul>
             <label className="town-search-switch">
-              <input type="checkbox" role="switch" checked={hasPage} onChange={() => setHasPage(!hasPage)} />
+              <input
+                type="checkbox"
+                role="switch"
+                checked={hasPage}
+                onChange={() => {
+                  take();
+                  setHasPage(!hasPage);
+                }}
+              />
               Add a page for {town}
             </label>
           </div>

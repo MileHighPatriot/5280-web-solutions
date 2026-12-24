@@ -418,8 +418,17 @@
     --cap: calc(var(--u) * 5.2);
   }
 
+  /* Close together, so the studio starts on the first screen. */
   .tour-top {
-    padding-block: 2.5rem 0.5rem;
+    padding-block: min(2.5rem, 3.6svh) 0.25rem;
+  }
+
+  .tour-top h1 {
+    --cap: 7svh;
+  }
+
+  .tour-top h1 ~ * {
+    margin-top: min(1.75rem, 2.8svh);
   }
 
   /* A link to a service lands with its words under the studio, not behind it. */

@@ -43,15 +43,18 @@ export default function FreeWebsiteCheckPage() {
   return (
     <>
       <header className="under-bar night night-lit [--lamp:78%_46%]">
-        <div className="wrap grid items-center gap-x-[clamp(1.5rem,4vw,4.5rem)] gap-y-2 pt-12 pb-8 sm:pt-16 lg:min-h-[calc(100svh-var(--header))] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:py-14 sideways:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] sideways:items-start sideways:pt-5">
-          <div>
-            <h1 className="type-hero sideways:[--cap:12.5svh]">Is your website costing you customers?</h1>
-            <p className="type-lede mt-7 max-w-[56ch] text-quiet">
+        <div className="wrap grid items-center gap-x-[clamp(1.5rem,4vw,4.5rem)] gap-y-2 pt-[min(2.25rem,4.4svh)] pb-10 sm:pt-16 lg:min-h-[calc(100svh-var(--header))] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:py-14 sideways:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] sideways:items-start sideways:pt-5">
+          {/* On a phone the grade comes right after the question. */}
+          <div className="max-lg:contents sideways:block">
+            <h1 className="type-hero max-lg:[--cap:7svh] sideways:[--cap:12.5svh]">
+              Is your website costing you customers?
+            </h1>
+            <p className="type-lede mt-7 max-w-[56ch] text-quiet max-lg:order-2 max-lg:mt-2 sideways:mt-7">
               Send me your site and I&rsquo;ll put together a free full website report on it. It&rsquo;s graded A to F,
               in plain English: what&rsquo;s working, what isn&rsquo;t, and what to fix first. Then we go over it on a
               quick <span className="whitespace-nowrap">15-20 minute</span> call.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap gap-3 max-lg:order-2 max-lg:mt-4 sideways:mt-8">
               <Button href="#request" size="lg">
                 Request your free report
               </Button>
@@ -60,7 +63,7 @@ export default function FreeWebsiteCheckPage() {
               </Button>
             </div>
           </div>
-          <Grade className="h-[40svh] lg:h-[min(74vh,41rem)] sideways:h-[calc(100svh-var(--header)-1.5rem)]" />
+          <Grade className="h-[28svh] max-lg:order-1 lg:h-[min(74vh,41rem)] sideways:h-[calc(100svh-var(--header)-1.5rem)]" />
         </div>
       </header>
 
