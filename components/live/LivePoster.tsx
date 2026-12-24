@@ -20,7 +20,6 @@ export default function LivePoster({ type }: { type: string }) {
           </div>
         </div>
       </div>
-      <span className="poster-tape ticks" />
     </div>
   );
 }

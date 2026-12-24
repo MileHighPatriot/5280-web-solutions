@@ -79,11 +79,14 @@ export default function LiveSite({
   type,
   name,
   town = "Denver",
+  art = true,
   children,
 }: {
   type: string;
   name: string;
   town?: string;
+  /** Leave the drawing out, and keep its place. */
+  art?: boolean;
   /** Sections under the hero. */
   children?: ReactNode;
 }) {
@@ -104,7 +107,7 @@ export default function LiveSite({
           <span className="lv-burger" />
         </div>
         <div className="lv-hero">
-          <div className="lv-art-box">{liveArt[preset.slug]}</div>
+          <div className="lv-art-box">{art ? liveArt[preset.slug] : null}</div>
           <div className="lv-copy">
             <p className="lv-h">{fill(preset.headline, town)}</p>
             <p className="lv-sub">{fill(liveCopy[preset.slug], town)}</p>

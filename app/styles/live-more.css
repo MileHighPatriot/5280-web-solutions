@@ -1,6 +1,6 @@
 /* Colors and layout for the preview sites drawn in components/live/moreArt.tsx. Units and
    breakpoints work as in live.css. Most share one arrangement: words at the top left, and the
-   picture standing in the bottom right, as tall as the room left over allows (.lv-more-art). */
+   picture standing in the bottom right, as tall as the room left over allows. */
 
 :is(.lv-yard, .lv-suds, .lv-lamp, .lv-blocks, .lv-flight, .lv-raft) {
   right: 50%;

@@ -47,7 +47,7 @@ export const ogCopy: Record<string, { title: string; description: string }> = {
       "Straight answers on pricing, setup fees, timelines, who owns the site, and showing up on Google for Front Range small businesses.",
   },
   "/blueprint/": {
-    title: "Website Blueprint | 5280 Web Solutions",
+    title: "Website Planner | 5280 Web Solutions",
     description: "Pick what your business does and see the pages and features your site should have. Free, no sign-up.",
   },
   "/areas/": {

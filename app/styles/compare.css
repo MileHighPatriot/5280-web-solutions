@@ -1,0 +1,117 @@
+/* A browser window's top edge, with the address in it. */
+.window-bar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  height: 2rem;
+  padding-inline: 1.25rem;
+  background: var(--color-stone);
+  color: #54565c;
+  font-size: 0.8125rem;
+  line-height: 1;
+}
+
+.window-bar span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- Before and after (components/BeforeAfterSlider.tsx) ----------
+   --split is how much of the old site shows, in percent. */
+@property --split {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 38;
+}
+
+.compare {
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  box-shadow: -6px 9px 0 var(--color-pit);
+}
+
+/* It moves once by itself when it comes into view, to show that it can. */
+.compare[data-nudge] {
+  animation: nudge-split 2.4s ease-in-out;
+}
+
+@keyframes nudge-split {
+  30% {
+    --split: 62;
+  }
+  68% {
+    --split: 14;
+  }
+}
+
+.compare-before {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc((100 - var(--split)) * 1%) 0 0);
+}
+
+.compare-tag {
+  position: absolute;
+  bottom: 0.875rem;
+  padding: 0.4375rem 0.9375rem;
+  border-radius: 99px;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  pointer-events: none;
+}
+
+/* Each goes once there's too little of its side left to name. */
+.compare-tag:first-of-type {
+  opacity: calc((var(--split) - 12) / 6);
+}
+
+.compare-tag:last-of-type {
+  opacity: calc((88 - var(--split)) / 6);
+}
+
+.compare-handle {
+  position: absolute;
+  inset-block: 0;
+  left: calc(var(--split) * 1%);
+  width: 3px;
+  background: var(--color-blue);
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.compare-handle span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  background: var(--color-blue);
+  color: var(--color-white);
+  translate: -50% -50%;
+}
+
+.compare-range {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.compare:has(:focus-visible) {
+  outline: 3px solid var(--tone-ring);
+  outline-offset: 3px;
+}

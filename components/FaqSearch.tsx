@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import Faq from "@/components/Faq";
+import GlassWord from "@/components/glass/GlassWord";
 import Button from "@/components/ui/Button";
-import PageHead from "@/components/ui/PageHead";
 import type { FaqItem } from "@/data/faq";
 import { site } from "@/data/site";
 import { sameWord, words } from "@/lib/text";
@@ -24,7 +24,10 @@ function root(word: string) {
   return short.length > 2 ? short : one;
 }
 
-/** The whole FAQ, with a search at the top that marks the words it found. */
+/**
+ * The whole FAQ, with a search at the top that marks the words it found. The question mark is solid glass,
+ * and melts into the number of answers as you type. Styles: app/styles/ask.css.
+ */
 export default function FaqSearch({ groups }: { groups: Group[] }) {
   const [text, setText] = useState("");
   const query = words(text)
@@ -44,45 +47,54 @@ export default function FaqSearch({ groups }: { groups: Group[] }) {
     }))
     .filter((group) => group.items.length);
   const count = shown.reduce((sum, group) => sum + group.items.length, 0);
+  const all = groups.reduce((sum, group) => sum + group.items.length, 0);
+  const marks = ["?", ...Array.from({ length: all + 1 }, (_, n) => String(n))];
 
   const hit = (word: string) => query.some((typed) => sameWord(root(words(word)[0]), typed));
 
   return (
     <>
-      <PageHead
-        title="Questions, answered."
-        lede={
-          <p>
+      <header className="ask-stage night under-bar">
+        <h1 className="type-hero">Questions, answered.</h1>
+        <GlassWord
+          main
+          dark
+          text={query.length ? String(count) : "?"}
+          words={marks}
+          floor={0.76}
+          tip={9}
+          className="ask-glass"
+        />
+        <div className="ask-desk">
+          <search>
+            <label htmlFor="faq-search" className="field-label">
+              Search the answers
+            </label>
+            <input
+              id="faq-search"
+              type="search"
+              className="input mt-2"
+              value={text}
+              onChange={(event) => setText(event.target.value)}
+              placeholder="Cancel, photos, Google"
+              autoComplete="off"
+              enterKeyHint="search"
+            />
+            <p role="status" className="mt-2 min-h-[1.6em] pl-[1.375rem]">
+              {!query.length ? null : count ? `${count} ${count === 1 ? "answer" : "answers"}` : "Nothing found"}
+            </p>
+          </search>
+          <p className="type-body mt-3">
             Can&rsquo;t find what you&rsquo;re looking for? Call or text{" "}
             <a href={site.phoneHref} className="link whitespace-nowrap">
               {site.phoneDisplay}
             </a>{" "}
             and ask us directly.
           </p>
-        }
-        className="lg:pb-16"
-      >
-        <search>
-          <label htmlFor="faq-search" className="field-label">
-            Search the answers
-          </label>
-          <input
-            id="faq-search"
-            type="search"
-            className="input mt-2"
-            value={text}
-            onChange={(event) => setText(event.target.value)}
-            placeholder="Cancel, photos, Google"
-            autoComplete="off"
-            enterKeyHint="search"
-          />
-          <p role="status" className="sr-only">
-            {!query.length ? null : count ? `${count} ${count === 1 ? "answer" : "answers"}` : "Nothing found"}
-          </p>
-        </search>
-      </PageHead>
+        </div>
+      </header>
 
-      <div className="wrap grid gap-20 pb-[clamp(4.5rem,9vw,8.5rem)]">
+      <div className="wrap grid gap-20 pt-[clamp(3rem,7vh,5rem)] pb-[clamp(5rem,13vh,9.5rem)]">
         {shown.map((group) => (
           <section
             key={group.id}
@@ -111,17 +123,15 @@ export default function FaqSearch({ groups }: { groups: Group[] }) {
         ))}
 
         {query.length ? (
-          <div className="on-tape bg-tape p-7 text-black sm:p-12">
+          <div className="slab p-7 sm:p-12">
             <p className="type-2 [overflow-wrap:anywhere]">
               {count ? "Not what you were asking?" : <>Nothing here about &ldquo;{text.trim()}&rdquo; yet.</>}
             </p>
-            <p className="type-lede mt-5 max-w-[46ch]">
+            <p className="type-lede mt-5 max-w-[46ch] text-quiet">
               Send us the question. We&rsquo;ll reply within {site.replyTime}, usually sooner.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Button href={`/contact/?ask=${encodeURIComponent(text.trim())}#request`} variant="black">
-                Send my question
-              </Button>
+              <Button href={`/contact/?ask=${encodeURIComponent(text.trim())}#request`}>Send my question</Button>
               <Button href={site.smsHref} variant="outline">
                 Text it instead
               </Button>

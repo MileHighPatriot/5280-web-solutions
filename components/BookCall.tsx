@@ -11,10 +11,10 @@ export function BookCallCard() {
       href={bookingUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className="group block bg-black p-6 text-white transition-colors duration-150 hover:bg-chalk sm:p-7"
+      className="night slab group block p-6 transition-colors duration-150 hover:bg-blue sm:p-7"
     >
       <p className="type-3">Book a quick 15-20 minute call</p>
-      <p className="mt-2 text-chalkdust group-hover:text-white">
+      <p className="mt-2 text-quiet group-hover:text-white">
         Skip the back-and-forth. Pick a time that works for you. Opens our calendar in a new tab.
       </p>
     </a>

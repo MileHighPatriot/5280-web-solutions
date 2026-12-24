@@ -1,0 +1,189 @@
+/* The top of a city's page (components/areas/CityTop.tsx): the city at night, its name in lights, and a
+   box for your own. lib/flight/over.ts draws it, and reads where the sky and the ground are from here. */
+
+.city {
+  position: relative;
+  display: grid;
+  padding-inline: var(--edge);
+  overflow: hidden;
+  overflow: clip;
+}
+
+.city-stage {
+  position: absolute;
+  inset: 0;
+}
+
+.city-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+.city[data-running] .city-stage canvas {
+  opacity: 1;
+}
+
+.city-words,
+.city-field {
+  position: relative;
+  z-index: 1;
+}
+
+.city-words {
+  display: grid;
+  gap: 1.5rem;
+  justify-items: start;
+}
+
+.city-field .field-label {
+  text-wrap: balance;
+}
+
+.city-field .input {
+  border-color: transparent;
+  border-radius: 2rem;
+  padding-inline: 1.375rem;
+}
+
+@media (width > 53.75rem) and (not ((width >= 40rem) and (orientation: landscape) and (height <= 32.5rem))) {
+  .city {
+    grid-template: 47vh auto 1fr / 35.5vw 1fr;
+    align-items: start;
+    min-height: 100vh;
+  }
+
+  .city-words {
+    grid-area: 1 / 1 / 3 / 2;
+    padding-block: min(3.5rem, 6vh) 1.75rem;
+  }
+
+  .city-words h1 {
+    --cap: 8.4vh;
+  }
+
+  .city-sky {
+    grid-area: 1 / 2;
+    height: 34vh;
+    margin: 5vh 0 0 4vw;
+  }
+
+  .city-ground {
+    grid-area: 2 / 1 / 4 / 3;
+  }
+
+  /* Darker under the words. */
+  .city-stage::after {
+    content: "";
+    position: absolute;
+    inset: 45vh 0 0;
+    background: linear-gradient(90deg, rgb(13 14 16 / 0.88) 31%, transparent 49%);
+    mask-image: linear-gradient(transparent, #000 5vh);
+    pointer-events: none;
+  }
+
+  .city-field {
+    grid-area: 3 / 1;
+    align-self: end;
+    width: min(25rem, 100%);
+    margin-bottom: 2.5rem;
+  }
+}
+
+@media (width <= 53.75rem), (width >= 40rem) and (orientation: landscape) and (height <= 32.5rem) {
+  .city {
+    grid-template-rows: 18svh 31svh auto auto;
+    padding-top: 0.75rem;
+  }
+
+  .city-sky {
+    grid-row: 1;
+    height: 15svh;
+    margin-top: 1svh;
+  }
+
+  .city-ground {
+    grid-row: 2;
+  }
+
+  .city-stage {
+    bottom: auto;
+    height: calc(0.75rem + 49svh);
+
+    /* Fades into the dark that the words are on. */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 5rem;
+      background: linear-gradient(transparent, var(--color-ink));
+      pointer-events: none;
+    }
+  }
+
+  .city-field {
+    grid-row: 3;
+    margin-top: -1.75rem;
+  }
+
+  .city-words {
+    grid-row: 4;
+    padding-block: 2.25rem 3.5rem;
+  }
+}
+
+/* A phone on its side. */
+@media (width >= 40rem) and (orientation: landscape) and (height <= 32.5rem) {
+  .city {
+    grid-template-rows: 38svh 44svh auto auto;
+    padding-top: 0;
+  }
+
+  .city-sky {
+    height: 32svh;
+    margin-top: 4svh;
+  }
+
+  .city-stage {
+    height: 82svh;
+  }
+}
+
+/* ---------- Without the drawing ---------- */
+.city[data-flat] :is(.city-stage, .city-field, .city-sky, .city-ground) {
+  display: none;
+}
+
+.city[data-flat] .fly-still {
+  display: block;
+}
+
+.city[data-flat] {
+  grid-template-rows: auto;
+  min-height: 0;
+
+  & .city-words {
+    grid-row: 1;
+    padding-bottom: 10rem;
+  }
+}
+
+.city .fly-still {
+  height: 100%;
+  object-position: 50% 10%;
+  mask-image: none;
+}
+
+/* The picture goes under the words. */
+@media (width <= 53.75rem), (width >= 40rem) and (orientation: landscape) and (height <= 32.5rem) {
+  .city[data-flat] .fly-still {
+    inset: auto 0 0;
+    height: 20rem;
+    mask-image: linear-gradient(transparent, #000 40%);
+  }
+
+  .city[data-flat] .city-words {
+    padding-bottom: 16rem;
+  }
+}

@@ -1,6 +1,6 @@
 /**
  * Where each town meets I-25: the mile marker of its usual exit, and which side of the highway it's
- * on. North to south, and the names match site.cities. Used by components/areas/RoadTape.tsx.
+ * on. North to south, and the names match site.cities. Used by components/areas/Route.tsx.
  */
 export type Stop = { mile: number; side: "west" | "east"; cities: string[] };
 

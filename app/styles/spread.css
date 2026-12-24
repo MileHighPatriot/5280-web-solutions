@@ -1,0 +1,352 @@
+/* The table of samples on the services page (components/services/Spread.tsx). lib/spread.ts moves the
+   view over it. Sizes on the table are in --u, a hundredth of the stage. */
+
+.spread {
+  position: relative;
+  padding-inline: var(--edge);
+  overflow: clip;
+}
+
+.spread-list {
+  position: relative;
+  z-index: 1;
+}
+
+.spread-list section {
+  margin-top: 5rem;
+}
+
+.spread-list li {
+  padding-block: 3.25rem;
+  border-top: 1px solid var(--tone-rule);
+}
+
+.spread-list section > h3 {
+  padding-bottom: 1.125rem;
+}
+
+.spread-stage {
+  --u: 5px;
+  position: sticky;
+  overflow: hidden;
+  overflow: clip;
+  perspective: calc(var(--u) * 190);
+  background: radial-gradient(closest-side, #4d5362, transparent);
+}
+
+/* The table runs out into the dark on every side. */
+.spread-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--color-ink), transparent 20%, transparent 92%, var(--color-ink)),
+    linear-gradient(var(--color-ink) var(--header), transparent 24%, transparent 80%, var(--color-ink));
+  pointer-events: none;
+}
+
+.spread-stage[data-turns] {
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.spread-stage[data-turns]:active {
+  cursor: grabbing;
+}
+
+.spread-table {
+  position: absolute;
+  top: 56%;
+  left: 50%;
+  transform: rotateX(50deg) rotateZ(-24deg);
+  transform-style: preserve-3d;
+}
+
+.thing {
+  --up: 0;
+  position: absolute;
+  left: calc(var(--u) * (var(--x) - var(--w) / 2));
+  top: calc(var(--u) * (var(--y) - var(--h) / 2));
+  width: calc(var(--u) * var(--w));
+  height: calc(var(--u) * var(--h));
+  transform: rotateZ(var(--turn));
+  transform-style: preserve-3d;
+  user-select: none;
+}
+
+.thing-body {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.thing[data-stands] .thing-body {
+  transform: translateZ(calc(var(--u) * var(--h) / 2)) rotateZ(24deg) rotateX(-90deg);
+}
+
+.thing-face {
+  position: absolute;
+  inset: 0;
+  --deep: calc(var(--u) * 1.2);
+  border-radius: calc(var(--u) * 1.1);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.2);
+  transform-style: preserve-3d;
+}
+
+.thing-face img {
+  border-radius: inherit;
+}
+
+/* Softer and further off the higher the thing is. */
+.thing-shadow {
+  position: absolute;
+  inset: calc(var(--u) * -1);
+  border-radius: calc(var(--u) * 3);
+  background: rgb(6 7 10 / calc(0.75 - var(--up) * 0.3));
+  filter: blur(calc(var(--u) * 1.6));
+  transform: translate(calc(var(--u) * (var(--up) * -5 - 1)), calc(var(--u) * (var(--up) * 7 + 1.5)))
+    scale(calc(1 + var(--up) * 0.06));
+}
+
+.thing[data-stands] .thing-shadow {
+  inset: 34% 8% 30%;
+  border-radius: 50%;
+}
+
+/* Half a photo that hasn't finished loading. */
+.thing-rough {
+  filter: blur(calc(var(--u) * 1.1)) saturate(0.8);
+  clip-path: inset(0 0 0 50%);
+}
+
+/* The video plays a little while you're on it. */
+.thing-video svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 21%;
+  translate: -50% -50%;
+}
+
+.thing-video > i {
+  position: absolute;
+  inset: auto 4% 6%;
+  height: calc(var(--u) * 0.6);
+  border-radius: 99px;
+  background: linear-gradient(90deg, #fff, #fff) no-repeat 0 0 / 22% 100% rgb(255 255 255 / 0.35);
+}
+
+.thing[data-on] .thing-video > i {
+  animation: thing-plays 14s linear forwards;
+}
+
+.thing[data-on] .thing-video svg {
+  animation: thing-pressed 0.5s 0.2s forwards;
+}
+
+@keyframes thing-plays {
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+@keyframes thing-pressed {
+  to {
+    opacity: 0;
+    scale: 1.3;
+  }
+}
+
+/* ---------- A voice ---------- */
+.thing-voice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 8%;
+  background: var(--color-blue);
+}
+
+.thing-voice > i {
+  position: relative;
+  width: 1.7%;
+  height: var(--loud);
+  border-radius: 99px;
+  background: var(--color-white);
+}
+
+.thing[data-on] .thing-voice > i {
+  animation: thing-talks 0.62s calc(var(--i) * -0.083s) ease-in-out 9 alternate;
+}
+
+@keyframes thing-talks {
+  from {
+    transform: none;
+  }
+  to {
+    transform: scaleY(0.35);
+  }
+}
+
+/* ---------- A logo with depth ---------- */
+.deep-logo,
+.deep-logo-sway,
+.deep-logo-layer {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.deep-logo-layer {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  color: color-mix(in srgb, #0d3f9c, #061a44 calc(var(--i) * 7%));
+  font: 800 calc(var(--u) * 8.4) / 0.98 var(--font-joes);
+  letter-spacing: -0.04em;
+  transform: translateZ(calc(var(--u) * var(--i) * -0.36));
+}
+
+.deep-logo-layer svg {
+  width: calc(var(--u) * 21);
+  margin-block: calc(var(--u) * -0.6);
+  fill: currentColor;
+}
+
+.deep-logo-layer:last-child {
+  color: #f4f8ff;
+}
+
+.deep-logo-layer:last-child svg {
+  fill: #28b8ff;
+}
+
+.deep-logo-layer:last-child b:last-child {
+  color: #35c4ff;
+}
+
+.thing[data-on] .deep-logo-sway {
+  animation: thing-sways 3s cubic-bezier(0.45, 0, 0.4, 1) 2;
+}
+
+@keyframes thing-sways {
+  0%,
+  100% {
+    transform: none;
+  }
+  28% {
+    transform: rotateY(-52deg) translateY(-4%);
+  }
+  66% {
+    transform: rotateY(48deg);
+  }
+}
+
+/* ---------- A can ---------- */
+.can {
+  --round: calc(var(--u) * 11.4);
+  --strip: calc(var(--round) * 2 * pi / var(--strips));
+  position: absolute;
+  inset: calc(var(--u) * 4.2) auto auto 50%;
+  height: calc(var(--round) * 2 * pi * 0.3516);
+  transform-style: preserve-3d;
+}
+
+.can-label {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(-90deg);
+  transform-style: preserve-3d;
+}
+
+.can-label i {
+  position: absolute;
+  left: calc(var(--strip) / -2 - 0.5px);
+  width: calc(var(--strip) + 1px);
+  height: 100%;
+  backface-visibility: hidden;
+  background:
+    linear-gradient(rgb(255 250 240 / var(--shine)) 0 0),
+    linear-gradient(rgb(70 105 255 / var(--blue)) 0 0),
+    linear-gradient(rgb(7 9 16 / var(--shade)) 0 0),
+    linear-gradient(#d7dbe5 3%, transparent 3% 97%, #b9bec9 97%),
+    url("./label.webp") calc(var(--strip) * var(--i) * -1) 0 / calc(var(--strip) * var(--strips)) 100%;
+  transform: rotateY(calc(360deg / var(--strips) * var(--i))) translateZ(var(--round));
+}
+
+.can-lid {
+  position: absolute;
+  top: calc(var(--round) * -1);
+  left: calc(var(--round) * -1);
+  width: calc(var(--round) * 2);
+  height: calc(var(--round) * 2);
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, transparent 80%, #8b909c 81% 84%, #dfe3ec 85% 88%, #9ba1ae 90%),
+    conic-gradient(
+      from 30deg,
+      #aab0bd,
+      #eef1f6 12%,
+      #a4aab7 26%,
+      #d9dde6 44%,
+      #9aa0ae 60%,
+      #edf0f5 74%,
+      #a2a8b5 88%,
+      #aab0bd
+    );
+  transform: rotateX(90deg);
+}
+
+/* ---------- Side by side ---------- */
+@media (width > 53.75rem), (width >= 40rem) and (orientation: landscape) and (height <= 32.5rem) {
+  .spread {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(1.5rem, 4vw, 4.5rem);
+  }
+
+  .spread-stage {
+    --u: min(0.694vw, 1.3vh);
+    grid-area: 1 / 2;
+    top: 0;
+    height: 100vh;
+    margin-right: calc(var(--edge) * -1);
+  }
+
+  .spread-list {
+    grid-area: 1 / 1;
+    padding-block: 18vh 22vh;
+  }
+}
+
+/* ---------- Phones, and tablets held upright: the table stays along the top ---------- */
+@media (width <= 53.75rem) and (not ((width >= 40rem) and (orientation: landscape) and (height <= 32.5rem))) {
+  .spread {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .spread-stage {
+    --u: min(1.25vw, 0.611svh);
+    top: var(--header);
+    z-index: 2;
+    height: 47svh;
+    margin-inline: calc(var(--edge) * -1);
+    background: radial-gradient(closest-side, #4d5362, transparent) var(--color-ink);
+  }
+
+  .spread-stage::after {
+    background: linear-gradient(var(--color-ink), transparent 9%, transparent 86%, var(--color-ink));
+  }
+
+  .spread-list {
+    padding-block: 1rem 5rem;
+  }
+
+  .spread-list section {
+    margin-top: 3.5rem;
+  }
+
+  .spread-list li {
+    padding-block: 2.5rem;
+  }
+}

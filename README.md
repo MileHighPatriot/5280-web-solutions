@@ -6,7 +6,7 @@ https://5280webs.com
 
 Business website for 5280 Web Solutions (5280webs.com): websites for Front Range small businesses.
 
-Built with **Next.js 16** (static export), **TypeScript**, and **Tailwind CSS v4**. There is no animation library and no database: motion is CSS, and the tools (live preview, quote builder, blueprint, searches) run in the visitor's browser.
+Built with **Next.js 16** (static export), **TypeScript**, and **Tailwind CSS v4**. There is no animation library, no 3D library and no database: the glass letters are drawn live by the site's own code (`lib/glass/`), and the tools (live preview, quote builder, website planner, searches) run in the visitor's browser.
 
 ## Run locally
 
@@ -29,11 +29,11 @@ Everything editable lives in `data/`:
 | `data/industries.ts` | The 18 industry pages, and how they're grouped on `/industries/` |
 | `data/areas.ts` | City pages (`/areas/denver/` etc.) |
 | `data/faq.ts` | FAQ answers. Pricing answers pull numbers from `pricing.ts` |
-| `data/blueprint.ts` | The blueprint tool: each business type's sections, and its example name, headline and menu |
+| `data/blueprint.ts` | The website planner on `/blueprint/`: each business type's sections, and its example name, headline and menu |
 | `data/liveSites.ts` | The rest of the words on the preview sites |
 | `data/selfCheck.ts` | The 8 questions in the one-minute self-check on `/free-website-check/` |
 | `data/industryWords.ts` | What people call their trade ("roofer", "taco truck"), for the search on `/industries/` |
-| `data/road.ts` | Mile markers for the I-25 tape on `/areas/` |
+| `data/road.ts` | Mile markers for the I-25 map on `/areas/` |
 | `data/og.ts` | Titles and descriptions for links shared on Facebook, in texts, and so on |
 
 Change a number in `data/pricing.ts` and the pricing page, plan finder, quote builder, homepage, industry and city pages, contact form, FAQ, share text, and Google structured data all update.
@@ -50,6 +50,10 @@ Add the project to `data/projects.ts` with `client: true`, then add its slug to 
 
 Each project needs four screenshots in `public/work/`: `-desktop` (1280 × 800), `-mobile` (600 × 1298), and a `-full-desktop` and `-full-mobile` capture of the whole page.
 
+The homepage's changing screen shows four of them. Pick which in `onDevice` in `app/page.tsx`. Each needs three more pictures in `public/work/screens/`, one per size, named like the ones already there.
+
+The cards, flyer, post, mug and other samples further down the homepage (`public/made/`) are mock-ups for the concept businesses, and they're labeled as concepts. When there is real client work to show, swap it in and change the label in `components/home/Made.tsx`.
+
 ### Logos, graphics and video
 
 The list is `designGroups` in `data/services.ts`. The Services page, the contact form's choices, and the business details Google reads all follow it, so to stop offering something, delete its entry. Then search the project for its name: a few sentences, like the FAQ answer, are written by hand.
@@ -58,13 +62,13 @@ None of them has a price of its own. Logos, business cards and flyers show the p
 
 ### When the founding client spots are gone
 
-Set `open: false` under `foundingOffer` in `data/pricing.ts`, then deploy. The yellow band on the pricing page and every other mention of the offer come off the site, and the standard setup fees stay.
+Set `open: false` under `foundingOffer` in `data/pricing.ts`, then deploy. The offer comes off the pricing page and everywhere else it's mentioned, and the standard setup fees stay.
 
 ## Contact forms
 
 Forms send through [Web3Forms](https://web3forms.com) (free) to kohlton@5280webs.com. The access key is in `data/site.ts` (`web3formsKey`). It's public by design, since it only allows sending messages to that inbox. To use a different key, change it there or set `NEXT_PUBLIC_WEB3FORMS_KEY` at build time.
 
-If the visitor built a quote or a blueprint, or took the self-check, it goes along with their message.
+If the visitor built a quote or a website plan, or took the self-check, it goes along with their message.
 
 ## Deploy
 
@@ -89,14 +93,16 @@ Each of these is empty in `data/site.ts` (marked `TODO(Kohlton)`). Until it's fi
 
 ## Look and feel
 
-The site is built on a framer's tape measure. Framers set a stud every 16 inches, and tapes print those marks in red. On the web, the base unit is 16 pixels. So one inch of tape is 16px, and the red marks at 48, 64 and 80 inches land on 768, 1024 and 1280px: a tablet, a laptop and a desktop.
+The idea is **"take this page apart"**: a website is a stack of layers, and here you can see into it. The homepage opens as a normal page, then comes apart as you scroll.
 
-- **The tape always measures something real**: how wide a site is, how far down the page you are, what a plan costs, how far apart two towns are. If it isn't measuring anything, leave it out.
-- **Everything else stays quiet**: white pages, black type, flat blocks of color. No shadows, no gradients, no stock photos.
-- **Colors** are the tokens at the top of `app/globals.css`: tape yellow for buttons, stud red for marks and errors, chalk-line blue for links, focus rings and the blueprint, plus black, white and primer gray. Change one there and every page follows.
-- **Type** is Special Gothic, with Special Gothic Condensed One for headlines and numbers. Both are free Google fonts and are served from this site. The share image can't use web fonts, so it has its own copies in `assets/fonts/`.
-- **The slogan** ("Websites that elevate your business.") is `tagline` and `taglineLines` in `data/site.ts`.
-- **The preview sites** (homepage, industry pages, blueprint) are real HTML that reacts to the width of its window. Each of the 18 has its own colors, headline font and drawing. The drawings are in `components/live/`, and the looks are in `app/styles/live.css` and `live-more.css`.
+- **One thing is loud: solid blue glass.** It's drawn live in the visitor's browser, and it only ever spells something real: the company's number, a grade, a price, the visitor's own name. If it isn't saying anything, leave it out.
+- **Everything else stays quiet**: warm white pages, a charcoal "studio" for the dark sections, one typeface, and flat sheets with a visible edge. No blurry shadows, no gradients, no stock photos.
+- **Colors** are the tokens at the top of `app/globals.css`. The electric blue is kept for the glass and for things you can press. Change one there and every page follows.
+- **Type** is Mona Sans, a free font served from this site. The glass and the number in the logo use its widest, heaviest cut, which is in `assets/fonts/`.
+- **The glass is extra, never needed.** Its code loads after the page is up. Until then, and on devices without 3D, the same letters show in plain blue. It draws fewer dots on slower devices, and rests when nothing is moving.
+- **The slogan** ("Websites that elevate your business.") is `tagline` in `data/site.ts`. It's also written in the share image.
+- **The share image** (`public/og.png`, 1200 × 630) is a picture of the real glass. The icons are `app/icon.svg`, `app/favicon.ico` and `app/apple-icon.png`, and the logo Google reads is `public/logo.png`. To change one, replace the file.
+- **The preview sites** (homepage, industry pages, website planner) are real HTML that reacts to the width of its window. Each of the 18 has its own colors, headline font and drawing. The drawings are in `components/live/`, and the looks are in `app/styles/live.css` and `live-more.css`.
 - **Motion** stops for visitors who ask their device to reduce it.
 
 Styles for one part of the site live in `app/styles/`, named after the part.

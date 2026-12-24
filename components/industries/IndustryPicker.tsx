@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { type ReactNode, useState } from "react";
+import WallStage from "@/components/industries/WallStage";
 import { liveFonts } from "@/components/live/fonts";
 import LivePoster from "@/components/live/LivePoster";
 import { industryWords } from "@/data/industryWords";
@@ -32,62 +34,99 @@ function matches(item: Item, query: string[]) {
   return query.every((typed) => known.some((word) => sameWord(word, typed)));
 }
 
-/** All 18 industries as posters in their own colors, with a search that knows what trades call themselves. */
-export default function IndustryPicker({ groups }: { groups: IndustryGroup[] }) {
+/**
+ * All 18 industries, with a search that knows what trades call themselves. At the top, an example site
+ * for each is on a curved wall, and the eye goes up to whichever ones match (lib/wall). Below that
+ * they're posters in their own colors, with words. Styles: app/styles/wall.css and industries.css.
+ */
+export default function IndustryPicker({
+  title,
+  lede,
+  groups,
+  wall,
+}: {
+  title: ReactNode;
+  lede: ReactNode;
+  groups: IndustryGroup[];
+  /** The same industries in the order they hang on the wall. */
+  wall: { slug: string; label: string }[];
+}) {
+  const router = useRouter();
   const [text, setText] = useState("");
   const query = words(text).filter((word) => !filler.has(word));
   const shown = groups
     .map((group) => ({ ...group, items: group.items.filter((item) => matches(item, query)) }))
     .filter((group) => group.items.length);
-  const count = shown.reduce((sum, group) => sum + group.items.length, 0);
+  const matching = shown.flatMap((group) => group.items);
+  const count = matching.length;
+  const only = query.length && count === 1 ? matching[0] : null;
+  const found = query.length
+    ? wall.flatMap(({ slug }, i) => (matching.some((item) => item.slug === slug) ? [i] : []))
+    : null;
 
   return (
-    <div className="wrap">
-      <search className="picker-search">
-        <label htmlFor="what" className="type-3">
-          What do you do?
-        </label>
-        <div>
+    <>
+      <div className="wall night under-bar" suppressHydrationWarning>
+        <h1 className="type-1">{title}</h1>
+        <p className="wall-lede type-lede">{lede}</p>
+        <search className="wall-search">
+          <label htmlFor="what" className="type-4">
+            What do you do?
+          </label>
           <input
             id="what"
+            className="input"
             type="search"
             value={text}
             onChange={(event) => setText(event.target.value)}
+            onKeyDown={(event) => event.key === "Enter" && only && router.push(`/industries/${only.slug}/`)}
             placeholder="Plumber, food truck, yoga"
             autoComplete="off"
             enterKeyHint="search"
           />
-          <p role="status" className="type-body">
-            {!query.length
-              ? null
-              : count
-                ? `${count} ${count === 1 ? "match" : "matches"}`
-                : "Nothing here by that name yet. We can still build it, so tell us what you do."}
-          </p>
-        </div>
-      </search>
+          <div className="wall-found">
+            <p role="status">
+              {!query.length
+                ? null
+                : count
+                  ? `${count} ${count === 1 ? "match" : "matches"}`
+                  : "Nothing here by that name yet. We can still build it, so tell us what you do."}
+            </p>
+            {only ? (
+              <Link href={`/industries/${only.slug}/`} className="link font-semibold">
+                Websites for {only.audience}
+              </Link>
+            ) : null}
+          </div>
+        </search>
+        <div className="wall-space" />
+        <WallStage items={wall} found={found} />
+        <p className="wall-note">Example sites we made up to show the idea. Yours gets its own.</p>
+      </div>
 
-      {shown.map((group) => (
-        <section key={group.title} aria-label={group.title} className="picker-group">
-          <h2 className="type-2 lg:text-[length:clamp(2.5rem,4.2vw,3.75rem)]">{group.title}</h2>
-          <ul>
-            {group.items.map((item) => (
-              <li key={item.slug}>
-                <div className={`tile ${liveFonts[item.slug]}`} data-live={item.slug}>
-                  <LivePoster type={item.slug} />
-                  <h3 className="lv-h">{item.label}</h3>
-                  <div className="tile-text">
-                    <p className="type-body">{item.teaser}</p>
-                    <Link href={`/industries/${item.slug}/`} className="link font-semibold">
-                      Websites for {item.audience}
-                    </Link>
+      <div className="wrap pt-6">
+        {shown.map((group) => (
+          <section key={group.title} aria-label={group.title} className="picker-group">
+            <h2 className="type-2">{group.title}</h2>
+            <ul>
+              {group.items.map((item) => (
+                <li key={item.slug}>
+                  <div className={`tile ${liveFonts[item.slug]}`} data-live={item.slug}>
+                    <LivePoster type={item.slug} />
+                    <h3 className="lv-h">{item.label}</h3>
+                    <div className="tile-text">
+                      <p className="type-body">{item.teaser}</p>
+                      <Link href={`/industries/${item.slug}/`} className="link font-semibold">
+                        Websites for {item.audience}
+                      </Link>
+                    </div>
                   </div>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
-    </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </>
   );
 }

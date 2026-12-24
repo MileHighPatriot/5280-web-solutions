@@ -1,6 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { ogCopy } from "@/data/og";
 import { openGraphBase, site } from "@/data/site";
+import { barColor } from "@/lib/barColor";
+
+/** Most pages start in the dark. The ones that don't say so: `export const viewport = lightTop`. */
+export const darkTop: Viewport = { themeColor: barColor.night };
+export const lightTop: Viewport = { themeColor: barColor.day };
 
 /**
  * Page metadata with its own share card. `path` has a trailing slash and is the canonical, so og:url

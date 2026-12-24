@@ -4,7 +4,7 @@ import { useSyncExternalStore } from "react";
 
 /**
  * What a visitor has told us about their business, shared by every tool on the site: type a name
- * in the homepage preview and the build story, the blueprint, and the forms already know it.
+ * in the homepage preview, and the other previews, the website planner and the forms already know it.
  * Kept in this browser tab only (sessionStorage) and never sent anywhere until they send a form.
  */
 export type Visitor = {

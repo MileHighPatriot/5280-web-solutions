@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import OneTap from "@/components/industries/OneTap";
 import {
   TradeCallBar,
   TradeCta,
@@ -9,8 +10,6 @@ import {
   TradePoints,
   TradeSteps,
 } from "@/components/TradePage";
-import PhoneOnTape from "@/components/tape/PhoneOnTape";
-import { Blade, Case, Hook } from "@/components/tape/Tape";
 import Button from "@/components/ui/Button";
 import { contractQuestion, costQuestion } from "@/data/faq";
 import { pageMeta } from "@/lib/meta";
@@ -34,18 +33,10 @@ export default function HvacPage() {
         title="Can a customer call you with one tap?"
         lede="When the furnace quits, people grab their phone and call whoever's easiest to reach. If your number is just text on the page, that's one more step between them and you."
       >
-        <PhoneOnTape caption="On the phone: Quality Air, a concept project">
-          <Image
-            {...phoneShot}
-            alt="Quality Air concept site on a phone, with a call bar pinned to the bottom of the screen"
-            sizes="(min-width: 24rem) 304px, 92vw"
-            loading="eager"
-            fetchPriority="high"
-          />
-        </PhoneOnTape>
+        <OneTap />
       </TradeHead>
 
-      <section aria-labelledby="no-heat" className="on-chalk bg-chalk text-white">
+      <section aria-labelledby="no-heat">
         <div className="wrap section">
           <h2 id="no-heat" className="type-1 mb-14">
             Built for the no-heat call.
@@ -69,39 +60,41 @@ export default function HvacPage() {
         </div>
       </section>
 
-      <section aria-labelledby="problems" className="wrap section">
-        <h2 id="problems" className="type-1 mb-14 max-w-[18ch]">
-          What I keep running into on HVAC sites
-        </h2>
-        <TradePoints
-          wrong
-          points={[
-            {
-              title: "The number can't be tapped.",
-              body: "It's on the page, but on a phone it's just text. People have to copy it or type it in.",
-            },
-            {
-              title: "No emergency line up top.",
-              body: "If you do after-hours calls, nobody can tell until they dig.",
-            },
-            {
-              title: "Maintenance plans are missing.",
-              body: "Tune-up plans keep customers coming back, but a lot of sites never mention them.",
-            },
-          ]}
-        />
+      <section aria-labelledby="problems" className="bg-stone">
+        <div className="wrap section">
+          <h2 id="problems" className="type-1 mb-14 max-w-[18ch]">
+            What I keep running into on HVAC sites
+          </h2>
+          <TradePoints
+            wrong
+            points={[
+              {
+                title: "The number can't be tapped.",
+                body: "It's on the page, but on a phone it's just text. People have to copy it or type it in.",
+              },
+              {
+                title: "No emergency line up top.",
+                body: "If you do after-hours calls, nobody can tell until they dig.",
+              },
+              {
+                title: "Maintenance plans are missing.",
+                body: "Tune-up plans keep customers coming back, but a lot of sites never mention them.",
+              },
+            ]}
+          />
+        </div>
       </section>
 
-      <section aria-labelledby="concept" className="bg-primer">
-        <div className="wrap section grid gap-x-20 gap-y-14 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-center">
-          <PhoneOnTape className="[--phone:27rem]">
+      <section aria-labelledby="concept">
+        <div className="wrap section grid grid-cols-[minmax(0,1fr)] gap-x-20 gap-y-14 pt-0 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-center">
+          <div className="phone">
             <Image
               {...phoneShot}
               alt="The bottom of the Quality Air site on a phone: a call button that stays put and reads “After hours: emergency line on”"
               sizes="(min-width: 30rem) 432px, 92vw"
-              className="aspect-[780/860] object-cover object-bottom"
+              className="aspect-[780/1180] w-full object-cover object-bottom"
             />
-          </PhoneOnTape>
+          </div>
           <div>
             <h2 id="concept" className="type-1">
               Quality Air Heating &amp; Cooling
@@ -129,13 +122,14 @@ export default function HvacPage() {
             I can build a page that sells your maintenance plans, so a tune-up customer becomes a customer for years.
           </p>
         </div>
-        <div className="year-tape" aria-hidden="true">
-          <Hook />
-          <Blade max={12} every={1} studs={[5, 9]} label={(n) => months[n - 1]} />
-          <Case>
-            <span className="text-[1.75rem]">1 year</span>
-          </Case>
-        </div>
+        {/* The two visits, on a year. The list under it says the same in words. */}
+        <ul className="year" aria-hidden="true">
+          {months.map((month) => (
+            <li key={month} data-visit={month === "May" || month === "Sep" || undefined}>
+              {month}
+            </li>
+          ))}
+        </ul>
         <ul className="mt-10 grid gap-x-12 gap-y-8 md:grid-cols-3">
           {[
             { title: "Fall furnace check.", body: "One visit before the first cold snap." },
@@ -144,7 +138,7 @@ export default function HvacPage() {
           ].map((plan) => (
             <li key={plan.title}>
               <h3 className="type-3">{plan.title}</h3>
-              <p className="type-body mt-2">{plan.body}</p>
+              <p className="type-body mt-2 text-quiet">{plan.body}</p>
             </li>
           ))}
         </ul>

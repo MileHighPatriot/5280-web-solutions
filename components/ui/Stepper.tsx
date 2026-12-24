@@ -18,12 +18,12 @@ export default function Stepper({
   onChange: (value: number) => void;
 }) {
   const button =
-    "flex h-11 w-11 items-center justify-center text-black transition-colors duration-150 hover:bg-tape disabled:opacity-35 disabled:hover:bg-transparent";
+    "flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-strong transition-colors duration-150 hover:bg-blue hover:text-white disabled:cursor-default disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-strong";
   return (
     <span
       role="group"
       aria-label={label}
-      className="inline-flex items-stretch rounded-sm shadow-[inset_0_0_0_2px_#000]"
+      className="inline-flex items-stretch rounded-full shadow-[inset_0_0_0_1.5px_var(--tone-strong)]"
     >
       <button
         type="button"
@@ -36,7 +36,7 @@ export default function Stepper({
       </button>
       <output
         aria-live="polite"
-        className="type-num flex min-w-11 items-center justify-center text-[1.65rem] leading-none text-black"
+        className="flex min-w-9 items-center justify-center text-[1.25rem] font-semibold text-strong"
       >
         {value}
       </output>

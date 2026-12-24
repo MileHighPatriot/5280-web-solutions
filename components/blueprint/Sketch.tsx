@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
+import LivePoster from "@/components/live/LivePoster";
 import type { Block, BlueprintPreset } from "@/data/blueprint";
 import { curly } from "@/lib/text";
 
-/** How a draftsman marks a photo: a box with its corners crossed. */
+/** Where a photo goes. */
 const Photo = ({ children, className = "" }: { children?: ReactNode; className?: string }) => (
   <span className={`bp-photo ${className}`}>{children ? <span>{children}</span> : null}</span>
 );
@@ -237,7 +238,9 @@ export function HeroDrawing({ preset, town }: { preset: BlueprintPreset; town: s
           <Box>{curly(preset.ctas[1])}</Box>
         </span>
       </span>
-      <Photo className="bp-hero-photo" />
+      <span className="bp-photo bp-hero-photo" data-live={preset.slug}>
+        <LivePoster type={preset.slug} />
+      </span>
     </span>
   );
 }

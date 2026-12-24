@@ -1,6 +1,6 @@
 /* The live preview sites (components/live/LiveSite.tsx).
 
-   Units: 1em = 16px of the site being shown = one inch of tape. The site is a size container, and
+   Units: 1em = 16px of the site being shown. The site is a size container, and
    its breakpoints are written in em, so they fire at the site's own 768 and 1024px however small
    it's drawn. Whatever holds a site is a size container called "screen" (.lv-screen); short
    screens get tighter type so the buttons always show. */

@@ -801,6 +801,36 @@ export const industryGroups: { title: string; slugs: string[] }[] = [
   { title: "Auto, outdoors & events", slugs: ["auto-shops", "outdoor-recreation", "photographers-events"] },
 ];
 
+/** Names that would be too long to fit under a screen. */
+const shorter: Record<string, string> = {
+  "auto-shops": "Auto shops",
+  "childcare-education": "Childcare",
+  churches: "Churches",
+  contractors: "Contractors",
+  "breweries-bars": "Breweries & bars",
+  fitness: "Gyms & fitness",
+  "health-wellness": "Health & wellness",
+  landscaping: "Landscaping",
+  nonprofits: "Nonprofits",
+  "outdoor-recreation": "Outdoor recreation",
+  "photographers-events": "Photographers",
+  "professional-services": "Professionals",
+  "real-estate": "Real estate",
+  restaurants: "Restaurants",
+  retail: "Local shops",
+};
+
+/**
+ * The wall of example sites on /industries/, left to right and then down: one group above another.
+ * public/made/sites.jpg has a picture of each (components/live/LiveSite.tsx at 1280 by 800) in this order.
+ */
+export const wallIndustries = [0, 1, 2].flatMap((row) =>
+  [5, 0, 1, 2, 3, 4].map((group) => {
+    const { slug, label } = industries.find((item) => item.slug === industryGroups[group].slugs[row])!;
+    return { slug, label: shorter[slug] ?? label };
+  }),
+);
+
 /** The short list shown in the header menus. Every industry is on /industries/. */
 export const menuIndustries = [
   "contractors",

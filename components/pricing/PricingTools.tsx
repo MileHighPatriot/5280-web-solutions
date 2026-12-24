@@ -23,11 +23,10 @@ export default function PricingTools() {
 
   return (
     <>
-      <section id="plan-finder" aria-labelledby="finder" className="on-black bg-black text-white">
+      <section id="plan-finder" aria-labelledby="finder" className="night">
         <div className="wrap section">
           <SectionHead
             id="finder"
-            dark
             className="mb-12 sm:mb-16"
             title="Not sure which plan? Answer three questions."
             lede="Your recommendation and a cost comparison update as you choose. No email required."
@@ -41,7 +40,7 @@ export default function PricingTools() {
           id="add-ons"
           className="mb-10 sm:mb-12"
           title="Need a little extra? Add it to any plan."
-          lede="Available on both monthly plans and custom builds. Tick what you want and the tape pulls out to the price of your full first year."
+          lede="Available on both monthly plans and custom builds. Tick what you want and watch the price of your full first year change."
         />
         <QuoteBuilder quote={quote} onChange={setOwn} />
       </section>

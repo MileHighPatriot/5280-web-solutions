@@ -85,8 +85,8 @@ export default function PlanFinder({ onPriceIt }: { onPriceIt: (plan: PlanId) =>
 
       <div className="flex flex-col">
         <div aria-live="polite">
-          <p className="text-chalkdust">Your best fit</p>
-          <p className="type-2 mt-1 text-white">{planTitle}</p>
+          <p className="text-quiet">Your best fit</p>
+          <p className="type-1 mt-1">{planTitle}</p>
           <ul className="type-body mt-5 grid gap-2.5">
             {reasons.map((reason) => (
               <CheckItem key={reason}>{reason}</CheckItem>
@@ -94,18 +94,18 @@ export default function PlanFinder({ onPriceIt }: { onPriceIt: (plan: PlanId) =>
           </ul>
         </div>
 
-        <div className="mt-9 border-t border-white/30 pt-6">
+        <div className="mt-9 border-t border-rule pt-6">
           <p className="type-4">Estimated total cost</p>
           <div className="mt-4 grid gap-6">
             {["First year", "After two years"].map((label, index) => (
               <div key={label}>
-                <p className="mb-2 text-chalkdust">{label}</p>
+                <p className="mb-2 text-quiet">{label}</p>
                 <Cost label={`${tier.name} monthly`} value={tierYears[index]} max={max} pick={!recommendCustom} />
                 <Cost label="Custom build" value={customYears[index]} max={max} pick={recommendCustom} />
               </div>
             ))}
           </div>
-          <p className="type-small mt-5 text-chalkdust">
+          <p className="type-small mt-5 text-quiet">
             {minutes
               ? `Estimated with starting prices and about ${minutes < 60 ? `${minutes} minutes` : `${minutes / 60} hours`} of edits a month, at ${money(hourlyRate)} an hour for any time that isn\u2019t included.`
               : "Estimated with starting prices."}{" "}
@@ -118,7 +118,7 @@ export default function PlanFinder({ onPriceIt }: { onPriceIt: (plan: PlanId) =>
           <Link href={`/contact/?plan=${planId}`} className={buttonClass("primary")}>
             Get started with {recommendCustom ? "a custom build" : tier.name}
           </Link>
-          <button type="button" onClick={() => onPriceIt(planId)} className={buttonClass("outline-white")}>
+          <button type="button" onClick={() => onPriceIt(planId)} className={buttonClass("outline")}>
             Price it with extras
           </button>
         </div>
@@ -141,8 +141,8 @@ function Question<T extends string>({
   const name = useId();
   return (
     <fieldset>
-      <legend className="type-4 text-white">{legend}</legend>
-      <div className={`mt-3 grid gap-2 ${options.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
+      <legend className="type-3">{legend}</legend>
+      <div className={`mt-4 grid gap-2.5 ${options.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
         {options.map((option) => (
           <label key={option.value} className="relative cursor-pointer">
             <input
@@ -153,10 +153,8 @@ function Question<T extends string>({
               onChange={() => onChange(option.value)}
               className="peer pick-input"
             />
-            <span className="block h-full rounded-sm bg-graphite p-4 text-chalkdust transition-colors duration-150 peer-checked:bg-tape peer-checked:text-black peer-focus-visible:outline-3 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-tape hover:bg-[#333330] peer-checked:hover:bg-tape">
-              <span className={`block font-semibold ${value === option.value ? "text-black" : "text-white"}`}>
-                {option.label}
-              </span>
+            <span className="block h-full rounded-md bg-sheet p-4 text-quiet transition-colors duration-150 peer-checked:bg-blue peer-checked:text-white peer-focus-visible:outline-3 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-sky hover:bg-seam peer-checked:hover:bg-blue sm:p-5">
+              <span className="block font-semibold text-white">{option.label}</span>
               <span className="type-small mt-1 block">{option.hint}</span>
             </span>
           </label>
@@ -166,20 +164,18 @@ function Question<T extends string>({
   );
 }
 
-/** One line of the cost comparison: a length of tape as long as it costs. */
+/** One line of the cost comparison: a bar as long as it costs. */
 function Cost({ label, value, max, pick }: { label: string; value: number; max: number; pick: boolean }) {
   return (
-    <p className="mb-1.5 grid grid-cols-[8.25rem_1fr] items-center gap-3">
-      <span className={pick ? "font-semibold text-white" : "text-chalkdust"}>{label}</span>
+    <p className="mb-1.5 grid grid-cols-[8.75rem_1fr] items-center gap-3">
+      <span className={pick ? "font-semibold" : "text-quiet"}>{label}</span>
       <span className="flex items-center gap-3">
         <span
           aria-hidden="true"
-          className={`cost-bar ticks ${pick ? "bg-tape" : "bg-[#8b8d86]"}`}
+          className={`cost-bar ${pick ? "bg-blue" : "bg-seam"}`}
           style={{ "--share": value / max } as CSSProperties}
         />
-        <span className={`type-num text-[1.35rem] leading-none ${pick ? "text-white" : "text-chalkdust"}`}>
-          {money(value)}
-        </span>
+        <span className={`type-num text-[1.375rem] tracking-[-0.03em] ${pick ? "" : "text-quiet"}`}>{money(value)}</span>
       </span>
     </p>
   );

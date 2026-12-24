@@ -4,9 +4,9 @@ import { useSyncExternalStore } from "react";
 import { type Block, type BlockVariant, type BlueprintPreset, blocksFor } from "@/data/blueprint";
 
 /**
- * The plan drawn on /blueprint/, in inches of tape. A desktop screen is 80 inches wide, so that's
- * the width of the sheet, and every section sits on a whole inch. Sections never overlap: each one
- * slides up until it meets the one above it.
+ * The plan laid out on /blueprint/, in units of 16 pixels. The desktop screen it's for is 1280 pixels
+ * wide, so the page is 80 units across, and every section sits on a whole one. Sections never
+ * overlap: each one slides up until it meets the one above it.
  */
 export type Rect = { x: number; y: number; w: number; h: number };
 export type Rects = Record<string, Rect>;

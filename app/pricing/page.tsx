@@ -4,10 +4,10 @@ import Faq, { faqJsonLd } from "@/components/Faq";
 import JsonLd from "@/components/JsonLd";
 import CompareTable from "@/components/pricing/CompareTable";
 import Plans from "@/components/pricing/Plans";
+import PriceStage from "@/components/pricing/PriceStage";
 import PricingTools from "@/components/pricing/PricingTools";
 import Button from "@/components/ui/Button";
 import CheckItem from "@/components/ui/CheckItem";
-import PageHead from "@/components/ui/PageHead";
 import SectionHead from "@/components/ui/SectionHead";
 import { foundingQuestion, pricingFaq } from "@/data/faq";
 import {
@@ -45,7 +45,7 @@ export default function PricingPage() {
     <>
       <JsonLd data={faqJsonLd(pricingFaq)} />
 
-      <PageHead
+      <PriceStage
         title="Two ways to work with us."
         lede={
           <>
@@ -57,19 +57,12 @@ export default function PricingPage() {
             .
           </>
         }
-      >
-        <div className="flex flex-wrap gap-3">
-          <Button href="#monthly">Monthly plans</Button>
-          <Button href="#flat-fee" variant="outline">
-            One-time custom build
-          </Button>
-        </div>
-      </PageHead>
+      />
 
       {foundingOffer.open ? (
-        <section aria-label={foundingOffer.label} className="on-tape bg-tape text-black">
-          <div className="wrap grid gap-x-16 gap-y-5 py-10 sm:py-12 lg:grid-cols-[1fr_1.2fr] lg:items-center">
-            <p className="type-3 max-w-[22ch]">Free setup for our first {spots} monthly clients.</p>
+        <section aria-label={foundingOffer.label} className="wrap pt-[clamp(3rem,8vh,5.5rem)]">
+          <div className="slab grid gap-x-16 gap-y-5 p-6 sm:p-10 lg:grid-cols-[1fr_1.2fr] lg:items-center">
+            <p className="type-2 max-w-[14ch]">Free setup for our first {spots} monthly clients.</p>
             <div>
               <p className="type-body max-w-[68ch]">
                 <strong className="font-semibold">{foundingOffer.label}:</strong> the first {spots} eligible monthly
@@ -79,7 +72,7 @@ export default function PricingPage() {
               </p>
               <Button
                 href={`/contact/?ask=${encodeURIComponent(foundingQuestion)}#request`}
-                variant="black"
+                variant="ink"
                 className="mt-5"
               >
                 Ask if a spot is open
@@ -105,31 +98,29 @@ export default function PricingPage() {
           </ul>
         </SectionHead>
         <Plans />
-        <p className="type-body mt-16 max-w-[75ch]">
+        <p className="type-body mt-16 max-w-[75ch] text-quiet">
           The setup fee is a one-time payment made upfront, separate from your monthly price. Prices shown are starting
           rates for the page count on each plan. Need more? Extra pages start at {money(extraPagePrice.min)} each, and
           other work past your plan is {money(hourlyRate)} an hour.
         </p>
       </section>
 
-      <section id="flat-fee" aria-labelledby="flat-fee-title" className="bg-primer">
+      <section id="flat-fee" aria-labelledby="flat-fee-title" className="bg-stone">
         <div className="wrap section grid gap-x-16 gap-y-10 lg:grid-cols-2">
           <div>
-            <h2 id="flat-fee-title" className="type-2">
+            <h2 id="flat-fee-title" className="type-2 max-w-[17ch]">
               Prefer to pay once and own it outright?
             </h2>
-            <p className="mt-8 flex flex-wrap items-baseline gap-x-3">
+            <p className="mt-9 flex flex-wrap items-baseline gap-x-3 gap-y-4">
               <span className="type-lede">from</span>
-              <span className="type-num mark text-[clamp(2.75rem,5vw,4.25rem)] leading-[1.1] text-black">
-                {money(customBuild.from)}
-              </span>
+              <span className="type-num text-[clamp(3.75rem,6.4vw,6.5rem)] leading-[0.9]">{money(customBuild.from)}</span>
               <span className="type-lede">for a one-time custom build</span>
             </p>
-            <p className="type-lede mt-3">
+            <p className="type-lede mt-5">
               Hosting and maintenance after launch is optional, from{" "}
-              <strong className="font-semibold text-black">{money(customBuild.careFrom)}/mo</strong>.
+              <strong className="font-semibold">{money(customBuild.careFrom)}/mo</strong>.
             </p>
-            <Button href="/contact/?plan=flat-fee" variant="black" className="mt-8 hover:bg-tape">
+            <Button href="/contact/?plan=flat-fee" className="mt-8">
               Request a quote
             </Button>
           </div>
@@ -139,7 +130,7 @@ export default function PricingPage() {
                 <CheckItem key={item}>{item}</CheckItem>
               ))}
             </ul>
-            <p className="type-body mt-7 border-t-2 border-black pt-5">
+            <p className="type-body mt-7 border-t border-edge pt-5">
               Hosting and maintenance doesn&rsquo;t include content edits. Those are {money(hourlyRate)} an hour, and
               we&rsquo;ll quote them before we start.
             </p>
@@ -151,7 +142,7 @@ export default function PricingPage() {
         <h2 id="every-build" className="type-2">
           Included with every website, either way
         </h2>
-        <ul className="type-lede grid content-center gap-4 text-black">
+        <ul className="type-lede grid content-center gap-4">
           {everyBuild.map((item) => (
             <CheckItem key={item}>{item}</CheckItem>
           ))}
@@ -160,7 +151,7 @@ export default function PricingPage() {
 
       <PricingTools />
 
-      <section aria-labelledby="alternatives" className="bg-primer">
+      <section aria-labelledby="alternatives" className="bg-stone">
         <div className="wrap section">
           <SectionHead
             id="alternatives"
@@ -202,13 +193,13 @@ export default function PricingPage() {
         />
       </section>
 
-      <section aria-labelledby="pricing-faq" className="wrap pb-[clamp(4.5rem,9vw,8.5rem)]">
+      <section aria-labelledby="pricing-faq" className="wrap pb-[clamp(5rem,13vh,9.5rem)]">
         <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[0.7fr_1fr]">
           <div className="lg:sticky lg:top-[calc(var(--header)+3rem)] lg:self-start">
             <h2 id="pricing-faq" className="type-2">
               The fine print, in plain English
             </h2>
-            <p className="type-lede mt-6 max-w-[40ch]">
+            <p className="type-lede mt-6 max-w-[40ch] text-quiet">
               Still unsure which option fits? Call or text{" "}
               <a href={site.phoneHref} className="link font-semibold whitespace-nowrap">
                 {site.phoneDisplay}
@@ -224,7 +215,7 @@ export default function PricingPage() {
       </section>
 
       <section aria-label="Custom projects" className="wrap pb-24">
-        <p className="type-lede border-t-2 border-black pt-6">
+        <p className="type-lede border-t border-rule pt-8">
           Need something more custom, like online booking, e-commerce, or ad management?{" "}
           <Link href="/contact/" className="link font-semibold">
             Let&rsquo;s talk about your specific business.

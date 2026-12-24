@@ -4,38 +4,13 @@ import { ViewTransition } from "react";
 import { kindOf, type Project } from "@/data/projects";
 import { curly } from "@/lib/text";
 
-/** One project: its homepage standing on tape, then what it is. Styles: app/styles/work.css. */
-export default function SiteCard({
-  project,
-  phone = false,
-  eager = false,
-  sizes,
-}: {
-  project: Project;
-  /** Show it on a phone instead of a desktop. */
-  phone?: boolean;
-  /** For the first one on a page. */
-  eager?: boolean;
-  sizes: string;
-}) {
+/** One project: its homepage, then what it is. Styles: app/styles/work.css. */
+export default function SiteCard({ project, sizes }: { project: Project; sizes: string }) {
   return (
     <>
       <ViewTransition name={`project-${project.slug}`} share="shot" update="shot" default="none">
         <Link href={`/work/${project.slug}/`} tabIndex={-1} aria-hidden="true" className="work-shot">
-          {phone ? (
-            <Image src={project.images.mobile} alt="" width={600} height={1298} sizes={sizes} />
-          ) : (
-            <Image
-              src={project.images.desktop}
-              alt=""
-              width={1280}
-              height={800}
-              sizes={sizes}
-              loading={eager ? "eager" : "lazy"}
-              fetchPriority={eager ? "high" : "auto"}
-            />
-          )}
-          <span className="work-tape ticks" />
+          <Image src={project.images.desktop} alt="" width={1280} height={800} sizes={sizes} />
         </Link>
       </ViewTransition>
       <div className="work-text">

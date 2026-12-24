@@ -28,7 +28,7 @@ export default function Features({
         return (
           <li key={block.id}>
             <button type="button" aria-pressed={on} className="bp-feature" onClick={() => onToggle(block.id)}>
-              <span className={on ? "tick" : ""}>
+              <span className="bp-mark">
                 {on ? <CheckIcon className="h-5 w-5" /> : <PlusIcon className="h-4 w-4" />}
               </span>
               <span>
@@ -43,13 +43,13 @@ export default function Features({
   );
 
   return (
-    <section aria-labelledby="bp-features" className="bp-features">
+    <section aria-labelledby="bp-features" className="day slab bp-features">
       <div className="bp-features-head">
         <h2 id="bp-features" tabIndex={-1} className="type-3 outline-none">
           Add or remove features
         </h2>
         <p className="mt-2 text-quiet">
-          {placed.size} on your blueprint, {blocks.length - placed.size} more to try
+          {placed.size} on your plan, {blocks.length - placed.size} more to try
         </p>
         <label htmlFor="bp-search" className="sr-only">
           Search features

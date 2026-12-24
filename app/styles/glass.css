@@ -1,0 +1,60 @@
+/* Glass that stands in the page: a grade, a name, "404". The words are there in plain blue first, and
+   stay if 3D isn't available. See components/glass/GlassWord.tsx. */
+
+.glass-word {
+  position: relative;
+  display: grid;
+  place-items: center;
+  container-type: size;
+  touch-action: pan-y;
+}
+
+.glass-word canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  /* The light a letter throws lands below it, so it fades out instead of stopping at the edge. */
+  mask-image: linear-gradient(#000 84%, transparent);
+}
+
+/* What the polished floor shows of the glass standing on it. */
+.glass-word .glass-floor {
+  bottom: auto;
+  opacity: 0.5;
+  mask-image: linear-gradient(rgb(0 0 0 / 0.9), transparent 92%);
+}
+
+/* Until there's glass, and again if it has to stop, the words show on their own. */
+.glass-word:not([data-drawn]) canvas {
+  visibility: hidden;
+}
+
+.glass-word p {
+  max-width: 88cqw;
+  max-height: 100%;
+  color: var(--color-blue);
+  font-size: min(15cqw, 46cqh);
+  line-height: 0.95;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.night .glass-word p {
+  color: #6f88ff;
+}
+
+.glass-word[data-drawn] p {
+  opacity: 0;
+}
+
+.glass-grade p {
+  font-size: min(70cqw, 101cqh);
+  line-height: 0.75;
+}
+
+.glass-lost p {
+  font-size: min(31cqw, 90cqh);
+  line-height: 0.8;
+}

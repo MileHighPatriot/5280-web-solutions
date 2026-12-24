@@ -1,259 +1,22 @@
-/* ---------- A phone page with notes (components/services/PhonePlan.tsx) ---------- */
-.phone-plan {
-  /* Smaller on small phones, so the notes keep 7.25rem and fit on one line. */
-  --in: min(0.62rem, (100vw - 2 * var(--gutter) - 7.25rem) / 24.375);
-  --blade: 2rem;
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  align-items: start;
-}
-
-.phone-plan > div {
-  width: calc(var(--in) * 24.375);
-}
-
-.phone-plan-window {
-  overflow: hidden;
-  border-radius: 1.5rem 1.5rem 0 0;
-  background: var(--color-primer-2);
-  font-size: var(--in);
-}
-
-.phone-plan .lv-screen {
-  height: 42em;
-}
-
-/* Each note hangs from a line drawn out from the edge of the phone, level with what it's about.
-   --at is a starting guess in inches; the component then measures the real part. */
-.phone-plan-notes {
-  position: relative;
-  align-self: stretch;
-  color: var(--color-black);
-  font-weight: 600;
-}
-
-.phone-plan-notes li {
-  position: absolute;
-  top: calc(1.75rem + var(--in) * var(--at));
-  left: 0;
-  right: 0;
-  padding: 0.35rem 0 0 0.625rem;
-  border-top: 2px solid var(--color-stud);
-  font-size: 0.875rem;
-  line-height: 1.2;
-}
-
-@media (min-width: 48rem) {
-  .phone-plan {
-    --in: 0.86rem;
-    --blade: 2.75rem;
-    grid-template-columns: max-content 13rem;
-  }
-
-  .phone-plan-notes li {
-    padding: 0.5rem 0 0 1.25rem;
-    font-size: 1.125rem;
-  }
-}
-
-/* ---------- A map listing (components/services/Listing.tsx) ---------- */
-.listing > div {
-  overflow: hidden;
-  border-radius: var(--radius-lg);
-  background: var(--color-white);
-}
-
-.listing-search {
-  padding: 1rem 1.25rem;
-  border-bottom: 2px solid var(--color-black);
-  color: var(--color-black);
-  font-size: 1.1875rem;
-}
-
-/* The Front Range from above: blocks, the mountains to the west, and I-25. */
-.listing-map {
-  position: relative;
-  height: clamp(13rem, 24vw, 17rem);
-  background:
-    linear-gradient(97deg, transparent 62%, var(--color-tape) 62% 63.6%, transparent 63.6%),
-    linear-gradient(3deg, transparent 56%, #fff 56% 59%, transparent 59%),
-    linear-gradient(94deg, #c4d3b9 23%, transparent 23%),
-    repeating-linear-gradient(90deg, transparent 0 2.4rem, #fff 2.4rem 2.6rem),
-    repeating-linear-gradient(0deg, transparent 0 2.4rem, #fff 2.4rem 2.6rem), #dfe3da;
-}
-
-.listing-pin {
-  position: absolute;
-  top: 46%;
-  left: 47%;
-  display: flex;
-  align-items: center;
-  gap: 0.375rem;
-  max-width: 80%;
-  padding: 0.6rem 0.9rem;
-  translate: -50% -100%;
-  border-radius: var(--radius-sm);
-  background: var(--color-black);
-  color: var(--color-white);
-  font-weight: 600;
-  line-height: 1.2;
-}
-
-.listing-pin::after {
-  content: "";
-  position: absolute;
-  top: calc(100% - 1px);
-  left: 50%;
-  width: 1.1rem;
-  height: 0.7rem;
-  translate: -50% 0;
-  background: inherit;
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-}
-
-.listing-card {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  justify-content: space-between;
-  gap: 1rem 2rem;
-  padding: 1.25rem;
-}
-
-.listing-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.listing-actions span {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.6rem 0.9rem;
-  border-radius: var(--radius-sm);
-  background: var(--color-primer);
-  color: var(--color-black);
-  font-weight: 600;
-  line-height: 1.2;
-}
-
-.listing-actions span:first-child {
-  background: var(--color-tape);
-}
-
-/* ---------- Steps on a tape (components/services/StepTape.tsx) ---------- */
-.step-tape {
-  --case: 8rem;
-  --case-h: 5.5rem;
-  --blade: 3.25rem;
-}
-
-.step-tape-pull {
-  display: none;
-}
-
-.step-tape ol {
-  display: grid;
-  gap: 2.25rem;
-}
-
-.step-tape li {
-  position: relative;
-  padding-left: 3.75rem;
-}
-
-.step-tape-num {
-  position: absolute;
-  top: -0.15rem;
-  left: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  background: var(--color-stud);
-  color: var(--color-white);
-  font-size: 1.75rem;
-  line-height: 1;
-}
-
-@media (min-width: 64rem) {
-  .step-tape {
-    container-type: inline-size;
-  }
-
-  /* Equal lengths of blade, then the case. The marks print at the start of each length. */
-  .step-tape-pull {
-    --in: calc((100cqi - var(--case)) / 4 / var(--steps));
-    position: relative;
-    display: flex;
-    align-items: flex-end;
-  }
-
-  .step-tape-pull .blade {
-    flex: 1;
-  }
-
-  .step-tape-pull .blade .stud {
-    left: calc(var(--n) * 4 * var(--in));
-    padding-inline: 0.45em;
-    translate: none;
-  }
-
-  .step-tape-pull .blade .stud:nth-child(2) {
-    left: 1.5rem;
-  }
-
-  .step-tape ol {
-    grid-template-columns: repeat(var(--steps), 1fr);
-    gap: 0;
-    width: calc(100% - var(--case));
-    padding-top: 1.75rem;
-  }
-
-  .step-tape li {
-    padding: 0 2rem 0 0;
-  }
-
-  .step-tape-num {
-    display: none;
-  }
-}
-
 /* ---------- Launch checklist (components/services/LaunchCard.tsx) ---------- */
-.launch-card {
-  border: 3px solid var(--color-black);
-  background: var(--color-white);
-}
-
-.launch-card-head {
-  padding: 1rem 1.25rem 0.85rem;
-  background: var(--color-black);
-  color: var(--color-white);
-  font: 400 1.75rem / 1 var(--font-display);
-}
-
 .launch-card li {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1.25rem;
-  padding: 0.75rem 0.75rem 0.75rem 1.25rem;
-  border-bottom: 1px solid var(--color-line);
-  color: var(--color-black);
+  margin-inline: 1.5rem;
+  padding-block: 0.8125rem;
+  border-top: 1px solid var(--tone-rule);
   font-size: 1.0625rem;
   line-height: 1.35;
 }
 
 .launch-tick {
-  display: flex;
   flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  box-shadow: inset 0 0 0 2px var(--color-black);
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--tone-edge);
 }
 
 .launch-tick > :first-child {
@@ -261,14 +24,23 @@
   width: 100%;
   height: 100%;
   place-items: center;
-  background: var(--color-tape);
-  box-shadow: inset 0 0 0 2px var(--color-black);
+  border-radius: inherit;
+  background: var(--color-blue);
+  color: var(--color-white);
 }
 
 .launch-card-live {
-  padding: 1.1rem 1.25rem;
-  color: var(--color-black);
+  margin-inline: 1.5rem;
+  padding-block: 1.25rem 1.5rem;
+  border-top: 1px solid var(--tone-rule);
   font-size: 1.1875rem;
+}
+
+@media (min-width: 40rem) {
+  .launch-card li,
+  .launch-card-live {
+    margin-inline: 2rem;
+  }
 }
 
 @supports (animation-timeline: view()) {
@@ -284,10 +56,12 @@
 @keyframes sign-off {
   0%,
   55% {
-    clip-path: inset(0 100% 0 0);
+    transform: scale(0);
   }
-  80%,
+  80% {
+    transform: scale(1.08);
+  }
   100% {
-    clip-path: inset(0);
+    transform: none;
   }
 }

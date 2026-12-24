@@ -1,24 +1,22 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-type Variant = "primary" | "black" | "outline" | "outline-white";
+type Variant = "primary" | "ink" | "outline";
 
-/* Flat fills, square-ish corners. Hover inverts, so the change is plain without any movement. */
+/** Blue is for the main thing to do. `outline` takes the colour of whichever room it's in. */
 const variants: Record<Variant, string> = {
-  primary: "bg-tape text-black hover:bg-black hover:text-white",
-  /** For yellow panels. */
-  black: "bg-black text-white hover:bg-white hover:text-black",
-  outline: "text-black shadow-[inset_0_0_0_2px_#000] hover:bg-black hover:text-white",
-  "outline-white": "text-white shadow-[inset_0_0_0_2px_#fff] hover:bg-white hover:text-black",
+  primary: "bg-blue text-white hover:bg-blue-deep",
+  ink: "bg-ink text-paper hover:bg-blue",
+  outline: "text-strong shadow-[inset_0_0_0_1.5px_var(--tone-strong)] hover:bg-strong hover:text-ground",
 };
 
 const sizes = {
-  md: "min-h-12 px-5 text-[1rem]",
-  lg: "min-h-14 px-6 text-[1.0625rem]",
+  md: "min-h-11 px-5 text-[0.9375rem]",
+  lg: "min-h-14 px-7 text-[1.0625rem]",
 };
 
 export function buttonClass(variant: Variant = "primary", size: keyof typeof sizes = "lg", className = "") {
-  return `inline-flex items-center justify-center gap-2.5 rounded-sm py-2.5 text-center leading-tight font-semibold transition-colors duration-150 ${sizes[size]} ${variants[variant]} ${className}`;
+  return `inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-full py-2.5 text-center leading-tight font-semibold transition-colors duration-150 ${sizes[size]} ${variants[variant]} ${className}`;
 }
 
 type ButtonProps = {

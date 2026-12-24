@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { navItem } from "@/components/Header";
 import { ChevronIcon } from "@/components/ui/icons";
+import { navItem } from "@/components/ui/navItem";
 import { industries, menuIndustries } from "@/data/industries";
 import { services } from "@/data/services";
 import { curly } from "@/lib/text";
@@ -83,7 +83,7 @@ export default function ServicesMenu({ active }: { active: boolean }) {
         aria-expanded={open}
         aria-controls="services-menu"
         onClick={toggle}
-        className={navItem(active || open)}
+        className={`cursor-pointer ${navItem(active || open)}`}
       >
         Services
         <ChevronIcon className={`h-3.5 w-3.5 ${open ? "rotate-180" : ""}`} />
@@ -92,34 +92,34 @@ export default function ServicesMenu({ active }: { active: boolean }) {
       <div
         id="services-menu"
         inert={!open}
-        className={`on-black absolute inset-x-0 top-full z-50 bg-black text-white transition-[clip-path,visibility] duration-300 ease-pull ${
+        className={`day absolute inset-x-0 top-full z-50 border-t border-rule bg-pane transition-[clip-path,visibility] duration-300 ease-settle ${
           open ? "visible [clip-path:inset(0)]" : "invisible [clip-path:inset(0_0_100%_0)]"
         }`}
       >
-        <div className="wrap grid grid-cols-[1.35fr_1fr] gap-x-12 pt-10 pb-8 xl:gap-x-20">
+        <div className="wrap grid grid-cols-[1.35fr_1fr] gap-x-12 pt-10 pb-9 xl:gap-x-24">
           <div>
-            <h2 className="type-small font-normal text-chalkdust">What we do</h2>
+            <h2 className="type-small text-quiet">What we do</h2>
             <ul className="mt-4 grid grid-cols-2 gap-x-10 gap-y-7">
               {services.map((service) => (
                 <li key={service.id} className="last:odd:col-span-2">
                   <Link href={`/services/#${service.id}`} className="group block">
-                    <span className="type-3 block decoration-tape decoration-4 underline-offset-4 group-hover:underline">
+                    <span className="type-3 block decoration-blue decoration-3 underline-offset-6 group-hover:underline">
                       {service.title}
                     </span>
-                    <span className="type-small mt-1.5 block text-chalkdust">{curly(service.short)}</span>
+                    <span className="type-small mt-1.5 block max-w-[52ch] text-quiet">{curly(service.short)}</span>
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
           <div>
-            <h2 className="type-small font-normal text-chalkdust">Who we help</h2>
-            <ul className="mt-3 grid grid-cols-2 gap-x-8">
+            <h2 className="type-small text-quiet">Who we help</h2>
+            <ul className="mt-2 grid grid-cols-2 gap-x-8">
               {menuIndustries.map((industry) => (
                 <li key={industry.slug}>
                   <Link
                     href={`/industries/${industry.slug}/`}
-                    className="flex min-h-11 items-center leading-tight font-medium decoration-tape decoration-2 underline-offset-4 hover:underline"
+                    className="flex min-h-11 items-center leading-tight font-medium decoration-blue decoration-2 underline-offset-4 hover:underline"
                   >
                     {industry.label}
                   </Link>
@@ -128,16 +128,16 @@ export default function ServicesMenu({ active }: { active: boolean }) {
             </ul>
           </div>
         </div>
-        <div className="bg-tape text-black">
+        <div className="bg-stone">
           <ul className="wrap flex gap-9 text-[1rem] font-semibold">
             {[
               ["/services/", "All services"],
               ["/industries/", `All ${industries.length} industries`],
               ["/areas/", "Service areas"],
-              ["/blueprint/", "Website blueprint"],
+              ["/blueprint/", "Website planner"],
             ].map(([href, label]) => (
               <li key={href}>
-                <Link href={href} className="flex min-h-12 items-center underline-offset-4 hover:underline">
+                <Link href={href} className="flex min-h-13 items-center underline-offset-4 hover:underline">
                   {label}
                 </Link>
               </li>

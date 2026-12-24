@@ -1,0 +1,233 @@
+/* The top of the pricing page (components/pricing/PriceStage.tsx): the price in glass on a dark floor,
+   and the ways to pay in front of it. */
+
+.price-stage {
+  display: grid;
+  grid-template: auto minmax(min(14rem, 32vh), 1fr) auto / minmax(0, 1fr);
+  min-height: min(100svh, 72rem);
+  overflow: hidden;
+  overflow: clip;
+  background:
+    radial-gradient(56% 40% at 50% 66%, rgb(53 72 160 / 0.42), transparent) no-repeat,
+    radial-gradient(90% 64% at 50% 58%, #33363f 0%, #24262c 48%, transparent) no-repeat,
+    var(--color-ink);
+}
+
+/* It reaches down behind the prices, so its reflection does too. */
+.price-glass {
+  margin-bottom: -6.5rem;
+}
+
+/* On the same floor as the glass (its place is set in the component), so the one turns into the other. */
+.price-glass p {
+  align-self: end;
+  margin-bottom: 28cqh;
+  font-size: min(25cqw, 74cqh);
+  line-height: 0.8;
+}
+
+.price-desk {
+  position: relative;
+  padding: 0 var(--edge) clamp(1.75rem, 4.5vh, 3rem);
+}
+
+.price-ways {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.price-way {
+  position: relative;
+  display: grid;
+  align-content: start;
+  cursor: pointer;
+  transition: background-color 0.2s;
+
+  /* The line along the top lights up for the one you picked. */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: var(--color-seam);
+    transition:
+      height 0.2s,
+      background-color 0.2s;
+  }
+
+  &:has(:checked)::before {
+    height: 4px;
+    background: var(--color-sky);
+  }
+
+  &:has(:focus-visible) {
+    outline: 3px solid var(--tone-ring);
+    outline-offset: -3px;
+  }
+}
+
+.price-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.6em;
+  font-weight: 600;
+
+  small {
+    color: var(--tone-accent);
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+}
+
+.price-cost .type-num {
+  font-size: 2.125rem;
+  letter-spacing: -0.04em;
+}
+
+.price-terms {
+  color: var(--tone-quiet);
+}
+
+.price-go {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+@media (width >= 64rem) {
+  .price-head {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 29rem);
+    align-items: start;
+    gap: 2.5rem;
+    padding: clamp(1.5rem, 5vh, 3.5rem) var(--edge) 0;
+  }
+
+  .price-head h1 {
+    --cap: min(8.2vh, 4.4vw);
+  }
+
+  .price-desk {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 2.5rem;
+  }
+
+  .price-ways {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .price-way {
+    gap: 0.125rem;
+    padding: 1.125rem 1.25rem 0 0;
+  }
+
+  .price-go {
+    flex-direction: column;
+    min-width: 12rem;
+  }
+}
+
+/* On a small screen the price comes first, and the explaining after it. */
+@media (width < 64rem) {
+  .price-stage {
+    grid-template-rows: auto minmax(min(12rem, 34vh), 1fr) auto auto;
+  }
+
+  .price-head {
+    display: contents;
+  }
+
+  .price-head h1 {
+    padding: clamp(1.75rem, 4.5vh, 3rem) var(--edge) 0.75rem;
+  }
+
+  .price-lede {
+    order: 1;
+    max-width: calc(38rem + var(--edge) * 2);
+    padding: 0 var(--edge) 3rem;
+  }
+
+  .price-way {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 0 1rem;
+    padding: 0.8125rem 0;
+  }
+
+  .price-terms {
+    grid-column: 1 / -1;
+  }
+
+  .price-go {
+    margin-top: 1.25rem;
+  }
+}
+
+@media (width < 40rem) {
+  .price-glass {
+    margin-bottom: -4rem;
+  }
+
+  .price-cost {
+    font-size: 1rem;
+  }
+
+  .price-cost .type-num {
+    font-size: 1.625rem;
+  }
+
+  .price-go {
+    gap: 1rem;
+  }
+
+  .price-go > :first-child {
+    flex: 1;
+    padding-inline: 1.125rem;
+    white-space: nowrap;
+  }
+}
+
+/* A phone on its side: the price beside the ways to pay, so nothing stands in front of anything. */
+@media (40rem <= width < 64rem) and (orientation: landscape) and (height <= 32.5rem) {
+  .price-stage {
+    grid-template: "title desk" auto "glass desk" 1fr "lede lede" auto / minmax(0, 1fr) minmax(0, 0.9fr);
+  }
+
+  .price-head h1 {
+    grid-area: title;
+    padding: 1.25rem 0 0 var(--edge);
+    --cap: 3.35vw;
+  }
+
+  .price-glass {
+    grid-area: glass;
+    height: calc(100svh - var(--header) - 3.5rem);
+    margin-bottom: 0;
+  }
+
+  .price-desk {
+    grid-area: desk;
+    padding: 0.75rem var(--edge) 1rem 1.25rem;
+  }
+
+  .price-way {
+    padding-block: 0.5rem;
+  }
+
+  .price-lede {
+    grid-area: lede;
+    padding-top: 0.5rem;
+  }
+
+  .price-go {
+    margin-top: 0.75rem;
+  }
+}

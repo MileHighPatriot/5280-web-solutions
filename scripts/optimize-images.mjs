@@ -1,4 +1,4 @@
-// Pre-builds resized WebP copies of every photo in /public (JPEG, PNG or WebP originals), because static hosting
+// Pre-builds resized WebP copies of every picture in /public (JPEG, PNG or WebP originals), because static hosting
 // (GitHub Pages) has no image resizer. lib/image-loader.ts then serves the smallest
 // copy that covers the width the browser asks for.
 //
@@ -19,13 +19,15 @@ const manifestPath = path.join(root, "lib", "image-manifest.json");
 // Matches Next's default deviceSizes/imageSizes that the loader is asked for.
 const WIDTHS = [256, 384, 640, 750, 828, 1080, 1200, 1920];
 const QUALITY = 76;
+// For search engines and shared links. No page shows them, so they need no copies.
+const SKIP = ["logo.png", "og.png"];
 
 async function* photos(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
       if (full !== outDir) yield* photos(full);
-    } else if (/\.(jpe?g|png|webp)$/i.test(entry.name) && entry.name !== "logo.png") {
+    } else if (/\.(jpe?g|png|webp)$/i.test(entry.name) && !SKIP.includes(entry.name)) {
       yield full;
     }
   }

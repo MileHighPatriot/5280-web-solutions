@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import RoadTape from "@/components/areas/RoadTape";
+import Route from "@/components/areas/Route";
 import TownSearch from "@/components/industries/TownSearch";
 import {
   TradeCallBar,
@@ -42,7 +42,7 @@ export default function RoofingPage() {
         <TownSearch />
       </TradeHead>
 
-      <section aria-labelledby="three-signs" className="bg-primer">
+      <section aria-labelledby="three-signs" className="bg-stone">
         <div className="wrap section">
           <h2 id="three-signs" className="type-1 mb-14 max-w-[18ch]">
             Three signs your site is getting passed over
@@ -71,12 +71,11 @@ export default function RoofingPage() {
                 <p className="text-[clamp(3rem,6vw,4.75rem)] leading-none font-bold">&copy; 2009</p>
                 <p className="mt-2 underline">Home About Contact</p>
               </div>
-              <div>
+              <div className="night">
                 <p className="text-[1.375rem] font-semibold">Your Roofing Co.</p>
                 <p className="type-1">
                   &copy; <Year />
                 </p>
-                <span className="ticks absolute inset-x-0 bottom-0 h-4 bg-tape text-black" />
               </div>
             </div>
             <figcaption className="type-body mt-4">
@@ -96,24 +95,24 @@ export default function RoofingPage() {
             an answer. I work from Fort Collins to Colorado Springs, 19 cities in all.
           </p>
         </div>
-        <div className="grid gap-x-16 gap-y-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,32rem)]">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-x-16 gap-y-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,32rem)]">
           <div>
-            <ul className="town-pages">
+            <ul className="grid gap-6">
               {townPages.map((page) => (
-                <li key={page.path} className="shadow-[inset_0_0_0_2px_#000]">
-                  <div className="window-bar border-b-2 border-black" aria-hidden="true">
+                <li key={page.path} className="slab overflow-hidden">
+                  <div className="window-bar" aria-hidden="true">
                     <span>yourroofing.com/{page.path}</span>
                   </div>
-                  <div>
+                  <div className="p-6 sm:p-8">
                     <h3 className="type-2">{page.title}</h3>
-                    <p className="type-body mt-2">{page.body}</p>
+                    <p className="type-body mt-2.5 text-quiet">{page.body}</p>
                   </div>
                 </li>
               ))}
             </ul>
             <p className="mt-6 text-quiet">Example pages. Your site lists the towns you actually work.</p>
           </div>
-          <RoadTape compact />
+          <Route />
         </div>
       </section>
 

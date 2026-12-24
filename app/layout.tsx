@@ -1,38 +1,32 @@
-import type { Metadata, Viewport } from "next";
-import { Special_Gothic, Special_Gothic_Condensed_One } from "next/font/google";
+import type { Metadata } from "next";
+import { Mona_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { ViewTransition } from "react";
 import Analytics from "@/components/Analytics";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import InPageLinks from "@/components/InPageLinks";
 import JsonLd, { businessJsonLd } from "@/components/JsonLd";
 import MobileBar from "@/components/MobileBar";
 import { openGraphBase, site } from "@/data/site";
+import { darkTop } from "@/lib/meta";
 import "./globals.css";
 
-// Next has no measurements for these two yet, so their stand-ins while they load are in globals.css.
+// Everything you read.
+const text = Mona_Sans({ subsets: ["latin"], variable: "--font-text", display: "swap" });
 
-// Body text, buttons, and navigation.
-const text = Special_Gothic({
-  subsets: ["latin"],
-  variable: "--font-text",
+// The same typeface at its widest and heaviest, for the number in the logo and for the glass letters.
+// Google only serves it bundled with every other width, at more than twice the size, so this one cut
+// is kept here. (Mona Sans is free to use and share, under the SIL Open Font License.)
+const wide = localFont({
+  src: "../assets/fonts/mona-sans-expanded-black.woff2",
+  weight: "900",
+  variable: "--font-wide",
   display: "swap",
-  adjustFontFallback: false,
-  fallback: ["Text Stand-in", "system-ui", "sans-serif"],
+  fallback: ["Arial Black", "sans-serif"],
 });
 
-// Headlines and every number on a tape. Tall and narrow, like the numerals on a tape measure.
-const tall = Special_Gothic_Condensed_One({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-tall",
-  display: "swap",
-  adjustFontFallback: false,
-  fallback: ["Tall Stand-in", "Arial Narrow", "sans-serif"],
-});
-
-export const viewport: Viewport = {
-  themeColor: "#ffffff",
-};
+export const viewport = darkTop;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -56,7 +50,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${text.variable} ${tall.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${text.variable} ${wide.variable}`}>
       <body className="flex min-h-dvh flex-col">
         <JsonLd data={businessJsonLd()} />
         <a href="#main" className="skip-link">
@@ -69,6 +63,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <Footer />
         <MobileBar />
+        <InPageLinks />
         <Analytics />
       </body>
     </html>

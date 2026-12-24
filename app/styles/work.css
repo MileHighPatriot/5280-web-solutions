@@ -1,19 +1,7 @@
-/* ---------- All the projects (components/work/WorkGrid.tsx) ---------- */
-.work-switch {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem 1.25rem;
-  margin-bottom: 2.5rem;
-}
-
+/* ---------- One project in a list (components/work/SiteCard.tsx) ---------- */
 .work-grid {
   display: grid;
   gap: 4rem 1.25rem;
-}
-
-.work-grid[data-view="phone"] {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .work-item {
@@ -22,10 +10,31 @@
 }
 
 .work-shot {
+  position: relative;
   display: block;
   overflow: hidden;
-  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-  background: var(--color-primer-2);
+  border-radius: var(--radius-lg);
+  background: var(--color-stone);
+  box-shadow: -6px 9px 0 var(--tone-edge);
+  transition:
+    translate 0.25s var(--ease-settle),
+    box-shadow 0.25s var(--ease-settle);
+}
+
+/* So a pale page doesn't melt into the paper. */
+.work-shot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(27 28 31 / 0.14);
+}
+
+@media (hover: hover) {
+  .work-item:hover .work-shot {
+    box-shadow: -10px 15px 0 var(--tone-edge);
+    translate: 4px -6px;
+  }
 }
 
 .work-shot img {
@@ -37,153 +46,108 @@
   object-position: top;
 }
 
-.work-grid[data-view="phone"] .work-shot {
-  border-radius: 1.25rem 1.25rem 0 0;
-}
-
-.work-grid[data-view="phone"] .work-shot img {
-  aspect-ratio: 600 / 1150;
-}
-
-/* Each one stands on its own width of tape: 80 inches, or 24 and a bit. */
-.work-tape {
-  --in: calc(100cqi / 80);
-  display: block;
-  height: 0.875rem;
-  background-color: var(--color-tape);
-  color: var(--color-black);
-}
-
-.work-item {
-  container-type: inline-size;
-}
-
-.work-grid[data-view="phone"] .work-tape {
-  --in: calc(100cqi / 24.375);
-}
-
 .work-text {
-  padding-top: 1.125rem;
+  padding-top: 1.5rem;
 }
 
 .work-summary {
   max-width: 60ch;
 }
 
-.work-grid[data-view="phone"] .work-summary {
-  display: none;
-}
-
-/* The next one: a window drawn in chalk line, waiting for a name. */
-.work-empty {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-end;
-  min-height: 18rem;
-  padding: clamp(1.25rem, 3cqi, 2.5rem);
-  border: 2px dashed var(--color-chalk);
-  border-bottom: 0;
-  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-}
-
-.work-yours {
-  grid-column: 1 / -1;
-}
-
 @media (min-width: 48rem) {
   .work-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 5rem 2.5rem;
-  }
-
-  .work-empty {
-    min-height: 24rem;
-  }
-
-  .work-grid[data-view="phone"] .work-yours {
-    grid-column: 2 / -1;
+    gap: 5rem clamp(2rem, 4vw, 4rem);
   }
 }
 
 @media (min-width: 64rem) {
-  .work-switch {
-    margin-bottom: 3rem;
-  }
-
-  .work-grid[data-view="phone"] {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 4.5rem 2rem;
-  }
-
-  /* The first one gets the room. */
-  .work-grid[data-view="desktop"] .work-item:first-child {
+  /* One that's on its own gets the room. */
+  .work-one .work-item {
     display: grid;
     grid-column: 1 / -1;
     grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
     align-items: end;
-    gap: 3rem;
-    container-type: normal;
+    gap: clamp(2rem, 4vw, 4rem);
   }
 
-  .work-grid[data-view="desktop"] .work-item:first-child .work-shot {
-    container-type: inline-size;
-  }
-}
-
-/* A single project beside its description, for pages that only have one to show. */
-@media (min-width: 64rem) {
   .work-grid.work-one {
     grid-template-columns: minmax(0, 1fr);
   }
-
-  .work-one .work-item {
-    display: grid;
-    grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
-    align-items: end;
-    gap: 3rem;
-    container-type: normal;
-  }
-
-  .work-one .work-shot {
-    container-type: inline-size;
-  }
 }
 
-/* ---------- One project, whole (components/work/Showcase.tsx) ---------- */
+/* ---------- One project, whole (components/work/Showcase.tsx) ----------
+   Two windows at one scale: a desktop screen is 80 parts wide, and a phone's is 24 and three-eighths. */
 .showcase {
-  --in: calc(min(100vw - 2 * var(--gutter), 80rem) / 80);
-  --blade: 1.75rem;
-  --desk-h: calc(var(--in) * 50);
+  --side: clamp(1.25rem, 5vw, 5.5rem);
+  --part: calc((100vw - 2 * var(--side)) / 80);
+  --bar: 1.75rem;
+  --rim: 0.375rem;
+  --desk-h: calc(var(--part) * 50 - var(--bar));
   /* What's left of the screen under the desktop window, above the call bar. */
-  --phone-h: max(14rem, calc(100svh - var(--header) - var(--desk-h) - 14.5rem));
+  --phone-h: max(14rem, calc(100svh - var(--header) - var(--desk-h) - 11.5rem));
   view-timeline-name: --showcase;
-  padding-block: 2rem;
-  background: var(--color-primer);
+  padding-block: 2.5rem;
 }
 
 .showcase-row {
   display: grid;
+  justify-content: center;
   gap: 1.5rem;
 }
 
 .show {
-  position: relative;
   margin: 0;
 }
 
+.show-sheet {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  box-shadow: -6px 9px 0 var(--tone-edge);
+}
+
 .show .window-bar {
-  background: var(--color-primer-2);
-  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  height: var(--bar);
+}
+
+.show-desk {
+  width: calc(var(--part) * 80);
+}
+
+.show-phone {
+  justify-self: center;
+  width: 14.75rem;
+}
+
+.show-phone .show-sheet {
+  padding: var(--rim);
+  border-radius: 2rem;
+  background: #0c0d0f;
+}
+
+/* The rim of the phone catches the light. */
+.show-phone .show-sheet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px #5c606b;
+  pointer-events: none;
 }
 
 .show-view {
   --view: var(--desk-h);
   height: var(--view);
   overflow: hidden auto;
-  background: var(--color-primer-2);
+  background: var(--color-stone);
   scrollbar-width: none;
+  container-type: inline-size;
+}
+
+.show-phone .show-view {
+  --view: var(--phone-h);
+  border-radius: calc(2rem - var(--rim));
 }
 
 .show-page {
@@ -192,47 +156,30 @@
   height: auto;
 }
 
-.show-tape {
-  position: relative;
-}
-
-.show-phone {
-  --in: 0.6rem;
-  width: calc(var(--in) * 24.375);
-}
-
-.show-phone .show-view {
-  --view: var(--phone-h);
-  border-radius: 1.5rem 1.5rem 0 0;
-}
-
-@media (max-width: 47.99rem) {
-  .show-desk .blade b:not(.stud) {
-    display: none;
-  }
-}
-
 @media (min-width: 48rem) {
   .showcase {
-    /* 80 inches of desktop, 4 of gap, 24 and 3/8 of phone. */
-    --in: min((100vw - 2 * var(--gutter)) / 108.375, 80rem / 108.375, (100svh - var(--header) - 7.5rem) / 52);
-    --desk-h: calc(var(--in) * 50 - 1.75rem);
-    --phone-h: calc(var(--in) * 52);
-    --blade: clamp(1.75rem, calc(var(--in) * 4), 3rem);
+    /* 80 parts of desktop, 5 of gap, 24 and 3/8 of phone. */
+    --part: min((100vw - 2 * var(--side)) / 109.375, 96rem / 109.375, (100svh - var(--header) - 5rem) / 50);
+    --bar: 2rem;
+    --rim: clamp(0.375rem, calc(var(--part) * 0.6), 0.625rem);
+    --phone-h: calc(var(--part) * 50 - 2 * var(--rim));
   }
 
   .showcase-row {
     grid-template-columns: max-content max-content;
-    align-items: end;
-    gap: calc(var(--in) * 4);
-  }
-
-  .show-desk {
-    width: calc(var(--in) * 80);
+    gap: calc(var(--part) * 5);
   }
 
   .show-phone {
-    --in: inherit;
+    width: calc(var(--part) * 24.375);
+  }
+
+  .show-phone .show-sheet {
+    border-radius: calc(var(--part) * 3.2);
+  }
+
+  .show-phone .show-view {
+    border-radius: calc(var(--part) * 3.2 - var(--rim));
   }
 }
 
@@ -246,11 +193,11 @@
 
     .showcase-pin {
       position: sticky;
-      top: calc(var(--header) + 0.9rem);
+      top: var(--header);
       display: flex;
       align-items: center;
-      min-height: calc(100svh - var(--header) - 0.9rem);
-      padding-block: 1rem;
+      min-height: calc(100svh - var(--header));
+      padding-block: 1.25rem;
     }
 
     .show-view {
@@ -269,6 +216,23 @@
       animation-timeline: --showcase;
       animation-range: contain 0% contain 96%;
     }
+
+    /* On the way in, both are turned aside. They face you by the time they're pinned. */
+    .show {
+      perspective: 1700px;
+    }
+
+    .show-sheet {
+      animation: face-you ease-out both;
+      animation-timeline: --showcase;
+      animation-range: entry 0% contain 0%;
+    }
+  }
+
+  @keyframes face-you {
+    from {
+      transform: rotateX(16deg) rotateY(-15deg) scale(0.95);
+    }
   }
 
   @keyframes page-down {
@@ -278,81 +242,5 @@
     to {
       translate: 0 calc(var(--view) - 100%);
     }
-  }
-}
-
-/* ---------- An example site, live (components/live/LiveShowcase.tsx) ---------- */
-.show-live {
-  font-size: var(--in);
-}
-
-.show-live > .lv-screen {
-  height: var(--view);
-}
-
-.showcase-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 2rem;
-  margin-bottom: 1rem;
-}
-
-.showcase-name {
-  display: flex;
-  align-items: center;
-  gap: 0.875rem;
-}
-
-.showcase-name label {
-  color: var(--color-black);
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.showcase-name input {
-  width: 100%;
-  height: 2.75rem;
-  padding-inline: 0.875rem;
-  border: 2px solid var(--color-black);
-  border-radius: var(--radius-sm);
-  background: var(--color-white);
-  color: var(--color-black);
-}
-
-.showcase-note {
-  margin-top: 0.75rem;
-  color: var(--color-quiet);
-  font-size: 0.9375rem;
-}
-
-@media (max-width: 47.99rem) {
-  /* On a phone, the phone version fills the width and the desktop one would be too small to read. */
-  .showcase-live {
-    --phone-h: max(20rem, calc(100svh - var(--header) - 19.5rem));
-  }
-
-  .showcase-live .show-desk {
-    display: none;
-  }
-
-  .showcase-live .show-phone {
-    --in: calc((100vw - 2 * var(--gutter)) / 24.375);
-    --blade: 2.25rem;
-  }
-
-  .showcase-name {
-    width: 100%;
-  }
-}
-
-@media (min-width: 48rem) {
-  .showcase-live {
-    --in: min((100vw - 2 * var(--gutter)) / 108.375, 80rem / 108.375, (100svh - var(--header) - 13.5rem) / 52);
-  }
-
-  .showcase-name input {
-    width: 18rem;
   }
 }

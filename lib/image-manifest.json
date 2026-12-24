@@ -1,9 +1,141 @@
 {
+  "/about/glass-blue.jpg": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200
+  ],
+  "/about/glass-clear.jpg": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200
+  ],
+  "/about/glass-flat.jpg": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200
+  ],
+  "/about/glass-thick.jpg": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200
+  ],
+  "/areas/night.jpg": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1600
+  ],
   "/kohlton-luper.jpg": [
     256,
     384,
     640,
     724
+  ],
+  "/made/brand-set.webp": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1600
+  ],
+  "/made/card.jpg": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1400
+  ],
+  "/made/flyer.jpg": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    900
+  ],
+  "/made/logo-3d.webp": [
+    256,
+    384,
+    640,
+    750,
+    760
+  ],
+  "/made/logo.webp": [
+    256,
+    384,
+    640,
+    750,
+    760
+  ],
+  "/made/mug.webp": [
+    256,
+    384,
+    640,
+    720
+  ],
+  "/made/photo.jpg": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200
+  ],
+  "/made/sites.jpg": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1920,
+    3072
+  ],
+  "/made/social-post.jpg": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1000
+  ],
+  "/made/video.jpg": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1600
   ],
   "/work/ditch-rider-brewing-desktop.jpg": [
     256,
@@ -268,6 +400,102 @@
     384,
     600
   ],
+  "/work/screens/helix-frame-siding-computer.jpg": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1600
+  ],
+  "/work/screens/helix-frame-siding-phone.jpg": [
+    256,
+    384,
+    640,
+    720
+  ],
+  "/work/screens/helix-frame-siding-tablet.jpg": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1000
+  ],
+  "/work/screens/joes-carwash-computer.jpg": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1600
+  ],
+  "/work/screens/joes-carwash-phone.jpg": [
+    256,
+    384,
+    640,
+    720
+  ],
+  "/work/screens/joes-carwash-tablet.jpg": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1000
+  ],
+  "/work/screens/lumbre-computer.jpg": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1600
+  ],
+  "/work/screens/lumbre-phone.jpg": [
+    256,
+    384,
+    640,
+    720
+  ],
+  "/work/screens/lumbre-tablet.jpg": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1000
+  ],
+  "/work/screens/morainex-computer.jpg": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1600
+  ],
+  "/work/screens/morainex-phone.jpg": [
+    256,
+    384,
+    640,
+    720
+  ],
+  "/work/screens/morainex-tablet.jpg": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1000
+  ],
   "/work/strathvane-desktop.jpg": [
     256,
     384,
@@ -295,6 +523,16 @@
     256,
     384,
     600
+  ],
+  "/work/street.jpg": [
+    256,
+    384,
+    640,
+    750,
+    828,
+    1080,
+    1200,
+    1600
   ],
   "/work/summit-frame-build-desktop.jpg": [
     256,

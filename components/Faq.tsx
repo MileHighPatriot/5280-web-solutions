@@ -15,18 +15,18 @@ export default function Faq({
   hit?: (word: string) => boolean;
 }) {
   return (
-    <div className="border-t-2 border-black">
+    <div className="border-t border-rule">
       {items.map(({ question, answer, link }) => {
         const [before, after] = link ? answer.split(link.text) : [answer];
         return (
-          <details key={question} open={open} className="faq group border-b-2 border-black">
+          <details key={question} open={open} className="faq border-b border-rule">
             <summary className="flex cursor-pointer items-start justify-between gap-6 py-5 sm:py-6">
-              <h3 className="type-4 text-[1.25rem] sm:text-[1.375rem]">
+              <h3 className="type-4 text-[1.25rem] sm:text-[1.4375rem]">
                 <Marked text={question} hit={hit} />
               </h3>
               <span aria-hidden="true" className="faq-mark" />
             </summary>
-            <p className="type-body max-w-[68ch] pb-7">
+            <p className="type-body max-w-[68ch] pb-7 text-quiet">
               <Marked text={before} hit={hit} />
               {link ? (
                 <Link href={link.href} className="link">

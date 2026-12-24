@@ -21,13 +21,19 @@ export type Held = { id: string; mode: "move" | "size"; grabX: number; grabY: nu
 
 const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max);
 const place = ({ x, y, w, h }: Rect) => ({ "--left": x, "--top": y, "--wide": w, "--high": h }) as CSSProperties;
+/**
+ * How far over the page something hangs at the top of the planner, and when it comes in. It's higher
+ * toward the top of the page, so nothing covers what's above it, and neighbors never line up.
+ */
+const hang = (rect: Rect, tall: number, turn: number) =>
+  ({ "--lift": Math.round(44 + 128 * (1 - rect.y / tall) + (turn % 2) * 26), "--turn": turn }) as CSSProperties;
 
 /** Where things land if the section in hand is let go now. */
 export const landing = (rects: Rects, held: Held | null) =>
   held ? (held.mode === "move" ? dropAt : resize)(rects, held.id, held.rect) : rects;
 
 /**
- * The plan as a drawing you can rearrange, on tablets and up. Drag a section to move it (on a
+ * The plan as loose sheets you can rearrange, on tablets and up. Drag a section to move it (on a
  * touch screen by its title, so a finger anywhere else still scrolls the page), drag its corner to
  * resize it, or do both from the keyboard.
  */
@@ -40,7 +46,6 @@ export default function Board({
   name,
   town,
   held,
-  delays,
   onHold,
   onPlace,
   onRemove,
@@ -53,8 +58,6 @@ export default function Board({
   name: string;
   town: string;
   held: Held | null;
-  /** When the whole plan has just been drawn, how long each section waits its turn. */
-  delays: Map<string, number>;
   onHold: (held: Held | null) => void;
   /** A section was put somewhere new. */
   onPlace: (rects: Rects, id: string) => void;
@@ -75,9 +78,9 @@ export default function Board({
 
   function drag(event: PointerEvent<HTMLElement>) {
     if (!held || !board.current) return;
-    const inch = board.current.clientWidth / SHEET;
-    const dx = Math.round((event.pageX - held.grabX) / inch);
-    const dy = Math.round((event.pageY - held.grabY) / inch);
+    const unit = board.current.clientWidth / SHEET;
+    const dx = Math.round((event.pageX - held.grabX) / unit);
+    const dy = Math.round((event.pageY - held.grabY) / unit);
     const { x, y, w, h } = held.start;
     const rect =
       held.mode === "move"
@@ -121,10 +124,13 @@ export default function Board({
 
   return (
     <div ref={board} className="bp-board" style={{ "--tall": height } as CSSProperties}>
-      <Fixed rect={menuRect}>
+      {[menuRect, heroRect, ...ids.map((id) => shown[id]), footerRect(shown)].map((rect, i) => (
+        <i key={i} className="bp-spot" style={place(rect)} />
+      ))}
+      <Fixed rect={menuRect} tall={height} turn={0}>
         <MenuDrawing name={name} preset={preset} />
       </Fixed>
-      <Fixed rect={heroRect}>
+      <Fixed rect={heroRect} tall={height} turn={1}>
         <HeroDrawing preset={preset} town={town} />
       </Fixed>
       {held?.mode === "move" ? <span className="bp-landing" style={place(shown[held.id])} /> : null}
@@ -141,10 +147,10 @@ export default function Board({
             tabIndex={0}
             className="bp-part"
             data-part={id}
-            data-held={inHand || undefined}
+            data-held={inHand ? held.mode : undefined}
             style={{
               ...place(inHand && held.mode === "move" ? held.rect : shown[id]),
-              animationDelay: `${delays.get(id) ?? 0}ms`,
+              ...hang(shown[id], height, (numbers.get(id) ?? 0) + 1),
             }}
             onPointerDown={(event) => grab(event, id)}
             onPointerMove={drag}
@@ -167,16 +173,16 @@ export default function Board({
           </div>
         );
       })}
-      <Fixed rect={footerRect(shown)}>
+      <Fixed rect={footerRect(shown)} tall={height} turn={ids.length + 2}>
         <FooterDrawing />
       </Fixed>
     </div>
   );
 }
 
-function Fixed({ rect, children }: { rect: Rect; children: ReactNode }) {
+function Fixed({ rect, tall, turn, children }: { rect: Rect; tall: number; turn: number; children: ReactNode }) {
   return (
-    <div className="bp-fixed" style={place(rect)}>
+    <div className="bp-fixed" style={{ ...place(rect), ...hang(rect, tall, turn) }}>
       {children}
     </div>
   );

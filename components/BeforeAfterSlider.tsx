@@ -1,35 +1,28 @@
 "use client";
 
 import Image from "next/image";
-import { Unbounded } from "next/font/google";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { ChevronIcon } from "@/components/ui/icons";
+import { joes } from "@/lib/joes";
 
-// Joe's display face. Only the mockup uses it, and it sits below the fold, so it isn't preloaded.
-const unbounded = Unbounded({
-  subsets: ["latin"],
-  variable: "--font-joes",
-  display: "swap",
-  preload: false,
-});
-
-/** Where the handle rests: --split's initial value in app/styles/home.css. */
+/** Where the handle rests: --split's initial value in app/styles/compare.css. */
 const START = 38;
 
 /**
  * Drag (or arrow-key) between a dated small-business site and the kind of site I build. Both
  * mockups are built in HTML and sized in container units, so they scale with the frame. The split
  * is one number, --split; the first time it's on screen a CSS animation moves it once to show it
- * can (see .compare in app/styles/home.css).
+ * can (see .compare in app/styles/compare.css). With `driven`, whatever it's in sets --split
+ * instead, until someone takes hold of it.
  */
-export default function BeforeAfterSlider() {
+export default function BeforeAfterSlider({ driven = false }: { driven?: boolean }) {
   const [split, setSplit] = useState<number | null>(null);
   const [seen, setSeen] = useState(false);
   const frame = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = frame.current;
-    if (!el) return;
+    if (!el || driven) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
@@ -40,7 +33,7 @@ export default function BeforeAfterSlider() {
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [driven]);
 
   return (
     <div
@@ -49,7 +42,7 @@ export default function BeforeAfterSlider() {
       data-nudge={(seen && split === null) || undefined}
       style={split === null ? undefined : ({ "--split": split } as CSSProperties)}
     >
-      <div className="window-bar bg-primer-2" aria-hidden="true">
+      <div className="window-bar" aria-hidden="true">
         <span>joescarwash.com</span>
       </div>
       <div className="@container relative aspect-[4/5] select-none sm:aspect-[16/10]">
@@ -57,8 +50,8 @@ export default function BeforeAfterSlider() {
         <div className="compare-before">
           <BeforeSite />
         </div>
-        <span className="compare-tag left-0 bg-stud text-white">Before</span>
-        <span className="compare-tag right-0 bg-tape text-black">After</span>
+        <span className="compare-tag left-3.5">Before</span>
+        <span className="compare-tag right-3.5">After</span>
         <div aria-hidden="true" className="compare-handle">
           <span>
             <ChevronIcon className="h-5 w-5 rotate-90" />
@@ -110,7 +103,7 @@ function BeforeSite() {
               <p className="mt-[1cqw] text-center italic text-[#555] [font-size:1.3cqw]">Our building (2008)</p>
             </div>
             <div className="leading-snug">
-              <p className="text-center font-bold text-[#008000] [font-size:1.9cqw]">*** NOW OPEN SUNDAYS ***</p>
+              <p className="text-center font-bold text-[#006a00] [font-size:1.9cqw]">*** NOW OPEN SUNDAYS ***</p>
               <p className="mt-[1.2cqw]">
                 We have been proudly serving the community for many years and we pride ourselves on quality and customer
                 satisfaction. Please browse our website to learn more about our services and our history. For pricing
@@ -130,14 +123,14 @@ function BeforeSite() {
   );
 }
 
-const joes = "[font-family:var(--font-joes)]";
+const face = "[font-family:var(--font-joes)]";
 const glass = "border border-white/15 bg-[#080c16]/60 backdrop-blur-md";
 
 /** The redesign: the top of the live Joe's CarWash concept page (/joes-carwash/). */
 function AfterSite() {
   return (
     <div
-      className={`${unbounded.variable} absolute inset-0 overflow-hidden bg-[#05070d] font-sans text-[#f2f6ff] [font-size:1.3cqw] max-sm:[font-size:3.2cqw]`}
+      className={`${joes.variable} absolute inset-0 overflow-hidden bg-[#05070d] font-sans text-[#f2f6ff] [font-size:1.3cqw] max-sm:[font-size:3.2cqw]`}
     >
       <div className="absolute inset-y-0 right-0 w-[74%] max-sm:inset-x-0 max-sm:top-0 max-sm:bottom-auto max-sm:h-[74%] max-sm:w-full">
         <Image
@@ -166,7 +159,7 @@ function AfterSite() {
 
       <div className="absolute inset-x-0 top-0 flex items-center justify-between border-b border-white/10 bg-[#05070d]/60 px-[3.2cqw] py-[1.5cqw] backdrop-blur-md max-sm:px-[4.5cqw] max-sm:py-[3cqw]">
         <span
-          className={`${joes} flex items-center gap-[0.9cqw] font-extrabold [font-size:1.5cqw] max-sm:gap-[2cqw] max-sm:[font-size:3.7cqw]`}
+          className={`${face} flex items-center gap-[0.9cqw] font-extrabold [font-size:1.5cqw] max-sm:gap-[2cqw] max-sm:[font-size:3.7cqw]`}
         >
           <svg
             viewBox="0 0 40 40"
@@ -208,7 +201,7 @@ function AfterSite() {
           Tunnel open <span className="font-semibold text-[#a3b3cf]">· 4 min wait</span>
         </p>
         <p
-          className={`${joes} mt-[1.5cqw] leading-[0.98] font-extrabold tracking-[-0.035em] [font-size:4.7cqw] max-sm:mt-[3cqw] max-sm:[font-size:9.6cqw]`}
+          className={`${face} mt-[1.5cqw] leading-[0.98] font-extrabold tracking-[-0.035em] [font-size:4.7cqw] max-sm:mt-[3cqw] max-sm:[font-size:9.6cqw]`}
         >
           Three minutes.{" "}
           <span className="bg-gradient-to-r from-[#22e3ff] via-[#6aa2ff] to-[#7a5cff] bg-clip-text text-transparent">
@@ -237,7 +230,7 @@ function AfterSite() {
       {/* Member card, floating over the tunnel wall. */}
       <div className="absolute top-[11cqw] right-[3.4cqw] flex aspect-[1.586] w-[23cqw] rotate-[5deg] flex-col justify-between overflow-hidden rounded-[1.3cqw] border border-white/25 bg-gradient-to-br from-white/20 via-[#12224a]/70 to-[#22e3ff]/20 p-[1.4cqw] shadow-[0_2.5cqw_6cqw_-2cqw_rgba(47,123,255,0.9)] backdrop-blur-md max-sm:hidden">
         <div className="flex items-start justify-between">
-          <span className={`${joes} font-bold [font-size:1cqw]`}>
+          <span className={`${face} font-bold [font-size:1cqw]`}>
             Joe&apos;s CarWash
             <span className="mt-[0.4cqw] block font-semibold tracking-[0.2em] text-[#22e3ff] [font-size:0.62cqw]">
               UNLIMITED · SHINE
@@ -246,7 +239,7 @@ function AfterSite() {
           <span className="h-[1.9cqw] w-[2.5cqw] rounded-[0.4cqw] bg-gradient-to-br from-[#ffe19a] to-[#c98a1a]" />
         </div>
         <span
-          className={`${joes} self-start rounded-[0.5cqw] border-[0.16cqw] border-white/75 px-[0.9cqw] py-[0.4cqw] font-extrabold tracking-[0.12em] [font-size:1.35cqw]`}
+          className={`${face} self-start rounded-[0.5cqw] border-[0.16cqw] border-white/75 px-[0.9cqw] py-[0.4cqw] font-extrabold tracking-[0.12em] [font-size:1.35cqw]`}
         >
           JOE·5280
         </span>
@@ -263,7 +256,7 @@ function AfterSite() {
           ["$0", "", "Vacuums, always"],
         ].map(([value, unit, label], index) => (
           <div key={label} className={`px-[1.6cqw] py-[1.1cqw] ${index ? "border-l border-white/10" : ""}`}>
-            <p className={`${joes} leading-tight font-bold [font-size:1.9cqw]`}>
+            <p className={`${face} leading-tight font-bold [font-size:1.9cqw]`}>
               {value}
               <span className="ml-[0.2cqw] text-[#22e3ff] [font-size:1cqw]">{unit}</span>
             </p>

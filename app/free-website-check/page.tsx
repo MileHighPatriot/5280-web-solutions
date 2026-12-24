@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { TalkLine } from "@/components/BookCall";
 import ReportTools from "@/components/check/ReportTools";
-import { Blade, Hook } from "@/components/tape/Tape";
+import Grade from "@/components/glass/Grade";
 import Button from "@/components/ui/Button";
-import PageHead from "@/components/ui/PageHead";
 import Steps from "@/components/ui/Steps";
 import { site } from "@/data/site";
 import { pageMeta } from "@/lib/meta";
@@ -43,70 +42,75 @@ const steps = [
 export default function FreeWebsiteCheckPage() {
   return (
     <>
-      <PageHead
-        title="Is your website costing you customers?"
-        lede="Send me your site and I&rsquo;ll put together a free full website report on it. It&rsquo;s graded A to F, in plain English: what&rsquo;s working, what isn&rsquo;t, and what to fix first. Then we go over it on a quick 15-20 minute call."
-      >
-        <div className="flex flex-wrap gap-3">
-          <Button href="#request">Request your free report</Button>
-          <Button href={site.phoneHref} variant="outline">
-            Call {site.phoneDisplay}
-          </Button>
-        </div>
-      </PageHead>
-
-      <div className="border-t-2 border-black">
-        <ReportTools
-          aside={
-            <section aria-labelledby="in-report">
-              <h2 id="in-report" className="type-3">
-                What&rsquo;s in your report
-              </h2>
-              <p className="type-body mt-4">
-                Every report gets an overall grade from A to F, plus a grade on each of these:
-              </p>
-              <div className="mt-5" style={{ containerType: "inline-size" }} aria-hidden="true">
-                <div className="grade-tape">
-                  <Hook />
-                  <Blade max={5} every={1} stud={5} label={(n) => "FDCBA"[n - 1]} />
-                </div>
-              </div>
-              <dl className="type-body mt-7 grid gap-5">
-                {checks.map((item) => (
-                  <div key={item.title}>
-                    <dt className="type-4">{item.title}</dt>
-                    <dd className="mt-0.5">{item.body}</dd>
-                  </div>
-                ))}
-              </dl>
-              <p className="type-body mt-7 border-t-2 border-black pt-6">
-                You also get the fixes ranked by what matters most, and the quick wins you can do yourself, whether or
-                not we work together.
-              </p>
-            </section>
-          }
-        >
-          <section aria-label="How the report works" className="bg-primer">
-            <div className="wrap section grid gap-x-20 gap-y-14 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
-              <div>
-                <h2 className="type-2">How it works</h2>
-                <Steps steps={steps} className="type-body mt-8 max-w-[62ch]" />
-                <p className="type-body mt-7 max-w-[62ch]">
-                  No pressure, nothing to sign. If your site&rsquo;s in good shape, I&rsquo;ll tell you that too.
-                </p>
-              </div>
-              <div className="on-tape self-start bg-tape p-7 text-black sm:p-9">
-                <h2 className="type-3">No website yet?</h2>
-                <p className="type-body mt-3">
-                  Leave the website field blank and tell me about your business. I&rsquo;ll tell you what a first site
-                  should have and what it would cost.
-                </p>
-                <TalkLine className="type-body mt-5 [&_a]:text-black" />
-              </div>
+      <header className="under-bar night night-lit [--lamp:78%_46%]">
+        <div className="wrap grid items-center gap-x-[clamp(1.5rem,4vw,4.5rem)] gap-y-2 pt-[min(2.25rem,4.4svh)] pb-10 sm:pt-16 lg:min-h-[calc(100svh-var(--header))] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:py-14 sideways:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] sideways:items-start sideways:pt-5">
+          {/* On a phone the grade comes right after the question. */}
+          <div className="max-lg:contents sideways:block">
+            <h1 className="type-hero max-lg:[--cap:7svh] sideways:[--cap:12.5svh]">
+              Is your website costing you customers?
+            </h1>
+            <p className="type-lede mt-7 max-w-[56ch] text-quiet max-lg:order-2 max-lg:mt-2 sideways:mt-7">
+              Send me your site and I&rsquo;ll put together a free full website report on it. It&rsquo;s graded A to F,
+              in plain English: what&rsquo;s working, what isn&rsquo;t, and what to fix first. Then we go over it on a
+              quick <span className="whitespace-nowrap">15-20 minute</span> call.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3 max-lg:order-2 max-lg:mt-4 sideways:mt-8">
+              <Button href="#request" size="lg">
+                Request your free report
+              </Button>
+              <Button href={site.phoneHref} variant="outline" size="lg">
+                Call {site.phoneDisplay}
+              </Button>
             </div>
+          </div>
+          <Grade className="h-[28svh] max-lg:order-1 lg:h-[min(74vh,41rem)] sideways:h-[calc(100svh-var(--header)-1.5rem)]" />
+        </div>
+      </header>
+
+      <ReportTools
+        aside={
+          <section aria-labelledby="in-report">
+            <h2 id="in-report" className="type-3">
+              What&rsquo;s in your report
+            </h2>
+            <p className="type-body mt-4 text-quiet">
+              Every report gets an overall grade from A to F, plus a grade on each of these:
+            </p>
+            <dl className="type-body mt-6">
+              {checks.map((item) => (
+                <div key={item.title} className="border-t border-rule py-4">
+                  <dt className="type-4">{item.title}</dt>
+                  <dd className="mt-0.5 text-quiet">{item.body}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="type-body border-t border-rule pt-5">
+              You also get the fixes ranked by what matters most, and the quick wins you can do yourself, whether or not
+              we work together.
+            </p>
           </section>
-        </ReportTools>
-      </div>
+        }
+      >
+        <section aria-label="How the report works" className="bg-stone">
+          <div className="wrap section grid gap-x-20 gap-y-14 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+            <div>
+              <h2 className="type-2">How it works</h2>
+              <Steps steps={steps} className="type-body mt-7 max-w-[62ch]" />
+              <p className="type-body mt-3 max-w-[62ch]">
+                No pressure, nothing to sign. If your site&rsquo;s in good shape, I&rsquo;ll tell you that too.
+              </p>
+            </div>
+            <div className="slab self-start p-7 sm:p-9">
+              <h2 className="type-3">No website yet?</h2>
+              <p className="type-body mt-3">
+                Leave the website field blank and tell me about your business. I&rsquo;ll tell you what a first site
+                should have and what it would cost.
+              </p>
+              <TalkLine className="type-body mt-5" />
+            </div>
+          </div>
+        </section>
+      </ReportTools>
     </>
   );
 }

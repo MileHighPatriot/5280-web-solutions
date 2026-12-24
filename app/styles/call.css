@@ -1,0 +1,146 @@
+/* The top of the contact page (components/contact/CallStage.tsx): the phone number in glass, with
+   the buttons in the corner its short last line leaves free. */
+
+.call-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  overflow: clip;
+}
+
+.call-number {
+  display: flex;
+  flex: 1;
+
+  &:focus-visible {
+    outline-offset: -6px;
+  }
+}
+
+/* It keeps to the page's margins, but its shadow doesn't have to. */
+.call-glass {
+  flex: 1;
+  padding-inline: var(--edge);
+}
+
+.call-glass p {
+  justify-self: start;
+  max-width: 100%;
+  overflow-wrap: normal;
+  font-size: min(18.2cqw, 48cqh);
+  line-height: 0.82;
+  text-align: left;
+}
+
+.call-desk {
+  padding: 0 var(--edge);
+}
+
+@media (width >= 64rem) {
+  .call-stage {
+    min-height: calc(min(100svh, 68rem) - var(--header));
+  }
+
+  .call-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 28rem;
+    gap: 3rem;
+    padding: clamp(1.75rem, 5vh, 3.5rem) var(--edge) 0;
+  }
+
+  .call-head h1 {
+    --cap: 9vh;
+  }
+
+  .call-number {
+    margin-top: clamp(-1rem, 1vh, 1rem);
+  }
+
+  /* No wider than leaves its last line clear of the buttons, and too low for three lines. */
+  .call-glass {
+    max-width: calc((90vw - 26.5rem) / 0.663 + 2 * var(--edge));
+    max-height: 44vw;
+  }
+
+  .call-desk {
+    position: absolute;
+    right: 0;
+    bottom: clamp(1.25rem, 8vh - 1rem, 5rem);
+    width: calc(25rem + var(--edge));
+    padding-left: 0;
+  }
+}
+
+@media (width < 64rem) {
+  .call-head {
+    display: contents;
+  }
+
+  .call-head h1 {
+    padding: clamp(1.75rem, 5vh, 3.5rem) var(--edge) 0;
+  }
+
+  .call-glass {
+    height: min(84vw, 64svh);
+  }
+
+  .call-lede {
+    order: 1;
+    max-width: calc(40rem + var(--edge) * 2);
+    padding: 2rem var(--edge) 0;
+  }
+}
+
+/* In a narrow window it breaks into three lines. */
+@media (width < 40rem) {
+  .call-glass p {
+    width: min-content;
+    font-size: min(29cqw, 33cqh);
+  }
+
+  .call-glass {
+    height: min(92vw, 60svh);
+  }
+
+  .call-desk > div > :first-child {
+    flex: 1;
+  }
+
+  .call-desk > div > :last-child {
+    flex: 1;
+  }
+}
+
+/* A phone on its side: the buttons go beside the number. */
+@media (40rem <= width < 64rem) and (orientation: landscape) and (height <= 32.5rem) {
+  .call-stage {
+    display: grid;
+    grid-template: "title title" auto "number desk" 1fr "lede lede" auto / minmax(0, 1fr) 18.5rem;
+    align-items: center;
+  }
+
+  .call-head h1 {
+    grid-area: title;
+    padding-top: 1.25rem;
+  }
+
+  .call-number {
+    grid-area: number;
+  }
+
+  .call-glass {
+    height: calc(100svh - var(--header) - 5rem);
+    padding-right: 1.5rem;
+  }
+
+  .call-desk {
+    grid-area: desk;
+    padding: 0.75rem var(--edge) 0 0;
+  }
+
+  .call-lede {
+    grid-area: lede;
+    padding-top: 1rem;
+  }
+}

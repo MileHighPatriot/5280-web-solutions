@@ -1,139 +1,136 @@
 /* ---------- About (app/about/page.tsx) ---------- */
 .about-head {
   display: grid;
-  gap: 2.25rem;
-  padding-block: 2.5rem 0;
+  gap: 2.75rem;
+  padding-block: 3rem 0;
 }
 
-.about-head h1 {
-  --hero-type: clamp(3.9rem, 11.2vw, 11.75rem);
+/* "Hi," in glass, and the rest of the sentence under it. */
+.about-hi {
+  /* The comma hangs below the line, into the room beside the rest of the sentence. */
+  height: 34svh;
+  margin: -1rem calc(var(--edge) * -1) -4svh;
+  padding-left: var(--edge);
 }
 
+/* Its light fades out before the edges of its canvas, and falls behind the words. */
+.about-hi canvas {
+  mask-image: linear-gradient(#000 93%, transparent), linear-gradient(90deg, #000 78%, transparent 98%);
+  mask-composite: intersect;
+}
+
+.about-hi + h1 {
+  position: relative;
+}
+
+.about-hi p {
+  justify-self: start;
+  font-size: min(46cqw, 100cqh);
+  line-height: 0.75;
+}
+
+/* The photo is a sheet too: it lies on the page with its edge showing. */
 .about-photo {
+  --lean-x: 0;
+  --lean-y: 0;
+  perspective: 80rem;
+}
+
+.about-photo img {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 4 / 4.4;
+  border-radius: var(--radius-xl);
+  box-shadow: calc(-9px - var(--lean-x) * 7px) calc(13px - var(--lean-y) * 6px) 0 var(--color-edge);
   object-fit: cover;
   object-position: 50% 22%;
+  transform: rotateX(calc(var(--lean-y) * -2.6deg)) rotateY(calc(var(--lean-x) * 4deg));
 }
 
-/* The blade lies along the bottom edge of the photo, so the case stands up over its corner. */
-.years {
-  position: relative;
-  container-type: inline-size;
-  margin-top: -4.25rem;
+.about-photo figcaption {
+  margin-top: 1.75rem;
+  color: var(--tone-quiet);
 }
 
-.years-pull {
-  --case: 5.5rem;
-  --case-h: 4.75rem;
-  --blade: 2.75rem;
-  --in: calc((100cqi - var(--case)) / 144);
-  position: relative;
-  display: flex;
-  align-items: flex-end;
+/* A phone on its side. The name is as wide as "Hi", so the comma has somewhere to hang. */
+@media (width < 64rem) and (orientation: landscape) and (height <= 32.5rem) {
+  .about-head {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    padding-top: 1rem;
+  }
+
+  .about-hi {
+    height: 46svh;
+    margin-bottom: -5svh;
+  }
+
+  .about-hi + h1 {
+    --cap: 10.2svh;
+  }
 }
 
-.years-pull .blade {
-  flex: 1;
-}
+/* On a tablet the photo is beside the words, like on a computer. */
+@media (48rem <= width < 64rem) and (height > 32.5rem) {
+  .about-head {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+    column-gap: 2.5rem;
+  }
 
-@media (max-width: 47.99rem) {
-  .years-pull .blade b:nth-child(even) {
-    display: none;
+  .about-hi {
+    height: 34vw;
+    margin-bottom: -4vw;
   }
 }
 
 @media (min-width: 64rem) {
   .about-head {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    column-gap: 4rem;
-    row-gap: 0;
-    padding-top: 0;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: end;
+    column-gap: clamp(2rem, 6vw, 7rem);
+    padding-top: 3.5rem;
   }
 
   .about-words {
-    align-self: end;
-    padding-block: 4rem 4.5rem;
+    padding-bottom: 3.25rem;
+  }
+
+  .about-hi {
+    height: min(54vh, 34vw);
+    margin: 0 0 max(-7vh, -4.4vw) calc(var(--edge) * -1);
+  }
+
+  .about-photo img {
+    height: calc(100svh - var(--header) - 11rem);
+    min-height: 28rem;
+    max-height: 46rem;
+    aspect-ratio: auto;
+  }
+}
+
+/* In a short window the whole face still fits, next to the words. */
+@media (min-width: 64rem) and (height <= 52rem) {
+  .about-head {
+    align-items: start;
+    padding-top: 1.5rem;
+  }
+
+  .about-hi {
+    height: 46vh;
+    margin-bottom: -4vh;
+  }
+
+  .about-hi + h1 {
+    --cap: min(5.1vw, 10.2vh);
   }
 
   .about-photo {
-    align-self: end;
-    height: calc(100svh - var(--header) - 9.5rem);
-    min-height: 30rem;
-    max-height: 44rem;
-    margin-top: 2.5rem;
-    aspect-ratio: auto;
+    margin-top: 0.75rem;
   }
 
-  .years {
-    grid-column: 1 / -1;
-    margin-top: -3rem;
-  }
-
-  .years-pull {
-    --case: 8.5rem;
-    --case-h: 6.75rem;
-    --blade: 3.75rem;
-  }
-}
-
-/* A framed wall, drawn to the tape under it. */
-.wall {
-  --blade: clamp(2rem, 4.5vw, 3.75rem);
-  container-type: inline-size;
-  margin-top: clamp(2.5rem, 5vw, 4rem);
-}
-
-.wall > div {
-  --in: calc(100cqi / 81.5);
-}
-
-.wall-frame {
-  position: relative;
-  height: clamp(11.5rem, 36cqi, 29rem);
-  border-block: calc(var(--in) * 1.5) solid var(--color-black);
-}
-
-/* A stud is an inch and a half, and its middle sits on the mark. */
-.wall-stud {
-  position: absolute;
-  inset-block: 0;
-  left: calc(var(--n) * var(--in));
-  width: calc(var(--in) * 1.5);
-  background: var(--color-black);
-}
-
-.wall-sheets {
-  position: absolute;
-  inset: 0 auto 0 calc(var(--in) * 0.75);
-  display: grid;
-  align-content: end;
-  gap: 2px;
-}
-
-.wall-sheet {
-  display: flex;
-  align-items: center;
-  width: calc(var(--n) * var(--in));
-  height: clamp(2.25rem, 7cqi, 5.5rem);
-  padding-inline: clamp(0.75rem, 1.8cqi, 1.5rem);
-  background: var(--color-white);
-}
-
-.wall-sheet b {
-  font: 400 clamp(1.25rem, 3.6cqi, 2.75rem) / 1 var(--font-display);
-}
-
-.wall-tape {
-  margin-left: calc(var(--in) * 0.75);
-  border-top: 2px solid var(--color-black);
-}
-
-/* On a phone there's room for every other number. */
-@container (max-width: 30rem) {
-  .wall-tape .blade b:nth-of-type(odd) {
-    display: none;
+  .about-photo img {
+    height: calc(100svh - var(--header) - 5rem);
+    min-height: 20rem;
   }
 }

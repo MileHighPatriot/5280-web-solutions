@@ -5,9 +5,7 @@ import { CheckIcon } from "@/components/ui/icons";
 export default function CheckItem({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <li className={`flex gap-3 ${className}`}>
-      <span className="tick mt-[0.15em] flex h-[1.35em] w-[1.35em] shrink-0 items-center justify-center">
-        <CheckIcon className="h-[1em] w-[1em]" />
-      </span>
+      <CheckIcon className="mt-[0.2em] h-[1.2em] w-[1.2em] text-accent" />
       <span>{children}</span>
     </li>
   );

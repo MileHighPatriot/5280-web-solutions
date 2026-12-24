@@ -1,0 +1,92 @@
+/* The top of the FAQ (components/FaqSearch.tsx): a glass question mark on a dark floor. It becomes the
+   number of answers as you type. */
+
+.ask-stage {
+  display: grid;
+  overflow: hidden;
+  overflow: clip;
+  background:
+    radial-gradient(38% 46% at var(--lamp, 74%) 74%, rgb(53 72 160 / 0.5), transparent) no-repeat,
+    radial-gradient(60% 80% at var(--lamp, 74%) 56%, #33363f 0%, #24262c 52%, transparent) no-repeat,
+    var(--color-ink);
+}
+
+.ask-glass p {
+  margin-bottom: 22%;
+  font-size: min(60cqw, 82cqh);
+  line-height: 0.76;
+}
+
+.ask-desk .input {
+  border-color: transparent;
+}
+
+@media (width >= 64rem) {
+  .ask-stage {
+    grid-template: "title glass" auto "desk glass" 1fr / minmax(0, 1fr) minmax(0, 0.92fr);
+    min-height: clamp(33rem, 72svh, 46rem);
+    padding-left: var(--edge);
+  }
+
+  .ask-stage h1 {
+    grid-area: title;
+    padding-top: clamp(2rem, 7vh, 5rem);
+  }
+
+  .ask-glass {
+    grid-area: glass;
+  }
+
+  .ask-desk {
+    grid-area: desk;
+    align-self: end;
+    max-width: 34rem;
+    padding-block: 2rem clamp(2rem, 6vh, 4rem);
+  }
+}
+
+@media (width < 64rem) {
+  .ask-stage {
+    --lamp: 50%;
+  }
+
+  .ask-stage h1 {
+    padding: clamp(1.75rem, 4.5vh, 3rem) var(--edge) 0;
+  }
+
+  .ask-glass {
+    height: min(17rem, 38svh);
+    margin: 0 0 -3.5rem;
+  }
+
+  .ask-desk {
+    position: relative;
+    padding: 0 var(--edge) 2.25rem;
+  }
+}
+
+/* A phone on its side: the glass stands beside the search. */
+@media (40rem <= width < 64rem) and (orientation: landscape) and (height <= 32.5rem) {
+  .ask-stage {
+    --lamp: 76%;
+    grid-template: "title glass" auto "desk glass" 1fr / minmax(0, 1.5fr) minmax(0, 1fr);
+    min-height: 100svh;
+  }
+
+  .ask-stage h1 {
+    grid-area: title;
+    padding: 1.75rem 0 0 var(--edge);
+    --cap: 5.4vw;
+  }
+
+  .ask-glass {
+    grid-area: glass;
+    height: auto;
+    margin: 0;
+  }
+
+  .ask-desk {
+    grid-area: desk;
+    padding: 1.75rem 0 1.5rem var(--edge);
+  }
+}

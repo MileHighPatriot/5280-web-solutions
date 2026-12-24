@@ -56,7 +56,7 @@ function Value({ value }: { value: boolean | string }) {
   if (typeof value === "string") return value;
   return (
     <>
-      {value ? <CheckIcon className="h-6 w-6 text-black" /> : <MinusIcon className="h-6 w-6 text-quiet" />}
+      {value ? <CheckIcon className="h-6 w-6 text-accent" /> : <MinusIcon className="h-6 w-6 text-quiet" />}
       <span className="sr-only">{value ? "Included" : "Not included"}</span>
     </>
   );

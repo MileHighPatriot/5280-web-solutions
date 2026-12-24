@@ -1,0 +1,285 @@
+/* The work page (components/work/Skyline.tsx): every project is a tower of light on a dark street, and
+   the words go by in front of it. lib/skyline draws it. */
+
+.sky {
+  position: relative;
+  padding-inline: var(--edge);
+  overflow: hidden;
+  overflow: clip;
+}
+
+.sky-stage {
+  position: sticky;
+  overflow: hidden;
+  overflow: clip;
+}
+
+.sky-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+
+[data-running] .sky-stage canvas {
+  opacity: 1;
+}
+
+.sky-stage canvas[data-over] {
+  cursor: pointer;
+}
+
+.sky-top,
+.sky-names,
+.sky-words {
+  position: relative;
+  z-index: 1;
+}
+
+.sky-names ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1.75rem;
+}
+
+.sky-names a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-block: 0.375rem;
+  font-weight: 560;
+  line-height: 1.25;
+  text-underline-offset: 0.25em;
+}
+
+.sky-names a:hover {
+  color: var(--color-sky);
+  text-decoration: underline;
+}
+
+/* Dark behind it, because the floor can be bright there. */
+.sky-screens {
+  position: absolute;
+  z-index: 2;
+  flex-wrap: nowrap;
+  width: max-content;
+  padding-inline: 1.25rem;
+  border-radius: 99px;
+  background: rgb(20 21 24 / 0.86);
+  transition:
+    opacity 0.3s,
+    visibility 0.3s;
+}
+
+/* There's nothing to switch from the end of the street, or at the empty plot. */
+.sky:not([data-at]) .sky-screens,
+.sky:is([data-at="0"], [data-at="end"]) .sky-screens {
+  visibility: hidden;
+  opacity: 0;
+}
+
+/* Only where the street can't be drawn. */
+.sky-still {
+  display: none;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+  box-shadow: -6px 9px 0 var(--tone-edge);
+}
+
+.sky[data-flat] .sky-still {
+  display: block;
+}
+
+/* The street itself, as a picture: behind the heading, or under it. */
+.sky-first > .sky-still {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.sky[data-flat] .sky-stage {
+  display: none;
+}
+
+@media (width > 53.75rem), (width >= 40rem) and (orientation: landscape) and (height <= 32.5rem) {
+  .sky-first {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(100vh - var(--header));
+    padding-block: 2rem 3rem;
+    pointer-events: none;
+  }
+
+  .sky-first > .sky-still {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 100vh;
+    object-fit: cover;
+    object-position: 100% 50%;
+    translate: 5% 0;
+    mask-image: linear-gradient(90deg, transparent 33%, #000 48%), linear-gradient(#000 80%, transparent);
+    mask-composite: intersect;
+  }
+
+  .sky-top,
+  .sky-names {
+    width: min(43%, 40rem);
+    pointer-events: auto;
+  }
+
+  .sky-top p {
+    max-width: min(33vw, 32rem);
+  }
+
+  .sky-top h1 {
+    --cap: 13.5vh;
+  }
+
+  .sky-names {
+    margin-top: min(2.25rem, 4vh);
+  }
+
+  .sky-names ul {
+    grid-template-columns: repeat(2, max-content);
+  }
+
+  .sky-room {
+    position: absolute;
+    inset: 0;
+    pointer-events: auto;
+  }
+
+  .sky-stage {
+    top: 0;
+    height: 100vh;
+  }
+
+  /* It's dark behind the words, whatever is standing there. */
+  .sky-stage::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgb(27 28 31 / 0.92) 10%, rgb(27 28 31 / 0.78) 27%, transparent 42%);
+    pointer-events: none;
+  }
+
+  .sky-screens {
+    right: var(--edge);
+    bottom: 1.75rem;
+  }
+
+  /* The room at the bottom keeps one project's words clear of the next one's. */
+  .sky-stop {
+    min-height: 135vh;
+    padding-bottom: 24vh;
+    pointer-events: none;
+  }
+
+  .sky-words {
+    position: sticky;
+    top: max(calc(var(--header) + 3vh), 23vh);
+    width: min(33%, 30rem);
+    pointer-events: auto;
+  }
+
+  .sky-yours {
+    min-height: 115vh;
+  }
+
+  .sky[data-flat] .sky-stop {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+    min-height: 0;
+    padding-block: 4rem;
+  }
+
+  .sky[data-flat] .sky-words {
+    position: static;
+    width: auto;
+  }
+}
+
+/* Where it's narrow but tall, one column of names leaves more of the street to see. */
+@media (53.75rem < width < 72rem) and (height >= 52rem) {
+  .sky-names ul {
+    grid-template-columns: max-content;
+  }
+}
+
+@media (width <= 53.75rem) and (not ((width >= 40rem) and (orientation: landscape) and (height <= 32.5rem))) {
+  .sky-first,
+  .sky-room {
+    display: contents;
+  }
+
+  .sky-top {
+    padding-block: 2.5rem 1.5rem;
+  }
+
+  .sky-stop > .sky-still {
+    margin-top: 2.25rem;
+  }
+
+  .sky-first > .sky-still {
+    width: calc(100% + 2 * var(--edge));
+    max-width: none;
+    height: 50svh;
+    margin-inline: calc(var(--edge) * -1);
+    object-fit: cover;
+    object-position: 78% 50%;
+    mask-image: linear-gradient(transparent, #000 20% 80%, transparent);
+  }
+
+  .sky-stage {
+    top: var(--header);
+    z-index: 2;
+    height: 50svh;
+    margin-inline: calc(var(--edge) * -1);
+  }
+
+  /* What's under it scrolls into the dark, instead of being cut off. */
+  .sky-stage::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 2.5rem;
+    background: linear-gradient(transparent, var(--color-ink));
+    pointer-events: none;
+  }
+
+  .sky-screens {
+    bottom: 0.5rem;
+    left: 50%;
+    translate: -50% 0;
+  }
+
+  /* The room starts gently under the page's heading. */
+  .sky-stage::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0 0 auto;
+    height: 5rem;
+    background: linear-gradient(var(--color-ink), transparent);
+    transition: opacity 0.4s;
+    pointer-events: none;
+  }
+
+  .sky[data-at]:not([data-at="0"]) .sky-stage::before {
+    opacity: 0;
+  }
+
+  .sky-names {
+    padding-block: 1.25rem 2rem;
+  }
+
+  /* A link to a project lands with its words under the picture, not behind it. */
+  .sky-stop {
+    padding-block: 2.5rem 6rem;
+    scroll-margin-top: 48svh;
+  }
+}
