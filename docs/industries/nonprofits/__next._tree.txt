@@ -1,6 +1,6 @@
 :HL["/_next/static/chunks/1pxkv5f09ys3_.css","style"]
-:HL["/_next/static/chunks/1ntyspcwpc2is.css","style"]
+:HL["/_next/static/chunks/29unwdl9cabk5.css","style"]
 :HL["/_next/static/media/671921b99e4f15ea-s.p.3tkq1nzpnzlvb.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/mona_sans_expanded_black-s.p.1m8q41akkjm3l.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/_next/static/chunks/02zawzwfl5o0r.css","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":4112,"slots":{"children":{"name":"industries","param":null,"prefetchHints":4160,"slots":{"children":{"name":"slug","param":{"type":"d","key":"nonprofits","siblings":["hvac","roofing"]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}},"staleTime":300,"buildId":"xwjJAroatwLLfdGMxKoMP"}
+:HL["/_next/static/chunks/18cpkpnhqazs_.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":4112,"slots":{"children":{"name":"industries","param":null,"prefetchHints":4160,"slots":{"children":{"name":"slug","param":{"type":"d","key":"nonprofits","siblings":["hvac","roofing"]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}},"staleTime":300,"buildId":"e1Z1n63oynY5PMDZdaAH8"}
