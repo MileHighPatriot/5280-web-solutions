@@ -6,8 +6,10 @@ import GlassWord from "@/components/glass/GlassWord";
 import Button from "@/components/ui/Button";
 import SectionHead from "@/components/ui/SectionHead";
 import { site } from "@/data/site";
-import { pageMeta } from "@/lib/meta";
+import { lightTop, pageMeta } from "@/lib/meta";
 import { curly } from "@/lib/text";
+
+export const viewport = lightTop;
 
 export const metadata: Metadata = pageMeta({
   title: "About",

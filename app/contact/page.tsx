@@ -4,7 +4,9 @@ import CallStage from "@/components/contact/CallStage";
 import LeadForm from "@/components/LeadForm";
 import Steps from "@/components/ui/Steps";
 import { site } from "@/data/site";
-import { pageMeta } from "@/lib/meta";
+import { lightTop, pageMeta } from "@/lib/meta";
+
+export const viewport = lightTop;
 
 export const metadata: Metadata = pageMeta({
   title: "Contact",

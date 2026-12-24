@@ -11,6 +11,7 @@ import { navItem } from "@/components/ui/navItem";
 import { menuIndustries } from "@/data/industries";
 import { primaryNav } from "@/data/nav";
 import { site } from "@/data/site";
+import { barColor } from "@/lib/barColor";
 
 export default function Header() {
   const pathname = usePathname();
@@ -60,6 +61,19 @@ export default function Header() {
       root.removeAttribute("data-bar");
     };
   }, [pathname]);
+
+  // A phone's own bar, around the page, goes the same color as ours.
+  useEffect(() => {
+    const root = document.documentElement;
+    const match = () => {
+      const dark = !open && [root.dataset.bar, root.dataset.opening].includes("night");
+      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", barColor[dark ? "night" : "day"]);
+    };
+    const observer = new MutationObserver(match);
+    observer.observe(root, { attributeFilter: ["data-bar", "data-opening"] });
+    if (root.dataset.bar) match();
+    return () => observer.disconnect();
+  }, [open]);
 
   const isActive = (href: string) =>
     pathname.startsWith(href) ||

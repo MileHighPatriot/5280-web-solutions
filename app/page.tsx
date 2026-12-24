@@ -14,10 +14,12 @@ import { aNoun, blueprintPresets } from "@/data/blueprint";
 import { fromPrice } from "@/data/pricing";
 import { listedProjects } from "@/data/projects";
 import { site } from "@/data/site";
-import { pageMeta } from "@/lib/meta";
+import { lightTop, pageMeta } from "@/lib/meta";
 
 const title = "Denver Web Design for Small Businesses | 5280 Web Solutions";
 const description = `Websites for Denver and Front Range small businesses, built and looked after by a local developer. Plans from ${fromPrice} or a one-time build you own outright.`;
+
+export const viewport = lightTop;
 
 export const metadata: Metadata = pageMeta({ title: { absolute: title }, description, path: "/" });
 

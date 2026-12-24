@@ -1,4 +1,4 @@
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
 import { Mona_Sans } from "next/font/google";
 import localFont from "next/font/local";
 import { ViewTransition } from "react";
@@ -8,6 +8,7 @@ import Header from "@/components/Header";
 import JsonLd, { businessJsonLd } from "@/components/JsonLd";
 import MobileBar from "@/components/MobileBar";
 import { openGraphBase, site } from "@/data/site";
+import { darkTop } from "@/lib/meta";
 import "./globals.css";
 
 // Everything you read.
@@ -24,9 +25,7 @@ const wide = localFont({
   fallback: ["Arial Black", "sans-serif"],
 });
 
-export const viewport: Viewport = {
-  themeColor: "#f5f2eb",
-};
+export const viewport = darkTop;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
