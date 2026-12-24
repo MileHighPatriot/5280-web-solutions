@@ -139,11 +139,7 @@ export async function runRollout(
   function stands(w: number, h: number): Stand[] {
     if (isStacked()) {
       // Starts under the words, however many there are.
-      const under = clamp(
-        (words.getBoundingClientRect().bottom - root.getBoundingClientRect().top + 28) / h,
-        0.4,
-        0.66,
-      );
+      const under = Math.max(0.4, (words.getBoundingClientRect().bottom - root.getBoundingClientRect().top + 20) / h);
       const near = w * 0.62;
       return [
         { x: 0.12, z: 0, near, turn: -15 * DEG, y: 1.15, across: 0.4, foot: under + near / h },
