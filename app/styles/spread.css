@@ -4,6 +4,7 @@
 .spread {
   position: relative;
   padding-inline: var(--edge);
+  overflow: clip;
 }
 
 .spread-list {
