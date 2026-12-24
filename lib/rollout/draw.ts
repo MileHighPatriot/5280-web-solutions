@@ -3,7 +3,8 @@
  * whatever hasn't been let go yet still on the roll. lib/rollout/run.ts decides how it moves.
  * Browser only.
  */
-import { type Color, fit, isSoftware, lens, type Picture, pictures, prepare, roomVertex, type View } from "@/lib/gl";
+import { solid, startChip } from "@/lib/chip";
+import { type Color, fit, lens, type Picture, pictures, prepare, roomVertex, type View } from "@/lib/gl";
 import { PIECES, roomFragment, sheetFragment, sheetVertex } from "./shader";
 
 /** Sizes are in widths of a computer's page. */
@@ -27,13 +28,8 @@ export type Sheet = {
 };
 
 export async function createRollout(canvas: HTMLCanvasElement, gone: () => void) {
-  const gl = canvas.getContext("webgl2", {
-    alpha: false,
-    antialias: true,
-    powerPreference: "high-performance",
-    failIfMajorPerformanceCaveat: true,
-  });
-  if (!gl || isSoftware(gl)) return null;
+  const gl = startChip(canvas, solid);
+  if (!gl) return null;
   const lost = () => gone();
   canvas.addEventListener("webglcontextlost", lost);
 

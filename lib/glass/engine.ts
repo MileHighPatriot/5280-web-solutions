@@ -7,7 +7,7 @@
  * Browser only, and never needed to read the page: every piece of glass stands in front of the same
  * letters in plain blue, so load this after the page is up (see lib/glass/stand.ts and opening.ts).
  */
-import { isSoftware } from "@/lib/gl";
+import { startChip } from "@/lib/chip";
 import { fragment, vertex } from "./shader";
 import { type ShapeJob, solve } from "./shape";
 
@@ -205,16 +205,14 @@ let shop: Shop | null | undefined;
 let tooSlow = false;
 
 function open(canvas: HTMLCanvasElement): Shop | null {
-  const gl = canvas.getContext("webgl2", {
+  const gl = startChip(canvas, {
     alpha: true,
     premultipliedAlpha: true,
     antialias: false,
     depth: false,
     stencil: false,
-    powerPreference: "high-performance",
-    failIfMajorPerformanceCaveat: true,
   });
-  if (!gl || isSoftware(gl)) return null;
+  if (!gl) return null;
 
   const program = gl.createProgram();
   // Lets the browser prepare the program in the background, and say when it's done.

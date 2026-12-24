@@ -66,7 +66,7 @@ export default function IndustryPicker({
 
   return (
     <>
-      <div className="wall night under-bar">
+      <div className="wall night under-bar" suppressHydrationWarning>
         <h1 className="type-1">{title}</h1>
         <p className="wall-lede type-lede">{lede}</p>
         <search className="wall-search">

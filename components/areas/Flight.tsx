@@ -26,7 +26,7 @@ const cities = stops.flatMap(({ cities: [city], mile }) => {
  */
 export default function Flight({ title, lede }: { title: ReactNode; lede: ReactNode }) {
   return (
-    <div className="flight night under-bar">
+    <div className="flight night under-bar" suppressHydrationWarning>
       <div className="fly-first" data-stop="">
         <header className="fly-top">
           <h1 className="type-hero">{title}</h1>

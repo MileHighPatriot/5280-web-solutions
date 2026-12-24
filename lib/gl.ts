@@ -96,21 +96,6 @@ export function fit(canvas: HTMLCanvasElement, width: number, height: number, ra
   if (canvas.width !== w || canvas.height !== h) Object.assign(canvas, { width: w, height: h });
 }
 
-/**
- * Whether there's no graphics chip, so the processor would have to draw this while the whole page
- * waits for it. Those computers get the plain version. Chrome doesn't count this as a "major
- * performance caveat", so go by the names of the programs that stand in for a chip.
- */
-export function isSoftware(gl: WebGL2RenderingContext) {
-  let name = String(gl.getParameter(gl.RENDERER));
-  // Chrome only says "WebKit WebGL" here. Firefox gives the name, and grumbles if you ask the longer way.
-  const info = name === "WebKit WebGL" && gl.getExtension("WEBGL_debug_renderer_info");
-  if (info) name = String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL));
-  if (!/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name)) return false;
-  gl.getExtension("WEBGL_lose_context")?.loseContext();
-  return true;
-}
-
 export type Program = { program: WebGLProgram; at: Record<string, WebGLUniformLocation | null> };
 
 /**

@@ -3,7 +3,8 @@
  * and names spelled out in lights over the towns. lib/flight/run.ts decides where the eye goes.
  * Browser only.
  */
-import { fit, isSoftware, prepare, type Program } from "@/lib/gl";
+import { points, startChip } from "@/lib/chip";
+import { fit, prepare, type Program } from "@/lib/gl";
 import { dice } from "@/lib/lights";
 import { foothills, highway, patches, roads, type Spot, towns } from "./map";
 import {
@@ -248,13 +249,8 @@ const glows: [Spot, bright: number][] = [
 ];
 
 export async function createFlight(canvas: HTMLCanvasElement, gone: () => void) {
-  const gl = canvas.getContext("webgl2", {
-    alpha: false,
-    antialias: false,
-    powerPreference: "high-performance",
-    failIfMajorPerformanceCaveat: true,
-  });
-  if (!gl || isSoftware(gl)) return null;
+  const gl = startChip(canvas, points);
+  if (!gl) return null;
   const lost = () => gone();
   canvas.addEventListener("webglcontextlost", lost);
 

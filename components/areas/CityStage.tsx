@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
+import ChipCheck from "@/components/stage/ChipCheck";
+import { isPlain, points } from "@/lib/chip";
 import type { runCity } from "@/lib/flight/over";
 import { setVisitor, useVisitor } from "@/lib/visitor";
 
@@ -19,8 +21,9 @@ export default function CityStage({ city, towns }: { city: string; towns: string
   const text = tidy(visitor.name) || city;
   const said = useRef(text);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const root = stage.current!.closest<HTMLElement>(".city")!;
+    if (isPlain(root)) return;
     let left = false;
     // Without a graphics chip there's an ordinary picture instead.
     const gone = () => {
@@ -53,6 +56,7 @@ export default function CityStage({ city, towns }: { city: string; towns: string
     <>
       <div ref={stage} className="city-stage" aria-hidden="true">
         <canvas />
+        <ChipCheck root=".city" settings={points} />
         <div className="fly-tags">
           {towns
             .filter((town) => town !== city)

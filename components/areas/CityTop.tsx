@@ -25,7 +25,7 @@ export default function CityTop({
   children: ReactNode;
 }) {
   return (
-    <div className="city night under-bar">
+    <div className="city night under-bar" suppressHydrationWarning>
       <header className="city-words">
         <h1 className="type-1">{title}</h1>
         <p className="type-lede">{lede}</p>

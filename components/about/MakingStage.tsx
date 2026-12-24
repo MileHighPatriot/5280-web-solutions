@@ -1,13 +1,15 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
+import { isPlain } from "@/lib/chip";
 
 /** The two letters in the middle of being made. Fetched when they come near the screen. */
 export default function MakingStage() {
   const stage = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const root = stage.current!.closest<HTMLElement>(".making")!;
+    if (isPlain(root)) return;
     let stop: (() => void) | undefined;
     let over = false;
     // Where 3D isn't available there's a picture of each stop instead.

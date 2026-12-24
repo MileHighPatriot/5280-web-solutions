@@ -28,7 +28,7 @@ export default function Skyline({
 }) {
   const next = projects.length + 1;
   return (
-    <div className="sky night under-bar">
+    <div className="sky night under-bar" suppressHydrationWarning>
       <div className="sky-first" data-stop="">
         <header className="sky-top">
           <h1 className="type-hero">{title}</h1>

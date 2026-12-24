@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
+import ChipCheck from "@/components/stage/ChipCheck";
+import { isPlain } from "@/lib/chip";
 import type { Page } from "@/lib/rollout/run";
 
 /** The project's pages rolling out behind the words at the top of its case study. */
@@ -8,8 +10,9 @@ export default function RoomStage(site: { label: string; room: string; computer:
   const behind = useRef<HTMLDivElement>(null);
   const { label, room, computer, phone } = site;
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const root = behind.current!.closest<HTMLElement>(".room")!;
+    if (isPlain(root)) return;
     let left = false;
     let running: { remove(): void } | null = null;
     // Without a graphics chip, the two windows further down show the site instead.
@@ -37,6 +40,7 @@ export default function RoomStage(site: { label: string; room: string; computer:
     <div ref={behind} className="room-behind">
       <div className="room-stage">
         <canvas role="img" aria-label={label} />
+        <ChipCheck root=".room" />
       </div>
     </div>
   );

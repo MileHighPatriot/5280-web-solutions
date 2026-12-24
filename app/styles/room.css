@@ -104,14 +104,6 @@
   .room-words h1 {
     --cap: 5.7svh;
   }
-
-  .room-words h1 + p {
-    margin-top: min(1.5rem, 2.6svh);
-  }
-
-  .room-words p + div {
-    margin-top: min(1.75rem, 2.6svh);
-  }
 }
 
 /* ---------- The next project, through the door ---------- */

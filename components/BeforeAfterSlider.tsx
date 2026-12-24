@@ -103,7 +103,7 @@ function BeforeSite() {
               <p className="mt-[1cqw] text-center italic text-[#555] [font-size:1.3cqw]">Our building (2008)</p>
             </div>
             <div className="leading-snug">
-              <p className="text-center font-bold text-[#008000] [font-size:1.9cqw]">*** NOW OPEN SUNDAYS ***</p>
+              <p className="text-center font-bold text-[#006a00] [font-size:1.9cqw]">*** NOW OPEN SUNDAYS ***</p>
               <p className="mt-[1.2cqw]">
                 We have been proudly serving the community for many years and we pride ourselves on quality and customer
                 satisfaction. Please browse our website to learn more about our services and our history. For pricing

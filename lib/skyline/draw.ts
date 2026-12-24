@@ -3,7 +3,8 @@
  * as tall as the page is long, and what isn't up yet is under the floor. lib/skyline/run.ts decides
  * where everything goes. Browser only.
  */
-import { type Color, fit, isSoftware, lens, type Picture, pictures, prepare, roomVertex, type View } from "@/lib/gl";
+import { solid, startChip } from "@/lib/chip";
+import { type Color, fit, lens, type Picture, pictures, prepare, roomVertex, type View } from "@/lib/gl";
 import { MOST, roomFragment, towerFragment, towerVertex } from "./shader";
 
 /** Sizes are in widths of a computer's page, so a page 960 wide and 3600 long is 3.75 tall. */
@@ -36,13 +37,8 @@ const box = new Float32Array(
 );
 
 export async function createSkyline(canvas: HTMLCanvasElement, gone: () => void) {
-  const gl = canvas.getContext("webgl2", {
-    alpha: false,
-    antialias: true,
-    powerPreference: "high-performance",
-    failIfMajorPerformanceCaveat: true,
-  });
-  if (!gl || isSoftware(gl)) return null;
+  const gl = startChip(canvas, solid);
+  if (!gl) return null;
   const lost = () => gone();
   canvas.addEventListener("webglcontextlost", lost);
 

@@ -1,8 +1,10 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { type CSSProperties, type MouseEvent, useEffect, useRef, useState } from "react";
+import { type CSSProperties, type MouseEvent, useEffect, useLayoutEffect, useRef, useState } from "react";
 import LiveSite from "@/components/live/LiveSite";
+import ChipCheck from "@/components/stage/ChipCheck";
+import { isPlain } from "@/lib/chip";
 import imageLoader from "@/lib/image-loader";
 import type { runWall } from "@/lib/wall/run";
 import { useVisitor } from "@/lib/visitor";
@@ -43,8 +45,9 @@ export default function WallStage({
   if (alone >= 0 && alone !== near) setNear(alone);
   const key = pressed === null ? (found?.join() ?? "all") : `to ${pressed}`;
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const root = stage.current!.closest<HTMLElement>(".wall")!;
+    if (isPlain(root)) return;
     let left = false;
     // Without a graphics chip it's a flat wall of pictures instead.
     const gone = () => {
@@ -86,6 +89,7 @@ export default function WallStage({
   return (
     <div ref={stage} className="wall-stage" aria-hidden="true">
       <canvas />
+      <ChipCheck root=".wall" />
       <ul
         className="wall-names"
         style={{ "--sites": `url(${imageLoader({ src: "/made/sites.jpg", width: 1920 })})` } as CSSProperties}

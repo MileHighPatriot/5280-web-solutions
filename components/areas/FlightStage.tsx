@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
+import ChipCheck from "@/components/stage/ChipCheck";
+import { isPlain, points } from "@/lib/chip";
 import type { runFlight } from "@/lib/flight/run";
 
 type Running = Awaited<ReturnType<typeof runFlight>>;
@@ -16,8 +18,9 @@ export default function FlightStage({
 }) {
   const room = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const root = room.current!.closest<HTMLElement>(".flight")!;
+    if (isPlain(root)) return;
     let left = false;
     let running: Running = null;
     // Without a graphics chip there's an ordinary picture instead.
@@ -43,6 +46,7 @@ export default function FlightStage({
     <div ref={room} className="fly-room">
       <div className="fly-stage" aria-hidden="true">
         <canvas />
+        <ChipCheck root=".flight" settings={points} />
         <div className="fly-tags">
           {towns.map((town) => {
             const city = cities.find(({ name }) => name === town);

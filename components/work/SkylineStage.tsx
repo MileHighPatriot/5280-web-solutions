@@ -1,8 +1,10 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { type PointerEvent, useEffect, useRef, useState } from "react";
+import { type PointerEvent, useEffect, useLayoutEffect, useRef, useState } from "react";
+import ChipCheck from "@/components/stage/ChipCheck";
 import { ComputerIcon, MobileIcon } from "@/components/ui/icons";
+import { isPlain } from "@/lib/chip";
 import type { runSkyline, Site } from "@/lib/skyline/run";
 import { useVisitor } from "@/lib/visitor";
 
@@ -24,8 +26,9 @@ export default function SkylineStage({ sites }: { sites: (Site & { name: string 
   const [screen, setScreen] = useState<"computer" | "phone">("computer");
   const [over, setOver] = useState(-1);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const root = room.current!.closest<HTMLElement>(".sky")!;
+    if (isPlain(root)) return;
     let left = false;
     // Without a graphics chip there's an ordinary picture beside each project instead.
     const gone = () => {
@@ -98,6 +101,7 @@ export default function SkylineStage({ sites }: { sites: (Site & { name: string 
             street.current?.point(-1);
           }}
         />
+        <ChipCheck root=".sky" />
         <fieldset className="tabs sky-screens">
           <legend className="sr-only">Show every project on a</legend>
           {screens.map(({ id, label, Icon }) => (

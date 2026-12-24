@@ -2,7 +2,8 @@
  * Draws a curved wall of screens in a dark room, and what a polished floor shows of them.
  * lib/wall/run.ts decides where the eye is and which screens are on. Browser only.
  */
-import { type Color, fit, isSoftware, lens, prepare, roomVertex, type View } from "@/lib/gl";
+import { solid, startChip } from "@/lib/chip";
+import { type Color, fit, lens, prepare, roomVertex, type View } from "@/lib/gl";
 import { PIECES, roomFragment, screenFragment, SCREENS, screenVertex } from "./shader";
 
 /** Sizes are in heights of a screen. */
@@ -18,13 +19,8 @@ export type Screen = {
 export type Wall = { radius: number; wide: number; tall: number };
 
 export async function createWall(canvas: HTMLCanvasElement, wall: Wall, gone: () => void) {
-  const gl = canvas.getContext("webgl2", {
-    alpha: false,
-    antialias: true,
-    powerPreference: "high-performance",
-    failIfMajorPerformanceCaveat: true,
-  });
-  if (!gl || isSoftware(gl)) return null;
+  const gl = startChip(canvas, solid);
+  if (!gl) return null;
   canvas.addEventListener("webglcontextlost", gone);
 
   const programs = await prepare(gl, [

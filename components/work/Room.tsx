@@ -14,7 +14,7 @@ import { curly } from "@/lib/text";
 export default function Room({ project }: { project: Project }) {
   const { room, images } = project;
   return (
-    <div className="room night under-bar" style={{ "--room": room } as CSSProperties}>
+    <div className="room night under-bar" style={{ "--room": room } as CSSProperties} suppressHydrationWarning>
       <RoomStage
         label={`${curly(project.name)}: the whole home page on a computer and on a phone`}
         room={room}
