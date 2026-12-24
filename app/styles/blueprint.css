@@ -15,7 +15,25 @@
 }
 
 .bp {
+  --lamp: 70% 26rem;
+  overflow-x: clip;
   padding-bottom: clamp(5rem, 13vh, 9.5rem);
+}
+
+/* ---------- The first screen: the form, and the plan in the air beside it ---------- */
+.bp-top {
+  display: grid;
+  gap: 1.5rem;
+  padding-block: 1.5rem 2rem;
+}
+
+.bp-name {
+  max-width: 13ch;
+  font-size: clamp(2.375rem, min(10.4vw, 5.6svh), 3.25rem);
+  font-weight: 560;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-wrap: balance;
 }
 
 .bp-form {
@@ -23,15 +41,67 @@
   gap: 1rem;
 }
 
+.bp-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  min-height: 2.75rem;
+  font-weight: 600;
+}
+
+/* The words and the fields stay in front of the plan while it comes down behind them. */
+.bp-intro > * {
+  position: relative;
+  z-index: 1;
+}
+
+.bp-slot {
+  position: relative;
+  min-width: 0;
+  height: 40svh;
+  cursor: pointer;
+}
+
+@media (max-width: 47.99rem) {
+  .bp-intro {
+    display: contents;
+  }
+
+  .bp-name {
+    max-width: none;
+  }
+
+  /* Pick what you do, and the plan above changes in front of you. */
+  .bp-slot {
+    order: 1;
+    margin-inline: calc(var(--edge) * -1);
+  }
+
+  .bp-form {
+    order: 2;
+  }
+
+  .bp-lede {
+    order: 3;
+  }
+
+  .bp-cue {
+    order: 4;
+  }
+}
+
 .bp-desk {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 3rem 2.5rem;
-  margin-top: 1.75rem;
+  scroll-margin-top: 1rem;
 }
 
 /* ---------- Plan, desktop, phone ---------- */
 .bp-bar {
+  /* Out of the way until the plan is down. */
+  opacity: calc(1 - var(--air, 0) * 2);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -82,6 +152,7 @@
 }
 
 .bp-page {
+  position: relative;
   overflow: hidden;
   border-radius: var(--radius-lg);
   background: var(--color-stone);
@@ -95,21 +166,27 @@
 .bp-built {
   background: var(--color-white);
   font-size: var(--u);
-  animation: bp-build 0.8s var(--ease-settle) backwards;
 }
 
 .bp-built > .lv-screen {
   height: calc(var(--u) * 46);
 }
 
-@keyframes bp-build {
-  from {
-    clip-path: inset(0 0 100% 0);
-  }
+/* A phone shows the plan as a list instead (.bp-list). */
+.bp-board {
+  --text: max(0.75rem, calc(var(--u) * 1.3));
+  display: none;
+  position: relative;
+  height: calc(var(--tall) * var(--u));
+  overflow: hidden;
 }
 
-.bp-board {
-  display: none;
+.bp-board > * {
+  position: absolute;
+  left: calc(var(--left) * var(--u));
+  top: calc(var(--top) * var(--u));
+  width: calc(var(--wide) * var(--u));
+  height: calc(var(--high) * var(--u));
 }
 
 /* ---------- Its parts ---------- */
@@ -127,7 +204,6 @@
 }
 
 .bp-part {
-  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
@@ -194,101 +270,184 @@
   touch-action: none;
 }
 
-@media (min-width: 48rem) {
-  .bp-form {
-    grid-template-columns: 1.2fr 1fr 1fr;
-  }
+.bp-board .bp-part {
+  cursor: grab;
+  user-select: none;
+  transition:
+    left 0.3s var(--ease-settle),
+    top 0.3s var(--ease-settle),
+    width 0.3s var(--ease-settle),
+    height 0.3s var(--ease-settle),
+    translate 0.2s var(--ease-settle),
+    box-shadow 0.2s var(--ease-settle);
+}
 
+.bp-board .bp-fixed {
+  transition: top 0.3s var(--ease-settle);
+}
+
+.bp-board .bp-title {
+  padding-right: 1.75rem;
+  touch-action: none;
+}
+
+.bp-board .bp-part:hover {
+  box-shadow: -5px 7px 0 var(--color-edge);
+  translate: 2px -3px;
+}
+
+.bp-board .bp-part:focus-visible {
+  z-index: 2;
+  outline-offset: 0;
+  border-radius: 9px;
+}
+
+/* In hand: up off the page. */
+.bp-board .bp-part[data-held] {
+  z-index: 3;
+  transition:
+    translate 0.2s var(--ease-settle),
+    box-shadow 0.2s var(--ease-settle);
+}
+
+.bp-board .bp-part[data-held="move"] {
+  box-shadow:
+    0 0 0 2px var(--color-blue),
+    -14px 20px 0 rgb(27 28 31 / 0.13);
+  translate: 8px -11px;
+  cursor: grabbing;
+}
+
+.bp-board .bp-part[data-held="size"] {
+  box-shadow: 0 0 0 2px var(--color-blue);
+  translate: none;
+}
+
+.bp-landing {
+  border-radius: 9px;
+  background: #c9d3ff;
+}
+
+@media (min-width: 48rem) {
   .bp-list {
     display: none;
   }
 
   .bp-board {
-    --text: max(0.75rem, calc(var(--u) * 1.3));
     display: block;
-    position: relative;
-    height: calc(var(--tall) * var(--u));
-    overflow: hidden;
   }
 
-  .bp-board > * {
-    position: absolute;
-    left: calc(var(--left) * var(--u));
-    top: calc(var(--top) * var(--u));
-    width: calc(var(--wide) * var(--u));
-    height: calc(var(--high) * var(--u));
+  .bp-form {
+    grid-template-columns: 1.2fr 1fr 1fr;
   }
 
-  .bp-part {
-    position: absolute;
-    cursor: grab;
-    user-select: none;
-    transition:
-      left 0.3s var(--ease-settle),
-      top 0.3s var(--ease-settle),
-      width 0.3s var(--ease-settle),
-      height 0.3s var(--ease-settle),
-      translate 0.2s var(--ease-settle),
-      box-shadow 0.2s var(--ease-settle);
+  .bp-intro {
+    display: grid;
+    gap: 1.5rem;
   }
 
-  .bp-fixed {
-    transition: top 0.3s var(--ease-settle);
-  }
-
-  .bp-part .bp-title {
-    padding-right: 1.75rem;
-    touch-action: none;
-  }
-
-  .bp-part:hover {
-    box-shadow: -5px 7px 0 var(--color-edge);
-    translate: 2px -3px;
-  }
-
-  .bp-part:focus-visible {
-    z-index: 2;
-    outline-offset: 0;
-    border-radius: 9px;
-  }
-
-  /* In hand: up off the page. */
-  .bp-part[data-held] {
-    z-index: 3;
-    transition:
-      translate 0.2s var(--ease-settle),
-      box-shadow 0.2s var(--ease-settle);
-  }
-
-  .bp-part[data-held="move"] {
-    box-shadow:
-      0 0 0 2px var(--color-blue),
-      -14px 20px 0 rgb(27 28 31 / 0.13);
-    translate: 8px -11px;
-    cursor: grabbing;
-  }
-
-  .bp-part[data-held="size"] {
-    box-shadow: 0 0 0 2px var(--color-blue);
-    translate: none;
-  }
-
-  .bp-landing {
-    border-radius: 9px;
-    background: #c9d3ff;
+  .bp-slot {
+    height: 46svh;
   }
 }
 
+/* A phone on its side: the plan next to the form, like on a computer. */
+@media (min-width: 48rem) and (max-width: 63.99rem) and (orientation: landscape) and (height <= 32.5rem) {
+  .bp-top {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    padding-top: 0.75rem;
+  }
+
+  .bp-name {
+    font-size: 2rem;
+  }
+
+  .bp-form {
+    grid-template-columns: 1fr 1fr;
+    order: 1;
+  }
+
+  .bp-form > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .bp-lede {
+    order: 2;
+  }
+
+  .bp-cue {
+    order: 3;
+  }
+
+  .bp-slot {
+    height: calc(100svh - var(--header) - 1rem);
+    margin-right: calc(var(--edge) * -1);
+  }
+}
+
+@media (min-width: 64rem) {
+  .bp-top {
+    grid-template-columns: minmax(0, clamp(22rem, 30vw, 26rem)) minmax(0, 1fr);
+    align-items: center;
+    column-gap: clamp(1rem, 3vw, 3rem);
+    min-height: calc(100svh - var(--header));
+    padding-block: 1rem 2rem;
+  }
+
+  .bp-name {
+    font-size: clamp(2.5rem, min(4.4vw, 7.4vh), 4.5rem);
+  }
+
+  .bp-form {
+    grid-template-columns: 1fr 1fr;
+    margin-top: 0.75rem;
+  }
+
+  .bp-form > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .bp-slot {
+    align-self: stretch;
+    height: auto;
+    margin-right: calc(var(--edge) * -0.5);
+  }
+}
+
+@media (min-width: 64rem) and (height <= 46rem) {
+  .bp-top {
+    padding-block: 0.25rem 1rem;
+  }
+
+  .bp-intro {
+    gap: 1rem;
+  }
+
+  .bp-name {
+    font-size: min(3.25vw, 6.6vh);
+  }
+
+  .bp-form {
+    margin-top: 0;
+  }
+}
+
+/* The plan is on the right, where it was in the air. */
 @media (min-width: 80rem) {
   .bp-desk {
-    grid-template-columns: minmax(0, 1fr) 22.5rem;
+    grid-template-columns: 22.5rem minmax(0, 1fr);
     align-items: start;
+  }
+
+  .bp-features {
+    order: -1;
   }
 }
 
-/* A new plan is dealt out one sheet after another. */
-[data-drawn] .bp-part {
+/* A new plan is dealt out one sheet after another, and the old one goes. */
+[data-dealt] .bp-part {
   animation: bp-deal 0.5s var(--ease-settle) backwards;
+  animation-delay: calc(var(--turn) * 90ms + 120ms);
 }
 
 @keyframes bp-deal {
@@ -296,6 +455,149 @@
     box-shadow: -30px 46px 0 rgb(27 28 31 / 0);
     opacity: 0;
     transform: translate(16px, -26px) scale(1.05);
+  }
+}
+
+.bp-window {
+  position: relative;
+}
+
+.bp-ghost {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  background: none;
+  box-shadow: none;
+}
+
+.bp-ghost .window-bar {
+  visibility: hidden;
+}
+
+/* The old plan goes straight up. */
+.bp-leaving :is(.bp-part, .bp-fixed) {
+  animation: bp-leave 0.4s cubic-bezier(0.5, 0, 0.9, 0.5) forwards;
+  animation-delay: calc(var(--turn, 0) * 25ms);
+}
+
+.bp-leaving .bp-spot {
+  visibility: hidden;
+}
+
+@keyframes bp-leave {
+  to {
+    opacity: 0;
+    transform: translateZ(calc(var(--from, 720px) * 0.85)) translateY(-1.5rem);
+  }
+}
+
+/* ---------- In the air (lib/aloft.ts) ----------
+   The page lies there leaning back, with a blue spot where each section goes and the section over it.
+   --air is how much of its height (--lift) each one has left. */
+.bp-spot {
+  display: none;
+}
+
+.bp-model {
+  --u: 0.43rem;
+  /* Sheets come from lower down here, so they don't pass over the heading. */
+  --from: 330px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--u) * 80);
+  translate: -50% -50%;
+}
+
+/* Small as it is, only the big things can be read. */
+.bp-model .bp-board {
+  --text: 1rem;
+  display: block;
+}
+
+.bp-model :is(.bp-legend, .bp-menu-links, .bp-x, .bp-corner) {
+  display: none;
+}
+
+.bp-model .bp-headline {
+  font-size: 2.75rem;
+}
+
+.bp-window[data-air] {
+  pointer-events: none;
+}
+
+:is(.bp-window[data-air], .bp-model) {
+  will-change: transform;
+
+  &,
+  .bp-page,
+  .bp-board {
+    transform-style: preserve-3d;
+  }
+
+  .bp-page,
+  .bp-board {
+    overflow: visible;
+  }
+
+  .window-bar {
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+
+  /* Its shadow, on the floor. */
+  .bp-page::before {
+    content: "";
+    position: absolute;
+    inset: 3%;
+    border-radius: 3rem;
+    background: rgb(0 0 0 / 0.6);
+    filter: blur(2.5rem);
+    transform: translate3d(-4%, 7%, -110px);
+  }
+
+  .bp-board > :is(.bp-part, .bp-fixed) {
+    transform: translateZ(calc(var(--lift) * var(--air, 1) * 1px));
+    transition: none;
+    will-change: transform;
+  }
+
+  .bp-board > .bp-spot {
+    display: block;
+    overflow: hidden;
+    border-radius: 9px;
+    background: var(--color-blue);
+    transform: translateZ(0.5px);
+  }
+
+  .bp-spot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 9px;
+    background: rgb(13 14 16 / 0.55);
+    filter: blur(12px);
+    transform: translate(calc(var(--air, 1) * -1.75rem), calc(var(--air, 1) * 2.25rem));
+  }
+}
+
+:is([data-landing], .bp-window[data-air] [data-dealt], .bp-model [data-dealt]) .bp-board > :is(.bp-part, .bp-fixed) {
+  animation: bp-land 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  animation-delay: calc(var(--turn) * 95ms);
+}
+
+[data-landing] .bp-board > :is(.bp-part, .bp-fixed) {
+  animation-delay: calc(var(--turn) * 95ms + 420ms);
+}
+
+@keyframes bp-land {
+  from {
+    opacity: 0;
+    transform: translateZ(var(--from, 720px)) rotateX(16deg) rotateZ(-9deg);
+  }
+
+  40% {
+    opacity: 1;
   }
 }
 
@@ -323,7 +625,7 @@
   background: #d8d1c1;
 }
 
-.bp-photo span {
+.bp-photo > span {
   padding: 0.2em 0.6em;
 }
 
@@ -537,10 +839,23 @@
   text-wrap: balance;
 }
 
+/* The drawing their site would have, until there's a real photo. */
 .bp-hero-photo {
-  width: calc(var(--u) * 26);
-  height: calc(var(--u) * 16.5);
+  --poster: calc(var(--u) * 30);
+  flex: none;
+  width: var(--poster);
+  height: calc(var(--u) * 17.5);
+  overflow: hidden;
   border-radius: 9px;
+}
+
+.bp-hero-photo .poster {
+  --crop: 14em;
+  flex: none;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .bp-footer {
@@ -618,8 +933,7 @@
     -webkit-line-clamp: 2;
   }
 
-  .bp-menu-links,
-  .bp-hero-photo {
+  .bp-list :is(.bp-menu-links, .bp-hero-photo) {
     display: none;
   }
 
@@ -627,7 +941,7 @@
     padding: 1.375rem 0.875rem;
   }
 
-  .bp-headline {
+  .bp-list .bp-headline {
     font-size: 1.875rem;
   }
 

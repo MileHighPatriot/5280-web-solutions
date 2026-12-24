@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import Sketch, { FooterDrawing, HeroDrawing, MenuDrawing } from "@/components/blueprint/Sketch";
 import { ChevronIcon, CloseIcon } from "@/components/ui/icons";
 import type { Block, BlueprintPreset } from "@/data/blueprint";
@@ -11,7 +11,6 @@ export default function PlanList({
   preset,
   name,
   town,
-  delays,
   onStep,
   onRemove,
 }: {
@@ -20,7 +19,6 @@ export default function PlanList({
   preset: BlueprintPreset;
   name: string;
   town: string;
-  delays: Map<string, number>;
   onStep: (id: string, direction: -1 | 1) => void;
   onRemove: (id: string) => void;
 }) {
@@ -34,12 +32,7 @@ export default function PlanList({
       </div>
       <ol aria-label="Home page sections, in order">
         {sections.map((block, i) => (
-          <li
-            key={block.id}
-            className="bp-part"
-            data-row={block.id}
-            style={{ animationDelay: `${delays.get(block.id) ?? 0}ms` }}
-          >
+          <li key={block.id} className="bp-part" data-row={block.id} style={{ "--turn": i } as CSSProperties}>
             <p className="bp-title">
               <span className="bp-num">{i + 1}</span>
               <span>{block.tag}</span>
