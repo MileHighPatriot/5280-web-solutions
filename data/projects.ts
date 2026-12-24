@@ -195,7 +195,7 @@ export const projects: Project[] = [
       mobile: "/work/headgate-plumbing-mobile.jpg",
       fullDesktop: "/work/headgate-plumbing-full-desktop.jpg",
       fullMobile: "/work/headgate-plumbing-full-mobile.jpg",
-      long: { desktop: 3600, mobile: 5866 },
+      long: { desktop: 3600, mobile: 4040 },
     },
   },
   {

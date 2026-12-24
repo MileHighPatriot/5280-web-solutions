@@ -26,7 +26,7 @@ export default function Showcase({ project }: { project: Project }) {
                     src={project.images.fullDesktop}
                     alt={`The ${project.name} homepage on a desktop screen`}
                     width={960}
-                    height={3600}
+                    height={project.images.long.desktop}
                     sizes="(min-width: 80rem) 1120px, 92vw"
                     data-sheet=""
                     className="show-page"
@@ -42,7 +42,7 @@ export default function Showcase({ project }: { project: Project }) {
                   src={project.images.fullMobile}
                   alt={`The ${project.name} homepage on a phone`}
                   width={440}
-                  height={5866}
+                  height={project.images.long.mobile}
                   sizes="(min-width: 80rem) 340px, 60vw"
                   data-sheet=""
                   className="show-page"
