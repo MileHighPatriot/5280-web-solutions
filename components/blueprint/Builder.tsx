@@ -206,7 +206,7 @@ export default function Builder({
                   onChange={(event) => setVisitor({ name: event.target.value })}
                   maxLength={40}
                   autoComplete="organization"
-                  placeholder={`e.g. ${preset.example}`}
+                  placeholder={preset.example}
                   className="input"
                 />
               </label>

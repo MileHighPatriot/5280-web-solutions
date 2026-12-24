@@ -562,8 +562,9 @@
     transform: translate3d(-4%, 7%, -110px);
   }
 
+  /* Always a hair over its spot, right down to the desk. */
   .bp-board > :is(.bp-part, .bp-fixed) {
-    transform: translateZ(calc(var(--lift) * var(--air, 1) * 1px));
+    transform: translateZ(calc(var(--lift) * var(--air, 1) * 1px + 1.5px));
     transition: none;
     will-change: transform;
   }

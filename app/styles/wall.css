@@ -229,7 +229,7 @@
       "title search" auto
       "space space" clamp(18rem, 78svh, 25rem)
       "note note" auto
-      "lede lede" auto / minmax(0, 1.25fr) minmax(0, 1fr);
+      "lede lede" auto / minmax(0, 1.1fr) minmax(0, 1fr);
   }
 
   .wall h1 {
@@ -240,6 +240,11 @@
 
   .wall-search {
     padding-top: 1.25rem;
+  }
+
+  .wall-search .input {
+    padding-inline: 1rem;
+    font-size: 1rem;
   }
 }
 

@@ -222,10 +222,9 @@ export async function runFlight(root: HTMLElement, cities: { name: string; mile:
     coasting = moving || opening ? COASTING : Math.max(0, coasting - dt);
     if (!calm) driven += dt * smooth(0, 1, coasting / COASTING);
 
-    const here = Math.round(at);
-    blocks.forEach((block, i) =>
-      block.toggleAttribute("data-here", Math.abs(at - i - (i ? 0.13 : 0)) < 0.29 || (i === last && here === i)),
-    );
+    // On a phone a city's words wait until they're in place, so you never read them over its lights.
+    const early = small ? 0.03 : 0.16;
+    blocks.forEach((block, i) => block.toggleAttribute("data-here", at - i > -early && at - i < (i ? 0.42 : 0.29)));
     draw();
     const more = moving || leaning || opening || (!calm && coasting > 0);
     if (!pace.felt(now, more)) gone();

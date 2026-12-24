@@ -124,15 +124,17 @@ export function runTour(stage: HTMLElement) {
       show(on[name], pose[7], stance(pose, u));
     }
 
-    // The page hangs in pieces, and they go together from the top down.
+    // The page hangs in pieces, and they go together from the top down. They come in from the sides
+    // first, out of the way of the words that are coming up.
     const lifted = calm || born === null ? 0 : (performance.now() - born) / 1000 / OPENING;
+    const wide = 1 - smooth(0.1, 0.42, at);
     let loose = 0;
     [...pieces].forEach((piece, i) => {
       const [x, y, z, turn] = adrift[i];
       const down = 0.14 + i * 0.075;
       const apart = smooth(i * 0.05, 0.62 + i * 0.05, lifted) * (1 - smooth(down, down + 0.28, at));
       loose = Math.max(loose, apart);
-      piece.style.transform = `translate3d(${(x * apart * u).toFixed(1)}px, ${(y * apart * u).toFixed(1)}px, ${((z * apart + 0.5) * u).toFixed(1)}px) rotateZ(${(turn * apart).toFixed(2)}deg)`;
+      piece.style.transform = `translate3d(${(x * apart * wide * u).toFixed(1)}px, ${(y * apart * u).toFixed(1)}px, ${((z * apart + 0.5) * u).toFixed(1)}px) rotateZ(${(turn * apart).toFixed(2)}deg)`;
       piece.style.setProperty("--apart", apart.toFixed(3));
       const told = smooth(down + 0.24, down + 0.4, at) * (1 - smooth(1.14, 1.34, at));
       piece.style.setProperty("--told", told.toFixed(3));

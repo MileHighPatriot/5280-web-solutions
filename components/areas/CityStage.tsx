@@ -70,6 +70,7 @@ export default function CityStage({ city, towns }: { city: string; towns: string
         <input
           id="city-name"
           className="input"
+          placeholder="Front Range Remodeling"
           value={visitor.name}
           onChange={(event) => setVisitor({ name: event.target.value })}
           maxLength={40}
