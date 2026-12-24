@@ -612,9 +612,10 @@
   }
 }
 
-@media (53.75rem < width < 75rem) {
+/* Clear of the words and buttons beside it. */
+@media (53.75rem < width < 90rem) {
   .find {
-    --away: -7.5rem;
+    --away: -6.5rem;
   }
 }
 

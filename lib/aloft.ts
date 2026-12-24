@@ -22,11 +22,15 @@ export function runAloft(root: HTMLElement) {
   const desk = root.querySelector<HTMLElement>(".bp-stage")!;
   const copy = slot.querySelector<HTMLElement>(".bp-model");
   const sheet = copy ?? root.querySelector<HTMLElement>(".bp-window")!;
+  /** The box it's in is what gives it depth. Safari's engine draws the layers in the corner if the sheet does that itself. */
+  const frame = copy ? slot : desk;
   const calm = isCalm();
 
   /** Where its middle is up there and down on the desk, from the top left of the page. */
   let up = [0, 0];
   let down = [0, 0];
+  /** And down on the desk, from the top left of its box. */
+  let middle = [0, 0];
   /** How far you've scrolled when it lands, and how big it can be up there. */
   let landed = 1;
   let room = 1;
@@ -45,6 +49,7 @@ export function runAloft(root: HTMLElement) {
     landed = Math.max(1, copy ? a.bottom + scrollY : b.top + scrollY - header - 84);
     // The copy stays in its place, so all it has to do is make room over it.
     if (copy) down = [up[0], up[1] - (over * room) / 2];
+    middle = copy ? [a.width / 2, a.height / 2] : [b.width / 2, h / 2];
   }
 
   measure();
@@ -79,17 +84,21 @@ export function runAloft(root: HTMLElement) {
       // Down. From here on it's an ordinary part of the page.
       delete sheet.dataset.air;
       sheet.style.transform = "";
+      frame.style.perspective = frame.style.perspectiveOrigin = "";
       return false;
     }
     sheet.dataset.air = "";
     // It keeps its place in the window as you scroll, so that follows the page at once. The turning takes its time.
-    const [x, y] = [0, 1].map((k) => (up[k] - down[k]) * (copy ? 1 : goal));
     const away = 1 - here;
+    const [x, y] = [0, 1].map((k) => (up[k] - down[k]) * (copy ? 1 : goal) + k * away * innerHeight * 0.95);
     const turn = copy ? mix(0.55, 1, high) : smooth(0, 1, high);
     const rx = TILT * turn - lean.y * 5 * high + away * 22;
     const rz = SPIN * turn + lean.x * 5 * high - away * 46;
+    // You're always right in front of it.
+    frame.style.perspective = "1900px";
+    frame.style.perspectiveOrigin = `${(middle[0] + x).toFixed(1)}px ${(middle[1] + y).toFixed(1)}px`;
     sheet.style.transform =
-      `translate3d(${x.toFixed(1)}px, ${(y + away * innerHeight * 0.95).toFixed(1)}px, 0) perspective(1900px) ` +
+      `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) ` +
       `rotateX(${rx.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) scale(${(copy ? size : mix(1, size, high)).toFixed(4)})`;
     (copy ?? root).style.setProperty("--air", (copy ? high * COPY_LIFT : smooth(0, 0.8, high)).toFixed(4));
     const leaning = Math.abs(lean.x - toX) + Math.abs(lean.y - toY) > 0.002;
@@ -125,6 +134,7 @@ export function runAloft(root: HTMLElement) {
     delete sheet.dataset.landing;
     delete sheet.dataset.air;
     sheet.style.transform = "";
+    frame.style.perspective = frame.style.perspectiveOrigin = "";
     root.style.removeProperty("--air");
   };
 }
