@@ -56,6 +56,11 @@
     min-height: calc(min(100svh, 64rem) - var(--header));
     padding-block: 1.5rem 2.5rem;
   }
+
+  /* Narrow enough that the front one doesn't cover what the other says. */
+  .trade-top .tap {
+    --tall: min(73svh, 41rem, 49vw);
+  }
 }
 
 @media (width <= 53.75rem) and (not ((width >= 40rem) and (orientation: landscape) and (height <= 32.5rem))) {
@@ -78,7 +83,7 @@
 .tap-stage {
   position: relative;
   max-width: calc(var(--wide) * 2.35);
-  height: calc(var(--tall) + 2.25rem);
+  height: calc(var(--tall) + 2.75rem);
   margin-inline: auto;
   perspective: calc(var(--tall) * 2.5);
 }
@@ -140,7 +145,7 @@
 
 .tap-label {
   position: absolute;
-  top: calc(100% + 0.625rem);
+  top: calc(100% + 1.125rem);
   width: 100%;
   text-align: center;
   color: var(--tone-quiet);

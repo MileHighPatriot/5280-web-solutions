@@ -191,12 +191,38 @@ export async function runSkyline(root: HTMLElement, sites: Site[], gone: () => v
     );
   }
 
+  /** Where the eye starts from. */
+  const first = { x: -1.66, y: 0.42, z: 3.05, turn: 9 * DEG, open: 0.5 };
+  /** The far end of the street from there: how far to the left for each step ahead. */
+  const end = Math.min(
+    ...wides.slice(0, -1).map((it) => {
+      const half = it.wide / 2;
+      const [x, z] = [it.x - half * Math.cos(it.turn) - first.x, it.z + half * Math.sin(it.turn) - first.z];
+      const [c, s] = [Math.cos(first.turn), Math.sin(first.turn)];
+      return (c * x - s * z) / -(s * x + c * z);
+    }),
+  );
+  /** Where the words on the first screen end, in pixels from the left. */
+  let words = 0;
+  function measure() {
+    const top = root.getBoundingClientRect().top;
+    const range = document.createRange();
+    words = 0;
+    for (const it of root.querySelectorAll(".sky-top p, .sky-names a")) {
+      range.selectNodeContents(it);
+      const box = range.getBoundingClientRect();
+      if (box.top - top < stage.clientHeight) words = Math.max(words, box.right);
+    }
+  }
+  /** How far right to put the street, so it starts clear of those words however narrow or tall the window is. */
+  const aside = (w: number, h: number) => Math.max(0.17, ((words + 24) / w) * 2 - 1 - (end * h) / (first.open * w));
+
   function pose(k: number, w: number, h: number): View {
     const small = isStacked();
     if (!k) {
       return small
         ? { x: -1.42, y: 0.4, z: 2.5, turn: 7 * DEG, open: 0.63, shift: [0.16, -0.46] }
-        : { x: -1.66, y: 0.42, z: 3.05, turn: 9 * DEG, open: 0.5, shift: [w < 1360 ? 0.21 : 0.17, -0.34] };
+        : { ...first, shift: [aside(w, h), -0.34] };
     }
     const it = wides[k - 1];
     const slim = slims[k - 1] ?? it;
@@ -285,6 +311,7 @@ export async function runSkyline(root: HTMLElement, sites: Site[], gone: () => v
     });
   }
 
+  measure();
   let view = pose(0, stage.clientWidth, stage.clientHeight);
 
   /** Which site is at a point on the screen, or -1. */
@@ -347,7 +374,10 @@ export async function runSkyline(root: HTMLElement, sites: Site[], gone: () => v
     return more;
   });
 
-  const resized = new ResizeObserver(wake);
+  const resized = new ResizeObserver(() => {
+    measure();
+    wake();
+  });
   resized.observe(stage);
   followPointer();
 

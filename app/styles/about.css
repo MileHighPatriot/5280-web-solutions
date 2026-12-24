@@ -70,6 +70,20 @@
   }
 }
 
+/* On a tablet the photo is beside the words, like on a computer. */
+@media (48rem <= width < 64rem) and (height > 32.5rem) {
+  .about-head {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+    column-gap: 2.5rem;
+  }
+
+  .about-hi {
+    height: 34vw;
+    margin-bottom: -4vw;
+  }
+}
+
 @media (min-width: 64rem) {
   .about-head {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
@@ -84,7 +98,7 @@
 
   .about-hi {
     height: min(54vh, 34vw);
-    margin: 0 0 -7vh calc(var(--edge) * -1);
+    margin: 0 0 max(-7vh, -4.4vw) calc(var(--edge) * -1);
   }
 
   .about-photo img {

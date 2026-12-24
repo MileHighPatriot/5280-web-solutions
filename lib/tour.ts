@@ -1,5 +1,5 @@
 import { drawTown } from "@/lib/lights";
-import { addMover, clamp, ease, followPointer, isCalm, mix, pointer, smooth, wake } from "@/lib/motion";
+import { addMover, clamp, ease, followPointer, isCalm, isStacked, mix, pointer, smooth, wake } from "@/lib/motion";
 import { along, between, type Pose, readingLine, stance } from "@/lib/stage";
 
 /**
@@ -53,6 +53,12 @@ const cast: Record<"phone" | "window" | "care" | "map" | "pin" | "listing", Pose
   ],
 };
 
+/** Along the top of a phone or a tablet the studio is lower. The pieces that float in it first have to fit its height. */
+const low = (height: number): typeof cast => ({
+  ...cast,
+  phone: [[19, 4, -14, 12, -31, 5, height * 0.0098, 1], ...cast.phone.slice(1)],
+});
+
 type Name = keyof typeof cast;
 const single = ["phone", "window", "map", "pin", "listing"] as const satisfies Name[];
 
@@ -78,7 +84,10 @@ export function runTour(stage: HTMLElement) {
   const world = find("world");
   const ground = find("ground");
   const lights = [...find("lights").children] as HTMLElement[];
-  const on = Object.fromEntries(single.map((name) => [name, find(name)])) as Record<(typeof single)[number], HTMLElement>;
+  const on = Object.fromEntries(single.map((name) => [name, find(name)])) as Record<
+    (typeof single)[number],
+    HTMLElement
+  >;
   const plates = [...stage.querySelectorAll<HTMLElement>(".tour-care")];
   const pieces = stage.getElementsByClassName("tour-piece") as HTMLCollectionOf<HTMLElement>;
   const blocks = [...root.querySelectorAll<HTMLElement>(".tour-block")];
@@ -87,6 +96,7 @@ export function runTour(stage: HTMLElement) {
 
   let at = -1;
   let u = 8;
+  let poses = cast;
   let born: number | null = null;
   const lean = { x: 0, y: 0 };
 
@@ -110,7 +120,7 @@ export function runTour(stage: HTMLElement) {
 
   function place() {
     for (const name of single) {
-      const pose = between(cast[name], at);
+      const pose = between(poses[name], at);
       show(on[name], pose[7], stance(pose, u));
     }
 
@@ -153,6 +163,7 @@ export function runTour(stage: HTMLElement) {
   function fit() {
     u = Math.min(stage.clientWidth, stage.clientHeight * 1.04) / 100;
     stage.style.setProperty("--u", `${u.toFixed(3)}px`);
+    poses = isStacked() ? low(stage.clientHeight / u) : cast;
   }
 
   const stop = addMover((dt) => {

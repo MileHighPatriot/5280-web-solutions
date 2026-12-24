@@ -381,6 +381,11 @@
     background: url("./grain.webp") 0 0 / 64px var(--color-ink);
   }
 
+  .tour-stage:not([data-running]) .tour-phone {
+    transform: translate(-50%, -50%) translate3d(calc(var(--u) * 19), calc(var(--u) * 5), calc(var(--u) * -14))
+      rotateX(13deg) rotateY(-31deg) rotateZ(6deg) scale(0.96);
+  }
+
   /* The light fades out before the edges here, so the studio has none. */
   .tour-lights i {
     inset: 0;

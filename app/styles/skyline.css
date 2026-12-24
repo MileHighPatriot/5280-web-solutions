@@ -203,6 +203,13 @@
   }
 }
 
+/* Where it's narrow but tall, one column of names leaves more of the street to see. */
+@media (53.75rem < width < 72rem) and (height >= 52rem) {
+  .sky-names ul {
+    grid-template-columns: max-content;
+  }
+}
+
 @media (width <= 53.75rem) and (not ((width >= 40rem) and (orientation: landscape) and (height <= 32.5rem))) {
   .sky-first,
   .sky-room {

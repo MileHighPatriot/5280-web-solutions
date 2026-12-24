@@ -215,6 +215,13 @@
   }
 }
 
+/* In the middle, where the names above it aren't hanging down. */
+@media (40rem <= width < 64rem) {
+  .wall-note {
+    justify-self: center;
+  }
+}
+
 /* A phone on its side: the question goes beside the heading, so the wall starts higher up. */
 @media (40rem <= width < 64rem) and (orientation: landscape) and (height <= 32.5rem) {
   .wall {
@@ -233,11 +240,6 @@
 
   .wall-search {
     padding-top: 1.25rem;
-  }
-
-  /* In the middle, where the names above it aren't hanging down. */
-  .wall-note {
-    justify-self: center;
   }
 }
 
