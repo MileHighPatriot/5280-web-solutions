@@ -1,12 +1,17 @@
 import type { TierId } from "@/data/pricing";
 
-export type Industry = {
+/** A building trade we make websites for. */
+export type Trade = {
   slug: string;
   label: string;
   /** "contractors", used in "Websites for ___" */
   audience: string;
-  title: string;
   intro: string;
+};
+
+/** A trade whose page is made from this file (app/industries/[slug]/page.tsx). */
+export type Industry = Trade & {
+  title: string;
   /** What this trade's customers are trying to do on the website. */
   customerNeeds: { title: string; body: string }[];
   /** Features built into the site for this trade. */
@@ -15,27 +20,22 @@ export type Industry = {
   problems: string[];
   /** Which monthly plan usually fits, and why. */
   fit: { tier: TierId; reason: string };
-  /** Projects worth showing on this page, by slug from data/projects.ts. */
-  projects: string[];
-  /**
-   * Meta description, when the template in app/industries/[slug] runs long. {price} is the lowest
-   * monthly price. (This file is in the header's script on every page, so it doesn't load the price list.)
-   */
-  metaDescription?: string;
+  /** {price} is the lowest monthly price. (This file is in the header's script on every page, so it doesn't load the price list.) */
+  metaDescription: string;
 };
 
 /**
- * Industry pages. Written for how each trade actually gets customers,
- * not one page with the business type swapped.
+ * The trades with a page made from this file. Written for how each one actually gets customers,
+ * not one page with the trade's name swapped.
  */
 export const industries: Industry[] = [
   {
     slug: "contractors",
     metaDescription:
-      "Websites for Front Range contractors and trades, built by a local guy who framed houses. Tap-to-call on every screen and a page for each service. From {price}.",
-    label: "Contractors & trades",
-    audience: "contractors & trades",
-    title: "Websites that get contractors the call.",
+      "Websites for Front Range contractors and remodelers, built by a local guy who framed houses. Tap-to-call everywhere and a page for each service. From {price}.",
+    label: "Contractors & remodelers",
+    audience: "contractors & remodelers",
+    title: "Websites that make a contractor easy to call.",
     intro:
       "Homeowners check your website before they call, usually on a phone, often from the job site next door. Your site should look as solid as your work and make asking for a quote easy.",
     customerNeeds: [
@@ -55,11 +55,11 @@ export const industries: Industry[] = [
     mustHaves: [
       "Project gallery organized by service",
       "Estimate request form that emails you the details",
-      "A page for each service, so you show up for specific searches",
+      "A page for each service you offer",
       "Service-area map and city list",
       "Licensing and insurance up front",
       "Tap-to-call on every page",
-      "For service trades: an emergency call button and a way to book outside business hours",
+      "What you take care of, like permits, inspections, and cleanup",
       "Published price ranges, so callers know what to expect before you arrive",
     ],
     problems: [
@@ -71,136 +71,216 @@ export const industries: Industry[] = [
       tier: "growth",
       reason: "New project photos and seasonal services are worth adding as you go.",
     },
-    projects: ["helix-frame-siding", "headgate-plumbing", "strathvane", "morainex"],
   },
   {
-    slug: "restaurants",
+    slug: "home-builders",
     metaDescription:
-      "Websites for Front Range restaurants and cafés, built by a local developer. Menu, hours, and directions easy to find on a phone, plus ordering links. {price}.",
-    label: "Restaurants & cafés",
-    audience: "restaurants & cafés",
-    title: "Restaurant websites people actually use.",
+      "Websites for Front Range home builders, built by a local guy who framed houses. Finished homes, floor plans, and how you build, step by step. From {price}.",
+    label: "Home builders",
+    audience: "home builders",
+    title: "Home builder websites that show the whole house.",
     intro:
-      "Hungry people want three things from your website: the menu, the hours, and directions, fast and on a phone. Everything else is a bonus. We make those three impossible to miss.",
+      "Building a house is about the biggest check most people ever write, so they read everything first. Your site should show finished homes, explain how you work, and make the first conversation easy to start.",
     customerNeeds: [
       {
-        title: "A menu they can read",
-        body: "A real web page, not a blurry PDF that makes them pinch and zoom on a phone.",
+        title: "Homes like the one they want",
+        body: "Finished homes, inside and out, with the size, the style, and the town.",
       },
       {
-        title: "Hours they can trust",
-        body: "Holiday hours, specials, and closures kept current, so nobody drives over to a locked door.",
+        title: "How it works, start to finish",
+        body: "Land, plans, permits, selections, and move-in, explained before they have to ask.",
       },
       {
-        title: "One tap to order or reserve",
-        body: "Buttons that go straight to your online ordering, reservations, or phone.",
+        title: "What it could cost",
+        body: "A price range, or at least what moves the price up and down, so nobody wastes a meeting.",
       },
     ],
     mustHaves: [
-      "Mobile-friendly menu page that's easy to update",
-      "Hours and holiday closures up front",
-      "Links to your ordering, delivery, and reservation services",
-      "Directions and parking notes",
-      "Photos that make people hungry",
-      "Catering or private event inquiry form",
+      "Gallery of finished homes, each on its own page",
+      "Floor plans people can open and print",
+      "How you build, step by step",
+      "A form for people with land, plans, or just an idea",
+      "Homes and lots available now, easy to update",
+      "Your warranty, and what happens after move-in",
     ],
     problems: [
-      "The menu is a PDF from two years ago",
-      "Google shows different hours than the website",
-      "The ordering link is hidden at the bottom of the page",
+      "Renderings everywhere, and not one finished house",
+      "The newest home on the site is four years old",
+      "No word on whether you'll build on someone else's lot",
     ],
     fit: {
       tier: "growth",
-      reason: "Menus, specials, and hours change often, and updates are included.",
+      reason: "Homes finish, lots sell, and photos pile up. The bigger plan has room for all of it.",
     },
-    projects: ["lumbre", "ditch-rider-brewing"],
   },
   {
-    slug: "salons-barbers",
+    slug: "kitchens-baths",
     metaDescription:
-      "Websites for Front Range salons and barbershops, built by a local developer. A gallery of your work, your price list, and a Book Now button. From {price}.",
-    label: "Salons & barbers",
-    audience: "salons & barbershops",
-    title: "Websites for salons and barbers that fill the book.",
+      "Websites for Front Range kitchen and bath remodelers, built by a local developer. Before-and-after photos, price ranges, and a clear schedule. From {price}.",
+    label: "Kitchens & baths",
+    audience: "kitchen & bath remodelers",
+    title: "Websites for kitchen and bath remodelers.",
     intro:
-      "Most new clients find you on their phone, check your work, and decide in under a minute. Your site should show off your style, list your prices, and get them booked.",
+      "People collect kitchen photos for months before they call anyone. Your site should give them yours to look at, tell them roughly what a kitchen costs, and say what living through it is like.",
     customerNeeds: [
       {
-        title: "Your style, up front",
-        body: "Photos of your cuts, color, and space, so the right clients know they've found their place.",
+        title: "A room like theirs",
+        body: "Before and after from the same spot, with the size of the room and what changed.",
       },
       {
-        title: "Services and prices",
-        body: "A clear list, so nobody has to call just to ask what a fade or a balayage costs.",
+        title: "A rough number",
+        body: "A range for a kitchen and a range for a bath, so the first call isn't a surprise.",
       },
       {
-        title: "Booking in one tap",
-        body: "A button that goes straight to your booking app, on every page.",
+        title: "How long they'll be without a sink",
+        body: "Your schedule, how you keep the dust down, and who's in the house each day.",
       },
     ],
     mustHaves: [
-      "Gallery of your work",
-      "Services and price list",
-      "Book Now button connected to your booking app",
-      "Stylist or barber profiles",
-      "Hours, location, and parking",
-      "Links to your Instagram",
+      "Before-and-after photos, sorted by room",
+      "Price ranges for kitchens and baths",
+      "What happens each week of a typical remodel",
+      "The cabinets, counters, tile, and fixtures you work with",
+      "Estimate request form with photo upload",
+      "Showroom hours and directions, if you have one",
     ],
     problems: [
-      "The only place to see your work is Instagram",
-      "Prices aren't listed anywhere",
-      "The booking link is hard to find on a phone",
+      "Photos from the cabinet maker's catalog instead of your own jobs",
+      "No hint of cost until after a two-hour visit",
+      "The form asks for a budget and never says what's normal",
     ],
     fit: {
       tier: "growth",
-      reason: "Prices, stylists, and promotions change, and updates are included.",
+      reason: "Every finished room is worth a few photos, and there's more time for edits each month.",
     },
-    projects: [],
   },
   {
-    slug: "auto-shops",
+    slug: "framing",
     metaDescription:
-      "Websites for Front Range car washes and auto shops, built by a local developer. Prices, hours, and one-tap directions that load fast on a phone. From {price}.",
-    label: "Car washes & auto shops",
-    audience: "car washes & auto shops",
-    title: "Websites for car washes and auto shops.",
+      "Websites for Front Range framing crews, built by a local guy who framed houses for years. Open-wall photos, crew details, and a form for plans. From {price}.",
+    label: "Framing",
+    audience: "framing crews",
+    title: "Websites for framing crews.",
     intro:
-      "People searching for a car wash or a mechanic are usually already in the car. Your site needs to load fast, show prices and hours, and get them to your door.",
+      "Builders hire framers by reputation, and then they look you up. Your site should show the houses you've stood up, how big a crew you run, and how to get you a set of plans.",
     customerNeeds: [
       {
-        title: "Prices without a phone call",
-        body: "Wash packages, memberships, or common repair prices, laid out clearly.",
+        title: "Can you handle a job this size?",
+        body: "Crew size, the kind of work you take, and the biggest thing you've framed.",
       },
       {
-        title: "Open right now?",
-        body: "Hours and wait times right at the top, where a driver can see them at a glance.",
+        title: "Proof it's square",
+        body: "Photos of open walls, roofs, and stairs, taken before the drywall hides them.",
       },
       {
-        title: "Directions in one tap",
-        body: "A map button that opens their navigation app and gets them to you.",
+        title: "Somewhere to send plans",
+        body: "A form that takes the plans, the address, and the start date.",
       },
     ],
     mustHaves: [
-      "Wash packages or service menu with prices",
-      "Membership or fleet sign-up",
-      "Hours and location at the top of the page",
-      "One-tap directions and call buttons",
-      "Appointment or quote request form for repairs",
-      "Reviews and certifications",
+      "Photos of open framing, sorted by type of job",
+      "What you frame: homes, additions, garages, and decks",
+      "Crew size, insurance, and the towns you work",
+      "Bid request form with plan upload",
+      "When your next opening is",
+      "A hiring page for carpenters",
     ],
     problems: [
-      "A site that was built before most people browsed on phones",
-      "Prices you can only get by calling",
-      "Memberships that are hard to understand or sign up for",
+      "No website at all, because the work has always come by phone",
+      "The best photos never leave somebody's phone",
+      "A builder can't tell if you're insured without calling",
     ],
     fit: {
       tier: "basic",
-      reason: "If your prices and hours rarely change, Basic keeps a great site online for less.",
+      reason: "Your crew and the work you take don't change every week, so a few good pages usually do the job.",
     },
-    projects: ["joes-carwash"],
+  },
+  {
+    slug: "siding",
+    metaDescription:
+      "Websites for Front Range siding and exterior crews, built by a local developer. Whole-house photos, materials compared, and an estimate form. From {price}.",
+    label: "Siding & exteriors",
+    audience: "siding & exterior crews",
+    title: "Websites for siding and exterior crews.",
+    intro:
+      "Siding is the first thing anyone sees on a house, and one of the first things hail finds. Your site should show whole houses, compare the materials in plain words, and get you out there to measure.",
+    customerNeeds: [
+      {
+        title: "What it'll look like",
+        body: "The whole house, before and after, in the colors people around here pick.",
+      },
+      {
+        title: "Which material to choose",
+        body: "Fiber cement, engineered wood, vinyl, and stucco, compared without the sales pitch.",
+      },
+      {
+        title: "What's under there",
+        body: "What you do about rot, house wrap, and trim once the old boards come off.",
+      },
+    ],
+    mustHaves: [
+      "Before-and-after photos of whole houses",
+      "Materials compared by cost, upkeep, and looks",
+      "Color choices people can look through",
+      "Estimate request form with photos of the house",
+      "A page about hail and storm damage",
+      "Soffit, fascia, gutters, and trim, if you do them",
+    ],
+    problems: [
+      "Close-ups of boards, but never the finished house",
+      "The manufacturer's brochure, copied word for word",
+      "Nothing about what happens if you find rot",
+    ],
+    fit: {
+      tier: "growth",
+      reason: "Finished houses make your best pages, and you'll want room to keep adding them.",
+    },
+  },
+  {
+    slug: "decks",
+    metaDescription:
+      "Websites for Front Range deck and pavilion builders, built by a local developer. Sorted photos, materials compared, and an estimate form. From {price}.",
+    label: "Decks & pavilions",
+    audience: "deck & pavilion builders",
+    title: "Websites for deck and pavilion builders.",
+    intro:
+      "A deck is the project people dream about in February and call about in May. Your site should show finished ones at the best time of day, sort out wood from composite, and ask about the yard.",
+    customerNeeds: [
+      {
+        title: "A picture of their evening",
+        body: "Finished decks and pavilions with the lights on and the chairs out, not just the framing.",
+      },
+      {
+        title: "Wood or composite?",
+        body: "What each one costs, how it ages, and what you'd put on your own house.",
+      },
+      {
+        title: "Do I need a permit?",
+        body: "Who pulls it, how long it takes, and what the city will ask.",
+      },
+    ],
+    mustHaves: [
+      "Gallery sorted by decks, pergolas, and pavilions",
+      "Wood and composite, compared",
+      "Price ranges by size and type",
+      "Estimate request form with photos of the yard",
+      "Railings, stairs, lights, and other extras",
+      "Permits and inspections, explained",
+    ],
+    problems: [
+      "Every photo was taken at noon with a wheelbarrow in it",
+      "No sizes or prices anywhere",
+      "The gallery mixes decks in with everything else you've ever built",
+    ],
+    fit: {
+      tier: "growth",
+      reason: "You'll finish new decks all summer, and there's more time for edits each month.",
+    },
   },
   {
     slug: "landscaping",
+    metaDescription:
+      "Websites for Front Range landscapers and lawn crews, built by a local developer. Before-and-after photos, seasonal services, and a quote form. From {price}.",
     label: "Landscaping & lawn care",
     audience: "landscaping & lawn care",
     title: "Websites for landscapers and lawn care crews.",
@@ -235,589 +315,419 @@ export const industries: Industry[] = [
     ],
     fit: {
       tier: "growth",
-      reason: "Seasonal services need swapping in and out through the year, and updates are included.",
+      reason: "Seasonal services need swapping in and out through the year, and there's more time for edits each month.",
     },
-    projects: [],
   },
   {
-    slug: "cleaning",
+    slug: "fencing",
     metaDescription:
-      "Websites for Front Range cleaning services, built by a local developer. Show you're insured and reliable, list what's included, and make booking easy. {price}.",
-    label: "Cleaning services",
-    audience: "cleaning services",
-    title: "Websites for cleaning services people trust.",
+      "Websites for Front Range fence companies, built by a local developer. A page for each style, price ranges by the foot, and a quick estimate form. From {price}.",
+    label: "Fencing",
+    audience: "fence companies",
+    title: "Websites for fence companies.",
     intro:
-      "Letting someone into your home or office takes trust. Your website should show you're reliable, insured, and easy to book, before the customer ever picks up the phone.",
+      "Somebody just brought home a dog and needs a fence soon. Your site should show the styles you build, give a price by the foot, and take an address and a rough length.",
     customerNeeds: [
       {
-        title: "Reasons to trust you",
-        body: "Insurance, background checks, and what's included in a clean, spelled out plainly.",
+        title: "Which fence?",
+        body: "Privacy, picket, split rail, chain link, and ornamental, each with photos and what it's good for.",
       },
       {
-        title: "A ballpark price",
-        body: "Starting prices or a simple estimate, so they know you're in their budget.",
+        title: "About how much?",
+        body: "A price range by the foot, with gates listed on their own.",
       },
       {
-        title: "Easy scheduling",
-        body: "A quote or booking form that works from a phone in two minutes.",
+        title: "Where can it go?",
+        body: "Property lines, HOA rules, and calling 811 before anyone digs.",
       },
     ],
     mustHaves: [
-      "Service list for homes, offices, and move-outs",
-      "Starting prices or an estimate form",
-      "What's-included checklists",
-      "Insurance and bonding details",
-      "Service-area list",
-      "Recurring cleaning sign-up",
+      "A page for each style of fence",
+      "Price ranges by the foot",
+      "Estimate form that asks for length, height, and gates",
+      "Repairs and gate fixes, listed on their own",
+      "Property line, permit, and HOA questions, answered",
+      "Service-area map and city list",
     ],
     problems: [
-      "No mention of insurance or who will be in the home",
-      'Every price is "call for a quote"',
-      "A site that looks like a template the neighbors also use",
+      "Backyard fences and commercial jobs all in one pile",
+      "No prices, so everyone calls just to ask",
+      "Repairs aren't mentioned, even though you do them",
     ],
     fit: {
       tier: "basic",
-      reason: "Most cleaning sites rarely change once they're set up, so Basic is usually enough.",
+      reason: "The styles you build don't change much, so a smaller site with light edits usually covers it.",
     },
-    projects: [],
   },
   {
-    slug: "churches",
+    slug: "concrete",
     metaDescription:
-      "Websites for Front Range churches and ministries, built by a local developer. Service times, directions, and what to expect, easy to find on a phone. {price}.",
-    label: "Churches & ministries",
-    audience: "churches & ministries",
-    title: "Church websites that welcome people in.",
+      "Websites for Front Range concrete crews, built by a local developer. Finishes side by side, the timeline explained, and a quick quote form. From {price}.",
+    label: "Concrete",
+    audience: "concrete crews",
+    title: "Websites for concrete crews.",
     intro:
-      "Most first-time visitors check your website before they ever walk through the doors. They want to know when to come, what to expect, and where to park. Your members want sermons, events, and an easy way to give.",
+      "People look at a cracked driveway for years, then decide in a weekend. Your site should show finished slabs, explain the tear-out, and ask how big the job is.",
     customerNeeds: [
       {
-        title: "A clear plan for a first visit",
-        body: "Service times, the address, parking, what to wear, and what happens with the kids, all on one friendly page.",
+        title: "What can it look like?",
+        body: "Broom finish, stamped, colored, and exposed aggregate, side by side.",
       },
       {
-        title: "Sermons and livestreams",
-        body: "Last Sunday's message and the livestream, easy to find on a phone, for anyone who missed it or is home sick.",
+        title: "Will it crack?",
+        body: "Thickness, rebar, joints, and cure time, explained straight.",
       },
       {
-        title: "Giving that takes a minute",
-        body: "One button to give online, with recurring gifts, so nobody has to hunt for the offering envelope.",
+        title: "When can we drive on it?",
+        body: "The whole timeline, from tear-out to parking.",
       },
     ],
     mustHaves: [
-      "\"Plan your visit\" page with service times, parking, and kids' check-in",
-      "Sermon page that shows your latest YouTube videos automatically",
-      "Livestream link that's easy to find on Sunday morning",
-      "Online giving connected to Tithe.ly, Pushpay, Planning Center, or the platform you already use",
-      "Events calendar for services, small groups, and youth nights",
-      "Ministry pages for kids, students, groups, and outreach",
-      "Staff and leadership bios, with a way to reach each of them",
-      "Prayer request and connect-card forms",
+      "Photos sorted by driveways, patios, walks, and garage floors",
+      "Finishes shown side by side",
+      "Quote form that asks for rough size and photos",
+      "Tear-out and haul-away, explained",
+      "Weather and cure times, in plain words",
+      "Service-area map and city list",
     ],
     problems: [
-      "Service times are buried three clicks deep",
-      "The site still shows last year's Easter and Christmas schedule",
-      "Facebook is the only place events and livestreams are posted",
-      "The giving link goes to a confusing page that doesn't look like your church",
-    ],
-    fit: {
-      tier: "growth",
-      reason: "Sermons update themselves. Events and seasonal service times change, and updates are included.",
-    },
-    projects: ["lamplight-bible-church"],
-  },
-  {
-    slug: "nonprofits",
-    metaDescription:
-      "Websites for Front Range nonprofits and community groups, built by a local developer. Donate button on every page, volunteer sign-ups, and events. {price}.",
-    label: "Nonprofits & community groups",
-    audience: "nonprofits & community groups",
-    title: "Nonprofit websites that turn visitors into supporters.",
-    intro:
-      "Donors, volunteers, and the people you serve all land on the same website. Each of them needs to understand your mission quickly and know exactly how to help or get help.",
-    customerNeeds: [
-      {
-        title: "Your mission in one glance",
-        body: "Who you serve, what you do, and the difference it makes, in plain words and real photos.",
-      },
-      {
-        title: "An easy way to give",
-        body: "A donate button on every page, with one-time and monthly giving that takes less than a minute.",
-      },
-      {
-        title: "A way to show up",
-        body: "Volunteer sign-ups, upcoming events, and a clear way for people who need help to reach you.",
-      },
-    ],
-    mustHaves: [
-      "Donate button on every page, connected to Givebutter, Donorbox, PayPal, or Stripe",
-      "Volunteer sign-up form",
-      "Events and fundraiser calendar",
-      "Impact numbers and stories from the people you serve",
-      "Board, staff, and 501(c)(3) details for donors who check",
-      "\"Get help\" page for the people you serve, in plain language",
-      "Newsletter sign-up so supporters hear from you",
-    ],
-    problems: [
-      "The donate button is hard to find or goes to a page that looks like a scam",
-      "Volunteer sign-ups happen over email and get lost",
-      "Last year's gala is still on the homepage",
-    ],
-    fit: {
-      tier: "growth",
-      reason: "Events, campaigns, and stories change through the year, and updates are included.",
-    },
-    projects: [],
-  },
-  {
-    slug: "fitness",
-    metaDescription:
-      "Websites for Front Range gyms and fitness studios, built by a local developer. Class schedule, membership prices, and an intro-class sign-up. From {price}.",
-    label: "Gyms & fitness studios",
-    audience: "gyms & fitness studios",
-    title: "Websites for gyms and studios that fill classes.",
-    intro:
-      "Someone ready to start working out wants to see the space, the schedule, and the price, then book a first class before they talk themselves out of it. Your website should make that easy.",
-    customerNeeds: [
-      {
-        title: "The schedule, right now",
-        body: "Today's classes and times, readable on a phone, pulled from the booking app you already use.",
-      },
-      {
-        title: "What it costs",
-        body: "Memberships, class packs, and drop-in prices, laid out plainly instead of \"stop by to learn more.\"",
-      },
-      {
-        title: "A low-pressure first step",
-        body: "A free first class or intro offer they can claim in a few taps.",
-      },
-    ],
-    mustHaves: [
-      "Class schedule connected to Mindbody, Glofox, Wodify, or your booking app",
-      "Membership and pricing page",
-      "Intro offer or free-class sign-up",
-      "Coach and instructor profiles",
-      "Photos and video of your space and classes",
-      "Member stories and results",
-    ],
-    problems: [
-      "Prices are only shared in person or over the phone",
-      "The schedule is an image that's out of date",
-      "Nothing on the site tells a beginner they'll fit in",
-    ],
-    fit: {
-      tier: "growth",
-      reason: "Promotions, coaches, and seasonal challenges change often, and updates are included.",
-    },
-    projects: [],
-  },
-  {
-    slug: "health-wellness",
-    metaDescription:
-      "Websites for Front Range chiropractors, therapists, and wellness practices. Service pages, insurance details, and a Book Now button for new patients. {price}.",
-    label: "Health & wellness practices",
-    audience: "health & wellness practices",
-    title: "Websites for chiropractors, therapists, and wellness practices.",
-    intro:
-      "Choosing a chiropractor, massage therapist, counselor, or physical therapist is personal. New patients want to know you understand their problem, that you take their insurance, and that booking is simple.",
-    customerNeeds: [
-      {
-        title: "Can you help with this?",
-        body: "Clear pages for the conditions you treat and the services you offer, written in everyday language.",
-      },
-      {
-        title: "Insurance and pricing",
-        body: "Which plans you accept and what self-pay costs, so there are no surprises at the front desk.",
-      },
-      {
-        title: "Booking without phone tag",
-        body: "A Book Now button that goes straight to your scheduling or patient portal.",
-      },
-    ],
-    mustHaves: [
-      "Service and condition pages that help you show up in local searches",
-      "Insurance accepted and self-pay prices",
-      "Book Now button connected to Jane, SimplePractice, or your scheduling system",
-      "Provider bios with credentials",
-      "New-patient page: what to bring and what to expect",
-      "Links to your secure patient portal, so private health details never go through a plain web form",
-    ],
-    problems: [
-      "The site lists services but never says who they're for",
-      "New patients have to call just to ask about insurance",
-      "Intake forms are PDFs to print, fill out, and bring in",
+      "Plenty of wet concrete, and no finished patio",
+      "Nothing about what happens to the old slab",
+      "No answer to the first question everyone asks: will it crack?",
     ],
     fit: {
       tier: "basic",
-      reason: "Once services and providers are set, most practice sites rarely change, so Basic keeps it running for less.",
+      reason: "What you pour doesn't change much through the year, so a smaller site usually covers it.",
     },
-    projects: [],
   },
   {
-    slug: "retail",
+    slug: "excavation",
     metaDescription:
-      "Websites for Front Range retail and local shops, built by a local developer. Show what you carry, your hours and directions, and this week's sales. {price}.",
-    label: "Retail & local shops",
-    audience: "retail & local shops",
-    title: "Websites for local shops that bring people through the door.",
+      "Websites for Front Range excavation crews, built by a local developer. What you dig, the machines you run, and a bid form that takes plans. From {price}.",
+    label: "Excavation & dirt work",
+    audience: "excavation crews",
+    title: "Websites for excavation and dirt work.",
     intro:
-      "Shoppers look you up to see what you carry, whether you're open, and whether it's worth the drive. A good site answers all three and gives them a reason to come in this week.",
+      "Some of your customers are builders who need a hole by Thursday. The rest are homeowners who have never hired an excavator. Your site has to make sense to both.",
     customerNeeds: [
       {
-        title: "What's on the shelves",
-        body: "The brands, categories, and new arrivals that make your shop worth visiting.",
+        title: "Do you have the right machine?",
+        body: "Your equipment, what it can reach, and how narrow a gate it fits through.",
       },
       {
-        title: "Open today?",
-        body: "Hours, holiday hours, and the address, right at the top.",
+        title: "Who calls 811?",
+        body: "Utility locates, permits, and hauling, spelled out so nothing gets missed.",
       },
       {
-        title: "A reason to come in",
-        body: "Sales, events, and new stock, plus the option to buy online or grab a gift card.",
+        title: "When can you be here?",
+        body: "How to ask, what to send, and when they'll hear back.",
       },
     ],
     mustHaves: [
-      "Featured products and brands",
-      "Hours, holiday hours, directions, and parking",
-      "Sales and events section that's easy to update",
-      "Gift cards, or a small online store with Square or Shopify",
-      "Newsletter sign-up for sales and new arrivals",
-      "Links to your Instagram and Facebook",
+      "What you dig: foundations, trenches, grading, and demolition",
+      "Equipment list with photos",
+      "Bid form that takes plans and site photos",
+      "Utility locates and permits, explained",
+      "Separate pages for builders and homeowners",
+      "Snow removal or hauling, if that's your winter",
     ],
     problems: [
-      "No way to see what you carry without driving over",
-      "Holiday hours only get posted on Facebook",
-      "Customers ask for gift cards and there's nowhere to buy one online",
-    ],
-    fit: {
-      tier: "growth",
-      reason: "New arrivals, sales, and holiday hours change through the year, and updates are included.",
-    },
-    projects: [],
-  },
-  {
-    slug: "professional-services",
-    metaDescription:
-      "Websites for Front Range accountants, attorneys, and advisors, built by a local developer. A page for each service, team bios, and consultation booking.",
-    label: "Professional services",
-    audience: "accountants, attorneys & advisors",
-    title: "Websites for accountants, attorneys, and advisors.",
-    intro:
-      "Clients hire a CPA, attorney, insurance agent, or financial advisor on trust. Your website has to look established, explain what you handle, and make booking a consultation feel easy.",
-    customerNeeds: [
-      {
-        title: "Do you handle my situation?",
-        body: "Plain-English pages for each service, so they can tell whether you're the right fit.",
-      },
-      {
-        title: "Who they'll work with",
-        body: "Real photos, credentials, and a little personality, so you feel like a person and not a firm.",
-      },
-      {
-        title: "An easy first conversation",
-        body: "A consultation form or booking link, with clear next steps and what to bring.",
-      },
-    ],
-    mustHaves: [
-      "A page for each service or practice area",
-      "Team bios with credentials and licenses",
-      "Consultation booking or request form",
-      "Links to your secure client portal for documents",
-      "Articles and deadline reminders, like tax season dates",
-      "Required disclaimers and licensing details",
-    ],
-    problems: [
-      "The site looks like it hasn't changed since the firm opened",
-      "Services are listed in jargon clients don't search for",
-      "Clients email sensitive documents because there's no clear portal link",
+      'The homepage says "excavation" and stops there',
+      "No photo of a machine on a real job",
+      "Homeowners can't tell if you take small jobs",
     ],
     fit: {
       tier: "basic",
-      reason: "Most firm sites change a few times a year, and Basic includes enough edit time for that.",
+      reason: "Your machines and services stay put most of the year, so light edits are plenty.",
     },
-    projects: [],
   },
   {
-    slug: "pet-services",
+    slug: "masonry",
     metaDescription:
-      "Websites for Front Range groomers, trainers, and pet care pros, built by a local developer. Prices by size or breed, happy-pet photos, and easy booking.",
-    label: "Pet services",
-    audience: "groomers, trainers & pet care",
-    title: "Websites for groomers, trainers, and pet care pros.",
+      "Websites for Front Range masons and stoneworkers, built by a local developer. Big, sharp photos, repairs explained, and a form for pictures. From {price}.",
+    label: "Masonry & stone",
+    audience: "masons & stoneworkers",
+    title: "Websites for masons and stoneworkers.",
     intro:
-      "Pet owners are picky about who they trust with their dog or cat, and they should be. Your site should show happy animals, clear prices, and the requirements up front, then make booking simple.",
+      "Good masonry lasts so long that people forget who built it. Your site should show it up close, name what you work in, and make it easy to send a photo of a crumbling chimney.",
     customerNeeds: [
       {
-        title: "Proof that pets love you",
-        body: "Photos of happy, freshly groomed, well-trained pets, and reviews from their people.",
+        title: "The detail",
+        body: "Close, sharp photos of joints, corners, and caps, because that's where the work shows.",
       },
       {
-        title: "Prices and requirements",
-        body: "What services cost by size or breed, plus vaccination and new-client rules, before they book.",
+        title: "Can you match the old brick?",
+        body: "Repairs shown next to the original, so they can see how close you get.",
       },
       {
-        title: "Do you come to me?",
-        body: "For mobile groomers, walkers, and sitters, a clear map or list of the areas you cover.",
+        title: "Is it safe?",
+        body: "What a leaning wall or a loose chimney cap means, and when to call.",
       },
     ],
     mustHaves: [
-      "Service menu with prices by size or breed",
-      "Photo gallery of happy clients",
-      "Online booking or a request form",
-      "Vaccination and new-client requirements",
-      "Service-area list for mobile services",
-      "Boarding and holiday availability notes",
+      "Large photos, sorted by brick, stone, block, and stucco",
+      "A page each for chimneys, fireplaces, walls, and steps",
+      "A form that takes photos of the problem",
+      "Repairs and tuckpointing, explained",
+      "Veneer and full stone, compared",
+      "Service-area map and city list",
     ],
     problems: [
-      "The only photos are on a Facebook page",
-      "Owners call just to ask what a groom costs",
-      "Holiday boarding fills up and the site doesn't say so",
+      "Tiny photos of very detailed work",
+      "Repairs aren't mentioned, so people assume you only build new",
+      "No way to send a picture of the crack",
     ],
     fit: {
       tier: "basic",
-      reason: "Prices and services rarely change once they're set, so Basic keeps a great site online for less.",
+      reason: "A few great photos do most of the work here, and they stay good for years.",
     },
-    projects: [],
   },
   {
-    slug: "childcare-education",
+    slug: "plumbing",
     metaDescription:
-      "Websites for Front Range daycares, preschools, and tutors, built by a local developer. Programs by age, licensing and tuition details, and tour booking.",
-    label: "Childcare & tutoring",
-    audience: "daycares, preschools & tutors",
-    title: "Websites for daycares, preschools, and tutors that parents trust.",
+      "Websites for Front Range plumbers, built by a local developer. A call button on every screen, after-hours info up top, a page per service. From {price}.",
+    label: "Plumbing",
+    audience: "plumbers",
+    title: "Websites for plumbers.",
     intro:
-      "Parents research childcare and tutoring harder than almost anything else. Your website should answer their biggest questions about safety, staff, and cost, and make scheduling a tour easy.",
+      "Nobody shops for a plumber on a good day. They're standing in water, holding a phone. Your number has to be right there, and so does whether you're open.",
     customerNeeds: [
       {
-        title: "Is my child safe here?",
-        body: "Licensing, background checks, ratios, and staff bios, easy to find, not in the fine print.",
+        title: "A number to tap",
+        body: "Big, at the top, on every page, with your after-hours line if you have one.",
       },
       {
-        title: "What a day looks like",
-        body: "The daily schedule, curriculum, meals, and photos of the classrooms.",
+        title: "Do you fix this?",
+        body: "Water heaters, drains, leaks, and gas lines, each with its own page.",
       },
       {
-        title: "Openings and tuition",
-        body: "Which ages have spots, what it costs, and a way to join the waitlist or book a tour.",
+        title: "What does it cost to show up?",
+        body: "Your trip charge, and what it covers, said out loud.",
       },
     ],
     mustHaves: [
-      "Tour booking and enrollment or waitlist form",
-      "Programs by age, with daily schedules",
-      "Colorado licensing and staff credentials",
-      "Tuition and enrollment details",
-      "Parent resources: handbook, calendar, and snow-day closures",
-      "Photo gallery of classrooms and outdoor space",
+      "A call button that stays on the screen",
+      "Emergency and after-hours info up top",
+      "A page for each service, from drains to water heaters",
+      "Your trip charge and common prices",
+      "License number and insurance",
+      "Online booking for jobs that can wait",
     ],
     problems: [
-      "Parents have to call to find out if there's any opening",
-      "No photos of the inside of the building",
-      "Snow-day closures only get posted in a parent group chat",
+      "The phone number is part of a picture, so it can't be tapped",
+      "Nobody can tell if you answer at night",
+      "The license number is missing",
     ],
     fit: {
       tier: "growth",
-      reason: "Openings, calendars, and closures change often, and updates are included.",
+      reason: "It comes with one site feature set up for you, and online booking can be the one.",
     },
-    projects: [],
   },
   {
-    slug: "real-estate",
+    slug: "electrical",
     metaDescription:
-      "Websites for Front Range real estate agents and property managers. Neighborhood pages, a home value form, and links to your listings, on a site of your own.",
-    label: "Real estate & property management",
-    audience: "real estate agents & property managers",
-    title: "Websites for real estate agents and property managers.",
+      "Websites for Front Range electricians, built by a local developer. License up front, every job you take listed out, and an estimate form. From {price}.",
+    label: "Electrical",
+    audience: "electricians",
+    title: "Websites for electricians.",
     intro:
-      "Buyers, sellers, and renters are comparing you with a dozen others. A site of your own, not just a profile on your brokerage's site, shows you know the neighborhoods and makes it easy to reach you.",
+      "People want an electrician who's licensed, shows up, and explains it. Your site should say all three before they ask, and list the jobs you take, from one dead outlet to a whole new panel.",
     customerNeeds: [
       {
-        title: "You know my neighborhood",
-        body: "Local guides and market updates for the areas you work, so you show up when people search them.",
+        title: "Are you licensed?",
+        body: "Your license number and insurance, on every page, without hunting for them.",
       },
       {
-        title: "Proof you get results",
-        body: "Recent sales, reviews, and a clear picture of how you work with buyers or sellers.",
+        title: "Do you take small jobs?",
+        body: "One outlet, a ceiling fan, a hot tub, or a whole house, listed out.",
       },
       {
-        title: "A fast way to reach you",
-        body: "Home-value requests, showing requests, or rental applications, answered quickly.",
+        title: "Is this dangerous?",
+        body: "Warm outlets, flickering lights, and what to do until you get there.",
       },
     ],
     mustHaves: [
-      "Neighborhood and community pages",
-      "Links to your brokerage's listing search",
-      "\"What's my home worth?\" request form",
-      "Recent sales and client reviews",
-      "For property managers: available rentals, applications, and a maintenance request form",
-      "Brokerage details and required disclosures",
+      "License number and insurance on every page",
+      "The jobs you take, big and small",
+      "Pages for panels, EV chargers, and generators",
+      "Estimate form with a photo of the panel",
+      "Safety questions, answered in plain words",
+      "Tap-to-call on every page",
     ],
     problems: [
-      "The only site is a profile page on the brokerage's site",
-      "Neighborhood pages are copied from a template and don't rank",
-      "Rental listings are out of date",
+      '"Residential and commercial" is all it says',
+      "EV chargers aren't mentioned anywhere",
+      "The form doesn't take photos, so every job starts with a visit",
     ],
     fit: {
-      tier: "growth",
-      reason: "Listings, market updates, and neighborhood pages keep you showing up in searches, and Growth has the pages and the edit time to keep up with them.",
+      tier: "basic",
+      reason: "The list of jobs stays about the same all year, so light edits are plenty.",
     },
-    projects: [],
   },
   {
-    slug: "photographers-events",
+    slug: "painting",
     metaDescription:
-      "Websites for Front Range photographers, venues, and event pros, built by a local developer. Fast portfolio galleries, packages, and a date inquiry form.",
-    label: "Photographers & event pros",
-    audience: "photographers, venues & event pros",
-    title: "Websites for photographers, venues, and event pros.",
+      "Websites for Front Range painters, built by a local developer. Interior, exterior, and cabinet pages, what a quote covers, and photos by color. From {price}.",
+    label: "Painting",
+    audience: "painters",
+    title: "Websites for painters.",
     intro:
-      "Couples, families, and event planners book on feel. Your website is your portfolio, and it has to look stunning, load fast even with big photos, and make checking your availability easy.",
+      "Anyone can say they paint. Your site should show the lines, the prep, and the colors, then make it easy to ask for a walk-through.",
     customerNeeds: [
       {
-        title: "Work that sells itself",
-        body: "Galleries that load fast and look beautiful on a phone, organized by the kind of event.",
+        title: "Clean lines",
+        body: "Close photos of trim, corners, and ceilings, where sloppy work shows.",
       },
       {
-        title: "Starting prices",
-        body: "Packages or starting rates, so people know you're in their budget before they reach out.",
+        title: "What's included",
+        body: "Prep, patching, primer, how many coats, and who moves the couch.",
       },
       {
-        title: "Is my date open?",
-        body: "An inquiry form that asks for the date, place, and guest count up front.",
+        title: "Which color?",
+        body: "Rooms and houses you've done, sorted by color.",
       },
     ],
     mustHaves: [
-      "Fast-loading portfolio galleries",
-      "Packages and starting prices",
-      "Inquiry form with date, location, and details",
-      "Reviews from past clients",
-      "For venues: capacity, floor plans, and a virtual walk-through",
-      "Preferred vendor and FAQ pages",
+      "Interior, exterior, and cabinet work on separate pages",
+      "Photos sorted by room or by color",
+      "What a quote covers: prep, coats, and cleanup",
+      "Quote form with room count and photos",
+      "Your exterior season, and what weather does to the schedule",
+      "Color help, if you offer it",
     ],
     problems: [
-      "Beautiful photos that take forever to load",
-      "Every inquiry starts with \"what do you charge?\"",
-      "The newest work on the site is from two seasons ago",
+      '"Interior and exterior painting" and a phone number',
+      "No mention of prep, which is most of the job",
+      "One house, photographed from four angles",
     ],
     fit: {
       tier: "growth",
-      reason: "Fresh galleries after each season keep your portfolio current, and updates are included.",
+      reason: "Exterior season comes and goes, and new rooms are worth adding, so you'll use the extra edits.",
     },
-    projects: [],
   },
   {
-    slug: "breweries-bars",
+    slug: "flooring",
     metaDescription:
-      "Websites for Front Range breweries, wineries, and bars, built by a local developer. Tap list, events and food trucks, and patio details in one look. {price}.",
-    label: "Breweries, wineries & bars",
-    audience: "breweries, wineries & bars",
-    title: "Websites for breweries, wineries, and bars.",
+      "Websites for Front Range flooring and tile installers, built by a local developer. Floors compared, finished rooms, and a measure request form. From {price}.",
+    label: "Flooring & tile",
+    audience: "flooring & tile installers",
+    title: "Websites for flooring and tile installers.",
     intro:
-      "Colorado takes its craft drinks seriously. People check what's on tap, whether there's a food truck tonight, and if they can bring the dog, and they decide where to go in about a minute.",
+      "People shop for floors with their shoes off and a swatch in each hand. Your site should compare the choices, show finished rooms, and get you in to measure.",
     customerNeeds: [
       {
-        title: "What's pouring right now",
-        body: "A tap list or wine list that's actually current, not a photo of last month's chalkboard.",
+        title: "Which floor?",
+        body: "Hardwood, vinyl plank, tile, and carpet, compared for dogs, kids, and wet boots.",
       },
       {
-        title: "What's happening tonight",
-        body: "Trivia, live music, release parties, and the food truck schedule, all in one place.",
+        title: "Can we stay in the house?",
+        body: "How long it takes, what has to move, and when they can walk on it.",
       },
       {
-        title: "The basics, fast",
-        body: "Hours, directions, patio and dog rules, and whether they can book the back room.",
+        title: "The whole price",
+        body: "Material, labor, tear-out, and trim as separate lines.",
       },
     ],
     mustHaves: [
-      "Tap list or menu that's easy to update, or synced from Untappd",
-      "Events and food truck calendar",
-      "Private event and group booking form",
-      "Hours, directions, parking, and patio details",
-      "Online store for merch, gift cards, or crowler and bottle pre-orders",
-      "Age check where it's needed",
+      "Kinds of floor compared, with photos of each",
+      "Finished rooms, sorted by material",
+      "Measure request form",
+      "What a quote covers, line by line",
+      "Refinishing and repairs on their own page",
+      "Showroom hours, or a way to ask for samples",
     ],
     problems: [
-      "The tap list lives only on Instagram stories",
-      "Event info is scattered across three different apps",
-      "Private party requests come in by Facebook message and get missed",
+      "Stock photos of floors you've never installed",
+      "A price per square foot that leaves out the labor",
+      "Refinishing isn't mentioned at all",
     ],
     fit: {
       tier: "growth",
-      reason: "Taps, events, and seasonal releases change constantly, and updates are included.",
+      reason: "Each kind of floor can have its own page, and there's room to keep adding finished ones.",
     },
-    projects: ["ditch-rider-brewing"],
   },
   {
-    slug: "outdoor-recreation",
+    slug: "windows-doors",
     metaDescription:
-      "Websites for Colorado outfitters, guides, and rental shops, built by a local developer. Trips with prices and skill levels, plus online booking. From {price}.",
-    label: "Outdoor outfitters & recreation",
-    audience: "outfitters, guides & rental shops",
-    title: "Websites for outfitters, guides, and rental shops.",
+      "Websites for Front Range window and door installers, built by a local developer. Installed price ranges, styles with photos, and a short form. From {price}.",
+    label: "Windows & doors",
+    audience: "window & door installers",
+    title: "Websites for window and door installers.",
     intro:
-      "Visitors plan their Colorado trip on their phones, often from out of state. Your site has to show what the adventure looks like, what it costs, and let them book before they pick someone else.",
+      "Most people brace for a hard sell when they ask about windows. Real prices, real photos, and a short form come as a relief.",
     customerNeeds: [
       {
-        title: "What the trip looks like",
-        body: "Photos and video of the river, trail, or slopes, and a clear picture of what's included.",
+        title: "A price without the pitch",
+        body: "What one window costs installed, and what changes the number.",
       },
       {
-        title: "Is it right for me?",
-        body: "Skill levels, age limits, what to bring, and what happens if the weather turns.",
+        title: "Will it stop the draft?",
+        body: "Glass, frames, and ratings, in words a person can use.",
       },
       {
-        title: "Book it now",
-        body: "Real-time availability and online booking, so they don't have to call during business hours.",
+        title: "How it looks from the street",
+        body: "The same house before and after, from the sidewalk.",
       },
     ],
     mustHaves: [
-      "Trips, tours, or rentals with prices and skill levels",
-      "Online booking connected to FareHarbor, Peek, or your booking system",
-      "What to bring, waivers, and cancellation policies",
-      "Seasonal hours and conditions updates",
-      "Photo and video galleries",
-      "Directions and meeting-spot details for out-of-towners",
+      "Styles of windows and doors, with photos",
+      "Installed price ranges",
+      "Estimate form that asks how many and what's wrong",
+      "Glass and efficiency ratings, explained",
+      "What happens on install day",
+      "Both warranties: yours and the manufacturer's",
     ],
     problems: [
-      "Winter prices still showing in July",
-      "Booking means calling and leaving a voicemail",
-      "Out-of-state visitors can't tell where to meet you",
+      '"Call for pricing" on every page',
+      "The brand's photos instead of your own jobs",
+      "No mention of doors, even though you hang them",
     ],
     fit: {
       tier: "growth",
-      reason: "Seasons, conditions, and trips change through the year, and updates are included.",
+      reason: "Windows and doors each need a few pages of their own, and seasonal offers are quick to swap in.",
     },
-    projects: [],
   },
 ];
 
-/** Industry pages grouped for the index page, so a long list stays easy to scan. */
-export const industryGroups: { title: string; slugs: string[] }[] = [
-  { title: "Home & trade services", slugs: ["contractors", "landscaping", "cleaning"] },
-  { title: "Food, drink & shopping", slugs: ["restaurants", "breweries-bars", "retail"] },
-  { title: "Health, beauty & fitness", slugs: ["salons-barbers", "fitness", "health-wellness"] },
-  { title: "Churches, nonprofits & education", slugs: ["churches", "nonprofits", "childcare-education"] },
-  { title: "Professional & personal services", slugs: ["professional-services", "real-estate", "pet-services"] },
-  { title: "Auto, outdoors & events", slugs: ["auto-shops", "outdoor-recreation", "photographers-events"] },
+/** These two have pages of their own, in app/industries/hvac and app/industries/roofing. */
+const ownPages: Trade[] = [
+  {
+    slug: "roofing",
+    label: "Roofing",
+    audience: "roofers",
+    intro: "After a storm, people search for a roofer in their own town. Your site should say which towns those are.",
+  },
+  {
+    slug: "hvac",
+    label: "Heating & cooling",
+    audience: "heating & cooling companies",
+    intro: "When the furnace quits, people grab their phone. Your number should be one tap away.",
+  },
 ];
+
+/** The trades grouped for the index page, so a long list stays easy to scan. */
+export const industryGroups: { title: string; slugs: string[] }[] = [
+  { title: "Builders & remodelers", slugs: ["contractors", "home-builders", "kitchens-baths"] },
+  { title: "Frame, roof & siding", slugs: ["framing", "roofing", "siding"] },
+  { title: "Outdoors", slugs: ["decks", "landscaping", "fencing"] },
+  { title: "Dirt, concrete & stone", slugs: ["concrete", "excavation", "masonry"] },
+  { title: "Heat, water & power", slugs: ["hvac", "plumbing", "electrical"] },
+  { title: "Finish work", slugs: ["painting", "flooring", "windows-doors"] },
+];
+
+export const tradeBySlug = (slug: string) => [...industries, ...ownPages].find((trade) => trade.slug === slug)!;
+
+/** All 18, group by group. */
+export const trades: Trade[] = industryGroups.flatMap((group) => group.slugs.map(tradeBySlug));
 
 /** Names that would be too long to fit under a screen. */
 const shorter: Record<string, string> = {
-  "auto-shops": "Auto shops",
-  "childcare-education": "Childcare",
-  churches: "Churches",
   contractors: "Contractors",
-  "breweries-bars": "Breweries & bars",
-  fitness: "Gyms & fitness",
-  "health-wellness": "Health & wellness",
+  excavation: "Excavation",
+  flooring: "Flooring",
   landscaping: "Landscaping",
-  nonprofits: "Nonprofits",
-  "outdoor-recreation": "Outdoor recreation",
-  "photographers-events": "Photographers",
-  "professional-services": "Professionals",
-  "real-estate": "Real estate",
-  restaurants: "Restaurants",
-  retail: "Local shops",
+  masonry: "Masonry",
+  siding: "Siding",
 };
 
 /**
@@ -826,20 +736,19 @@ const shorter: Record<string, string> = {
  */
 export const wallIndustries = [0, 1, 2].flatMap((row) =>
   [5, 0, 1, 2, 3, 4].map((group) => {
-    const { slug, label } = industries.find((item) => item.slug === industryGroups[group].slugs[row])!;
+    const { slug, label } = tradeBySlug(industryGroups[group].slugs[row]);
     return { slug, label: shorter[slug] ?? label };
   }),
 );
 
-/** The short list shown in the header menus. Every industry is on /industries/. */
+/** The short list shown in the header menus. Every trade is on /industries/. */
 export const menuIndustries = [
   "contractors",
-  "restaurants",
-  "churches",
-  "salons-barbers",
-  "fitness",
-  "nonprofits",
-  "auto-shops",
-  "retail",
-].map((slug) => industries.find((industry) => industry.slug === slug)!);
-
+  "home-builders",
+  "kitchens-baths",
+  "framing",
+  "roofing",
+  "decks",
+  "concrete",
+  "plumbing",
+].map(tradeBySlug);

@@ -1,7 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { type ReactNode, useEffect, useRef, useState } from "react";
+import { liveFonts } from "@/components/live/fonts";
+import LiveSite, { presetFor } from "@/components/live/LiveSite";
 import Sides from "@/components/stage/Sides";
 import { CloseIcon, PhoneIcon } from "@/components/ui/icons";
 import { leanWithMouse } from "@/lib/lean";
@@ -15,12 +16,8 @@ const say: Record<Call, string> = {
   answered: "You’re talking to a customer. It took them one tap.",
 };
 
-/** The three places to call from on the concept's screen, in hundredths of it: left, top, width, height. */
-const spots = [
-  [5.3, 91.3, 65.8, 7.5],
-  [5.3, 77.5, 89.4, 5.9],
-  [56.3, 10.9, 23.4, 6],
-] as const;
+/** The made-up company on your customer's phone. */
+const company = presetFor("hvac").example;
 
 const clock = (seconds: number) => `0:${String(seconds).padStart(2, "0")}`;
 
@@ -44,7 +41,7 @@ function Round({
 }
 
 /**
- * Two phones: a customer's, with the Quality Air concept on it, and yours, dark on the table at 2 AM.
+ * Two phones: a customer's, with a made-up company's site on it, and yours, dark on the table at 2 AM.
  * Tap the call button on theirs and yours gets up and rings. It shows that once by itself. The call
  * is pretend. Styles: app/styles/phones.css.
  */
@@ -104,34 +101,39 @@ export default function OneTap() {
           <div className="tap-body solid">
             <Sides />
             <div className="tap-screen">
-              <Image
-                src="/work/quality-air-mobile.jpg"
-                width={780}
-                height={1688}
-                alt="Quality Air concept site on a phone, with a call bar pinned to the bottom of the screen"
-                sizes="(min-width: 53.75rem) 330px, 56vw"
-                loading="eager"
-                fetchPriority="high"
-              />
-              {spots.map(([left, top, width, height], i) => (
+              <div
+                className="tap-site lv-screen"
+                role="img"
+                aria-label={`The website of ${company}, a made-up company`}
+              >
+                <LiveSite type="hvac" name="" town="Aurora" />
+              </div>
+              <div className={`call-bar ${liveFonts.hvac}`} data-live="hvac">
+                <p>It&rsquo;s 2 AM. We&rsquo;re up.</p>
                 <button
-                  key={top}
                   type="button"
-                  className="tap-spot"
-                  data-main={i === 0 || undefined}
-                  data-pressed={(i === 0 && finger) || undefined}
-                  // Three buttons that do the same thing are two too many for a keyboard.
-                  tabIndex={i || call !== "quiet" ? -1 : 0}
-                  aria-hidden={i > 0 || undefined}
-                  aria-label="Tap to call Quality Air. The call is pretend."
-                  style={{ left: `${left}%`, top: `${top}%`, width: `${width}%`, height: `${height}%` }}
+                  className="tap-main"
+                  data-pressed={finger || undefined}
+                  tabIndex={call === "quiet" ? 0 : -1}
+                  aria-label={`Call now: ${company}. The call is pretend.`}
                   onClick={() => change("ringing")}
-                />
-              ))}
+                >
+                  <PhoneIcon />
+                  Call now
+                </button>
+              </div>
+              {/* The site's other call button does the same thing, and two of those are one too many for a keyboard. */}
+              <button
+                type="button"
+                className="tap-spot"
+                tabIndex={-1}
+                aria-hidden="true"
+                onClick={() => change("ringing")}
+              />
               <span className="tap-finger" data-down={finger || undefined} aria-hidden="true" />
               <div className="tap-calling" aria-hidden="true">
                 <p>
-                  <b>Quality Air</b>
+                  <b>{company}</b>
                   {call === "answered" ? clock(seconds) : "Calling…"}
                 </p>
                 <span className="tap-end">
@@ -187,7 +189,7 @@ export default function OneTap() {
         <p className="tap-say" role="status">
           {say[call]}
         </p>
-        <p className="type-small text-quiet">On the phone: Quality Air, a concept project</p>
+        <p className="type-small text-quiet">On the phone: {company}, a company we made up</p>
         <noscript>
           <style>{".tap-say{display:none}"}</style>
         </noscript>

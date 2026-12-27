@@ -31,7 +31,7 @@ export const viewport = darkTop;
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | Websites for Front Range Small Businesses`,
+    default: `${site.name} | Websites for Front Range Contractors`,
     template: `%s | ${site.name}`,
   },
   description: site.description,

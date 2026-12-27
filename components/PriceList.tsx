@@ -4,7 +4,7 @@ import CheckItem from "@/components/ui/CheckItem";
 import {
   customBuild,
   customBuildFeatures,
-  extraPagePrice,
+  extraPageFrom,
   hourlyRate,
   money,
   monthlyTerms,
@@ -18,8 +18,9 @@ import { inWords } from "@/lib/text";
 const commitment = inWords(monthlyTerms.commitmentMonths);
 
 /**
- * The prices at a glance: the two monthly plans, the one-time build, then the terms. `pick` marks the
- * plan that suits this page's reader, in place of its own label. `full` adds what each one includes.
+ * The website prices at a glance: the two monthly plans, the one-time website, then the terms.
+ * `pick` marks the plan that suits this page's reader, in place of its own label. `full` adds what
+ * each one includes.
  */
 export default function PriceList({ pick, full = false }: { pick?: TierId; full?: boolean }) {
   return (
@@ -46,7 +47,7 @@ export default function PriceList({ pick, full = false }: { pick?: TierId; full?
           </Option>
         ))}
         <Option
-          name="Custom build"
+          name={customBuild.name}
           price={
             <>
               <Small>from</Small>
@@ -59,8 +60,7 @@ export default function PriceList({ pick, full = false }: { pick?: TierId; full?
           action="Request a quote"
           features={full ? customBuildFeatures : []}
         >
-          Prefer to own it outright? Pay once, with optional hosting and maintenance from {money(customBuild.careFrom)}
-          /mo.
+          Prefer to own it outright? Pay once, with optional hosting and care from {money(customBuild.careFrom)}/mo.
         </Option>
       </ul>
 
@@ -70,9 +70,14 @@ export default function PriceList({ pick, full = false }: { pick?: TierId; full?
           {monthlyTerms.noticeDays} days&rsquo; notice. Buy your site outright any time.
         </p>
         <p>
-          Extra pages are from {money(extraPagePrice.min)} each, and work past your plan is {money(hourlyRate)} an hour.{" "}
-          <Link href="/pricing/#quote" className="link font-semibold">
-            Build your own quote
+          Extra pages are from {money(extraPageFrom)} each, and work past your plan is {money(hourlyRate)} an hour.
+          Taxes, and anything another company charges, are separate. You&rsquo;ll see it all in writing before you
+          agree.
+        </p>
+        <p>
+          Project profiles, lumber comparisons, estimators, 3D, and automation have prices of their own.{" "}
+          <Link href="/pricing/#services" className="link font-semibold">
+            See those prices
           </Link>
         </p>
       </div>

@@ -8,7 +8,7 @@ export const site = {
   // share image (public/og.png), which is a picture, so that needs a new one.
   tagline: "Websites that elevate your business.",
   description:
-    "Professional websites for Front Range small businesses, designed, built, and looked after by a local developer. Monthly plans or a one-time build, from Fort Collins to Colorado Springs.",
+    "Websites for Front Range contractors, designed, built, and looked after by a local developer. Monthly plans or a one-time build, from Fort Collins to Colorado Springs.",
   founder: "Kohlton Luper",
   founderTitle: "Founder & Web Developer",
   phone: "7202606089",

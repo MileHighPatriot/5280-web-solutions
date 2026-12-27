@@ -1,9 +1,16 @@
 /**
- * Every price on the site comes from this file. Change a number here and the
- * plans, quote builder, contact form, FAQ, and share text all follow.
+ * Every price on the site comes from this file. Change a number here and the plans, the other
+ * services, the quote builder, the contact form, the FAQ, and the share text all follow.
  */
 
+import { serviceById, type ServiceId } from "@/data/services";
 import { inWords } from "@/lib/text";
+
+/**
+ * Whether these prices, and what each one covers, are approved for the public site. While it's false,
+ * `npm run pages` won't build the live site (scripts/check-ready.mjs). Set it to true once they are.
+ */
+export const approvedToPublish: boolean = true;
 
 export type TierId = "basic" | "growth";
 
@@ -16,6 +23,8 @@ export type Tier = {
   pages: number;
   /** Minutes of content edits included each month. */
   editMinutes: number;
+  /** How many of the priced site features below it sets up at no extra charge. `features` says so in words. */
+  siteFeatures: number;
   summary: string;
   /** Everything else it includes. `planFeatures` puts the pages and edits first. */
   features: string[];
@@ -30,247 +39,34 @@ export type Tier = {
  */
 export const monthlyTerms = { commitmentMonths: 6, noticeDays: 30, invoiceDueDays: 7 };
 
-/** Work past what a plan includes, per hour: extra edits, changes to a custom build, and so on. */
-export const hourlyRate = 75;
-
 /**
- * The one-time option. Both prices are starting prices, and the hosting is optional.
- * (Its ID in links and in the contact form is still "flat-fee", so old links keep working.)
+ * The one-time website. Both are starting prices: the build, paid once, and hosting and care after
+ * launch, which are optional and monthly. (Its ID in links and in the contact form is still
+ * "flat-fee", so old links keep working.)
  */
-export const customBuild = {
-  from: 1995,
-  careFrom: 49,
-  pages: 5,
-};
+export const customBuild = { name: "Custom website", from: 1995, careFrom: 49, pages: 5 };
 
 /**
- * Buying a monthly site outright. A starting price: the setup fee the client already paid comes off it, and
- * the monthly price of any months left in the commitment goes on. It's the custom build's price for now, but
- * it's set on its own.
+ * Buying a monthly website outright. A starting price: the setup fee the client already paid comes off it, and
+ * the monthly price of any months left in the commitment goes on. It's the one-time website's price for now,
+ * but it's set on its own.
  */
 export const buyoutFrom = 1995;
 
+/** One page past a website's page count. A starting price. */
+export const extraPageFrom = 150;
+
+/** Setting up online booking on a website, once. The booking app's own charge is never in it. */
+export const bookingSetup = 150;
+
+/** One form with its own questions, once. Every website already has a contact form. */
+export const customForm = 75;
+
+/** Work past what a website includes, per hour: extra edits, changes to a one-time website, and so on. */
+export const hourlyRate = 75;
+
 export const money = (value: number) => `$${value.toLocaleString("en-US")}`;
-export const moneyRange = (min: number, max: number) =>
-  min === max ? money(min) : `${money(min)}–${money(max)}`;
-
-export type AddOnGroup = "launch" | "features" | "design" | "ongoing";
-
-export type AddOn = {
-  id: string;
-  name: string;
-  min: number;
-  max?: number;
-  /** Marks a starting price: "from $150 each". */
-  from?: boolean;
-  unit: "one-time" | "each" | "/mo" | "/hour";
-  group: AddOnGroup;
-  description: string;
-};
-
-export const addOnGroups: { id: AddOnGroup; title: string }[] = [
-  { id: "launch", title: "Launch & get found" },
-  { id: "features", title: "Features for your site" },
-  { id: "design", title: "Design & content" },
-  { id: "ongoing", title: "Ongoing help" },
-];
-
-/** À la carte add-ons, available on either plan or a custom build. */
-export const addOns: AddOn[] = [
-  {
-    id: "google-business-profile",
-    name: "Google Business Profile setup",
-    min: 150,
-    unit: "one-time",
-    group: "launch",
-    description:
-      "Get on Google Maps with your hours, photos, and services set up right.",
-  },
-  {
-    id: "directory-listings",
-    name: "Directory listings",
-    min: 150,
-    unit: "one-time",
-    group: "launch",
-    description:
-      "Listed on Apple Maps, Bing, Yelp, Nextdoor, and more, with the same info everywhere.",
-  },
-  {
-    id: "social-profiles",
-    name: "Social media profile setup",
-    min: 100,
-    unit: "one-time",
-    group: "launch",
-    description:
-      "Facebook and Instagram pages set up to match your site and link back to it.",
-  },
-  {
-    id: "domain-email",
-    name: "Domain + business email setup",
-    min: 100,
-    unit: "one-time",
-    group: "launch",
-    description:
-      "yourbusiness.com and you@yourbusiness.com, set up and connected.",
-  },
-  {
-    id: "rush-launch",
-    name: "Rush launch",
-    min: 250,
-    unit: "one-time",
-    group: "launch",
-    description:
-      "Moves your build to the front of the line, for a grand opening or a busy season.",
-  },
-  {
-    id: "extra-page",
-    name: "Extra page",
-    min: 150,
-    from: true,
-    unit: "each",
-    group: "features",
-    description:
-      "Another page beyond your plan's page count, designed to match the rest of the site.",
-  },
-  {
-    id: "online-booking",
-    name: "Online booking setup",
-    min: 150,
-    unit: "one-time",
-    group: "features",
-    description:
-      "Connect Square, Calendly, Vagaro, Mindbody, or the app you already use, with Book Now on every page.",
-  },
-  {
-    id: "online-giving",
-    name: "Online giving & donations",
-    min: 150,
-    unit: "one-time",
-    group: "features",
-    description:
-      "A giving page for churches and nonprofits, with one-time and recurring gifts through your platform.",
-  },
-  {
-    id: "events-calendar",
-    name: "Events calendar",
-    min: 150,
-    unit: "one-time",
-    group: "features",
-    description:
-      "Services, classes, and events on your site, synced from a Google Calendar you already update.",
-  },
-  {
-    id: "video-library",
-    name: "Sermon & video library",
-    min: 200,
-    unit: "one-time",
-    group: "features",
-    description:
-      "Your latest YouTube videos and livestreams on your site, updating on their own.",
-  },
-  {
-    id: "online-store",
-    name: "Small online store",
-    min: 400,
-    max: 750,
-    unit: "one-time",
-    group: "features",
-    description:
-      "Sell products, gift cards, or merch with Square or Shopify. Up to 25 products loaded for you.",
-  },
-  {
-    id: "custom-form",
-    name: "Custom form",
-    min: 75,
-    unit: "each",
-    group: "features",
-    description:
-      "Job applications, volunteer sign-ups, registrations, or intake forms, sent to your inbox.",
-  },
-  {
-    id: "newsletter",
-    name: "Newsletter sign-up",
-    min: 100,
-    unit: "one-time",
-    group: "features",
-    description:
-      "A sign-up form connected to Mailchimp or your email tool, with a welcome email ready to go.",
-  },
-  {
-    id: "logo",
-    name: "Logo design or cleanup",
-    min: 200,
-    max: 300,
-    unit: "one-time",
-    group: "design",
-    description:
-      "A new logo, or your current one redrawn so it's crisp everywhere.",
-  },
-  {
-    id: "print-design",
-    name: "Business card or flyer design",
-    min: 75,
-    max: 150,
-    unit: "each",
-    group: "design",
-    description:
-      "Designs that match your site, with a QR code that links straight to it. The print shop has to approve the file before anything is printed.",
-  },
-  {
-    id: "extra-blog-post",
-    name: "Extra blog post",
-    min: 50,
-    unit: "each",
-    group: "design",
-    description: "A short, local-SEO-friendly post written for your site.",
-  },
-  {
-    id: "care",
-    name: "Hosting & maintenance",
-    min: customBuild.careFrom,
-    from: true,
-    unit: "/mo",
-    group: "ongoing",
-    description:
-      "Your site kept online, secure, and up to date. Optional with a custom build.",
-  },
-  {
-    id: "extra-work",
-    name: "Extra edits or other work",
-    min: hourlyRate,
-    unit: "/hour",
-    group: "ongoing",
-    description:
-      "Anything past what's included. Quoted before it starts, and billed only when you use it.",
-  },
-  {
-    id: "review-management",
-    name: "Review management",
-    min: 75,
-    unit: "/mo",
-    group: "ongoing",
-    description:
-      "Ask happy customers for Google reviews, and track and answer them.",
-  },
-  {
-    id: "local-seo-boost",
-    name: "Local SEO boost",
-    min: 100,
-    unit: "/mo",
-    group: "ongoing",
-    description:
-      "A monthly Google Business Profile post, a listing check, and a report on your top local searches.",
-  },
-];
-
-/** Price of one page beyond a plan's page count. */
-export const extraPagePrice = addOns.find(
-  (addOn) => addOn.id === "extra-page",
-)!;
-
-/** Site features Growth sets up for free (normally à la carte). */
-const includedFeatures =
-  "online booking, events calendar, giving page, newsletter, or custom form";
+export const moneyRange = (min: number, max: number) => (min === max ? money(min) : `${money(min)}–${money(max)}`);
 
 export const tiers: Tier[] = [
   {
@@ -280,8 +76,8 @@ export const tiers: Tier[] = [
     setupFee: 299,
     pages: 5,
     editMinutes: 30,
-    summary:
-      "A professional site, kept online and secure. Best if your info rarely changes.",
+    siteFeatures: 0,
+    summary: "A professional site, kept online and secure. Best if your info rarely changes.",
     features: [
       "Custom website, designed and built for you",
       "Hosting & domain management",
@@ -296,11 +92,11 @@ export const tiers: Tier[] = [
     setupFee: 499,
     pages: 10,
     editMinutes: 90,
-    summary:
-      "For businesses that update hours, menus, photos, or promos now and then.",
+    siteFeatures: 1,
+    summary: "For contractors who add new jobs, photos, or seasonal offers now and then.",
     includesPrevious: "Everything in Basic",
     features: [
-      `1 site feature set up free: ${includedFeatures}`,
+      "1 site feature set up for you, such as an intake form for your trade or online booking",
       "Google Business Profile setup, included when you sign up",
       "Listed on Apple Maps, Bing, Yelp, and more, with matching info",
       "Monthly analytics & traffic summary",
@@ -310,6 +106,19 @@ export const tiers: Tier[] = [
 ];
 
 export const tierById = (id: TierId) => tiers.find((tier) => tier.id === id)!;
+
+/**
+ * A third plan, for later. People can only ask about it, so it's a note under the plans on the pricing
+ * page and a choice on the contact form. The plan finder, the comparison table and the quote builder
+ * leave it out.
+ */
+export const plannedPlan = {
+  id: "contractor-pro",
+  name: "Contractor Pro",
+  monthly: 499,
+  setupFee: 999,
+  summary: `Everything in ${tierById("growth").name}, with 120 minutes of content edits a month and an interactive estimator on your site.`,
+};
 
 /** What a plan includes, in the order it's listed. */
 export const planFeatures = (tier: Tier) => [
@@ -323,196 +132,429 @@ export const startingMonthly = Math.min(...tiers.map((tier) => tier.monthly));
 export const fromPrice = `${money(startingMonthly)}/mo`;
 
 /** Setup plus so many months, so the real cost is never a surprise. */
-export const planCost = (tier: Tier, months: number) =>
-  tier.setupFee + tier.monthly * months;
+export const planCost = (tier: Tier, months: number) => tier.setupFee + tier.monthly * months;
 export const yearOne = (tier: Tier) => planCost(tier, 12);
 
-/** What a custom build includes. */
+/** What the one-time website includes. */
 export const customBuildFeatures = [
   "Custom website, designed and built for you",
   "You own the site outright",
   "Basic SEO setup at launch: meta tags + Google Search Console",
-  "Optional hosting and maintenance after launch",
+  `Optional hosting and care after launch, from ${money(customBuild.careFrom)}/mo`,
   `Changes at ${money(hourlyRate)} an hour, when you need them`,
-  "Upgrade to a monthly plan any time",
+  "Move to a monthly plan any time",
 ];
 
-/** What every build includes, whichever path the client picks. */
+/** What every website includes, whichever way the client pays. */
 export const everyBuild = [
   `Up to ${customBuild.pages} pages designed around your business (${tierById("growth").pages} on Growth)`,
   "Looks right on phones, tablets, and desktops",
   "Contact form and click-to-call",
-  "Basic on-page SEO so Google can find you",
+  "Basic on-page SEO: a clear title and description on every page",
 ];
 
 /** The same line of the comparison table for each plan. */
 const each = (value: (tier: Tier) => string) =>
-  Object.fromEntries(tiers.map((tier) => [tier.id, value(tier)])) as Record<
-    TierId,
-    string
-  >;
+  Object.fromEntries(tiers.map((tier) => [tier.id, value(tier)])) as Record<TierId, string>;
 
 /** Rows for the monthly comparison table. true = included, false = not, string = detail. */
-export const comparison: {
-  label: string;
-  values: Record<TierId, boolean | string>;
-}[] = [
+export const comparison: { label: string; values: Record<TierId, boolean | string> }[] = [
+  { label: "Custom website build", values: { basic: true, growth: true } },
+  { label: "Pages at launch", values: each((tier) => `Up to ${tier.pages}`) },
+  { label: "Content edits each month", values: each((tier) => `${tier.editMinutes} minutes`) },
+  { label: "Hosting & domain management", values: { basic: true, growth: true } },
+  { label: "SSL certificate (the padlock)", values: { basic: true, growth: true } },
+  { label: "Security & software updates", values: { basic: true, growth: true } },
+  { label: "Uptime monitoring", values: { basic: true, growth: true } },
   {
-    label: "Custom website build",
-    values: { basic: true, growth: true },
-  },
-  {
-    label: "Pages at launch",
-    values: each((tier) => `Up to ${tier.pages}`),
-  },
-  {
-    label: "Content edits each month",
-    values: each((tier) => `${tier.editMinutes} minutes`),
-  },
-  {
-    label: "Hosting & domain management",
-    values: { basic: true, growth: true },
-  },
-  {
-    label: "SSL certificate (the padlock)",
-    values: { basic: true, growth: true },
-  },
-  {
-    label: "Security & software updates",
-    values: { basic: true, growth: true },
-  },
-  {
-    label: "Uptime monitoring",
-    values: { basic: true, growth: true },
-  },
-  {
-    label: "Site features set up free (booking, calendar, giving, and more)",
+    label: "A site feature set up for you (an intake form for your trade, booking, or similar)",
     values: { basic: false, growth: "1" },
   },
-  {
-    label: "Google Business Profile setup",
-    values: { basic: false, growth: "Included, one-time" },
-  },
-  {
-    label: "Apple Maps, Bing & Yelp listings",
-    values: { basic: false, growth: "Included, one-time" },
-  },
-  {
-    label: "Analytics & traffic summary",
-    values: { basic: false, growth: "Monthly" },
-  },
+  { label: "Google Business Profile setup", values: { basic: false, growth: "Included, one-time" } },
+  { label: "Apple Maps, Bing & Yelp listings", values: { basic: false, growth: "Included, one-time" } },
+  { label: "Analytics & traffic summary", values: { basic: false, growth: "Monthly" } },
   {
     label: `The first ${inWords(monthlyTerms.commitmentMonths)} months, with setup`,
-    values: each((tier) =>
-      money(planCost(tier, monthlyTerms.commitmentMonths)),
-    ),
+    values: each((tier) => money(planCost(tier, monthlyTerms.commitmentMonths))),
   },
-  {
-    label: "A full first year, with setup",
-    values: each((tier) => money(yearOne(tier))),
-  },
+  { label: "A full first year, with setup", values: each((tier) => money(yearOne(tier))) },
 ];
 
-/** "$150 one-time", "from $150 each", "$75/mo", "$75/hour". */
-export const addOnPrice = (addOn: AddOn) => {
-  const amount = addOn.from
-    ? `from ${money(addOn.min)}`
-    : moneyRange(addOn.min, addOn.max ?? addOn.min);
-  return addOn.unit.startsWith("/")
-    ? `${amount}${addOn.unit}`
-    : `${amount} ${addOn.unit}`;
+/** A price for one of the services in data/services.ts, paid once, every month, or both. */
+export type PriceLine = {
+  /** Its name in the quote builder's links: /pricing/?plan=none&add=project-profile*2 */
+  id: string;
+  service: ServiceId;
+  name: string;
+  /** What's paid once. With no number here or in `monthly`, it's "By quote". */
+  min?: number;
+  max?: number;
+  /** Marks a starting price: "from $995". */
+  from?: boolean;
+  /** What that pays for: building a tool, getting one ready to use, or a job done once. */
+  pays?: "to build" | "setup" | "one time";
+  /** What's paid every month, on its own or after the setup. */
+  monthly?: { min: number; from?: boolean };
+  /** What one of them is, when someone might want several: "$349 per job", "$75 per form", "$75 per hour". */
+  each?: "job" | "quote" | "form" | "hour";
+  /** What each end of a range is for: "$425 for two quotes, $450 for three". */
+  ends?: { min: string; max: string };
+  /** Isn't open yet, even though its service is. */
+  planned?: boolean;
+  /** Something a website can have built in. A plan can include some of these: see `siteFeatures`. */
+  siteFeature?: boolean;
+  covers: string;
 };
 
-/**
- * "Your other options" table on the pricing page: a Growth plan next to doing it yourself and
- * hiring a Denver agency. DIY is the Wix and Squarespace plans a small business would actually
- * use, billed yearly (Squarespace $16–$39, Wix $17–$39). Agency is starting prices published by
- * Denver web design firms: custom builds from about $5,000, care plans about $99–$760/mo.
- * Recheck these about once a year and update `alternativesCheckedOn`.
- */
-export const alternativesCheckedOn = "September 2026";
-const diy = { monthlyMin: 16, monthlyMax: 39 };
-const agency = { buildMin: 5000, buildMax: 10000, careMin: 100, careMax: 350 };
-const growth = tierById("growth");
-
-export type AlternativeId = "diy" | "us" | "agency";
-
-export const alternativeColumns: {
-  id: AlternativeId;
-  name: string;
-  detail: string;
-}[] = [
-  { id: "diy", name: "Do it yourself", detail: "Wix, Squarespace & similar" },
+export const priceLines: PriceLine[] = [
+  // The website prices are only listed in the quote builder.
   {
-    id: "us",
-    name: `Our ${growth.name} plan`,
-    detail: `${money(growth.monthly)}/mo + ${money(growth.setupFee)} setup`,
+    id: "online-booking",
+    service: "websites",
+    name: "Online booking setup",
+    min: bookingSetup,
+    pays: "one time",
+    siteFeature: true,
+    covers: "We connect Square, Calendly, or the app you already use, with Book Now on every page.",
   },
-  { id: "agency", name: "Denver agency", detail: "Typical custom build" },
+  {
+    id: "custom-form",
+    service: "websites",
+    name: "Custom form",
+    min: customForm,
+    pays: "one time",
+    each: "form",
+    siteFeature: true,
+    covers:
+      "A form with its own questions, like a quote request, job application, or intake form, sent to your inbox. Every website already has a contact form.",
+  },
+  {
+    // Only for the one-time website. The monthly plans already include it.
+    id: "care",
+    service: "websites",
+    name: "Hosting and care",
+    monthly: { min: customBuild.careFrom, from: true },
+    covers: "Your site kept online, secure, and up to date. It's optional, and edits are separate.",
+  },
+  {
+    // For any website. The quote builder counts it in hours a month.
+    id: "extra-work",
+    service: "websites",
+    name: "Extra edits or other work",
+    monthly: { min: hourlyRate },
+    each: "hour",
+    covers: "Anything past what's included. Quoted before it starts, and billed only when you use it.",
+  },
+  {
+    id: "estimator-setup",
+    service: "estimators",
+    name: "Existing estimator setup",
+    min: 249,
+    max: 399,
+    pays: "one time",
+    covers:
+      "An estimator you buy from another company. We set it up, put it on your website, match your brand, test it, and show you how to use it. You pay that company directly.",
+  },
+  {
+    id: "managed-estimator",
+    service: "estimators",
+    name: "Managed estimator",
+    min: 499,
+    pays: "setup",
+    monthly: { min: 99 },
+    covers:
+      "An estimator we run for you, set up for your company. You pay by the month to use it, and the software stays ours. What each month includes goes in writing first.",
+  },
+  {
+    id: "custom-estimator",
+    service: "estimators",
+    name: "Custom estimator",
+    min: 995,
+    from: true,
+    pays: "to build",
+    covers:
+      "One tightly limited estimator, built for you: a short, fixed list of questions that ends in a ballpark price.",
+  },
+  {
+    id: "3d-viewer",
+    service: "configurators",
+    name: "Simple 3D viewer",
+    min: 750,
+    from: true,
+    pays: "to build",
+    covers: "We put a web-ready 3D model you already have on your website, for people to turn around and zoom in on.",
+  },
+  {
+    id: "3d-configurator",
+    service: "configurators",
+    name: "Limited 3D configurator",
+    min: 2995,
+    from: true,
+    pays: "to build",
+    covers: "A project in 3D with a set list of materials, colors, and sizes to pick from.",
+  },
+  {
+    id: "custom-3d",
+    service: "configurators",
+    name: "Fully custom 3D",
+    pays: "to build",
+    covers: "New shapes, complex pricing, connections to other software, or rules of your own.",
+  },
+  {
+    id: "project-profile",
+    service: "case-studies",
+    name: "Single project profile",
+    min: 349,
+    pays: "one time",
+    each: "job",
+    covers:
+      "We interview you about one finished job, write its story, and put your photos in order, ready for your website.",
+  },
+  {
+    id: "marketing-package",
+    service: "marketing-packages",
+    name: "Project marketing package",
+    min: 795,
+    pays: "one time",
+    each: "job",
+    covers:
+      "Everything in a project profile, put on your website, plus a branded PDF case study, a one-page sales sheet, five social media posts, and a description to reuse in proposals.",
+  },
+  {
+    id: "marketing-monthly",
+    service: "marketing-packages",
+    name: "Two marketing packages a month",
+    monthly: { min: 1395 },
+    covers: "Two finished jobs every month, each with the whole package.",
+  },
+  {
+    id: "lumber-check",
+    service: "lumber-comparison",
+    name: "Quick lumber quote check",
+    min: 150,
+    pays: "one time",
+    each: "quote",
+    covers: "We look over one quote you've been given and send you a short written note.",
+  },
+  {
+    id: "lumber-comparison",
+    service: "lumber-comparison",
+    name: "Complete lumber comparison",
+    min: 425,
+    max: 450,
+    pays: "one time",
+    each: "job",
+    ends: { min: "two quotes", max: "three" },
+    covers:
+      "Two or three comparable quotes for the same job, line by line in a spreadsheet, with a short written summary and a call to go over them.",
+  },
+  {
+    id: "builder-partnership",
+    service: "lumber-comparison",
+    name: "Builder partnership",
+    monthly: { min: 1100 },
+    planned: true,
+    covers: "Three complete lumber comparisons a month, within a size and turnaround we agree on in writing.",
+  },
+  {
+    id: "automation",
+    service: "automation",
+    name: "Business automation",
+    min: 495,
+    max: 795,
+    pays: "one time",
+    ends: { min: "one straightforward task", max: "two or three connected tasks" },
+    covers: "Office tasks set up so you don't do them by hand.",
+  },
+  {
+    id: "automation-complex",
+    service: "automation",
+    name: "More complex automation",
+    min: 1495,
+    from: true,
+    pays: "one time",
+    covers: "For more complex connections between the software you use.",
+  },
+  {
+    id: "automation-upkeep",
+    service: "automation",
+    name: "Optional automation upkeep",
+    monthly: { min: 99, from: true },
+    covers:
+      "$99 for basic monitoring and repairs. $199 adds limited improvements. From $249 for several tasks with priority support.",
+  },
+  {
+    id: "custom-software",
+    service: "custom-software",
+    name: "Custom contractor software",
+    pays: "to build",
+    covers:
+      "A tool built around how your company works. A paid planning step comes first, and we quote the build from that.",
+  },
+  {
+    id: "software-upkeep",
+    service: "custom-software",
+    name: "Custom software maintenance",
+    monthly: { min: 199, from: true },
+    covers: "Looking after it once it's built. We set what that covers, and the price, for each tool.",
+  },
 ];
 
-export const alternatives: {
-  label: string;
-  values: Record<AlternativeId, boolean | string>;
-}[] = [
-  {
-    label: "Upfront cost",
+export const linesFor = (service: ServiceId) => priceLines.filter((line) => line.service === service);
+
+/** Whether people can only ask about it for now. */
+export const isPlanned = (line: PriceLine) => line.planned || serviceById(line.service).status === "planned";
+
+const amount = ({ min, max, from }: { min: number; max?: number; from?: boolean }) =>
+  from ? `from ${money(min)}` : moneyRange(min, max ?? min);
+
+/** The number to show first: "from $995", "$425–$450", "$1,100", or "By quote". `linePays` says what it pays for. */
+export const linePrice = ({ min, max, from, monthly }: PriceLine) =>
+  min !== undefined ? amount({ min, max, from }) : monthly ? amount(monthly) : "By quote";
+
+/** Reads on from `linePrice`: "one time", "a month", "setup, then $99 a month". Empty when it's by quote. */
+export const linePays = ({ min, pays, monthly }: PriceLine) => {
+  if (min === undefined) return monthly ? "a month" : "";
+  return monthly ? `${pays}, then ${amount(monthly)} a month` : (pays ?? "");
+};
+
+/** All of it in a few characters, for lists: "$349", "$499 setup + $99/mo", "$1,100/mo". */
+export const lineBrief = (line: PriceLine) => {
+  if (line.min === undefined) return line.monthly ? `${amount(line.monthly)}/mo` : "By quote";
+  return line.monthly ? `${linePrice(line)} setup + ${amount(line.monthly)}/mo` : linePrice(line);
+};
+
+/** "$425 for two quotes, $450 for three", or nothing when a price isn't split that way. */
+export const priceSplit = ({ min, max, ends }: PriceLine) =>
+  ends && min !== undefined && max !== undefined ? `${money(min)} for ${ends.min}, ${money(max)} for ${ends.max}` : "";
+
+/** What a price covers, ending with the reason for a range when there is one. */
+export const lineCovers = (line: PriceLine) => (line.ends ? `${line.covers} ${priceSplit(line)}.` : line.covers);
+
+/** One short price for a whole service: its only one-time price, or where they start. */
+export function servicePrice(service: ServiceId) {
+  const priced = linesFor(service).filter((line) => line.min !== undefined);
+  if (!priced.length) return "By quote";
+  return priced.length === 1 ? linePrice(priced[0]) : `from ${money(Math.min(...priced.map((line) => line.min!)))}`;
+}
+
+/**
+ * "What you pay, and when" on the pricing page. It keeps three things apart: what's paid once, what's
+ * paid every month, and what goes to other companies. Whatever has no monthly price says it's quoted.
+ */
+export type ChargeId = "once" | "monthly" | "others";
+
+export const chargeColumns: { id: ChargeId; name: string; detail: string }[] = [
+  { id: "once", name: "Paid once", detail: "Setup, or the build" },
+  { id: "monthly", name: "Every month", detail: "Hosting, care, and upkeep" },
+  { id: "others", name: "Other companies", detail: "Never in our price" },
+];
+
+const lineById = (id: string) => priceLines.find((line) => line.id === id)!;
+const once = (id: string) => linePrice(lineById(id));
+const monthly = (id: string) => amount(lineById(id).monthly!);
+/** Its name in the table, which says so if it isn't open yet. */
+const named = (id: string, label = lineById(id).name) => (isPlanned(lineById(id)) ? `${label} (planned)` : label);
+
+export const charges: { label: string; values: Record<ChargeId, string> }[] = [
+  ...tiers.map((tier) => ({
+    label: `${tier.name} website`,
     values: {
-      diy: "$0, plus your time",
-      us: `${money(growth.setupFee)} setup`,
-      agency: `${moneyRange(agency.buildMin, agency.buildMax)}+`,
+      once: `${money(tier.setupFee)} setup`,
+      monthly: `${money(tier.monthly)}, with hosting and care`,
+      others: "Any paid app you connect",
+    },
+  })),
+  {
+    label: customBuild.name,
+    values: {
+      once: `from ${money(customBuild.from)}`,
+      monthly: `If you want hosting and care, from ${money(customBuild.careFrom)}`,
+      others: "Any paid app you connect",
     },
   },
   {
-    label: "Monthly cost",
+    label: "Extra website pages or work",
     values: {
-      diy: `${moneyRange(diy.monthlyMin, diy.monthlyMax)} for the builder`,
-      us: `${money(growth.monthly)}, all in`,
-      agency: `${moneyRange(agency.careMin, agency.careMax)}+ for a care plan`,
+      once: `from ${money(extraPageFrom)} a page`,
+      monthly: `${money(hourlyRate)} an hour, only when you use it`,
+      others: "Any paid app you connect",
     },
   },
   {
-    label: "A full first year, all in",
+    label: "Online booking or a custom form",
     values: {
-      diy: `About ${moneyRange(diy.monthlyMin * 12, diy.monthlyMax * 12)}, plus your weekends`,
-      us: money(yearOne(growth)),
-      agency: `About ${moneyRange(agency.buildMin + agency.careMin * 12, agency.buildMax + agency.careMax * 12)}+`,
+      once: `${money(bookingSetup)}, or ${money(customForm)} a form (${tierById("growth").name} includes one)`,
+      monthly: "Nothing",
+      others: "The booking app or form service, if it charges",
     },
   },
   {
-    label: "Who designs & builds it",
+    label: named("project-profile", "Project profile"),
+    values: { once: once("project-profile"), monthly: "Nothing", others: "Nothing" },
+  },
+  {
+    label: named("lumber-comparison", "Lumber check or comparison"),
+    values: { once: `${once("lumber-check")}, or ${once("lumber-comparison")}`, monthly: "Nothing", others: "Nothing" },
+  },
+  {
+    label: named("builder-partnership"),
+    values: { once: "Nothing", monthly: monthly("builder-partnership"), others: "Nothing" },
+  },
+  {
+    label: named("estimator-setup"),
+    values: { once: once("estimator-setup"), monthly: "Nothing to us", others: "The estimator itself" },
+  },
+  {
+    label: named("managed-estimator"),
     values: {
-      diy: "You, from a template",
-      us: "A local developer, custom for you",
-      agency: "An agency team",
+      once: `${once("managed-estimator")} setup`,
+      monthly: monthly("managed-estimator"),
+      others: "Any paid software it uses",
     },
   },
   {
-    label: "Who makes changes",
+    label: named("custom-estimator"),
     values: {
-      diy: "You",
-      us: `We do, ${growth.editMinutes} minutes a month included`,
-      agency: "Their team, often billed by the hour",
+      once: once("custom-estimator"),
+      monthly: "If you want upkeep, quoted separately",
+      others: "Any paid software it uses",
     },
   },
   {
-    label: "Google Business Profile & listings set up",
-    values: { diy: false, us: true, agency: "Usually extra" },
-  },
-  {
-    label: "Hosting, security & updates",
-    values: { diy: true, us: true, agency: "With a care plan" },
-  },
-  {
-    label: "Hand-built to load fast on phones",
-    values: { diy: "Depends on the template", us: true, agency: true },
-  },
-  {
-    label: "Who you talk to",
+    label: named("3d-viewer", "3D viewer or configurator"),
     values: {
-      diy: "A support chat",
-      us: "Your developer, directly",
-      agency: "Usually an account manager",
+      once: `${once("3d-viewer")}, or ${once("3d-configurator")} with choices`,
+      monthly: "Hosting and upkeep, quoted separately",
+      others: "Any paid software it uses",
     },
+  },
+  {
+    label: named("marketing-package", "Marketing package"),
+    values: {
+      once: once("marketing-package"),
+      monthly: `Nothing, or ${monthly("marketing-monthly")} for two a month`,
+      others: "Photography, printing, and ads",
+    },
+  },
+  {
+    label: named("automation"),
+    values: {
+      once: `${once("automation")}, or ${once("automation-complex")} for complex connections`,
+      monthly: `If you want upkeep, ${monthly("automation-upkeep")}`,
+      others: "The software it connects",
+    },
+  },
+  {
+    label: named("custom-software", "Custom software"),
+    values: {
+      once: "By quote, after a paid planning step",
+      monthly: `Maintenance, ${monthly("software-upkeep")}`,
+      others: "Any paid software it uses",
+    },
+  },
+  {
+    label: named("custom-3d"),
+    values: { once: "By quote", monthly: "Hosting and upkeep, quoted separately", others: "Any paid software it uses" },
   },
 ];

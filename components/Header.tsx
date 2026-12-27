@@ -77,7 +77,7 @@ export default function Header() {
 
   const isActive = (href: string) =>
     pathname.startsWith(href) ||
-    // The Services menu also covers the industry and service-area pages.
+    // The Services menu also covers the trade and service-area pages.
     (href === "/services/" && (pathname.startsWith("/industries/") || pathname.startsWith("/areas/")));
 
   return (
@@ -172,7 +172,7 @@ export default function Header() {
                       ))}
                       <li>
                         <Link href="/industries/" className="link flex min-h-11 items-center font-semibold">
-                          All industries
+                          All trades
                         </Link>
                       </li>
                       <li>
@@ -191,8 +191,8 @@ export default function Header() {
                         </Link>
                       </li>
                       <li className="col-span-2">
-                        <Link href="/services/#design" className="link flex min-h-11 items-center font-semibold">
-                          Logos, graphics &amp; video
+                        <Link href="/services/#tools" className="link flex min-h-11 items-center font-semibold">
+                          Case studies, lumber &amp; more
                         </Link>
                       </li>
                     </ul>

@@ -13,7 +13,7 @@ export const viewport = lightTop;
 
 export const metadata: Metadata = pageMeta({
   title: "About",
-  description: `Meet ${site.founder}, the local developer behind ${site.name}. Professional websites for Front Range small businesses, explained in plain English.`,
+  description: `Meet ${site.founder}, the local developer behind ${site.name}. Websites for Front Range contractors, explained in plain English.`,
   path: "/about/",
 });
 
@@ -46,8 +46,8 @@ export default function AboutPage() {
             <span className="sr-only">Hi, </span>I&rsquo;m Kohlton.
           </h1>
           <p className="type-lede mt-7 max-w-[36ch]">
-            I build websites for small businesses up and down the Front Range, and I take care of them after launch so
-            you don&rsquo;t have to.
+            I build websites for contractors up and down the Front Range, and I take care of them after launch so you
+            don&rsquo;t have to.
           </p>
           <ul className="type-body mt-7 grid gap-1">
             <li>
@@ -86,8 +86,8 @@ export default function AboutPage() {
         </h2>
         <div className="type-lede grid max-w-[60ch] gap-6 lg:pt-2">
           <p>
-            Colorado runs on small businesses: the car wash on the corner, the landscaping crew, the family restaurant,
-            the contractor everyone&rsquo;s neighbor recommends. Too many of them are stuck with a website that&rsquo;s
+            Colorado runs on small businesses: the framing crew, the landscapers, the family plumbing company, the
+            contractor everyone&rsquo;s neighbor recommends. Too many of them are stuck with a website that&rsquo;s
             slow, outdated, or missing entirely, and they lose customers who never even call.
           </p>
           <p>
@@ -117,8 +117,8 @@ export default function AboutPage() {
         </ul>
         <div className="mt-14 flex flex-wrap gap-3">
           <Button href="/free-website-check/">Get a free full website report</Button>
-          <Button href="/work/" variant="outline">
-            See our work
+          <Button href="/industries/" variant="outline">
+            See example sites
           </Button>
         </div>
       </section>

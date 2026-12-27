@@ -1,15 +1,39 @@
 import Link from "next/link";
+import Planned from "@/components/Planned";
 import { buttonClass } from "@/components/ui/Button";
 import CheckItem from "@/components/ui/CheckItem";
-import { money, planFeatures, type Tier, tiers, yearOne } from "@/data/pricing";
+import { money, planFeatures, plannedPlan, type Tier, tiers, yearOne } from "@/data/pricing";
+import { curly } from "@/lib/text";
 
-/** The monthly plans in full. */
+/** The monthly plans in full, then a note about the one that's still planned. */
 export default function Plans() {
   return (
     <div className="grid gap-20 sm:gap-28">
       {tiers.map((tier) => (
         <Plan key={tier.id} tier={tier} />
       ))}
+      <div className="grid gap-x-[clamp(2rem,6vw,7rem)] gap-y-5 border-t border-rule pt-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+        <div>
+          <h3 className="type-2 flex flex-wrap items-baseline gap-x-4">
+            {plannedPlan.name}
+            <Planned when />
+          </h3>
+          <p className="type-lede mt-3">
+            {money(plannedPlan.monthly)} a month + {money(plannedPlan.setupFee)} setup fee
+          </p>
+        </div>
+        <div className="type-body">
+          <p className="lg:pt-1.5">
+            {curly(`${plannedPlan.summary} It isn't open yet. Ask, and we'll tell you where it stands.`)}
+          </p>
+          <p className="mt-3">
+            <Link href={`/contact/?plan=${plannedPlan.id}#request`} className="link inline-block py-2 font-semibold">
+              Ask about it
+              <span className="sr-only">: {plannedPlan.name}</span>
+            </Link>
+          </p>
+        </div>
+      </div>
     </div>
   );
 }

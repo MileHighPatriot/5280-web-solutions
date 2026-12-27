@@ -10,7 +10,7 @@
     "build": "next build",
     "start": "npx serve out",
     "lint": "eslint",
-    "pages": "npm run images && next build && rm -rf docs && cp -a out docs && touch docs/.nojekyll"
+    "pages": "node scripts/check-ready.mjs && npm run images && next build && rm -rf docs && cp -a out docs && touch docs/.nojekyll"
   },
   "dependencies": {
     "next": "16.3.8",

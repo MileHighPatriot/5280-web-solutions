@@ -21,8 +21,10 @@ import { createSkyline, type Tower } from "./draw";
 /**
  * The street of websites on the work page (components/work/Skyline.tsx). One number runs it: `at`,
  * from 0 at the page's heading, through 1 for the first project, to one past the last, which is the
- * empty plot. It follows whichever words are being read. The eye flies to that site's tower, the tower
- * comes down to meet it, and its page goes by as you read on.
+ * visitor's plot. It follows whichever words are being read. The eye flies to that site's tower, the
+ * tower comes down to meet it, and its page goes by as you read on. Until there are enough sites to
+ * fill the street, blank pages stand dark on the plots that are left. With no sites at all, the
+ * visitor's is the only one that's lit.
  */
 
 /** A picture of a whole page, and its size. */
@@ -36,6 +38,8 @@ const SLIM = 24.375 / 80;
 const START = 1.02;
 /** Seconds for the street to come up when the page opens. */
 const OPENING = 2.2;
+/** How tall the visitor's own stands among the blank ones, before you get to it. */
+const OWN = 2.35;
 /** How bright the others are while you're reading about one. */
 const DIM = 0.1;
 
@@ -54,7 +58,75 @@ const plot = (i: number) => ({
   turn: (-9 + ((i % 3) - 1) * 5) * DEG,
 });
 
-/** The plot for the visitor's own site: solid blue, with the number it would be, or their name on it. */
+/** The plots, and how tall a blank page stands on each. */
+const PLOTS = [3.1, 2.5, 3.2, 3.7, 2.8, 3.3, 2.4, 3.6, 3, 3.4];
+
+/** A page with nothing on it yet: just where the menu, the headline, the picture and the rest would go. */
+function outline(i: number, tall: number) {
+  const canvas = document.createElement("canvas");
+  const [w, h] = [384, Math.round(384 * tall)];
+  Object.assign(canvas, { width: w, height: h });
+  const pen = canvas.getContext("2d")!;
+  const glass = pen.createLinearGradient(0, 0, 0, h);
+  glass.addColorStop(0, "#28305a");
+  glass.addColorStop(0.5, "#1b2140");
+  glass.addColorStop(1, "#14182b");
+  pen.fillStyle = glass;
+  pen.fillRect(0, 0, w, h);
+  pen.fillStyle = "rgb(150 172 255 / 0.17)";
+  const bar = (x: number, y: number, wide: number, high: number, round = 5) => {
+    pen.beginPath();
+    pen.roundRect(x, y, wide, high, round);
+    pen.fill();
+  };
+  bar(24, 22, 74, 13);
+  for (const x of [238, 278, 318]) bar(x, 24, 28, 9);
+  // Four ways to start a page.
+  const [words, art]: [[number, number, number], [number, number, number, number]] = (
+    [
+      [
+        [24, 78, 176],
+        [222, 74, 138, 170],
+      ],
+      [
+        [24, 270, 300],
+        [24, 66, 336, 176],
+      ],
+      [
+        [186, 84, 174],
+        [24, 74, 138, 176],
+      ],
+      [
+        [24, 76, 260],
+        [24, 214, 336, 150],
+      ],
+    ] as [[number, number, number], [number, number, number, number]][]
+  )[i % 4];
+  const [x, y, wide] = words;
+  bar(x, y, wide, 25);
+  bar(x, y + 37, wide * 0.72, 25);
+  bar(x, y + 82, 78, 24, 12);
+  bar(...art, 9);
+  // Then rows of whatever comes next, down to the bottom.
+  for (let [row, top] = [i, Math.max(y + 142, art[1] + art[3] + 48)]; top < h - 90; row++) {
+    if (row % 3 === 0) {
+      for (const left of [24, 142, 260]) bar(left, top, 100, 92, 8);
+      top += 138;
+    } else if (row % 3 === 1) {
+      bar(24, top, 190, 18);
+      for (const [k, long] of [336, 306, 324, 210].entries()) bar(24, top + 36 + k * 18, long, 7);
+      top += 142;
+    } else {
+      bar(24, top, 160, 118, 8);
+      bar(206, top + 8, 130, 16);
+      for (const [k, long] of [154, 140, 92].entries()) bar(206, top + 40 + k * 18, long, 7);
+      top += 166;
+    }
+  }
+  return canvas;
+}
+
+/** The visitor's own: solid blue, with their name on it, or the number it would be, or just "Yours". */
 function blank(label: string) {
   const canvas = document.createElement("canvas");
   Object.assign(canvas, { width: 640, height: 2240 });
@@ -83,6 +155,11 @@ export async function runSkyline(root: HTMLElement, sites: Site[], gone: () => v
   const blocks = [...root.querySelectorAll<HTMLElement>("[data-stop]")];
   const calm = isCalm();
   const last = sites.length + 1;
+  const bare = !sites.length;
+  // The nearest plot is half out of the picture, so nothing goes on it until the street is full.
+  const front = sites.length < PLOTS.length - 1 ? 1 : 0;
+  const free = front + sites.length;
+  const ours = bare ? free + 1 : free;
 
   const sky = await createSkyline(canvas, gone);
   if (!sky || !root.isConnected) {
@@ -105,11 +182,16 @@ export async function runSkyline(root: HTMLElement, sites: Site[], gone: () => v
     clear: 0,
   });
   const wides = [
-    ...sites.map((site, i) => tower(site.computer, 1, i)),
-    tower({ src: "", width: 640, height: 2240 }, 1, sites.length),
+    ...sites.map((site, i) => tower(site.computer, 1, front + i)),
+    tower({ src: "", width: 640, height: 2240 }, 1, ours),
   ];
+  const blanks = PLOTS.flatMap((tall, i) =>
+    i < free || i === ours
+      ? []
+      : [{ ...tower({ src: "", width: 1, height: tall }, 1, i), page: sky.hold(outline(i, tall)) }],
+  );
   const slims = sites.map((site, i) => {
-    const slim = tower(site.phone, SLIM, i);
+    const slim = tower(site.phone, SLIM, front + i);
     const [c, s] = [Math.cos(slim.turn), Math.sin(slim.turn)];
     // In front of the wide one, off its right-hand corner as you see it from the left.
     const [right, out] = [0.51, 0.36];
@@ -193,7 +275,7 @@ export async function runSkyline(root: HTMLElement, sites: Site[], gone: () => v
   const first = { x: -1.66, y: 0.42, z: 3.05, turn: 9 * DEG, open: 0.5 };
   /** The far end of the street from there: how far to the left for each step ahead. */
   const end = Math.min(
-    ...wides.slice(0, -1).map((it) => {
+    ...[...wides.slice(0, -1), ...blanks].map((it) => {
       const half = it.wide / 2;
       const [x, z] = [it.x - half * Math.cos(it.turn) - first.x, it.z + half * Math.sin(it.turn) - first.z];
       const [c, s] = [Math.cos(first.turn), Math.sin(first.turn)];
@@ -211,7 +293,7 @@ export async function runSkyline(root: HTMLElement, sites: Site[], gone: () => v
     const top = root.getBoundingClientRect().top;
     const range = document.createRange();
     words = 0;
-    for (const it of root.querySelectorAll(".sky-top p, .sky-names a")) {
+    for (const it of root.querySelectorAll(".sky-top :is(p, a), .sky-names a")) {
       range.selectNodeContents(it);
       const box = range.getBoundingClientRect();
       if (box.top - top < stage.clientHeight) words = Math.max(words, box.right);
@@ -287,21 +369,27 @@ export async function runSkyline(root: HTMLElement, sites: Site[], gone: () => v
     const read = (off: number) => (calm ? 0 : clamp((off - from) / (to - from)));
     wides.forEach((it, i) => {
       const off = at - 1 - i;
-      const ours = i === sites.length;
+      const own = i === sites.length;
       const here = 1 - smooth(0.46, 0.92, Math.abs(off));
       const rise = calm ? 1 : 1 - (1 - clamp((seen - i * 0.07) / 1.5)) ** 4;
       const standing = it.tall * 0.95;
-      const going = ours ? START : mix(Math.min(START, standing), Math.min(standing, 3.1), read(off));
+      const going = own ? START : mix(Math.min(START, standing), Math.min(standing, 3.1), read(off));
       // It comes down to meet you, its page goes by, and then it stands at its full height behind you.
       it.up =
         (off < 0 ? mix(standing, going, smooth(-0.8, -0.34, off)) : mix(going, standing, smooth(0.36, 0.8, off))) *
         rise;
-      if (ours) it.up = START * smooth(-1, -0.5, off);
+      if (own) {
+        it.up = blanks.length ? mix(OWN, START, smooth(-0.8, -0.34, off)) * rise : START * smooth(-1, -0.5, off);
+      }
       const others = mix(1, DIM, smooth(0.15, 0.6, at));
-      const chosen = picked < 0 || at > 0.5 ? 1 : mix(0.28, 1, answers[i]);
+      const chosen = bare || picked < 0 || at > 0.5 ? 1 : mix(0.28, 1, answers[i]);
       it.lit =
         Math.max(others, here) * mix(1, 0.1, held * here) * chosen * (calm ? 1 : clamp((seen - 0.15 - i * 0.09) / 0.5));
       it.clear = it.close ? clamp(it.clear + 0.08) : 0;
+    });
+    blanks.forEach((it, i) => {
+      it.up = it.tall * 0.95 * (calm ? 1 : 1 - (1 - clamp((seen - 0.25 - i * 0.07) / 1.5)) ** 4);
+      it.lit = 0.62 * mix(1, DIM, smooth(0.15, 0.6, at)) * (calm ? 1 : clamp((seen - 0.4 - i * 0.09) / 0.5));
     });
     slims.forEach((it, i) => {
       const off = at - 1 - i;
@@ -347,7 +435,7 @@ export async function runSkyline(root: HTMLElement, sites: Site[], gone: () => v
     const away = (k: number): [number, number] => (k ? [wides[k - 1].x - 0.9, wides[k - 1].z - 2.4] : [-4, -9]);
     const [a, b] = [away(i), away(i + 1)];
     view = eye(w, h);
-    sky!.draw([...wides, ...slims], view, light, [mix(a[0], b[0], t), mix(a[1], b[1], t)]);
+    sky!.draw([...wides, ...slims, ...blanks], view, light, [mix(a[0], b[0], t), mix(a[1], b[1], t)]);
   }
 
   const stop = addMover((dt, now) => {
@@ -409,7 +497,7 @@ export async function runSkyline(root: HTMLElement, sites: Site[], gone: () => v
       picked = i;
       wake();
     },
-    /** What the empty plot says. */
+    /** What the visitor's plot says. */
     name(label: string) {
       const mine = wides[sites.length];
       sky.drop(mine.page);

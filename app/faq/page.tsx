@@ -8,7 +8,7 @@ import { pageMeta } from "@/lib/meta";
 export const metadata: Metadata = pageMeta({
   title: "FAQ",
   description:
-    "Answers to common questions about websites, pricing, setup fees, timelines, ownership, and Google for Front Range small businesses.",
+    "Answers to common questions about our services, pricing, setup fees, timelines, ownership, and Google, for Front Range contractors.",
   path: "/faq/",
 });
 

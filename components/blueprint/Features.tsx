@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { CheckIcon, ChevronIcon, PlusIcon } from "@/components/ui/icons";
-import { type Block, type BlueprintPreset, featureGroups } from "@/data/blueprint";
+import { aNoun, type Block, type BlueprintPreset, featureGroups } from "@/data/blueprint";
 import { curly } from "@/lib/text";
 
 /** Everything that could go on the plan: search it, or open a group. */
@@ -83,7 +83,7 @@ export default function Features({
             return items.length ? (
               <details key={`${preset.slug}-${group.id}`} open={i === 0}>
                 <summary>
-                  <span className="type-4">{group.label.replace("{noun}", preset.noun)}</span>
+                  <span className="type-4">{group.label.replace("{trade}", aNoun(preset))}</span>
                   <span className="text-quiet">{on ? `${on} of ${items.length}` : items.length}</span>
                   <ChevronIcon className="h-5 w-5" />
                 </summary>

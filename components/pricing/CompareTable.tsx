@@ -28,7 +28,11 @@ export default function CompareTable({
           <td role="cell" />
           {columns.map((column) => (
             <th key={column.id} role="columnheader" scope="col" data-pick={column.id === highlight || undefined}>
-              <span className="type-3 block max-md:text-[1.35rem]">{column.name}</span>
+              <span
+                className={`type-3 block ${columns.length > 2 ? "max-md:text-[clamp(0.9375rem,4.4vw,1.35rem)]" : "max-md:text-[1.35rem]"}`}
+              >
+                {column.name}
+              </span>
               <span className="block font-normal">{column.detail}</span>
             </th>
           ))}

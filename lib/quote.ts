@@ -1,91 +1,93 @@
 import {
-  addOns,
-  type AddOn,
   customBuild,
-  extraPagePrice,
+  extraPageFrom,
+  isPlanned,
   money,
   moneyRange,
+  type PriceLine,
+  priceLines,
   tierById,
-  tiers,
   type TierId,
+  tiers,
 } from "@/data/pricing";
+import { sentence } from "@/lib/text";
 
 /**
  * The arithmetic behind the quote builder on /pricing/ and the quote attached to the contact form.
- * Every price comes from data/pricing.ts. Which add-ons a plan already includes is spelled out in
- * the plan feature lists there and repeated below in a form a computer can add up, so if a plan's
- * features change, change these too.
+ * Every price comes from data/pricing.ts. Anything without a price there is listed "By quote" and
+ * stays out of the totals.
  */
-export type PlanId = TierId | "flat-fee";
+
+/** A website plan, the one-time website, or no website at all: just some of the other services. */
+export type PlanId = TierId | "flat-fee" | "none";
 
 export type Quote = {
   plan: PlanId;
   /** Null means "whatever the plan includes". */
   pages: number | null;
-  /** How many of each add-on, by id. Extra work is counted in hours a month. */
+  /** How many of each price line, by id. Extra work is counted in hours a month. */
   picks: Record<string, number>;
 };
 
 /** `from` marks a starting price: `min` is known, and the real figure can be higher. */
 export type Range = { min: number; max: number; from?: boolean };
 
-export const planIds: PlanId[] = [...tiers.map((tier) => tier.id), "flat-fee"];
+export const planIds: PlanId[] = [...tiers.map((tier) => tier.id), "flat-fee", "none"];
 export const isPlan = (value: string | null | undefined): value is PlanId => planIds.includes(value as PlanId);
 export const tierOf = (plan: PlanId) => tiers.find((tier) => tier.id === plan);
-export const planName = (plan: PlanId) => tierOf(plan)?.name ?? "Custom build";
+export const planName = (plan: PlanId) => tierOf(plan)?.name ?? (plan === "flat-fee" ? customBuild.name : "No website");
 
 export const pagesIncluded: Record<PlanId, number> = {
   basic: tierById("basic").pages,
   growth: tierById("growth").pages,
   "flat-fee": customBuild.pages,
+  none: 0,
 };
+export const pageCount = (quote: Quote) => (quote.plan === "none" ? 0 : (quote.pages ?? pagesIncluded[quote.plan]));
 
-/** Add-ons that come with the plan. */
-const included: Record<PlanId, string[]> = {
-  basic: ["care"],
-  growth: ["care", "google-business-profile", "directory-listings"],
-  "flat-fee": [],
-};
-
-/** "1 site feature set up free" on Growth, chosen from featureIds. */
-export const freeFeatures: Record<PlanId, number> = { basic: 0, growth: 1, "flat-fee": 0 };
-export const featureIds = ["online-booking", "events-calendar", "online-giving", "newsletter", "custom-form"];
-
-/** Extra pages are set with the page counter. */
-export const pickable = addOns.filter((addOn) => addOn.id !== "extra-page");
-
-const isMonthly = (addOn: AddOn) => addOn.unit === "/mo" || addOn.unit === "/hour";
-/** Add-ons you can have more than one of. */
-export const isCounted = (addOn: AddOn) => addOn.unit === "each" || addOn.unit === "/hour";
-export const isIncluded = (plan: PlanId, id: string) => included[plan].includes(id);
-export const pageCount = (quote: Quote) => quote.pages ?? pagesIncluded[quote.plan];
+/** "Growth, 10 pages", or "No website" when it's only the other services. */
+export function quoteTitle(quote: Quote) {
+  const pages = pageCount(quote);
+  return quote.plan === "none" ? "No website" : `${planName(quote.plan)}, ${pages} ${pages === 1 ? "page" : "pages"}`;
+}
 
 const zero: Range = { min: 0, max: 0 };
 const add = (a: Range, b: Range): Range => ({ min: a.min + b.min, max: a.max + b.max, from: a.from || b.from });
-const times = ({ min, max, from }: Range, n: number): Range => (n ? { min: min * n, max: max * n, from } : zero);
-const priceOf = (addOn: AddOn): Range => ({ min: addOn.min, max: addOn.max ?? addOn.min, from: addOn.from });
+const times = ({ min, max, from }: Range, n: number): Range => ({ min: min * n, max: max * n, from });
+const flat = (value: number): Range => ({ min: value, max: value });
 export const showRange = ({ min, max, from }: Range) => (from ? `from ${money(min)}` : moneyRange(min, max));
 
-const find = (id: string) => addOns.find((addOn) => addOn.id === id)!;
+/**
+ * Whether a price goes with this way to start. Hosting and care is only for the one-time website, since
+ * the monthly plans include it. Site features and extra work need a website to go on.
+ */
+export const goesWith = (plan: PlanId, line: PriceLine) =>
+  line.service !== "websites" || plan === "flat-fee" || (plan !== "none" && line.id !== "care");
+const picked = ({ plan, picks }: Quote) => priceLines.filter((line) => picks[line.id] && goesWith(plan, line));
 
-/** How many of each picked feature the plan sets up free. The dearest ones go first, in the client's favour. */
-export function freeCounts({ plan, picks }: Quote): Record<string, number> {
-  const units = featureIds
-    .flatMap((id) => Array.from({ length: picks[id] ?? 0 }, () => id))
-    .sort((a, b) => priceOf(find(b)).min - priceOf(find(a)).min)
-    .slice(0, freeFeatures[plan]);
+/** How many of each picked site feature the plan already includes. The dearest go first, in the client's favor. */
+export function includedCounts(quote: Quote): Record<string, number> {
   const counts: Record<string, number> = {};
-  for (const id of units) counts[id] = (counts[id] ?? 0) + 1;
+  let left = tierOf(quote.plan)?.siteFeatures ?? 0;
+  const features = picked(quote).filter((line) => line.siteFeature);
+  for (const { id } of features.sort((a, b) => (b.min ?? 0) - (a.min ?? 0))) {
+    const count = Math.min(left, quote.picks[id]);
+    if (count) counts[id] = count;
+    left -= count;
+  }
   return counts;
 }
 
 export type Line = {
   id: string;
   label: string;
-  price: Range;
-  monthly?: boolean;
-  /** Why it costs nothing, when it does. */
-  free?: string;
+  /** What it costs once, and every month. With neither, it's by quote. */
+  once?: Range;
+  monthly?: Range;
+  /** Set when the plan covers it: "Included with Growth", or "1 included with Growth" when there are more. */
+  included?: string;
+  /** Isn't open yet, so having it on the list is a question and not an order. */
+  planned?: boolean;
 };
 
 export type Total = {
@@ -93,64 +95,68 @@ export type Total = {
   once: Range;
   monthly: Range;
   firstYear: Range;
+  /** What's on the list without a price, so nobody takes the total for all of it. */
+  byQuote: string[];
+  /** What's on the list but isn't open yet. */
+  planned: string[];
 };
 
 export function priceQuote(quote: Quote): Total {
   const tier = tierOf(quote.plan);
-  const lines: Line[] = tier
-    ? [
-        {
-          id: "setup",
-          label: `${tier.name} setup, design, and build`,
-          price: { min: tier.setupFee, max: tier.setupFee },
-        },
-        { id: "plan", label: `${tier.name} plan`, price: { min: tier.monthly, max: tier.monthly }, monthly: true },
-      ]
-    : [
-        {
-          id: "setup",
-          label: "Custom build, yours outright",
-          price: { min: customBuild.from, max: customBuild.from, from: true },
-        },
-      ];
+  const lines: Line[] = [];
+  if (tier) {
+    lines.push(
+      { id: "setup", label: `${tier.name} setup, design, and build`, once: flat(tier.setupFee) },
+      { id: "plan", label: `${tier.name} plan`, monthly: flat(tier.monthly) },
+    );
+  } else if (quote.plan === "flat-fee") {
+    lines.push({
+      id: "setup",
+      label: `${customBuild.name}, design and build`,
+      once: { ...flat(customBuild.from), from: true },
+    });
+  }
 
   const extraPages = Math.max(0, pageCount(quote) - pagesIncluded[quote.plan]);
   if (extraPages) {
     lines.push({
       id: "extra-page",
       label: extraPages === 1 ? "1 extra page" : `${extraPages} extra pages`,
-      price: times(priceOf(extraPagePrice), extraPages),
+      once: times({ ...flat(extraPageFrom), from: true }, extraPages),
     });
   }
 
-  const free = freeCounts(quote);
-  for (const addOn of pickable) {
-    const count = quote.picks[addOn.id] ?? 0;
-    if (!count || isIncluded(quote.plan, addOn.id)) continue;
-    const freeOnes = free[addOn.id] ?? 0;
+  const covered = includedCounts(quote);
+  for (const line of picked(quote)) {
+    const count = quote.picks[line.id];
+    const free = covered[line.id] ?? 0;
+    const { min, max, from, monthly } = line;
     lines.push({
-      id: addOn.id,
+      id: line.id,
       label:
-        addOn.unit === "/hour"
+        line.each === "hour"
           ? `${count} extra ${count === 1 ? "hour" : "hours"} a month`
           : count > 1
-            ? `${addOn.name} × ${count}`
-            : addOn.name,
-      price: times(priceOf(addOn), count - freeOnes),
-      monthly: isMonthly(addOn),
-      free: freeOnes
-        ? freeOnes === count
-          ? `Free with ${planName(quote.plan)}`
-          : `${freeOnes} free with ${planName(quote.plan)}`
-        : undefined,
+            ? `${line.name} × ${count}`
+            : line.name,
+      once: min === undefined ? undefined : times({ min, max: max ?? min, from }, count - free),
+      monthly: monthly && times({ ...flat(monthly.min), from: monthly.from }, count),
+      included: free ? `${free < count ? `${free} included` : "Included"} with ${planName(quote.plan)}` : undefined,
+      planned: isPlanned(line),
     });
   }
 
-  const sum = (monthly: boolean) =>
-    lines.filter((line) => Boolean(line.monthly) === monthly).reduce((total, line) => add(total, line.price), zero);
-  const once = sum(false);
-  const monthly = sum(true);
-  return { lines, once, monthly, firstYear: add(once, times(monthly, 12)) };
+  const sum = (when: "once" | "monthly") => lines.reduce((total, line) => add(total, line[when] ?? zero), zero);
+  const once = sum("once");
+  const monthly = sum("monthly");
+  return {
+    lines,
+    once,
+    monthly,
+    firstYear: add(once, times(monthly, 12)),
+    byQuote: lines.filter((line) => !line.once && !line.monthly).map((line) => line.label),
+    planned: lines.filter((line) => line.planned).map((line) => line.label),
+  };
 }
 
 /**
@@ -167,15 +173,49 @@ export function betterPlan(quote: Quote): { quote: Quote; saves: number } | null
   const hoursLeft = hours - Math.floor((next.editMinutes - tiers[at].editMinutes) / 60);
   if (hoursLeft > 0) picks["extra-work"] = hoursLeft;
   const moved: Quote = { plan: next.id, pages: pageCount(quote), picks };
-  const middle = ({ firstYear }: Total) => (firstYear.min + firstYear.max) / 2;
-  const saves = middle(priceQuote(quote)) - middle(priceQuote(moved));
+  const saves = priceQuote(quote).firstYear.min - priceQuote(moved).firstYear.min;
   return saves > 0 ? { quote: moved, saves } : null;
 }
 
-/* A quote as a link: ?plan=growth&pages=12&add=online-booking,custom-form*2 */
+/** What one line costs: "$499", "$249/mo", "$499 + $99/mo", "Included", or "By quote". */
+export const showLine = ({ once, monthly, included }: Line) =>
+  [once?.max && showRange(once), monthly && `${showRange(monthly)}/mo`].filter(Boolean).join(" + ") ||
+  (included ? "Included" : "By quote");
+
+/** The same in the middle of a sentence: "included with Growth", "$75 (1 included with Growth)", "by quote". */
+const lineInText = (line: Line) => {
+  const text = line.included && !line.once?.max ? line.included : showLine(line);
+  const more = line.included && text !== line.included ? ` (${line.included})` : "";
+  return text.charAt(0).toLowerCase() + text.slice(1) + more;
+};
+
+/** True when there's something on the list and none of it has a price, so "$0" would be wrong. */
+export const isAllByQuote = ({ firstYear, byQuote }: Total) => !firstYear.max && byQuote.length > 0;
+
+/** A total in words: "from $2,344", "$1,787, plus a quote", or "By quote" when nothing on the list has a price. */
+export function showTotal(range: Range, { byQuote }: Total) {
+  if (!byQuote.length) return showRange(range);
+  return range.max ? `${showRange(range)}, plus a quote` : "By quote";
+}
+
+/** What's due and when, in a sentence: "$848 one time, then $249 a month". */
+export function showDue(total: Total) {
+  const { once, monthly, byQuote } = total;
+  const quoted = byQuote.length > 0;
+  const first = once.max
+    ? `${showRange(once)} one time${quoted ? ", plus a quote" : ""}`
+    : quoted
+      ? "by quote"
+      : monthly.max
+        ? ""
+        : showRange(once);
+  return sentence([first, monthly.max && `${showRange(monthly)} a month`].filter(Boolean).join(", then "));
+}
+
+/* A quote as a link: ?plan=growth&pages=12&add=custom-estimator,project-profile*2 */
 
 export function quoteParams(quote: Quote): string {
-  const picks = pickable.filter((addOn) => quote.picks[addOn.id]);
+  const picks = picked(quote);
   const parts = [`plan=${quote.plan}`, `pages=${pageCount(quote)}`];
   if (picks.length) {
     parts.push(`add=${picks.map(({ id }) => (quote.picks[id] > 1 ? `${id}*${quote.picks[id]}` : id)).join(",")}`);
@@ -195,27 +235,24 @@ export function readQuote(params: URLSearchParams): Quote | null {
   const picks: Record<string, number> = {};
   for (const part of (params.get("add") ?? "").split(",")) {
     const [id, count] = part.split("*");
-    const addOn = pickable.find((item) => item.id === id);
-    if (addOn) picks[id] = isCounted(addOn) ? clamp(Number(count) || 1, 1, MAX_EACH) : 1;
+    const line = priceLines.find((item) => item.id === id);
+    if (line) picks[id] = line.each ? clamp(Number(count) || 1, 1, MAX_EACH) : 1;
   }
   const wanted = Number.isFinite(pages) && pages > 0 ? clamp(pages, 1, MAX_PAGES) : null;
-  return { plan, pages: wanted === pagesIncluded[plan] ? null : wanted, picks };
+  return { plan, pages: plan === "none" || wanted === pagesIncluded[plan] ? null : wanted, picks };
 }
 
 /** The quote in words, for a text message or the form that emails it. */
 export function quoteText(quote: Quote): string {
-  const { lines, once, monthly, firstYear } = priceQuote(quote);
-  const pages = pageCount(quote);
+  const { lines, once, monthly, firstYear, byQuote, planned } = priceQuote(quote);
   return [
-    `${planName(quote.plan)}, ${pages} ${pages === 1 ? "page" : "pages"}`,
+    quoteTitle(quote),
     ...lines
       .filter((line) => line.id !== "setup" && line.id !== "plan")
-      .map(
-        (line) =>
-          `${line.label}: ${line.price.max ? `${showRange(line.price)}${line.monthly ? "/mo" : ""}` : line.free}`,
-      ),
-    `One time: ${showRange(once)}`,
-    ...(monthly.max ? [`Monthly: ${showRange(monthly)}`] : []),
-    `Full first year: ${showRange(firstYear)}`,
+      .map((line) => `${line.label}${line.planned ? " (planned)" : ""}: ${lineInText(line)}`),
+    ...(once.max || !(monthly.max || byQuote.length) ? [`One time: ${showRange(once)}`] : []),
+    ...(monthly.max ? [`Monthly: ${showRange(monthly)}`, `Full first year: ${showRange(firstYear)}`] : []),
+    ...(byQuote.length ? [`Still to be quoted: ${byQuote.join(", ")}`] : []),
+    ...(planned.length ? [`Asking about, not open yet: ${planned.join(", ")}`] : []),
   ].join("\n");
 }

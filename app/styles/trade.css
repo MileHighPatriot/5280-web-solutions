@@ -14,56 +14,50 @@
     var(--color-ink);
 }
 
-.trade[data-trade="restaurants"] {
-  --room: #1f7468;
+.trade[data-trade="home-builders"] {
+  --room: #4553b2;
+}
+.trade[data-trade="kitchens-baths"] {
+  --room: #1d6b5a;
+}
+.trade[data-trade="framing"] {
+  --room: #9c4726;
+}
+.trade[data-trade="siding"] {
+  --room: #2f5596;
+}
+.trade[data-trade="decks"] {
+  --room: #93405c;
 }
 .trade[data-trade="landscaping"] {
   --room: #44883a;
 }
-.trade[data-trade="cleaning"] {
-  --room: #2a4fc4;
+.trade[data-trade="fencing"] {
+  --room: #2a6f96;
 }
-.trade[data-trade="breweries-bars"] {
-  --room: #8f571b;
+.trade[data-trade="concrete"] {
+  --room: #5a5e62;
 }
-.trade[data-trade="photographers-events"] {
-  --room: #565a66;
+.trade[data-trade="excavation"] {
+  --room: #8f5a16;
 }
-.trade[data-trade="outdoor-recreation"] {
-  --room: #12807a;
+.trade[data-trade="masonry"] {
+  --room: #8a3a26;
 }
-.trade[data-trade="professional-services"] {
-  --room: #82233e;
+.trade[data-trade="plumbing"] {
+  --room: #1f7468;
 }
-.trade[data-trade="salons-barbers"] {
-  --room: #a0485a;
+.trade[data-trade="electrical"] {
+  --room: #7d6414;
 }
-.trade[data-trade="fitness"] {
-  --room: #a3182c;
+.trade[data-trade="painting"] {
+  --room: #a33a48;
 }
-.trade[data-trade="nonprofits"] {
-  --room: #557f31;
+.trade[data-trade="flooring"] {
+  --room: #8a5426;
 }
-.trade[data-trade="auto-shops"] {
-  --room: #2d7a7d;
-}
-.trade[data-trade="retail"] {
-  --room: #66744a;
-}
-.trade[data-trade="health-wellness"] {
+.trade[data-trade="windows-doors"] {
   --room: #5f4aa6;
-}
-.trade[data-trade="childcare-education"] {
-  --room: #2f62c4;
-}
-.trade[data-trade="real-estate"] {
-  --room: #4553b2;
-}
-.trade[data-trade="pet-services"] {
-  --room: #a9511a;
-}
-.trade[data-trade="churches"] {
-  --room: #6a4892;
 }
 
 .trade-words {
@@ -203,14 +197,13 @@
   background: none;
 }
 
-.trade-body[data-out] .pop :is(.lv-piece, .lv-dish, .lv-dog, .lv-contact, .lv-street, .lv-comb) {
+.trade-body[data-out] .pop :is(.lv-piece, .lv-street) {
   visibility: visible;
 }
 
-/* The end of the shop's shelf, which the edge of the screen cuts off. */
-.pop .lv-spare,
-.trade-phone .pop .lv-far {
-  display: none;
+/* A scene still ends where the page does. */
+.pop .lv-scene {
+  overflow: hidden;
 }
 
 /* The ones behind are its sides. */
@@ -231,7 +224,7 @@
 }
 
 /* While it's out, what's left on the glass is its shadow. */
-.trade-body[data-out] .show-page :is(.lv-piece, .lv-dish, .lv-dog, .lv-contact, .lv-street, .lv-comb) {
+.trade-body[data-out] .show-page :is(.lv-piece, .lv-street) {
   filter: brightness(0) blur(0.7em);
   opacity: 0.34;
 }

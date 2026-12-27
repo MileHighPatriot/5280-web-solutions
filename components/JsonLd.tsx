@@ -1,5 +1,5 @@
 import { customBuild, tiers } from "@/data/pricing";
-import { designServices } from "@/data/services";
+import { otherServices } from "@/data/services";
 import { site } from "@/data/site";
 
 export default function JsonLd({ data }: { data: object }) {
@@ -45,12 +45,14 @@ export function businessJsonLd() {
       name,
       containedInPlace: { "@type": "State", name: "Colorado" },
     })),
-    knowsAbout: ["Web design", "Website redesign", "Website hosting", "Local SEO", "Google Business Profile"],
-    // No prices on these: people ask, and get one for their project.
-    makesOffer: designServices.map((service) => ({
-      "@type": "Offer",
-      itemOffered: { "@type": "Service", name: service.name, url: `${site.url}/services/#design` },
-    })),
+    knowsAbout: ["Contractor websites", "Website redesign", "Website hosting", "Local SEO", "Google Business Profile"],
+    // Only what people can hire us for today. The website plans are below.
+    makesOffer: otherServices
+      .filter((service) => service.status === "now")
+      .map((service) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: service.name, url: `${site.url}/services/#${service.id}` },
+      })),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Website plans",
@@ -67,7 +69,7 @@ export function businessJsonLd() {
         })),
         {
           "@type": "Offer",
-          name: "Custom website build, paid once",
+          name: `${customBuild.name}, paid once`,
           priceSpecification: {
             "@type": "PriceSpecification",
             minPrice: customBuild.from,

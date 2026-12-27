@@ -1,26 +1,26 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
+import Moved, { movedMeta } from "@/components/Moved";
 import Sides from "@/components/stage/Sides";
 import { buttonClass } from "@/components/ui/Button";
 import CheckItem from "@/components/ui/CheckItem";
 import Room from "@/components/work/Room";
-import { listedProjects, projects } from "@/data/projects";
+import { listedProjects, projects, retiredProjects } from "@/data/projects";
 import { pageMeta } from "@/lib/meta";
 import { curly } from "@/lib/text";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }));
+  return [...projects.map((project) => project.slug), ...retiredProjects].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const project = projects.find((item) => item.slug === slug);
-  if (!project) return {};
+  if (!project) return movedMeta("/work/");
   const meta = pageMeta({
     title: project.client ? project.name : `${project.name} (Concept Project)`,
     description: project.metaDescription ?? project.summary,
@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
 export default async function ProjectPage({ params }: PageProps<"/work/[slug]">) {
   const { slug } = await params;
   const project = projects.find((item) => item.slug === slug);
-  if (!project) notFound();
+  if (!project) return <Moved to="/work/" label="Go to the Work page" />;
   // "Next project" cycles through the listed projects; archived pages point to the first one.
   const listed = listedProjects.findIndex((item) => item.slug === slug);
   const next = listedProjects[(listed + 1) % listedProjects.length];
@@ -84,33 +84,35 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
         </aside>
       </div>
 
-      <nav aria-label="Next project" className="next-room night" style={{ "--room": next.room } as CSSProperties}>
-        <div className="wrap section grid items-center gap-x-[clamp(1.75rem,5vw,5.5rem)] gap-y-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
-          <div>
-            <p className="type-lede">Next project</p>
-            <p className="type-1 mt-2">
-              <Link href={`/work/${next.slug}/`} className="underline-offset-8 hover:underline hover:decoration-4">
-                {curly(next.name)}
+      {next && next !== project ? (
+        <nav aria-label="Next project" className="next-room night" style={{ "--room": next.room } as CSSProperties}>
+          <div className="wrap section grid items-center gap-x-[clamp(1.75rem,5vw,5.5rem)] gap-y-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
+            <div>
+              <p className="type-lede">Next project</p>
+              <p className="type-1 mt-2">
+                <Link href={`/work/${next.slug}/`} className="underline-offset-8 hover:underline hover:decoration-4">
+                  {curly(next.name)}
+                </Link>
+              </p>
+              <Link href="/free-website-check/" className={buttonClass("outline", "lg", "mt-8")}>
+                Start your project
               </Link>
-            </p>
-            <Link href="/free-website-check/" className={buttonClass("outline", "lg", "mt-8")}>
-              Start your project
+            </div>
+            <Link href={`/work/${next.slug}/`} tabIndex={-1} aria-hidden="true" className="next-shot">
+              <span className="next-slab solid">
+                <Sides />
+                <Image
+                  src={next.images.desktop}
+                  alt=""
+                  width={1280}
+                  height={800}
+                  sizes="(min-width: 64rem) 700px, 92vw"
+                />
+              </span>
             </Link>
           </div>
-          <Link href={`/work/${next.slug}/`} tabIndex={-1} aria-hidden="true" className="next-shot">
-            <span className="next-slab solid">
-              <Sides />
-              <Image
-                src={next.images.desktop}
-                alt=""
-                width={1280}
-                height={800}
-                sizes="(min-width: 64rem) 700px, 92vw"
-              />
-            </span>
-          </Link>
-        </div>
-      </nav>
+        </nav>
+      ) : null}
     </article>
   );
 }

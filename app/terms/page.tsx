@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMeta({
   path: "/terms/",
 });
 
-const updated = "September 24, 2026";
+const updated = "December 27, 2026";
 
 export default function TermsPage() {
   return (
@@ -36,11 +36,11 @@ export default function TermsPage() {
           ),
         },
         {
-          title: "Portfolio",
+          title: "Examples",
           body: (
             <p>
-              Projects labeled &ldquo;Concept project&rdquo; are fictional businesses created to show our design and
-              development work. Names, people, reviews, and contact details on those sites are illustrative.
+              The example websites and samples on this site are for businesses we made up, to show our design and
+              development work. The names, people, reviews, prices, and contact details in them aren&rsquo;t real.
             </p>
           ),
         },

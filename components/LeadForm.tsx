@@ -6,12 +6,12 @@ import { flushSync } from "react-dom";
 import GlassWord from "@/components/glass/GlassWord";
 import { buttonClass } from "@/components/ui/Button";
 import Keep from "@/components/ui/Keep";
-import { customBuild, money, tiers } from "@/data/pricing";
-import { designGroups, designServices } from "@/data/services";
+import { customBuild, lineBrief, linesFor, money, plannedPlan, priceSplit, servicePrice, tiers } from "@/data/pricing";
+import { otherServices, serviceGroups } from "@/data/services";
 import { site } from "@/data/site";
-import { pageCount, planName, priceQuote, quoteParams, quoteText, readQuote, showRange } from "@/lib/quote";
+import { priceQuote, quoteParams, quoteText, quoteTitle, readQuote, showDue, showTotal } from "@/lib/quote";
 import { useSearch } from "@/lib/search";
-import { sentence } from "@/lib/text";
+import { curly } from "@/lib/text";
 import { useVisitor } from "@/lib/visitor";
 
 /**
@@ -33,12 +33,19 @@ const optionGroups = [
         value: tier.id as string,
         label: `${tier.name}: ${money(tier.monthly)}/mo + ${money(tier.setupFee)} setup`,
       })),
-      { value: "flat-fee", label: `Custom build, paid once: from ${money(customBuild.from)}` },
+      { value: "flat-fee", label: `${customBuild.name}, paid once: from ${money(customBuild.from)}` },
+      {
+        value: plannedPlan.id,
+        label: `${plannedPlan.name}: planned, ${money(plannedPlan.monthly)}/mo + ${money(plannedPlan.setupFee)} setup`,
+      },
     ],
   },
-  ...designGroups.map((group) => ({
+  ...serviceGroups.map((group) => ({
     title: group.title,
-    options: group.items.map((item) => ({ value: item.id, label: item.name })),
+    options: group.items.map((service) => ({
+      value: service.id as string,
+      label: `${service.name}: ${service.status === "planned" ? "planned, " : ""}${servicePrice(service.id).toLowerCase()}`,
+    })),
   })),
 ];
 const planOptions = [notSure, ...optionGroups.flatMap((group) => group.options)];
@@ -101,7 +108,7 @@ export default function LeadForm({
   const hydrated = useHydrated();
 
   // Buttons all over the site link here with something filled in: ?plan=growth from a price,
-  // ?plan=logo-design from the services page, a whole quote from the quote builder, ?business= and
+  // ?plan=estimators from the services page, a whole quote from the quote builder, ?business= and
   // ?blueprint= from the website planner, ?website= from the homepage, or ?question= from the FAQ.
   const params = useSearch();
   const visitor = useVisitor();
@@ -112,7 +119,8 @@ export default function LeadForm({
   const blueprint = dropped.includes("blueprint") ? null : readBlueprint(params);
   const asked = params.get("plan");
   const plan = pickedPlan ?? (planOptions.some((option) => option.value === asked) ? asked! : notSure.value);
-  const isDesign = !isCheck && !quote && designServices.some((service) => service.id === plan);
+  const service = isCheck || quote ? undefined : otherServices.find((item) => item.id === plan);
+  const isPlannedPick = service ? service.status === "planned" : plan === plannedPlan.id;
   const drop = (what: string) => setDropped((items) => [...items, what]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -130,7 +138,8 @@ export default function LeadForm({
     }
     setFrom((values.business?.trim() || values.name.trim()).replace(/\s+/g, " "));
 
-    const planLabel = planOptions.find((option) => option.value === values.plan)?.label;
+    const planLabel =
+      planOptions.find((option) => option.value === values.plan)?.label ?? (quote ? "No website" : undefined);
     const subject = isCheck
       ? `Free website check: ${values.business}`
       : `New inquiry: ${values.business || values.name}${planLabel ? ` (${planLabel})` : ""}`;
@@ -348,21 +357,37 @@ export default function LeadForm({
       ) : quote ? (
         <input type="hidden" name="plan" value={quote.plan} />
       ) : (
-        <label className="field">
-          <span className="field-label">What are you interested in?</span>
-          <select name="plan" value={plan} onChange={(event) => setPickedPlan(event.target.value)} className="input">
-            <option value={notSure.value}>{notSure.label}</option>
-            {optionGroups.map((group) => (
-              <optgroup key={group.title} label={group.title}>
-                {group.options.map((option) => (
-                  <option key={option.value} value={option.value}>
-                    {option.label}
-                  </option>
-                ))}
-              </optgroup>
-            ))}
-          </select>
-        </label>
+        <div>
+          <label className="field">
+            <span className="field-label">What are you interested in?</span>
+            <select name="plan" value={plan} onChange={(event) => setPickedPlan(event.target.value)} className="input">
+              <option value={notSure.value}>{notSure.label}</option>
+              {optionGroups.map((group) => (
+                <optgroup key={group.title} label={group.title}>
+                  {group.options.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
+          </label>
+          {service || isPlannedPick ? (
+            <p className="field-hint mt-2">
+              <Keep>
+                {isPlannedPick || !service
+                  ? "This one is planned and not open yet. We’ll tell you where it stands."
+                  : `${linesFor(service.id)
+                      .map(
+                        (line) =>
+                          `${line.name}${line.planned ? " (planned)" : ""}: ${priceSplit(line) || lineBrief(line)}`,
+                      )
+                      .join(". ")}.`}
+              </Keep>
+            </p>
+          ) : null}
+        </div>
       )}
 
       <Field
@@ -374,9 +399,9 @@ export default function LeadForm({
         placeholder={
           isCheck
             ? "e.g. It looks dated, it’s hard to use on phones, customers can’t find us on Google…"
-            : isDesign
-              ? "What you do, what you’d like us to make, and where you’ll use it."
-              : "What you do, where you work, and what you’d like your website to do."
+            : service
+              ? curly(service.tellUs ?? "What you build, where you work, and what you'd like this to do.")
+              : "What you build, where you work, and what you’d like your website to do."
         }
         required
         problem={problems.message}
@@ -414,19 +439,31 @@ function readBlueprint(params: URLSearchParams) {
 }
 
 function QuoteSummary({ quote }: { quote: NonNullable<ReturnType<typeof readQuote>> }) {
-  const { lines, once, monthly, firstYear } = priceQuote(quote);
-  const pages = pageCount(quote);
+  const total = priceQuote(quote);
+  const { lines, monthly, firstYear, planned } = total;
+  // The title already has the plan and the page count.
   const extras = lines.filter((line) => !["setup", "plan", "extra-page"].includes(line.id)).map((line) => line.label);
   return (
     <>
       <p>
-        {planName(quote.plan)}, {pages} {pages === 1 ? "page" : "pages"}
+        {quoteTitle(quote)}
         {extras.length ? `, with ${extras.join(", ")}` : ""}.
       </p>
       <p className="mt-1">
-        {sentence(showRange(once))} one time{monthly.max ? `, then ${showRange(monthly)} a month` : ""}. Full first
-        year: <strong className="font-semibold">{showRange(firstYear)}</strong>.
+        {showDue(total)}.
+        {monthly.max ? (
+          <>
+            {" "}
+            Full first year: <strong className="font-semibold">{showTotal(firstYear, total)}</strong>.
+          </>
+        ) : null}
       </p>
+      {planned.length ? (
+        <p className="mt-1">
+          Planned and not open yet: {planned.join(", ")}. We&rsquo;ll tell you where{" "}
+          {planned.length > 1 ? "they stand" : "it stands"}.
+        </p>
+      ) : null}
     </>
   );
 }

@@ -32,7 +32,7 @@
   max-width: 13em;
   font-family: var(--lv-font);
   font-style: var(--lv-style, normal);
-  font-size: 2.1em;
+  font-size: calc(2.1em * var(--face, 1));
   line-height: 1.05;
   letter-spacing: -0.01em;
 }
@@ -42,15 +42,10 @@
   text-wrap: balance;
 }
 
-[data-live="fitness"] .lv-h2 {
-  font-size: 1.75em;
-  text-transform: uppercase;
-}
-
 .lv-h3 {
   font-family: var(--lv-font);
   font-style: var(--lv-style, normal);
-  font-size: 1.3em;
+  font-size: calc(1.3em * var(--face, 1));
   line-height: 1.15;
 }
 
@@ -129,7 +124,7 @@
 }
 
 .lv-three .lv-h3 {
-  font-size: 1.05em;
+  font-size: calc(1.05em * var(--face, 1));
 }
 
 .lv-four,
@@ -409,11 +404,6 @@
   font-weight: 600;
 }
 
-[data-live="fitness"] {
-  --foot: var(--band);
-  --foot-ink: var(--band-ink);
-}
-
 /* Sections side by side. Each cell is a container of its own, so what's in it lays itself out for the
    room it has and not for the whole page. */
 .lv-cell {
@@ -443,7 +433,7 @@
   }
 
   .lv-cell .lv-h2 {
-    font-size: 2.6em;
+    font-size: calc(2.6em * var(--face, 1));
   }
 }
 
@@ -461,11 +451,7 @@
   }
 
   .lv-h2 {
-    font-size: 2.9em;
-  }
-
-  [data-live="fitness"] .lv-h2 {
-    font-size: 2.4em;
+    font-size: calc(2.9em * var(--face, 1));
   }
 
   .lv-three {
@@ -473,11 +459,11 @@
   }
 
   .lv-three .lv-h3 {
-    font-size: 1.5em;
+    font-size: calc(1.5em * var(--face, 1));
   }
 
   .lv-person .lv-h3 {
-    font-size: 1.2em;
+    font-size: calc(1.2em * var(--face, 1));
   }
 
   .lv-face {
@@ -524,10 +510,6 @@
   }
 
   .lv-h2 {
-    font-size: 3.25em;
-  }
-
-  [data-live="fitness"] .lv-h2 {
-    font-size: 2.75em;
+    font-size: calc(3.25em * var(--face, 1));
   }
 }

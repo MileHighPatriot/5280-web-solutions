@@ -12,8 +12,7 @@ import { site } from "@/data/site";
 import { curly } from "@/lib/text";
 
 /**
- * Pieces shared by the trade landing pages (/industries/hvac/, /industries/roofing/). These pages
- * live outside data/industries.ts on purpose: reachable by URL and the sitemap, not from the hub or menus.
+ * Pieces shared by the two trade pages that are written by hand (/industries/hvac/, /industries/roofing/).
  */
 
 export type TradePoint = { title: string; body: string };
@@ -69,7 +68,7 @@ export function TradePoints({ points, wrong = false }: { points: TradePoint[]; w
 const includes: TradePoint[] = [
   { title: "Click-to-call and a contact form.", body: "People can reach you the way they want." },
   { title: "Works on phones first.", body: "Looks right on phones, tablets, and desktops." },
-  { title: "Basic on-page SEO.", body: "Set up so Google can find you." },
+  { title: "Basic on-page SEO.", body: "Titles, headings, and descriptions Google can read." },
   { title: "Hosting, security, and updates.", body: "I keep it online, secure, and up to date." },
 ];
 

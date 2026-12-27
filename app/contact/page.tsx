@@ -24,8 +24,8 @@ export default function ContactPage() {
   return (
     <>
       <CallStage
-        title="Let&rsquo;s talk about your website."
-        lede={`Tell us a little about your business and what you need, whether that’s a website, a logo, or a video. We’ll reply within ${site.replyTime}, usually sooner.`}
+        title="Let&rsquo;s talk about your business."
+        lede={`Tell us a little about your business and what you need. We’ll reply within ${site.replyTime}, usually sooner.`}
       />
 
       <div className="wrap section grid gap-x-20 gap-y-16 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">

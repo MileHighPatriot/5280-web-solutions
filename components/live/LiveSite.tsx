@@ -1,26 +1,25 @@
 import type { ReactNode } from "react";
 import {
-  ChapelArt,
-  ContourArt,
-  CrateArt,
-  HairArt,
+  CounterArt,
+  FenceArt,
+  FramingArt,
   HouseArt,
-  KettlebellArt,
-  ShelfArt,
-  TableArt,
-  TruckArt,
+  PavilionArt,
+  RoofArt,
+  SidingArt,
+  StreetArt,
+  YardArt,
 } from "@/components/live/art";
 import {
-  BlocksArt,
-  ContactArt,
-  FlightArt,
-  LampArt,
-  LongDogArt,
-  RaftArt,
-  SpineArt,
-  StreetArt,
-  SudsArt,
-  YardArt,
+  BulbArt,
+  DialArt,
+  DigArt,
+  DoorArt,
+  FloorArt,
+  HearthArt,
+  PipeArt,
+  RollerArt,
+  SlabArt,
 } from "@/components/live/moreArt";
 import { liveFonts } from "@/components/live/fonts";
 import { type BlueprintPreset, blueprintPresets } from "@/data/blueprint";
@@ -42,28 +41,23 @@ const fill = (copy: string, town = "") => curly(copy.replace("{town}", town));
 
 export const liveArt: Record<string, ReactNode> = {
   contractors: <HouseArt />,
-  restaurants: <TableArt />,
-  churches: <ChapelArt />,
-  "salons-barbers": <HairArt />,
-  fitness: (
-    <>
-      <ContourArt />
-      <KettlebellArt />
-    </>
-  ),
-  nonprofits: <CrateArt />,
-  "auto-shops": <TruckArt />,
-  retail: <ShelfArt />,
+  "home-builders": <StreetArt />,
+  "kitchens-baths": <CounterArt />,
+  framing: <FramingArt />,
+  roofing: <RoofArt />,
+  siding: <SidingArt />,
+  decks: <PavilionArt />,
   landscaping: <YardArt />,
-  cleaning: <SudsArt />,
-  "health-wellness": <SpineArt />,
-  "professional-services": <LampArt />,
-  "pet-services": <LongDogArt />,
-  "childcare-education": <BlocksArt />,
-  "real-estate": <StreetArt />,
-  "photographers-events": <ContactArt />,
-  "breweries-bars": <FlightArt />,
-  "outdoor-recreation": <RaftArt />,
+  fencing: <FenceArt />,
+  concrete: <SlabArt />,
+  excavation: <DigArt />,
+  masonry: <HearthArt />,
+  hvac: <DialArt />,
+  plumbing: <PipeArt />,
+  electrical: <BulbArt />,
+  painting: <RollerArt />,
+  flooring: <FloorArt />,
+  "windows-doors": <DoorArt />,
 };
 
 /**

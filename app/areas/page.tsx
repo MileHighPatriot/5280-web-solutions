@@ -8,7 +8,7 @@ import { pageMeta } from "@/lib/meta";
 export const metadata: Metadata = pageMeta({
   title: "Service Areas",
   description:
-    "Web design for small businesses along the Front Range: Fort Collins, Boulder, Denver, Aurora, Lakewood, Castle Rock, Colorado Springs, and towns in between.",
+    "Websites for contractors along the Front Range: Fort Collins, Boulder, Denver, Aurora, Lakewood, Castle Rock, Colorado Springs, and the towns in between.",
   path: "/areas/",
 });
 
@@ -17,7 +17,7 @@ export default function AreasPage() {
     <>
       <Flight
         title="Local websites, up and down I-25."
-        lede="We work with small businesses from Fort Collins and Greeley to Colorado Springs, meeting in person or working fully remote, whichever is easier for you."
+        lede="We work with contractors from Fort Collins and Greeley to Colorado Springs, meeting in person or working fully remote, whichever is easier for you."
       />
 
       <section aria-labelledby="cities" className="wrap section">

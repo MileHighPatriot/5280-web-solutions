@@ -373,9 +373,11 @@ export default function Builder({
                 {sections.length ? "Your website plan is ready." : "Pick at least one feature to see your plan."}
               </h2>
               <p className="type-lede mt-5 text-quiet">
-                {sections.length ? "The design comes next, made from scratch with you. " : null}
-                <Link href={preset.project ? `/work/${preset.project}/` : "/work/"} className="link">
-                  {preset.project ? `See ${aNoun(preset)} concept we built` : "See the sites we\u2019ve built"}
+                {sections.length
+                  ? "The design comes next, made from scratch with you. Some features cost extra, and you’ll get a price before we start. "
+                  : null}
+                <Link href={`/industries/${slug}/`} className="link">
+                  What goes into {aNoun(preset)} website
                 </Link>
               </p>
               {sections.length ? (

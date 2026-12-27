@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import OneTap from "@/components/industries/OneTap";
+import { liveFonts } from "@/components/live/fonts";
+import LiveSections from "@/components/live/LiveSections";
+import { presetFor } from "@/components/live/LiveSite";
 import {
   TradeCallBar,
   TradeCta,
@@ -11,10 +13,11 @@ import {
   TradeSteps,
 } from "@/components/TradePage";
 import Button from "@/components/ui/Button";
+import { PhoneIcon } from "@/components/ui/icons";
 import { contractQuestion, costQuestion } from "@/data/faq";
 import { pageMeta } from "@/lib/meta";
 
-// Not in data/industries.ts on purpose: this page is reachable by URL and the sitemap only.
+// This page is written by hand. The other trades' pages come from data/industries.ts.
 
 const title = "HVAC Websites With Tap-to-Call | 5280 Web Solutions";
 const description =
@@ -22,8 +25,9 @@ const description =
 
 export const metadata: Metadata = pageMeta({ title: { absolute: title }, description, path: "/industries/hvac/" });
 
-const conceptUrl = "https://milehighpatriot.github.io/quality-air/";
-const phoneShot = { src: "/work/quality-air-mobile.jpg", width: 780, height: 1688 };
+const example = presetFor("hvac");
+/** The sections of the example site to show, top to bottom. */
+const shown = ["tuneups", "replace", "visit"].map((id) => example.blocks.find((block) => block.id === id)!);
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 export default function HvacPage() {
@@ -85,29 +89,36 @@ export default function HvacPage() {
         </div>
       </section>
 
-      <section aria-labelledby="concept">
+      <section aria-labelledby="example">
         <div className="wrap section grid grid-cols-[minmax(0,1fr)] gap-x-20 gap-y-14 pt-0 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-center">
-          <div className="phone">
-            <Image
-              {...phoneShot}
-              alt="The bottom of the Quality Air site on a phone: a call button that stays put and reads “After hours: emergency line on”"
-              sizes="(min-width: 30rem) 432px, 92vw"
-              className="aspect-[780/1180] w-full object-cover object-bottom"
-            />
+          <div
+            className="phone"
+            role="img"
+            aria-label="Partway down the example site on a phone: tune-up plans, help choosing between a repair and a new system, and a call button that stays at the bottom"
+          >
+            <div className="phone-site lv-screen">
+              <LiveSections type="hvac" town="Aurora" blocks={shown} />
+              <div className={`call-bar ${liveFonts.hvac}`} data-live="hvac">
+                <p>It&rsquo;s 2 AM. We&rsquo;re up.</p>
+                <span className="tap-main">
+                  <PhoneIcon />
+                  Call now
+                </span>
+              </div>
+            </div>
           </div>
           <div>
-            <h2 id="concept" className="type-1">
-              Quality Air Heating &amp; Cooling
+            <h2 id="example" className="type-1">
+              {example.example}
             </h2>
-            <p className="mt-4 text-quiet">Concept project</p>
+            <p className="mt-4 text-quiet">An example we made up</p>
             <p className="type-lede mt-6 max-w-[56ch]">
-              Quality Air is a concept site I built to show what an HVAC site can do. It&rsquo;s not a real company. On
-              a phone, the call button stays pinned to the bottom of the screen and says whether the office is open. A
-              live card shows tonight&rsquo;s low in Aurora and what it means for the furnace. There&rsquo;s a quick
-              &ldquo;repair or replace?&rdquo; tool, a no-heat checklist, and a price page.
+              It&rsquo;s not a real company. It&rsquo;s here to show what an HVAC site can do. On a phone, the call
+              button stays pinned to the bottom of the screen. Above it there&rsquo;s what each tune-up covers and some
+              help with &ldquo;fix it or replace it?&rdquo; Further down, people can book the visits that can wait.
             </p>
             <div className="mt-8">
-              <Button href={conceptUrl}>See the concept site</Button>
+              <Button href="/blueprint/?type=hvac">Plan yours</Button>
             </div>
           </div>
         </div>

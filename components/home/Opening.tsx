@@ -23,7 +23,7 @@ const steps: { title: string; body: ReactNode }[] = [
     ),
   },
   {
-    title: "The part that gets you calls",
+    title: "The part people tap",
     body: "Your number and your main button, easy to find and one tap away on a phone.",
   },
   {
@@ -107,7 +107,7 @@ export default function Opening({ found }: { found: { title: string; description
             <div className="op-tell">
               <h1 id="hero">{site.tagline}</h1>
               <p className="type-lede">
-                I design and build websites, logos, graphics and video for local businesses, from {site.cities[0]} to{" "}
+                I design and build websites for contractors, from {site.cities[0]} to{" "}
                 {site.cities[site.cities.length - 1]}. Every site is 100% custom built. No templates.
               </p>
             </div>

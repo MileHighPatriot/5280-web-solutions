@@ -64,8 +64,23 @@
   background: #0c0d0f;
   box-shadow: -9px 13px 0 var(--tone-edge);
   clip-path: inset(1rem -1rem -1.5rem);
+}
 
-  & img {
-    border-radius: 0 0 2rem 2rem;
-  }
+/* The example site in it is as wide as a phone's screen, and its own page scrolled partway down. */
+.phone-site {
+  --wide: min(25.875rem, 100vw - 3.5rem);
+  position: relative;
+  height: calc(var(--wide) * 1.5);
+  border-radius: 0 0 2rem 2rem;
+  font-size: calc(var(--wide) / 24.375);
+}
+
+/* "Planned", beside the name of a service or a price that isn't open yet (components/Planned.tsx). */
+.planned {
+  color: var(--tone-quiet);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.3;
+  white-space: nowrap;
 }

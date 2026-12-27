@@ -4,7 +4,7 @@
 
 https://5280webs.com
 
-Business website for 5280 Web Solutions (5280webs.com): websites for Front Range small businesses.
+Business website for 5280 Web Solutions (5280webs.com): websites and other services for Front Range contractors.
 
 Built with **Next.js 16** (static export), **TypeScript**, and **Tailwind CSS v4**. There is no animation library, no 3D library and no database: the glass letters are drawn live by the site's own code (`lib/glass/`), and the tools (live preview, quote builder, website planner, searches) run in the visitor's browser.
 
@@ -22,43 +22,44 @@ Everything editable lives in `data/`:
 
 | File | What's in it |
 |---|---|
-| `data/pricing.ts` | **All prices and terms**: the monthly plans (setup fee, pages, edit minutes), the custom build, hosting, the hourly rate, add-ons, the six-month commitment, when monthly invoices are due, the price to buy a site out, "every build includes," comparison table |
+| `data/pricing.ts` | **All prices and terms**: the monthly plans (setup fee, pages, edit minutes), the one-time website and optional care after it, what buying a monthly site outright starts at, extra pages, online booking, custom forms, and the hourly rate, what each of the other services costs once and every month, the six-month commitment, when monthly invoices are due, "every build includes," the comparison table, and what's paid once, monthly, or to other companies |
 | `data/site.ts` | Business name, slogan, phone, email, hours, cities served |
-| `data/services.ts` | Services, the logos, graphics and video list, and the 4-step process |
-| `data/projects.ts` | Portfolio / case studies, and the order they show in |
-| `data/industries.ts` | The 18 industry pages, and how they're grouped on `/industries/` |
+| `data/services.ts` | The eight services, whether each one is open yet, the four parts of the website work, and the 4-step process |
+| `data/samples.ts` | What the made-up sample next to each service is |
+| `data/projects.ts` | What's on the Work page, and the order it shows in. It's empty until there's new work to show |
+| `data/industries.ts` | The trade pages, and how all 18 trades are grouped on `/industries/`. Heating & cooling and roofing have pages written by hand in `app/industries/` |
 | `data/areas.ts` | City pages (`/areas/denver/` etc.) |
 | `data/faq.ts` | FAQ answers. Pricing answers pull numbers from `pricing.ts` |
-| `data/blueprint.ts` | The website planner on `/blueprint/`: each business type's sections, and its example name, headline and menu |
+| `data/blueprint.ts` | The website planner on `/blueprint/`: each trade's sections, and its example name, headline and menu |
 | `data/liveSites.ts` | The rest of the words on the preview sites |
 | `data/selfCheck.ts` | The 8 questions in the one-minute self-check on `/free-website-check/` |
-| `data/industryWords.ts` | What people call their trade ("roofer", "taco truck"), for the search on `/industries/` |
+| `data/industryWords.ts` | What people call their trade ("roofer", "dirt work"), for the search on `/industries/` |
 | `data/road.ts` | Mile markers for the I-25 map on `/areas/` |
 | `data/og.ts` | Titles and descriptions for links shared on Facebook, in texts, and so on |
 
-Change a number in `data/pricing.ts` and the pricing page, plan finder, quote builder, homepage, industry and city pages, contact form, FAQ, share text, and Google structured data all update.
+Change a number in `data/pricing.ts` and the pricing page, plan finder, quote builder, homepage, trade and city pages, contact form, FAQ, share text, and Google structured data all update.
 
-Three things to know:
+Five things to know:
 
-- **Which add-ons a plan includes** is also written out in `lib/quote.ts`, in a form the quote builder can add up. If you change a plan's feature list, change it there too. (Pages, edit minutes, and prices only need changing in `data/pricing.ts`.)
+- **A lock on new prices.** While `approvedToPublish` in `data/pricing.ts` is `false`, `npm run pages` stops, so new services and prices can't go live by accident. Once the prices, and what each one covers, are approved, set it to `true`.
+- **Open or planned.** Each service in `data/services.ts` has a `status`. With `"planned"`, the site says so wherever the service is listed, and its button asks about it. Change it to `"now"` when people can hire you for it, and the lists, prices, buttons, and FAQ follow. One price can be planned while its service is open: give it `planned: true` in `data/pricing.ts`. Then read the three lines about it that are written by hand: the intro and description in `app/services/page.tsx`, and that page's share text in `data/og.ts`.
+- **Features a plan includes.** Growth includes one priced feature, online booking or a custom form. The number is `siteFeatures` in `data/pricing.ts`. If it changes, change the words too: search `data/` for "site feature" and "includes one".
 - **Quotes and apostrophes** can be typed plain (`'` and `"`). The pages print the curly ones.
 - **New towns** go in `site.cities` *and* `data/road.ts`.
 
-### Adding a real client
+### Adding a project to the Work page
 
-Add the project to `data/projects.ts` with `client: true`, then add its slug to `listedProjects` at the bottom of the file. Everything without `client: true` is labeled "Concept project", with a note that the business is fictional. Client sites skip the label and the note.
+The Work page is empty until there's new work to show. Add the first project to `projects` in `data/projects.ts` and the page fills in by itself. Give it `client: true` if it's a real client's site. Without that it's labeled "Concept project" everywhere, with a note that the business is fictional. With `trade`, it also shows on that trade's page.
 
-Each project needs four screenshots in `public/work/`: `-desktop` (1280 × 800), `-mobile` (600 × 1298), and a `-full-desktop` and `-full-mobile` capture of the whole page.
+Each project needs four screenshots in `public/work/`: `-desktop` (1280 × 800), `-mobile` (600 × 1298), and a `-full-desktop` and `-full-mobile` capture of the whole page. Then change the Work page's share text in `data/og.ts`, which says new projects will go there.
 
-The homepage's changing screen shows four of them. Pick which in `onDevice` in `app/page.tsx`. Each needs three more pictures in `public/work/screens/`, one per size, named like the ones already there.
+### The samples
 
-The cards, flyer, post, mug and other samples further down the homepage (`public/made/`) are mock-ups for the concept businesses, and they're labeled as concepts. When there is real client work to show, swap it in and change the label in `components/home/Made.tsx`.
+The sample pictures next to the services (`public/made/`) and the example sites (`components/live/`, `public/made/screens/`) are for made-up businesses, and the pages say so. When there's real work to show, swap it in and change the words in `data/samples.ts`.
 
-### Logos, graphics and video
+### Old addresses
 
-The list is `designGroups` in `data/services.ts`. The Services page, the contact form's choices, and the business details Google reads all follow it, so to stop offering something, delete its entry. Then search the project for its name: a few sentences, like the FAQ answer, are written by hand.
-
-None of them has a price of its own. Logos, business cards and flyers show the price of the matching add-on in `data/pricing.ts`, for people who are also getting a website. Everything else says to ask, and the link opens the contact form with that service picked.
+The old project pages, and the pages for businesses outside the trades, are gone. Their addresses still work: each one sends people to `/work/` or `/industries/` (`components/Moved.tsx`). The lists are in `data/projects.ts` and `app/industries/[slug]/page.tsx`.
 
 ## Contact forms
 
@@ -68,13 +69,13 @@ If the visitor built a quote or a website plan, or took the self-check, it goes 
 
 ## Deploy
 
-The site is live at **https://5280webs.com**. GitHub Pages publishes the `docs/` folder on `main`, with **Enforce HTTPS** on. After making changes, rebuild it and save:
+The site is live at **https://5280webs.com**. GitHub Pages publishes the `docs/` folder on `main`, with **Enforce HTTPS** on. After making changes, rebuild it and save. (It stops while the lock on new prices is on; see above.)
 
 ```bash
 npm run pages      # builds the site into docs/ (keeps docs/CNAME)
 ```
 
-DNS is at Squarespace. The apex A records point to GitHub Pages (185.199.108.153, .109.153, .110.153, .111.153), and `www` is a CNAME to `milehighpatriot.github.io`. The concept sites use subdomains that are also CNAMEs to `milehighpatriot.github.io`: `summit.`, `helix.`, `platte.` and `headgate.5280webs.com`. Each concept repo has a `CNAME` file that claims its subdomain.
+DNS is at Squarespace. The apex A records point to GitHub Pages (185.199.108.153, .109.153, .110.153, .111.153), and `www` is a CNAME to `milehighpatriot.github.io`. Older concept sites, which this site no longer links to, use subdomains that are also CNAMEs to `milehighpatriot.github.io`: `summit.`, `helix.`, `platte.` and `headgate.5280webs.com`. Each concept repo has a `CNAME` file that claims its subdomain.
 
 ## Finish setup: accounts still needed
 
@@ -98,11 +99,7 @@ The idea is **"take this page apart"**: a website is a stack of layers, and here
 - **The glass is extra, never needed.** Its code loads after the page is up. Until then, and on devices without 3D, the same letters show in plain blue. It draws fewer dots on slower devices, and rests when nothing is moving.
 - **The slogan** ("Websites that elevate your business.") is `tagline` in `data/site.ts`. It's also written in the share image.
 - **The share image** (`public/og.png`, 1200 × 630) is a picture of the real glass. The icons are `app/icon.svg`, `app/favicon.ico` and `app/apple-icon.png`, and the logo Google reads is `public/logo.png`. To change one, replace the file.
-- **The preview sites** (homepage, industry pages, website planner) are real HTML that reacts to the width of its window. Each of the 18 has its own colors, headline font and drawing. The drawings are in `components/live/`, and the looks are in `app/styles/live.css` and `live-more.css`.
+- **The preview sites** (homepage, trade pages, website planner) are real HTML that reacts to the width of its window. Each of the 18 has its own colors, headline font and drawing. The drawings are in `components/live/`, and the looks are in `app/styles/live.css` and `live-more.css`.
 - **Motion** stops for visitors who ask their device to reduce it.
 
 Styles for one part of the site live in `app/styles/`, named after the part.
-
-## Photo credits
-
-- **Car wash tunnel** (before/after slider and the Joe's CarWash concept page at `/joes-carwash/`): 4300streetcar, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lincoln_MKZ_at_a_car_wash_in_New_York_City_June_2026.jpg). Recoloured blue and the licence plate removed. Credit is under the slider and in the concept page footer.

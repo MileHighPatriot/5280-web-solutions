@@ -14,7 +14,7 @@ import Year from "@/components/Year";
 import { contractQuestion, costQuestion } from "@/data/faq";
 import { pageMeta } from "@/lib/meta";
 
-// Not in data/industries.ts on purpose: this page is reachable by URL and the sitemap only.
+// This page is written by hand. The other trades' pages come from data/industries.ts.
 
 const title = "Roofing Websites for Front Range Towns | 5280 Web Solutions";
 const description =
@@ -88,7 +88,7 @@ export default function RoofingPage() {
       <section aria-labelledby="towns" className="wrap section">
         <div className="mb-14 grid gap-x-16 gap-y-6 lg:grid-cols-[1.35fr_1fr] lg:items-end">
           <h2 id="towns" className="type-1">
-            Found in every town you work
+            A page for every town you work
           </h2>
           <p className="type-lede">
             I build a page for each town you cover, so when someone searches for a roofer in their town, your site has
@@ -129,7 +129,7 @@ export default function RoofingPage() {
           {
             question: "What are town pages, and do I need them?",
             answer:
-              "A town page is a page on your site for one town you work, like Longmont or Castle Rock. If you work a lot of towns, they help people in each one find you. We can figure out which towns matter on the call.",
+              "A town page is a page on your site for one town you work, like Longmont or Castle Rock. If you work a lot of towns, they tell people in each one, and Google, that you work there. We can figure out which towns matter on the call.",
           },
           costQuestion,
           contractQuestion,

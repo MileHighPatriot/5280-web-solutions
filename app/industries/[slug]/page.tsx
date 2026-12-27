@@ -1,35 +1,56 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import TradeStage from "@/components/industries/TradeStage";
+import Moved, { movedMeta } from "@/components/Moved";
 import PriceList from "@/components/PriceList";
 import Button from "@/components/ui/Button";
 import CheckItem from "@/components/ui/CheckItem";
 import { CloseIcon } from "@/components/ui/icons";
 import SectionHead from "@/components/ui/SectionHead";
 import SiteCard from "@/components/work/SiteCard";
-import { industries } from "@/data/industries";
-import { fromPrice, tierById } from "@/data/pricing";
-import { projects } from "@/data/projects";
+import { industries, trades } from "@/data/industries";
+import { customForm, fromPrice, money, tierById } from "@/data/pricing";
+import { listedProjects } from "@/data/projects";
 import { site } from "@/data/site";
 import { pageMeta } from "@/lib/meta";
-import { curly } from "@/lib/text";
+import { curly, inWords } from "@/lib/text";
+
+/** Where the founder's own years on the job say the most. */
+const framed = new Set(["contractors", "home-builders", "framing", "decks"]);
+
+/** Pages for businesses outside the trades. They're gone, and their addresses send people to the list of trades. */
+const retired = [
+  "restaurants",
+  "salons-barbers",
+  "auto-shops",
+  "cleaning",
+  "churches",
+  "nonprofits",
+  "fitness",
+  "health-wellness",
+  "retail",
+  "professional-services",
+  "pet-services",
+  "childcare-education",
+  "real-estate",
+  "photographers-events",
+  "breweries-bars",
+  "outdoor-recreation",
+];
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return industries.map((industry) => ({ slug: industry.slug }));
+  return [...industries.map((industry) => industry.slug), ...retired].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/industries/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const industry = industries.find((item) => item.slug === slug);
-  if (!industry) return {};
+  if (!industry) return movedMeta("/industries/");
   return pageMeta({
     title: `Websites for ${industry.label} in Colorado`,
-    description:
-      industry.metaDescription?.replace("{price}", fromPrice) ??
-      `Custom websites for Front Range ${industry.audience}, built and cared for by a local developer. ${industry.intro.split(". ")[0]}. Plans from ${fromPrice}.`,
+    description: industry.metaDescription.replace("{price}", fromPrice),
     path: `/industries/${industry.slug}/`,
   });
 }
@@ -37,18 +58,17 @@ export async function generateMetadata({ params }: PageProps<"/industries/[slug]
 export default async function IndustryPage({ params }: PageProps<"/industries/[slug]">) {
   const { slug } = await params;
   const industry = industries.find((item) => item.slug === slug);
-  if (!industry) notFound();
+  if (!industry) return <Moved to="/industries/" label="See the trades we build websites for" />;
   const tier = tierById(industry.fit.tier);
-  // Retired concepts drop off automatically; their demo subdomains are gone.
-  const examples = industry.projects.flatMap((name) => projects.filter((p) => p.slug === name && !p.archived));
-  const others = industries.filter((item) => item.slug !== industry.slug);
+  const others = trades.filter((item) => item.slug !== industry.slug);
+  const examples = listedProjects.filter((project) => project.trade === industry.slug);
 
   return (
     <>
       <TradeStage type={industry.slug} title={<>An example for {industry.audience}</>}>
         <h1 className="trade-title">{industry.title}</h1>
         <p className="type-lede mt-6 mb-7">{curly(industry.intro)}</p>
-        {industry.slug === "contractors" ? (
+        {framed.has(industry.slug) ? (
           <p className="type-lede mb-7 font-semibold">
             I&rsquo;ve been framing houses around Denver for about 12 years.
             <span className="type-body block font-normal text-quiet">Kohlton Luper, founder</span>
@@ -102,7 +122,7 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
         className="wrap section grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]"
       >
         <h2 id="problems" className="type-1">
-          Problems we fix all the time
+          Problems worth fixing
         </h2>
         <ul className="lg:pt-1">
           {industry.problems.map((item) => (
@@ -149,7 +169,16 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
             {tier.name} is usually the right fit.
           </h2>
           <div>
-            <p className="type-lede">{curly(industry.fit.reason)}</p>
+            <p className="type-lede">
+              {curly(industry.fit.reason)}
+              {tier.id === "basic" ? (
+                <>
+                  {" "}
+                  {tier.name} covers up to {inWords(tier.pages)} pages and a contact form. A custom form is{" "}
+                  {money(customForm)}, and anything else gets a price before we start.
+                </>
+              ) : null}
+            </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Button href={`/pricing/?plan=${tier.id}#quote`}>Price yours</Button>
               <Button href="/pricing/" variant="outline">

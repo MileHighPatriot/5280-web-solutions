@@ -134,7 +134,7 @@ function Body({ block, type, town }: { block: Block; type: string; town: string 
     case "products":
       return (
         <div className="lv-three">
-          {(builtProducts[type] ?? builtProducts.retail).map(([item, price], i) => (
+          {builtProducts.map(([item, price], i) => (
             <div key={item}>
               <span className="lv-tile" data-art={(i + 3) % 4} />
               <p className="lv-item">
@@ -229,7 +229,7 @@ function Body({ block, type, town }: { block: Block; type: string; town: string 
       return (
         <div className="lv-lines lv-faq">
           {(
-            builtQuestions[type] ?? ["How soon can you fit me in?", "What does it cost?", "Do you come to my town?"]
+            builtQuestions[type] ?? ["How soon can you start?", "What does it cost?", "Do you come to my town?"]
           ).map((question) => (
             <p key={question}>
               <span>{curly(question)}</span>
@@ -271,8 +271,8 @@ function Body({ block, type, town }: { block: Block; type: string; town: string 
     case "chat":
       return (
         <div className="lv-chat">
-          <p>Are you open Saturday?</p>
-          <p>We are, until two. Come on by!</p>
+          <p>Can you come look Thursday?</p>
+          <p>We can. Morning or afternoon?</p>
         </div>
       );
     case "calendar":

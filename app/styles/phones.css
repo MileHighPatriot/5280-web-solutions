@@ -147,12 +147,55 @@
   color: var(--color-white);
   font-size: calc(var(--wide) / 22);
 
-  img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: bottom;
+}
+
+/* The example site at the size of a phone's screen: 390px of it across. */
+.tap-site {
+  isolation: isolate;
+  height: 100%;
+  font-size: calc(var(--wide) * 0.956 / 24.375);
+}
+
+/* The call button that stays at the bottom of that site, in the site's own colors. */
+.call-bar {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  gap: 0.6em;
+  padding: 0.75em 1.25em 1.6em;
+  background: var(--band);
+  color: var(--band-ink);
+  font-family: var(--font-text), sans-serif;
+  text-align: center;
+  line-height: 1.3;
+
+  .tap-screen & {
+    font-size: calc(var(--wide) * 0.956 / 24.375);
+  }
+
+  p {
+    font-weight: 600;
+  }
+}
+
+.tap-main {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  padding: 0.85em 1em;
+  border-radius: var(--round);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 1.125em;
+  font-weight: 650;
+  line-height: 1.2;
+  transition: filter 0.12s;
+
+  svg {
+    width: 1.2em;
+    height: 1.2em;
   }
 }
 
@@ -180,12 +223,8 @@
   text-align: center;
 }
 
-/* The buttons are in the picture. These sit on top of them. */
-.tap-spot {
-  position: absolute;
-  border-radius: calc(var(--wide) * 0.034);
+button.tap-main {
   cursor: pointer;
-  transition: background-color 0.12s;
 
   /* Big enough for a finger, however small the phone is drawn. */
   &::after {
@@ -195,26 +234,46 @@
   }
 
   &:hover {
-    background: rgb(255 255 255 / 0.16);
+    filter: brightness(1.1);
   }
 
   &:is(:active, [data-pressed]) {
-    background: rgb(0 0 0 / 0.28);
+    filter: brightness(0.78);
   }
 
   &:focus-visible {
-    outline: 3px solid var(--color-blue);
+    outline: 3px solid var(--color-white);
     outline-offset: 2px;
   }
 
-  &[data-main]::before {
+  &::before {
     content: "";
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    box-shadow: 0 0 0 2px #ff9a5c;
+    box-shadow: 0 0 0 2px #ffb28e;
     opacity: 0;
     animation: tap-here 1.5s 0.7s ease-out 2;
+  }
+}
+
+/* The example site is only a picture of one, so this sits over the call button in it. */
+.tap-spot {
+  position: absolute;
+  top: 29.4%;
+  left: 5%;
+  width: 27.5%;
+  height: 6.8%;
+  border-radius: 99em;
+  cursor: pointer;
+  transition: background-color 0.12s;
+
+  &:hover {
+    background: rgb(255 255 255 / 0.16);
+  }
+
+  &:active {
+    background: rgb(0 0 0 / 0.28);
   }
 }
 
@@ -223,15 +282,15 @@
     opacity: 1;
   }
   to {
-    transform: scale(1.12, 1.42);
+    transform: scale(1.07, 1.42);
     opacity: 0;
   }
 }
 
 .tap-finger {
   position: absolute;
-  top: 95%;
-  left: 38%;
+  top: 94%;
+  left: 52%;
   width: 2.7em;
   height: 2.7em;
   margin: -1.35em;

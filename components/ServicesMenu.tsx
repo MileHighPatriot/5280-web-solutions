@@ -5,12 +5,19 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ChevronIcon } from "@/components/ui/icons";
 import { navItem } from "@/components/ui/navItem";
-import { industries, menuIndustries } from "@/data/industries";
+import { menuIndustries, trades } from "@/data/industries";
 import { services } from "@/data/services";
 import { curly } from "@/lib/text";
 
+const openNow = services.filter((service) => service.status === "now");
+const planned = services.filter((service) => service.status === "planned");
+
+const plainLink =
+  "flex min-h-11 items-center leading-tight font-medium decoration-blue decoration-2 underline-offset-4 hover:underline";
+
 /**
- * Desktop "Services" panel: the services, the industry pages, and service areas.
+ * Desktop "Services" panel: the services, the trade pages, and service areas. Services that aren't
+ * open yet (data/services.ts) go in a short list of their own, so the panel fits on a laptop.
  * Opens on hover (with a short grace period) or click, closes on Escape, outside
  * click, or navigation.
  */
@@ -92,7 +99,7 @@ export default function ServicesMenu({ active }: { active: boolean }) {
       <div
         id="services-menu"
         inert={!open}
-        className={`day absolute inset-x-0 top-full z-50 border-t border-rule bg-pane transition-[clip-path,visibility] duration-300 ease-settle ${
+        className={`day absolute inset-x-0 top-full z-50 max-h-[calc(100svh-var(--header))] overflow-y-auto border-t border-rule bg-pane transition-[clip-path,visibility] duration-300 ease-settle ${
           open ? "visible [clip-path:inset(0)]" : "invisible [clip-path:inset(0_0_100%_0)]"
         }`}
       >
@@ -100,27 +107,41 @@ export default function ServicesMenu({ active }: { active: boolean }) {
           <div>
             <h2 className="type-small text-quiet">What we do</h2>
             <ul className="mt-4 grid grid-cols-2 gap-x-10 gap-y-7">
-              {services.map((service) => (
+              {openNow.map((service) => (
                 <li key={service.id} className="last:odd:col-span-2">
-                  <Link href={`/services/#${service.id}`} className="group block">
+                  <Link
+                    href={service.id === "websites" ? "/services/" : `/services/#${service.id}`}
+                    className="group block"
+                  >
                     <span className="type-3 block decoration-blue decoration-3 underline-offset-6 group-hover:underline">
-                      {service.title}
+                      {service.name}
                     </span>
                     <span className="type-small mt-1.5 block max-w-[52ch] text-quiet">{curly(service.short)}</span>
                   </Link>
                 </li>
               ))}
             </ul>
+            {planned.length ? (
+              <>
+                <h2 className="type-small mt-8 text-quiet">Planned, not open yet</h2>
+                <ul className="mt-2 grid grid-cols-2 gap-x-10">
+                  {planned.map((service) => (
+                    <li key={service.id}>
+                      <Link href={`/services/#${service.id}`} className={plainLink}>
+                        {service.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : null}
           </div>
           <div>
             <h2 className="type-small text-quiet">Who we help</h2>
             <ul className="mt-2 grid grid-cols-2 gap-x-8">
               {menuIndustries.map((industry) => (
                 <li key={industry.slug}>
-                  <Link
-                    href={`/industries/${industry.slug}/`}
-                    className="flex min-h-11 items-center leading-tight font-medium decoration-blue decoration-2 underline-offset-4 hover:underline"
-                  >
+                  <Link href={`/industries/${industry.slug}/`} className={plainLink}>
                     {industry.label}
                   </Link>
                 </li>
@@ -132,7 +153,7 @@ export default function ServicesMenu({ active }: { active: boolean }) {
           <ul className="wrap flex gap-9 text-[1rem] font-semibold">
             {[
               ["/services/", "All services"],
-              ["/industries/", `All ${industries.length} industries`],
+              ["/industries/", `All ${trades.length} trades`],
               ["/areas/", "Service areas"],
               ["/blueprint/", "Website planner"],
             ].map(([href, label]) => (

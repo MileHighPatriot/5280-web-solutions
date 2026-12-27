@@ -21,7 +21,7 @@ const plain = `.wall{grid-template-rows:repeat(5,auto)}.wall .wall-stage{positio
 .wall .wall-names a::before{background:var(--sites) calc(var(--column)*20%) calc(var(--row)*50%)/600%}`;
 
 /**
- * The wall behind the search on the industries page: a live example site for every kind of business.
+ * The wall behind the search on the trades page: a live example site for every trade.
  * It's another way to the pages in the list below, for people who can see it, so the keyboard and
  * screen readers skip it. Without 3D it's the same 18 pictures, flat.
  */

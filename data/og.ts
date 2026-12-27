@@ -1,35 +1,38 @@
+import { trades } from "@/data/industries";
 import { fromPrice, money, startingMonthly } from "@/data/pricing";
 
 /**
  * Per-page share-card copy (og:title / og:description, mirrored to twitter:title / twitter:description),
- * keyed by path with a trailing slash. Written by the Marketing Manager (FIX-16); use it word for word.
- * Some differ from the page's <title> or meta description on purpose.
+ * keyed by path with a trailing slash. Some differ from the page's <title> or meta description on purpose.
  * A path with no entry keeps the layout's shared card.
+ *
+ * The first version was the Marketing Manager's (FIX-16). Contact, the free report, HVAC, roofing,
+ * privacy and terms still use it word for word. The rest was reworded for the contractor services and
+ * is waiting for a review.
  */
 export const ogCopy: Record<string, { title: string; description: string }> = {
   "/": {
-    title: "Websites for Denver and Front Range Small Businesses",
+    title: "Websites for Denver and Front Range Contractors",
     description:
       "Phone-first websites built and looked after by a local developer who framed houses around Denver. Monthly plans or a one-time build you own.",
   },
   "/about/": {
     title: "About Kohlton | 5280 Web Solutions",
     description:
-      "Meet Kohlton Luper, a former Denver framer who now builds websites for Front Range small businesses. Plain English, one local guy, no agency runaround.",
+      "Meet Kohlton Luper, a former Denver framer who now builds websites for Front Range contractors. Plain English, one local guy, no agency runaround.",
   },
   "/services/": {
-    title: "Website and Design Services | 5280 Web Solutions",
+    title: "Services for Contractors | 5280 Web Solutions",
     description:
-      "Website design and development, hosting, and getting found on Google, plus logos, graphics, and video for Front Range small businesses.",
+      "Websites and care, project case studies, and lumber bid comparison for Front Range contractors. Planned next: estimators, 3D, and more.",
   },
   "/pricing/": {
-    title: "Website Pricing | 5280 Web Solutions",
-    description: `Plans from ${money(startingMonthly)}/month with a small setup fee, or a one-time custom build you own outright. Clear prices for Front Range small businesses.`,
+    title: "Pricing for Contractors | 5280 Web Solutions",
+    description: `Website plans from ${money(startingMonthly)}/month with a small setup fee, or a one-time custom build you own outright. Clear prices for Front Range contractors.`,
   },
   "/work/": {
-    title: "Concept Projects | 5280 Web Solutions",
-    description:
-      "Concept sites I built to show what is possible for Front Range trades and small businesses: fast, phone-first, and built to get calls.",
+    title: "Our Work | 5280 Web Solutions",
+    description: `New projects will go here. Until then, see example websites for ${trades.length} building trades, or plan your own.`,
   },
   "/contact/": {
     title: "Contact Kohlton | 5280 Web Solutions",
@@ -42,39 +45,63 @@ export const ogCopy: Record<string, { title: string; description: string }> = {
       "Your site graded A to F on speed, Google basics, phones, and trust, then a quick 15-20 minute call to go over it. Free.",
   },
   "/faq/": {
-    title: "Website FAQ | 5280 Web Solutions",
+    title: "FAQ for Contractors | 5280 Web Solutions",
     description:
-      "Straight answers on pricing, setup fees, timelines, who owns the site, and showing up on Google for Front Range small businesses.",
+      "Straight answers on pricing, setup fees, what's open now, who owns the site, and showing up on Google, for Front Range contractors.",
   },
   "/blueprint/": {
     title: "Website Planner | 5280 Web Solutions",
-    description: "Pick what your business does and see the pages and features your site should have. Free, no sign-up.",
+    description: "Pick your trade and see the pages and features your site should have. Free, no sign-up.",
   },
   "/areas/": {
     title: "Front Range Service Areas | 5280 Web Solutions",
     description:
-      "Web design for small businesses from Fort Collins to Colorado Springs, including Boulder, Denver, Aurora, Lakewood, and Castle Rock.",
+      "Contractor websites from Fort Collins to Colorado Springs, including Boulder, Denver, Aurora, Lakewood, and Castle Rock.",
   },
   "/areas/denver/": {
-    title: "Web Design in Denver, CO | 5280 Web Solutions",
-    description: `Websites for Denver small businesses, built and hosted by a local developer. Plans from ${fromPrice} or a one-time build.`,
+    title: "Contractor Websites in Denver, CO | 5280 Web Solutions",
+    description: `Websites for Denver contractors, built and hosted by a local developer. Plans from ${fromPrice} or a one-time build.`,
   },
   "/areas/fort-collins/": {
-    title: "Web Design in Fort Collins, CO | 5280 Web Solutions",
-    description: `Websites for Fort Collins small businesses, built and hosted by a local Front Range developer. Plans from ${fromPrice} or a one-time build.`,
+    title: "Contractor Websites in Fort Collins, CO | 5280 Web Solutions",
+    description: `Websites for Fort Collins contractors, built and hosted by a local Front Range developer. Plans from ${fromPrice} or a one-time build.`,
+  },
+  "/areas/aurora/": {
+    title: "Contractor Websites in Aurora, CO | 5280 Web Solutions",
+    description: `Websites for Aurora contractors, built and hosted by a local Front Range developer. Plans from ${fromPrice} or a one-time build.`,
+  },
+  "/areas/lakewood/": {
+    title: "Contractor Websites in Lakewood, CO | 5280 Web Solutions",
+    description: `Websites for Lakewood contractors, built and hosted by a local Front Range developer. Plans from ${fromPrice} or a one-time build.`,
+  },
+  "/areas/boulder/": {
+    title: "Contractor Websites in Boulder, CO | 5280 Web Solutions",
+    description: `Websites for Boulder contractors, built and hosted by a local Front Range developer. Plans from ${fromPrice} or a one-time build.`,
+  },
+  "/areas/colorado-springs/": {
+    title: "Contractor Websites in Colorado Springs, CO | 5280 Web Solutions",
+    description: `Websites for Colorado Springs contractors, built and hosted by a local Front Range developer. Plans from ${fromPrice} or a one-time build.`,
   },
   "/industries/": {
-    title: "Websites by Industry | 5280 Web Solutions",
+    title: "Websites by Trade | 5280 Web Solutions",
     description:
-      "Websites built around how each business gets customers: contractors, restaurants, churches, nonprofits, salons, gyms, and shops.",
+      "Websites built around how each trade gets hired: framing, decks, roofing, concrete, plumbing, electrical, and a dozen more.",
   },
   "/industries/contractors/": {
-    title: "Websites for Contractors and Trades | 5280 Web Solutions",
+    title: "Websites for Contractors and Remodelers | 5280 Web Solutions",
     description: `Built by a local guy who framed houses. Tap-to-call on every screen and a page for each service you do. From ${fromPrice}.`,
   },
-  "/industries/churches/": {
-    title: "Websites for Churches | 5280 Web Solutions",
-    description: `Service times, directions, and what to expect, easy to find on a phone. Church websites for the Front Range from ${fromPrice}.`,
+  "/industries/home-builders/": {
+    title: "Websites for Home Builders | 5280 Web Solutions",
+    description: `Finished homes, floor plans, and how you build, step by step. Front Range home builder websites from ${fromPrice}.`,
+  },
+  "/industries/kitchens-baths/": {
+    title: "Websites for Kitchen and Bath Remodelers | 5280 Web Solutions",
+    description: `Before-and-after photos, price ranges, and a clear schedule. Kitchen and bath websites for the Front Range from ${fromPrice}.`,
+  },
+  "/industries/framing/": {
+    title: "Websites for Framing Crews | 5280 Web Solutions",
+    description: `Built by a local guy who framed houses for years. Open-wall photos, crew details, and a form for plans. From ${fromPrice}.`,
   },
   "/industries/hvac/": {
     title: "HVAC Websites With Tap-to-Call | 5280 Web Solutions",
@@ -86,50 +113,53 @@ export const ogCopy: Record<string, { title: string; description: string }> = {
     description:
       "A page for every town you roof, Fort Collins to Colorado Springs, so Google can find you. Start with a free full website report.",
   },
-  "/work/helix-frame-siding/": {
-    title: "Helix Frame & Siding (Concept Project)",
-    description:
-      "A concept contractor site with a design studio: homeowners repaint the siding, trim, and deck on a real house before asking for an estimate.",
+  "/industries/siding/": {
+    title: "Websites for Siding and Exterior Crews | 5280 Web Solutions",
+    description: `Whole-house photos, materials compared, and an estimate form. Siding websites for the Front Range from ${fromPrice}.`,
   },
-  "/work/headgate-plumbing/": {
-    title: "Headgate Plumbing & Drain (Concept Project)",
-    description:
-      "A concept plumbing site that works like a dispatch desk: tap what is wrong, see urgency and likely cost, book a two-hour window.",
+  "/industries/decks/": {
+    title: "Websites for Deck and Pavilion Builders | 5280 Web Solutions",
+    description: `Photos sorted by what you built, materials compared, and an estimate form. Front Range deck builder websites from ${fromPrice}.`,
   },
-  "/work/lamplight-bible-church/": {
-    title: "Lamplight Bible Church (Concept Project)",
-    description:
-      "A concept church site that makes the first visit easy and turns a big sermon library into a bookshelf you can browse.",
+  "/industries/landscaping/": {
+    title: "Websites for Landscaping and Lawn Care | 5280 Web Solutions",
+    description: `Show your work, list your seasonal services, and take quote requests while you're out on a mower. Front Range sites from ${fromPrice}.`,
   },
-  "/work/ditch-rider-brewing/": {
-    title: "Ditch Rider Brewing & Kitchen (Concept Project)",
-    description:
-      "A concept brewpub site with a live tap list, a flight builder, and pickup ordering. What is pouring and is the patio open, in one look.",
+  "/industries/fencing/": {
+    title: "Websites for Fence Companies | 5280 Web Solutions",
+    description: `A page for each style, price ranges by the foot, and a quick estimate form. Fence company websites from ${fromPrice}.`,
   },
-  "/work/quality-air/": {
-    title: "Quality Air (Concept Project)",
-    description:
-      "A concept furnace and AC site for Aurora with upfront price ranges, a 30-second repair-or-replace check, and a simple maintenance plan.",
+  "/industries/concrete/": {
+    title: "Websites for Concrete Crews | 5280 Web Solutions",
+    description: `Finishes side by side, the timeline explained, and a quick quote form. Concrete websites for the Front Range from ${fromPrice}.`,
   },
-  "/work/lumbre/": {
-    title: "Lumbre (Concept Project)",
-    description:
-      "A concept site for a small Mexican kitchen on Santa Fe Drive: menu, pickup and delivery order builder, daily specials, open-now hours.",
+  "/industries/excavation/": {
+    title: "Websites for Excavation and Dirt Work | 5280 Web Solutions",
+    description: `What you dig, the machines you run, and a bid form that takes plans. Excavation websites for the Front Range from ${fromPrice}.`,
   },
-  "/work/morainex/": {
-    title: "Morainex (Concept Project)",
-    description:
-      "A concept electrician site with sample service prices, an EV charger and panel upgrade estimator, and a before and after lighting slider.",
+  "/industries/masonry/": {
+    title: "Websites for Masons and Stoneworkers | 5280 Web Solutions",
+    description: `Big, sharp photos, repairs explained, and a form that takes pictures. Masonry websites for the Front Range from ${fromPrice}.`,
   },
-  "/work/strathvane/": {
-    title: "Strathvane (Concept Project)",
-    description:
-      "A concept roofing site that opens with a drone inspection, shows a price range up front, and books a two-hour inspection window.",
+  "/industries/plumbing/": {
+    title: "Websites for Plumbers | 5280 Web Solutions",
+    description: `A call button on every screen, after-hours info up top, and a page for each service. Plumbing websites from ${fromPrice}.`,
   },
-  "/work/joes-carwash/": {
-    title: "Joe's CarWash (Concept Project)",
-    description:
-      "A concept car wash site with a live wait time, wash prices with a single or unlimited switch, and a membership savings calculator.",
+  "/industries/electrical/": {
+    title: "Websites for Electricians | 5280 Web Solutions",
+    description: `Your license up front, every job you take listed out, and an estimate form. Electrician websites from ${fromPrice}.`,
+  },
+  "/industries/painting/": {
+    title: "Websites for Painters | 5280 Web Solutions",
+    description: `Interior, exterior, and cabinet pages, what a quote covers, and photos by color. Painter websites from ${fromPrice}.`,
+  },
+  "/industries/flooring/": {
+    title: "Websites for Flooring and Tile Installers | 5280 Web Solutions",
+    description: `Floors compared, finished rooms, and a form to ask for a measure. Flooring and tile websites from ${fromPrice}.`,
+  },
+  "/industries/windows-doors/": {
+    title: "Websites for Window and Door Installers | 5280 Web Solutions",
+    description: `Installed price ranges, styles with photos, and a short form. Window and door websites for the Front Range from ${fromPrice}.`,
   },
   "/privacy/": {
     title: "Privacy Policy | 5280 Web Solutions",
@@ -138,88 +168,5 @@ export const ogCopy: Record<string, { title: string; description: string }> = {
   "/terms/": {
     title: "Terms of Use | 5280 Web Solutions",
     description: "Terms for using the 5280 Web Solutions website.",
-  },
-
-  // Pending pages (4 towns, 16 industries): drafted 2026-11-07 from each page's own content, in the
-  // same shape as the Marketing Manager's copy above. Replace freely.
-  "/areas/aurora/": {
-    title: "Web Design in Aurora, CO | 5280 Web Solutions",
-    description: `Websites for Aurora small businesses, built and hosted by a local Front Range developer. Plans from ${fromPrice} or a one-time build.`,
-  },
-  "/areas/lakewood/": {
-    title: "Web Design in Lakewood, CO | 5280 Web Solutions",
-    description: `Websites for Lakewood small businesses, built and hosted by a local Front Range developer. Plans from ${fromPrice} or a one-time build.`,
-  },
-  "/areas/boulder/": {
-    title: "Web Design in Boulder, CO | 5280 Web Solutions",
-    description: `Websites for Boulder small businesses, built and hosted by a local Front Range developer. Plans from ${fromPrice} or a one-time build.`,
-  },
-  "/areas/colorado-springs/": {
-    title: "Web Design in Colorado Springs, CO | 5280 Web Solutions",
-    description: `Websites for Colorado Springs small businesses, built and hosted by a local Front Range developer. Plans from ${fromPrice} or a one-time build.`,
-  },
-  "/industries/restaurants/": {
-    title: "Websites for Restaurants and Cafés | 5280 Web Solutions",
-    description: `Menu, hours, and directions people can find in seconds on a phone. Restaurant and café websites for the Front Range from ${fromPrice}.`,
-  },
-  "/industries/salons-barbers/": {
-    title: "Websites for Salons and Barbers | 5280 Web Solutions",
-    description: `Show off your work, list your prices, and get clients booked with a Book Now button. Salon and barber websites from ${fromPrice}.`,
-  },
-  "/industries/auto-shops/": {
-    title: "Websites for Car Washes and Auto Shops | 5280 Web Solutions",
-    description: `Fast pages with prices, hours, and one-tap directions for drivers who are already in the car. Front Range sites from ${fromPrice}.`,
-  },
-  "/industries/landscaping/": {
-    title: "Websites for Landscaping and Lawn Care | 5280 Web Solutions",
-    description: `Show your work, list your seasonal services, and take quote requests while you're out on a mower. Front Range sites from ${fromPrice}.`,
-  },
-  "/industries/cleaning/": {
-    title: "Websites for Cleaning Services | 5280 Web Solutions",
-    description: `Show you're reliable and insured, list what's included, and make booking easy. Cleaning service websites from ${fromPrice}.`,
-  },
-  "/industries/nonprofits/": {
-    title: "Websites for Nonprofits | 5280 Web Solutions",
-    description: `A donate button on every page, volunteer sign-ups, and an events calendar. Nonprofit websites for the Front Range from ${fromPrice}.`,
-  },
-  "/industries/fitness/": {
-    title: "Websites for Gyms and Fitness Studios | 5280 Web Solutions",
-    description: `Your class schedule, your prices, and a first-class sign-up, easy to find on a phone. Gym and studio websites from ${fromPrice}.`,
-  },
-  "/industries/health-wellness/": {
-    title: "Websites for Health and Wellness Practices | 5280 Web Solutions",
-    description: `Service pages, insurance and self-pay prices, and a Book Now button for new patients. Front Range practice websites from ${fromPrice}.`,
-  },
-  "/industries/retail/": {
-    title: "Websites for Local Shops | 5280 Web Solutions",
-    description: `What you carry, when you're open, and a reason to come in this week. Websites for Front Range retail shops from ${fromPrice}.`,
-  },
-  "/industries/professional-services/": {
-    title: "Websites for Accountants, Attorneys and Advisors | 5280 Web Solutions",
-    description: `Look established, explain what you handle, and make booking a consultation easy. Front Range websites from ${fromPrice}.`,
-  },
-  "/industries/pet-services/": {
-    title: "Websites for Groomers, Trainers and Pet Care | 5280 Web Solutions",
-    description: `Prices by size or breed, photos of happy pets, and simple booking. Pet service websites for the Front Range from ${fromPrice}.`,
-  },
-  "/industries/childcare-education/": {
-    title: "Websites for Daycares, Preschools and Tutors | 5280 Web Solutions",
-    description: `Programs by age, licensing, tuition, and tour booking: the answers parents look for first. Front Range websites from ${fromPrice}.`,
-  },
-  "/industries/real-estate/": {
-    title: "Real Estate and Property Management Websites | 5280 Web Solutions",
-    description: `Neighborhood pages, a home value request form, and your listings, on a site of your own. Front Range websites from ${fromPrice}.`,
-  },
-  "/industries/photographers-events/": {
-    title: "Websites for Photographers and Event Pros | 5280 Web Solutions",
-    description: `Portfolio galleries that load fast, packages and starting prices, and an inquiry form for your date. Front Range sites from ${fromPrice}.`,
-  },
-  "/industries/breweries-bars/": {
-    title: "Websites for Breweries, Wineries and Bars | 5280 Web Solutions",
-    description: `What's on tap, tonight's food truck, and whether the dog can come, in one look. Front Range taproom websites from ${fromPrice}.`,
-  },
-  "/industries/outdoor-recreation/": {
-    title: "Websites for Outfitters, Guides and Rentals | 5280 Web Solutions",
-    description: `Show the trip, the price, and the skill level, then let visitors book online. Outfitter and guide websites from ${fromPrice}.`,
   },
 };

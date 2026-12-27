@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import BeforeAfterSlider from "@/components/BeforeAfterSlider";
 import Made from "@/components/home/Made";
 import Opening from "@/components/home/Opening";
@@ -12,26 +13,20 @@ import Button from "@/components/ui/Button";
 import SectionHead from "@/components/ui/SectionHead";
 import { aNoun, blueprintPresets } from "@/data/blueprint";
 import { fromPrice } from "@/data/pricing";
-import { listedProjects } from "@/data/projects";
 import { site } from "@/data/site";
 import { lightTop, pageMeta } from "@/lib/meta";
 
-const title = "Denver Web Design for Small Businesses | 5280 Web Solutions";
-const description = `Websites for Denver and Front Range small businesses, built and looked after by a local developer. Plans from ${fromPrice} or a one-time build you own outright.`;
+const title = "Denver Contractor Websites | 5280 Web Solutions";
+const description = `Websites for Denver and Front Range contractors, built and looked after by a local developer. Plans from ${fromPrice} or a one-time build you own outright.`;
 
 export const viewport = lightTop;
 
 export const metadata: Metadata = pageMeta({ title: { absolute: title }, description, path: "/" });
 
-/** The concept sites on the device, which have pictures in public/work/screens for all three sizes. */
-const onDevice = [
-  ["joes-carwash", "Car wash"],
-  ["lumbre", "Restaurant"],
-  ["morainex", "Electrician"],
-  ["helix-frame-siding", "Siding"],
-].map(([slug, label]) => {
-  const { name, url } = listedProjects.find((project) => project.slug === slug)!;
-  return { slug, label, name: name.replace("'", "’"), url };
+/** The example sites on the device, which have pictures in public/made/screens for all three sizes. */
+const onDevice = ["framing", "roofing", "landscaping", "concrete"].map((slug) => {
+  const { chip, example } = blueprintPresets.find((preset) => preset.slug === slug)!;
+  return { slug, label: chip, name: example };
 });
 
 const kinds = blueprintPresets.map((preset) => ({
@@ -51,8 +46,8 @@ export default function Home() {
         <SectionHead
           id="services"
           className="mb-10 sm:mb-14"
-          title="Everything your business needs online."
-          lede="One local developer handles it all, from the first design to every update after launch."
+          title="Websites and care for contractors."
+          lede="One local developer handles it all, from the first design to the updates after launch."
         />
         <ServiceList />
       </section>
@@ -64,20 +59,15 @@ export default function Home() {
             id="before-after"
             className="mb-10 sm:mb-14"
             title="Same business. A website that finally shows it."
-            lede="Drag the handle to compare. A redesign keeps your name, domain, and Google rankings, and fixes everything else."
+            lede="Drag the handle to compare. A redesign keeps your name, your domain, and whatever’s working, and fixes the rest."
           />
           <BeforeAfterSlider />
           <div className="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-3 pt-8">
-            {/* A plain link: the demo is a static page outside the app, so it needs a full page load. */}
-            <a href="/joes-carwash/" className="link py-2 font-semibold">
-              See the full Joe&rsquo;s CarWash page
-            </a>
+            <Link href="/services/#redesigns" className="link py-2 font-semibold">
+              What a redesign covers
+            </Link>
             <p className="type-small max-w-[72ch] text-quiet">
-              Illustration of a typical redesign; Joe&rsquo;s CarWash is not a real business. Photo: 4300streetcar,{" "}
-              <a href="https://creativecommons.org/licenses/by/4.0/" className="link-plain">
-                CC BY 4.0
-              </a>
-              , via Wikimedia Commons, recoloured.
+              An illustration of a typical redesign. Fourpost is not a real business, and the pavilion is a drawing.
             </p>
           </div>
         </div>

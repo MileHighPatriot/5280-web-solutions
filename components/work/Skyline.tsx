@@ -14,17 +14,21 @@ const plain = `.sky-stage{display:none}.sky-still{display:block}
 /**
  * Every project, on a dark street where each site is a tower: its whole home page, top to bottom, as
  * tall as the page is long. The words scroll by as usual and the eye flies along with them, so a link
- * to #lumbre lands at Lumbre. The last plot is empty, for the visitor. Drawing: lib/skyline. Styles:
- * app/styles/skyline.css. Without 3D, each project has an ordinary picture beside it instead.
+ * to a project's #slug lands there. The last plot is for the visitor. With no projects to show, the
+ * towers are blank and dark, and the visitor's is the only one with its lights on. Drawing:
+ * lib/skyline. Styles: app/styles/skyline.css. Without 3D, each project has an ordinary picture beside
+ * it instead. `children` are the buttons under the heading, for when there's no list of names there.
  */
 export default function Skyline({
   title,
   lede,
   projects,
+  children,
 }: {
   title: ReactNode;
   lede: ReactNode;
   projects: Project[];
+  children?: ReactNode;
 }) {
   const next = projects.length + 1;
   return (
@@ -33,8 +37,17 @@ export default function Skyline({
         <header className="sky-top">
           <h1 className="type-hero">{title}</h1>
           <p className="type-lede mt-6 text-quiet">{lede}</p>
+          {children ? <div className="mt-8 flex flex-wrap gap-3">{children}</div> : null}
         </header>
-        <Image src="/work/street.jpg" alt="" width={1600} height={1000} sizes="100vw" loading="lazy" className="sky-still" />
+        <Image
+          src="/work/street.jpg"
+          alt=""
+          width={1600}
+          height={1000}
+          sizes="100vw"
+          loading="lazy"
+          className="sky-still"
+        />
         <SkylineStage
           sites={projects.map(({ slug, name, room, images }) => ({
             slug,
@@ -44,22 +57,30 @@ export default function Skyline({
             phone: { src: images.fullMobile, width: 440, height: images.long.mobile },
           }))}
         />
-        <nav aria-label="Projects" className="sky-names">
-          <ul>
-            {projects.map((project) => (
-              <li key={project.slug}>
-                <a href={`#${project.slug}`} data-name="">
-                  {curly(project.name)}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        {projects.length ? (
+          <nav aria-label="Projects" className="sky-names">
+            <ul>
+              {projects.map((project) => (
+                <li key={project.slug}>
+                  <a href={`#${project.slug}`} data-name="">
+                    {curly(project.name)}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ) : null}
       </div>
 
-      <h2 className="sr-only">Projects</h2>
+      {projects.length ? <h2 className="sr-only">Projects</h2> : null}
       {projects.map((project) => (
-        <section key={project.slug} id={project.slug} aria-labelledby={`${project.slug}-name`} className="sky-stop" data-stop="">
+        <section
+          key={project.slug}
+          id={project.slug}
+          aria-labelledby={`${project.slug}-name`}
+          className="sky-stop"
+          data-stop=""
+        >
           <div className="sky-words">
             <h3 id={`${project.slug}-name`} className="type-1">
               <Link href={`/work/${project.slug}/`} className="underline-offset-8 hover:underline hover:decoration-3">
@@ -100,7 +121,7 @@ export default function Skyline({
         <div className="sky-words">
           <p className="type-lede text-quiet">Now booking new projects</p>
           <h2 id="yours" className="type-1 mt-3">
-            Your business could be project {next}.
+            {projects.length ? <>Your business could be project {next}.</> : <>This spot could be yours.</>}
           </h2>
           <Link href="/free-website-check/" className={buttonClass("primary", "lg", "mt-8")}>
             Get a free full website report

@@ -6,8 +6,9 @@
 //   lib/image-manifest.json lists the widths made for each image.
 //
 // Runs before `dev`, `build`, and `pages`. Images whose copies are already newer
-// than the original are skipped, so it's fast after the first run.
-import { mkdir, readdir, stat, writeFile } from "node:fs/promises";
+// than the original are skipped, so it's fast after the first run. When a picture is taken
+// out of /public, its copies go too, so they can't end up on the live site.
+import { mkdir, readdir, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 
@@ -40,6 +41,7 @@ const mtime = (file) =>
   );
 
 const manifest = {};
+const copies = new Set();
 let made = 0;
 
 for await (const file of photos(publicDir)) {
@@ -53,11 +55,22 @@ for await (const file of photos(publicDir)) {
   const sourceTime = await mtime(file);
   for (const width of widths) {
     const target = `${base}-${width}.webp`;
+    copies.add(target);
     if ((await mtime(target)) > sourceTime) continue;
     await sharp(file).resize({ width }).webp({ quality: QUALITY }).toFile(target);
     made++;
   }
 }
 
+let removed = 0;
+for (const name of await readdir(outDir, { recursive: true })) {
+  const copy = path.join(outDir, name);
+  if (!copy.endsWith(".webp") || copies.has(copy)) continue;
+  await rm(copy);
+  removed++;
+}
+
 await writeFile(manifestPath, JSON.stringify(manifest, null, 2) + "\n");
-console.log(`optimize-images: ${Object.keys(manifest).length} images, ${made} new WebP files`);
+console.log(
+  `optimize-images: ${Object.keys(manifest).length} images, ${made} new WebP files, ${removed} old ones removed`,
+);

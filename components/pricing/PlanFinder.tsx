@@ -12,8 +12,8 @@ type Choice<T extends string> = { value: T; label: string; hint: string };
 
 const updateOptions: Choice<"rarely" | "monthly" | "weekly">[] = [
   { value: "rarely", label: "Rarely", hint: "Info stays the same most of the year" },
-  { value: "monthly", label: "A couple times a month", hint: "Hours, photos, specials, menu items" },
-  { value: "weekly", label: "Every week or more", hint: "Promos, events, new work to show off" },
+  { value: "monthly", label: "A couple times a month", hint: "Finished jobs, photos, seasonal offers" },
+  { value: "weekly", label: "Every week or more", hint: "New work to show off all the time" },
 ];
 
 const helpOptions: Choice<"online" | "found">[] = [
@@ -44,7 +44,7 @@ export default function PlanFinder({ onPriceIt }: { onPriceIt: (plan: PlanId) =>
   const tier = tierById(updates === "rarely" && help === "online" ? "basic" : "growth");
   const recommendCustom = pay === "once";
 
-  // Year totals, using the starting prices from data/pricing.ts.
+  // Year totals, using the starting prices. The custom website's has hosting and care in it.
   const minutes = editMinutes[updates];
   const pastPlan = minutes - tier.editMinutes;
   const tierYears = [1, 2].map((years) => tier.setupFee + (tier.monthly + workCost(pastPlan)) * 12 * years);
@@ -55,7 +55,7 @@ export default function PlanFinder({ onPriceIt }: { onPriceIt: (plan: PlanId) =>
   const reasons = recommendCustom
     ? [
         "You own the site outright from day one",
-        `Optional hosting and maintenance from ${money(customBuild.careFrom)}/mo after launch`,
+        `Optional hosting and care from ${money(customBuild.careFrom)}/mo after launch`,
         minutes
           ? `Changes are billed as you go, about ${money(workCost(minutes))}/mo at your pace`
           : "No monthly edits needed at your pace",
@@ -68,7 +68,7 @@ export default function PlanFinder({ onPriceIt }: { onPriceIt: (plan: PlanId) =>
       ];
 
   const planId: PlanId = recommendCustom ? "flat-fee" : tier.id;
-  const planTitle = recommendCustom ? "Custom build" : `${tier.name} plan`;
+  const planTitle = recommendCustom ? customBuild.name : `${tier.name} plan`;
 
   return (
     <div className="grid gap-x-16 gap-y-12 lg:grid-cols-[1.1fr_1fr]">
@@ -101,7 +101,7 @@ export default function PlanFinder({ onPriceIt }: { onPriceIt: (plan: PlanId) =>
               <div key={label}>
                 <p className="mb-2 text-quiet">{label}</p>
                 <Cost label={`${tier.name} monthly`} value={tierYears[index]} max={max} pick={!recommendCustom} />
-                <Cost label="Custom build" value={customYears[index]} max={max} pick={recommendCustom} />
+                <Cost label={customBuild.name} value={customYears[index]} max={max} pick={recommendCustom} />
               </div>
             ))}
           </div>
@@ -109,14 +109,14 @@ export default function PlanFinder({ onPriceIt }: { onPriceIt: (plan: PlanId) =>
             {minutes
               ? `Estimated with starting prices and about ${minutes < 60 ? `${minutes} minutes` : `${minutes / 60} hours`} of edits a month, at ${money(hourlyRate)} an hour for any time that isn\u2019t included.`
               : "Estimated with starting prices."}{" "}
-            The custom build figure covers hosting and maintenance too. Custom builds are quoted for the project, so
-            yours could cost more.
+            The {customBuild.name.toLowerCase()} figure covers hosting and care too. We quote each one for the project,
+            so yours could cost more.
           </p>
         </div>
 
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href={`/contact/?plan=${planId}`} className={buttonClass("primary")}>
-            Get started with {recommendCustom ? "a custom build" : tier.name}
+            Get started with {recommendCustom ? "a custom website" : tier.name}
           </Link>
           <button type="button" onClick={() => onPriceIt(planId)} className={buttonClass("outline")}>
             Price it with extras
@@ -175,7 +175,9 @@ function Cost({ label, value, max, pick }: { label: string; value: number; max: 
           className={`cost-bar ${pick ? "bg-blue" : "bg-seam"}`}
           style={{ "--share": value / max } as CSSProperties}
         />
-        <span className={`type-num text-[1.375rem] tracking-[-0.03em] ${pick ? "" : "text-quiet"}`}>{money(value)}</span>
+        <span className={`type-num text-[1.375rem] tracking-[-0.03em] ${pick ? "" : "text-quiet"}`}>
+          {money(value)}
+        </span>
       </span>
     </p>
   );

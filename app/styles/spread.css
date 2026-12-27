@@ -16,7 +16,7 @@
   margin-top: 5rem;
 }
 
-.spread-list li {
+.spread-list section > ul > li {
   padding-block: 3.25rem;
   border-top: 1px solid var(--tone-rule);
 }
@@ -97,6 +97,14 @@
   border-radius: inherit;
 }
 
+/* A screen sits a hair in front of its frame. Side by side at the same depth, Safari can put the frame on top. */
+.thing-screen {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  transform: translateZ(1px);
+}
+
 /* Softer and further off the higher the thing is. */
 .thing-shadow {
   position: absolute;
@@ -113,187 +121,107 @@
   border-radius: 50%;
 }
 
-/* Half a photo that hasn't finished loading. */
-.thing-rough {
-  filter: blur(calc(var(--u) * 1.1)) saturate(0.8);
-  clip-path: inset(0 0 0 50%);
-}
-
-/* The video plays a little while you're on it. */
-.thing-video svg {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 21%;
-  translate: -50% -50%;
-}
-
-.thing-video > i {
-  position: absolute;
-  inset: auto 4% 6%;
-  height: calc(var(--u) * 0.6);
-  border-radius: 99px;
-  background: linear-gradient(90deg, #fff, #fff) no-repeat 0 0 / 22% 100% rgb(255 255 255 / 0.35);
-}
-
-.thing[data-on] .thing-video > i {
-  animation: thing-plays 14s linear forwards;
-}
-
-.thing[data-on] .thing-video svg {
-  animation: thing-pressed 0.5s 0.2s forwards;
-}
-
-@keyframes thing-plays {
-  to {
-    background-size: 100% 100%;
-  }
-}
-
-@keyframes thing-pressed {
-  to {
-    opacity: 0;
-    scale: 1.3;
-  }
-}
-
-/* ---------- A voice ---------- */
-.thing-voice {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-inline: 8%;
-  background: var(--color-blue);
-}
-
-.thing-voice > i {
-  position: relative;
-  width: 1.7%;
-  height: var(--loud);
-  border-radius: 99px;
-  background: var(--color-white);
-}
-
-.thing[data-on] .thing-voice > i {
-  animation: thing-talks 0.62s calc(var(--i) * -0.083s) ease-in-out 9 alternate;
-}
-
-@keyframes thing-talks {
-  from {
-    transform: none;
-  }
-  to {
-    transform: scaleY(0.35);
-  }
-}
-
-/* ---------- A logo with depth ---------- */
-.deep-logo,
-.deep-logo-sway,
-.deep-logo-layer {
+/* ---------- The 3D model: a drawing that always faces you, or a picture of one ---------- */
+.pavilion,
+.pavilion canvas {
   position: absolute;
   inset: 0;
-  transform-style: preserve-3d;
-}
-
-.deep-logo-layer {
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  color: color-mix(in srgb, #0d3f9c, #061a44 calc(var(--i) * 7%));
-  font: 800 calc(var(--u) * 8.4) / 0.98 var(--font-joes);
-  letter-spacing: -0.04em;
-  transform: translateZ(calc(var(--u) * var(--i) * -0.36));
-}
-
-.deep-logo-layer svg {
-  width: calc(var(--u) * 21);
-  margin-block: calc(var(--u) * -0.6);
-  fill: currentColor;
-}
-
-.deep-logo-layer:last-child {
-  color: #f4f8ff;
-}
-
-.deep-logo-layer:last-child svg {
-  fill: #28b8ff;
-}
-
-.deep-logo-layer:last-child b:last-child {
-  color: #35c4ff;
-}
-
-.thing[data-on] .deep-logo-sway {
-  animation: thing-sways 3s cubic-bezier(0.45, 0, 0.4, 1) 2;
-}
-
-@keyframes thing-sways {
-  0%,
-  100% {
-    transform: none;
-  }
-  28% {
-    transform: rotateY(-52deg) translateY(-4%);
-  }
-  66% {
-    transform: rotateY(48deg);
-  }
-}
-
-/* ---------- A can ---------- */
-.can {
-  --round: calc(var(--u) * 11.4);
-  --strip: calc(var(--round) * 2 * pi / var(--strips));
-  position: absolute;
-  inset: calc(var(--u) * 4.2) auto auto 50%;
-  height: calc(var(--round) * 2 * pi * 0.3516);
-  transform-style: preserve-3d;
-}
-
-.can-label {
-  position: absolute;
-  inset: 0;
-  transform: rotateY(-90deg);
-  transform-style: preserve-3d;
-}
-
-.can-label i {
-  position: absolute;
-  left: calc(var(--strip) / -2 - 0.5px);
-  width: calc(var(--strip) + 1px);
+  width: 100%;
   height: 100%;
-  backface-visibility: hidden;
-  background:
-    linear-gradient(rgb(255 250 240 / var(--shine)) 0 0),
-    linear-gradient(rgb(70 105 255 / var(--blue)) 0 0),
-    linear-gradient(rgb(7 9 16 / var(--shade)) 0 0),
-    linear-gradient(#d7dbe5 3%, transparent 3% 97%, #b9bec9 97%),
-    url("./label.webp") calc(var(--strip) * var(--i) * -1) 0 / calc(var(--strip) * var(--strips)) 100%;
-  transform: rotateY(calc(360deg / var(--strips) * var(--i))) translateZ(var(--round));
 }
 
-.can-lid {
+/* Without this, Safari leaves the live drawing out of the scene and shows nothing. */
+.pavilion {
+  transform: translateZ(0);
+  transform-style: preserve-3d;
+}
+
+.pavilion canvas,
+.spread[data-live] .pavilion img,
+.spread:not([data-live]) .only-live {
+  visibility: hidden;
+}
+
+.spread[data-live] .pavilion canvas {
+  visibility: visible;
+}
+
+.thing[data-model] .thing-shadow {
+  inset: 16% 18%;
+  border-radius: calc(var(--u) * 2);
+  rotate: var(--spin, 0deg);
+}
+
+/* ---------- One task, step by step (components/services/Chain.tsx) ---------- */
+.chain {
   position: absolute;
-  top: calc(var(--round) * -1);
-  left: calc(var(--round) * -1);
-  width: calc(var(--round) * 2);
-  height: calc(var(--round) * 2);
-  border-radius: 50%;
-  background:
-    radial-gradient(closest-side, transparent 80%, #8b909c 81% 84%, #dfe3ec 85% 88%, #9ba1ae 90%),
-    conic-gradient(
-      from 30deg,
-      #aab0bd,
-      #eef1f6 12%,
-      #a4aab7 26%,
-      #d9dde6 44%,
-      #9aa0ae 60%,
-      #edf0f5 74%,
-      #a2a8b5 88%,
-      #aab0bd
-    );
-  transform: rotateX(90deg);
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(var(--u) * 5);
+  transform-style: preserve-3d;
+}
+
+.chain-step {
+  --deep: calc(var(--u) * 1.2);
+  --side: #a6a294;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(var(--u) * 1.6);
+  border-radius: calc(var(--u) * 1.1);
+  background: #f1eee6;
+  color: var(--color-ink);
+  font-size: calc(var(--u) * 2.75);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  transform-style: preserve-3d;
+}
+
+.chain-step[data-runs] {
+  --side: #16268c;
+  background: var(--color-blue);
+  color: var(--color-white);
+}
+
+.chain-step svg {
+  width: calc(var(--u) * 5.6);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chain-line {
+  position: absolute;
+  inset: calc(50% - var(--u) * 0.4) 8%;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #7d859c;
+  /* Through the middle of the steps, so it never shows in front of them. */
+  transform: translateZ(calc(var(--u) * -0.6));
+}
+
+.chain-line::after {
+  content: "";
+  position: absolute;
+  inset: 0 100% 0 -30%;
+  width: 30%;
+  background: linear-gradient(90deg, transparent, #fff 60%, transparent);
+}
+
+/* The job goes down the line twice while you're on it. */
+:is(.thing, .made-card)[data-on] .chain-line::after {
+  animation: chain-runs 2.2s 0.3s cubic-bezier(0.5, 0, 0.5, 1) 2;
+}
+
+@keyframes chain-runs {
+  to {
+    transform: translateX(440%);
+  }
 }
 
 /* ---------- Side by side ---------- */
@@ -346,7 +274,7 @@
     margin-top: 3.5rem;
   }
 
-  .spread-list li {
+  .spread-list section > ul > li {
     padding-block: 2.5rem;
   }
 }

@@ -1,46 +1,61 @@
-import { canLight, STRIPS } from "@/lib/can";
 import { addMover, clamp, ease, followPointer, isCalm, mix, pointer, smooth, wake } from "@/lib/motion";
+import { choice, pavilion } from "@/lib/pavilion";
 import { along, readingLine } from "@/lib/stage";
 
 /** How the table is seen: tipped back, then turned. In degrees. */
 const TIP = 50;
 const TURN = -24;
+/** How far up the 3D model is seen from: on the table, and once it's picked up. */
+const HIGH = [90 - TIP, 21];
+/**
+ * Whatever is lying on the table sits just clear of its own shadow, which is flat on the table. At the
+ * same height Safari can put the shadow on top. The model's picture is tipped up to face you, so it
+ * has to come forward further to keep its bottom edge out of the shadow.
+ */
+const CLEAR = { flat: 1.2, model: 10 };
 
 /**
  * Moves the view over the table of samples on the services page (components/services/Spread.tsx) to
- * whatever is being read about, and lifts it up to face the reader. The last one can be turned by hand.
+ * whatever is being read about, and lifts it up to face the reader. The 3D model can be turned by hand.
  */
 export function runSpread(root: HTMLElement) {
   const stage = root.querySelector<HTMLElement>(".spread-stage")!;
   const table = stage.querySelector<HTMLElement>(".spread-table")!;
-  const rows = [...root.querySelectorAll<HTMLElement>(".spread-list li")];
+  // One row for each service. Each has its prices in a list of its own, so any `li` won't do.
+  const rows = [...root.querySelectorAll<HTMLElement>(".spread-list section > ul > li")];
   const things = [...table.querySelectorAll<HTMLElement>(".thing")].map((el) => {
     const read = (name: string) => parseFloat(el.style.getPropertyValue(name));
     const stands = el.hasAttribute("data-stands");
+    const model = el.hasAttribute("data-model");
+    const h = read("--h");
     return {
       el,
       body: el.querySelector<HTMLElement>(".thing-body")!,
       stands,
+      model,
       x: read("--x"),
       y: read("--y"),
-      h: read("--h"),
-      /** How far off the table its middle is while it's being read about. */
-      high: read("--h") * (stands ? 0.5 : 0.38) + (stands ? 9 : 5),
+      /** How far off the table its middle is: at rest, and while it's being read about. */
+      rest: stands ? h * 0.5 : model ? h * 0.25 : CLEAR.flat,
+      high: h * (stands || model ? 0.5 : 0.38) + (stands ? 9 : 5),
       turn: read("--turn"),
     };
   });
   const last = things.length - 1;
-  const label = stage.querySelector<HTMLElement>(".can-label")!;
-  const strips = [...label.children] as HTMLElement[];
+  const solid = things.findIndex(({ model }) => model);
   const calm = isCalm();
 
   let u = 8;
   let at = -1;
   const lean = { x: 0, y: 0 };
-  /** The can: how far it's turned, how fast it's still turning, and where the hand on it is. */
-  const can = { turn: 0, speed: 0, held: null as number | null };
+  /** The 3D model: how far it's turned, how fast it's still turning, and where the hand on it is. */
+  const spin = { turn: 0, speed: 0, held: null as number | null };
+  let model: Awaited<ReturnType<typeof pavilion>> = null;
+  /** Whether it's the one being read about. */
+  const isUp = () => Math.abs(at - solid) < 0.4;
 
-  function place() {
+  /** Puts everything where it belongs. Returns whether the model is still changing color. */
+  function place(dt: number) {
     const i = clamp(Math.floor(at), 0, last - 1);
     const t = smooth(0.16, 0.84, at - i);
     const [from, to] = [things[i], things[i + 1]];
@@ -57,21 +72,26 @@ export function runSpread(root: HTMLElement) {
       const up = k === i ? 1 - t : k === i + 1 ? t : 0;
       thing.el.style.setProperty("--up", up.toFixed(3));
       thing.el.toggleAttribute("data-on", up > 0.6);
-      const spin = (-TURN - thing.turn) * (thing.stands ? 1 : up);
-      const rise = thing.stands ? mix(thing.h / 2, thing.high, up) : up * thing.high;
-      thing.body.style.transform = thing.stands
-        ? `translateZ(${(rise * u).toFixed(1)}px) rotateZ(${turn(spin)}) rotateX(${turn(mix(-90, -TIP - (k === last ? 25 : 13), up))})`
-        : `translateZ(${(rise * u).toFixed(1)}px) rotateZ(${turn(spin)}) rotateX(${turn(-(TIP - 6) * up)}) rotateY(${turn(-17 * up)})`;
+      const facing = (-TURN - thing.turn) * (thing.stands || thing.model ? 1 : up);
+      const rise = `translateZ(${(mix(thing.rest, thing.high, up) * u).toFixed(1)}px) rotateZ(${turn(facing)})`;
+      thing.body.style.transform = thing.model
+        ? `${rise} rotateX(${turn(-TIP)}) translateZ(${((1 - up) * CLEAR.model * u).toFixed(1)}px)`
+        : thing.stands
+          ? `${rise} rotateX(${turn(mix(-90, -TIP - 13, up))})`
+          : `${rise} rotateX(${turn(-(TIP - 6) * up)}) rotateY(${turn(-17 * up)})`;
     });
-    if (at > last - 2) {
-      // Half the strips face away at any moment, and those need no light.
-      const spun = can.turn + (at - last) * 150 - 90;
-      label.style.transform = `rotateY(${turn(spun)})`;
-      strips.forEach((strip, k) => {
-        const facing = ((((k * 360) / STRIPS + spun + 180) % 360) + 360) % 360 - 180;
-        if (Math.abs(facing) < 96) for (const [name, value] of Object.entries(canLight(facing))) strip.style.setProperty(name, value);
-      });
-    }
+    if (!model || Math.abs(at - solid) > 2) return false;
+    // It's a flat picture that always faces you, drawn from wherever the table is seen from.
+    const { el, turn: rests } = things[solid];
+    el.style.setProperty("--spin", turn(spin.turn));
+    const up = clamp(1 - Math.abs(at - solid));
+    return model.draw(
+      TURN + rests + lean.x * 5 + spin.turn,
+      mix(HIGH[0], HIGH[1], smooth(0.16, 0.84, up)) + lean.y * 4,
+      el.offsetWidth,
+      el.offsetHeight,
+      dt,
+    );
   }
 
   function fit() {
@@ -95,14 +115,16 @@ export function runSpread(root: HTMLElement) {
     const y = calm ? 0 : pointer.y;
     lean.x = mix(lean.x, x, ease(dt, 5));
     lean.y = mix(lean.y, y, ease(dt, 5));
-    if (can.held === null) {
-      can.turn += can.speed * dt;
-      can.speed *= Math.exp(-dt * 2.2);
-      if (Math.abs(can.speed) < 1) can.speed = 0;
+    spin.speed += choice.push;
+    choice.push = 0;
+    if (spin.held === null) {
+      spin.turn += spin.speed * dt;
+      spin.speed *= Math.exp(-dt * 2.2);
+      if (Math.abs(spin.speed) < 1) spin.speed = 0;
     }
-    stage.toggleAttribute("data-turns", at > last - 0.4);
-    place();
-    return at !== goal || can.speed !== 0 || Math.abs(lean.x - x) + Math.abs(lean.y - y) > 0.002;
+    stage.toggleAttribute("data-turns", model !== null && isUp());
+    const changing = place(dt);
+    return changing || at !== goal || spin.speed !== 0 || Math.abs(lean.x - x) + Math.abs(lean.y - y) > 0.002;
   });
 
   const taken = new AbortController();
@@ -110,9 +132,9 @@ export function runSpread(root: HTMLElement) {
   stage.addEventListener(
     "pointerdown",
     (event) => {
-      if (at < last - 0.4) return;
-      can.held = event.clientX;
-      can.speed = 0;
+      if (!model || !isUp()) return;
+      spin.held = event.clientX;
+      spin.speed = 0;
       stage.setPointerCapture(event.pointerId);
     },
     listen,
@@ -120,11 +142,11 @@ export function runSpread(root: HTMLElement) {
   stage.addEventListener(
     "pointermove",
     (event) => {
-      if (can.held === null) return;
-      const by = (event.clientX - can.held) * (90 / (u * 24));
-      can.held = event.clientX;
-      can.turn += by;
-      can.speed = mix(can.speed, by * 60, 0.35);
+      if (spin.held === null) return;
+      const by = (event.clientX - spin.held) * (90 / (u * 26));
+      spin.held = event.clientX;
+      spin.turn += by;
+      spin.speed = mix(spin.speed, by * 60, 0.35);
       wake();
     },
     listen,
@@ -133,17 +155,40 @@ export function runSpread(root: HTMLElement) {
     stage.addEventListener(
       over,
       () => {
-        can.held = null;
-        if (calm) can.speed = 0;
+        spin.held = null;
+        if (calm) spin.speed = 0;
         wake();
       },
       listen,
     );
   }
 
+  const canvas = things[solid].body.querySelector("canvas")!;
+  let gone = false;
+  // The drawing starts once the table is close. Until then, and wherever it can't, there's a picture.
+  const close = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting) return;
+      close.disconnect();
+      pavilion(canvas).then((ready) => {
+        if (gone) return ready?.stop();
+        if (!ready) return;
+        model = ready;
+        root.toggleAttribute("data-live", true);
+        canvas.addEventListener("webglcontextlost", () => {
+          model = null;
+          root.removeAttribute("data-live");
+        });
+        wake();
+      });
+    },
+    { rootMargin: "100% 0px" },
+  );
+  close.observe(stage);
+
   const resized = new ResizeObserver(() => {
     fit();
-    if (at >= 0) place();
+    if (at >= 0) place(0);
     wake();
   });
   fit();
@@ -151,8 +196,12 @@ export function runSpread(root: HTMLElement) {
   followPointer();
 
   return () => {
+    gone = true;
     stop();
+    close.disconnect();
     resized.disconnect();
     taken.abort();
+    model?.stop();
+    root.removeAttribute("data-live");
   };
 }

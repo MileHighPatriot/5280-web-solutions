@@ -6,19 +6,21 @@ import CompareTable from "@/components/pricing/CompareTable";
 import Plans from "@/components/pricing/Plans";
 import PriceStage from "@/components/pricing/PriceStage";
 import PricingTools from "@/components/pricing/PricingTools";
+import ServicePrices from "@/components/pricing/ServicePrices";
 import Button from "@/components/ui/Button";
 import CheckItem from "@/components/ui/CheckItem";
 import SectionHead from "@/components/ui/SectionHead";
 import { pricingFaq } from "@/data/faq";
 import {
-  alternativeColumns,
-  alternatives,
-  alternativesCheckedOn,
+  bookingSetup,
+  chargeColumns,
+  charges,
   comparison,
   customBuild,
   customBuildFeatures,
+  customForm,
   everyBuild,
-  extraPagePrice,
+  extraPageFrom,
   hourlyRate,
   money,
   monthlyTerms,
@@ -26,13 +28,14 @@ import {
   tierById,
   tiers,
 } from "@/data/pricing";
+import { plannedNote } from "@/data/services";
 import { site } from "@/data/site";
 import { pageMeta } from "@/lib/meta";
-import { inWords } from "@/lib/text";
+import { curly, inWords } from "@/lib/text";
 
 export const metadata: Metadata = pageMeta({
   title: "Pricing",
-  description: `Website plans from ${money(startingMonthly)}/month with a small setup fee, or a one-time custom build you own outright. Clear pricing for Front Range small businesses.`,
+  description: `Contractor websites from ${money(startingMonthly)}/month with a small setup fee, or paid once from ${money(customBuild.from)}. Project profiles, lumber comparisons, and more are priced by the job.`,
   path: "/pricing/",
 });
 
@@ -44,11 +47,11 @@ export default function PricingPage() {
       <JsonLd data={faqJsonLd(pricingFaq)} />
 
       <PriceStage
-        title="Two ways to work with us."
+        title="Pay monthly, or pay once."
         lede={
           <>
-            Spread the cost with a monthly plan, or pay once and own your site outright. Either way you get a custom
-            site built by a real person on the Front Range. Not sure which fits?{" "}
+            Spread the cost of your website with a monthly plan, or pay once and own it outright. Everything else has
+            its own price. Not sure which website plan fits?{" "}
             <Link href="/pricing/#plan-finder" className="link font-semibold">
               Try the 30-second plan finder
             </Link>
@@ -75,8 +78,9 @@ export default function PricingPage() {
         <Plans />
         <p className="type-body mt-16 max-w-[75ch] text-quiet">
           The setup fee is a one-time payment made upfront, separate from your monthly price. Prices shown are starting
-          rates for the page count on each plan. Need more? Extra pages start at {money(extraPagePrice.min)} each, and
-          other work past your plan is {money(hourlyRate)} an hour.
+          rates for the page count on each plan. Need more? Extra pages start at {money(extraPageFrom)} each, online
+          booking is {money(bookingSetup)} to set up, and custom forms are {money(customForm)} each. Other work past
+          your plan is {money(hourlyRate)} an hour. For any other feature, we&rsquo;ll give you a price before we start.
         </p>
       </section>
 
@@ -88,11 +92,13 @@ export default function PricingPage() {
             </h2>
             <p className="mt-9 flex flex-wrap items-baseline gap-x-3 gap-y-4">
               <span className="type-lede">from</span>
-              <span className="type-num text-[clamp(3.75rem,6.4vw,6.5rem)] leading-[0.9]">{money(customBuild.from)}</span>
-              <span className="type-lede">for a one-time custom build</span>
+              <span className="type-num text-[clamp(3.75rem,6.4vw,6.5rem)] leading-[0.9]">
+                {money(customBuild.from)}
+              </span>
+              <span className="type-lede">for a one-time custom website</span>
             </p>
             <p className="type-lede mt-5">
-              Hosting and maintenance after launch is optional, from{" "}
+              That&rsquo;s for the build. Hosting and care after launch are optional, from{" "}
               <strong className="font-semibold">{money(customBuild.careFrom)}/mo</strong>.
             </p>
             <Button href="/contact/?plan=flat-fee" className="mt-8">
@@ -106,8 +112,8 @@ export default function PricingPage() {
               ))}
             </ul>
             <p className="type-body mt-7 border-t border-edge pt-5">
-              Hosting and maintenance doesn&rsquo;t include content edits. Those are {money(hourlyRate)} an hour, and
-              we&rsquo;ll quote them before we start.
+              Hosting and care keep your site online, secure, and up to date. They don&rsquo;t include edits. Those are{" "}
+              {money(hourlyRate)} an hour, and we&rsquo;ll quote them before we start.
             </p>
           </div>
         </div>
@@ -124,26 +130,44 @@ export default function PricingPage() {
         </ul>
       </section>
 
+      <section id="services" aria-labelledby="services-title" className="bg-stone">
+        {/* The deeper blue is easier to read as text on stone. */}
+        <div className="wrap section [--tone-accent:var(--color-blue-deep)]">
+          <SectionHead
+            id="services-title"
+            size="type-2"
+            className="mb-12 sm:mb-16"
+            title="Everything else has its own price."
+            lede={curly(
+              `With or without a website from us. Most are paid once, and a few are paid by the month. ${plannedNote}`.trim(),
+            )}
+          />
+          <ServicePrices />
+        </div>
+      </section>
+
       <PricingTools />
 
-      <section aria-labelledby="alternatives" className="bg-stone">
+      <section aria-labelledby="charges" className="bg-stone">
         <div className="wrap section">
           <SectionHead
-            id="alternatives"
+            id="charges"
             size="type-2"
             className="mb-10 sm:mb-12"
-            title="How a plan stacks up against doing it yourself, or hiring an agency."
-            lede="A website builder is cheap until you count your weekends. An agency does great work at agency prices. A plan sits in between: custom work, a real person, one monthly price."
+            title="What you pay, and when"
+            lede="The build is one charge. Monthly care is another. What other companies charge is never folded into either."
           />
           <CompareTable
-            caption="Our Growth plan compared with doing it yourself and hiring an agency"
-            columns={alternativeColumns}
-            rows={alternatives}
-            highlight="us"
+            caption="What each service costs once, what it costs every month, and what other companies may charge"
+            columns={chargeColumns}
+            rows={charges}
+            highlight="once"
           />
           <p className="type-small mt-6 max-w-[90ch] text-quiet">
-            Do it yourself: Wix and Squarespace plans a small business would typically use, billed yearly. Agency:
-            starting prices published by Denver web design firms. Both checked {alternativesCheckedOn}.
+            Website setup fees, one-time websites, case studies, lumber checks, and lumber comparisons are invoiced
+            before we start. On a monthly plan, we email you an invoice each month, starting when your site launches,
+            and it&rsquo;s due in {inWords(monthlyTerms.invoiceDueDays)} days. Taxes are separate. You&rsquo;ll see your
+            price, what it covers, and any charge from another company in writing before you agree.
           </p>
         </div>
       </section>
@@ -191,15 +215,9 @@ export default function PricingPage() {
 
       <section aria-label="Custom projects" className="wrap pb-24">
         <p className="type-lede border-t border-rule pt-8">
-          Need something more custom, like online booking, e-commerce, or ad management?{" "}
+          Need something that isn&rsquo;t on this page?{" "}
           <Link href="/contact/" className="link font-semibold">
-            Let&rsquo;s talk about your specific business.
-          </Link>
-        </p>
-        <p className="type-lede mt-4">
-          Looking for social media graphics, a brochure, or a video?{" "}
-          <Link href="/services/#design" className="link font-semibold">
-            See everything else we design.
+            Tell us what your business needs.
           </Link>
         </p>
       </section>

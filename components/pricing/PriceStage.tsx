@@ -6,7 +6,7 @@ import GlassWord from "@/components/glass/GlassWord";
 import { buttonClass } from "@/components/ui/Button";
 import { customBuild, money, tiers } from "@/data/pricing";
 
-/** The ways to pay, in the order they're explained further down the page. */
+/** The ways to pay for a website, in the order they're explained further down the page. */
 const ways = [
   ...tiers.map((tier) => ({
     id: `tier-${tier.id}`,
@@ -19,12 +19,12 @@ const ways = [
   })),
   {
     id: "flat-fee",
-    name: "One-time custom build",
+    name: `${customBuild.name}, paid once`,
     note: undefined,
     price: money(customBuild.from),
     from: true,
-    terms: `Paid once. Hosting is optional, from ${money(customBuild.careFrom)}/mo`,
-    ask: { href: "/contact/?plan=flat-fee", text: "Request a quote", with: " for a one-time custom build" },
+    terms: `Optional hosting and care from ${money(customBuild.careFrom)}/mo`,
+    ask: { href: "/contact/?plan=flat-fee", text: "Request a quote", with: " for a one-time custom website" },
   },
 ];
 const prices = ways.map((way) => way.price);

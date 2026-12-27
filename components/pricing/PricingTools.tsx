@@ -39,8 +39,8 @@ export default function PricingTools() {
         <SectionHead
           id="add-ons"
           className="mb-10 sm:mb-12"
-          title="Need a little extra? Add it to any plan."
-          lede="Available on both monthly plans and custom builds. Tick what you want and watch the price of your full first year change."
+          title="Put a price on all of it."
+          lede="Start with a website, or without one. Tick what you want and watch the total change. What each one covers gets agreed on in writing before any work starts."
         />
         <QuoteBuilder quote={quote} onChange={setOwn} />
       </section>

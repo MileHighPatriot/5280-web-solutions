@@ -7,6 +7,7 @@ import { flushSync } from "react-dom";
 import Button from "@/components/ui/Button";
 import { ComputerIcon, MobileIcon, TabletIcon } from "@/components/ui/icons";
 import { addMover, ease, followPointer, isCalm, mix, pointer } from "@/lib/motion";
+import { curly } from "@/lib/text";
 import { setVisitor, useVisitor } from "@/lib/visitor";
 
 const screens = {
@@ -17,10 +18,10 @@ const screens = {
 
 type Screen = keyof typeof screens;
 
-/** The visitor's own site, among the concept sites. */
+/** The visitor's own site, among the examples. */
 const YOURS = "yours";
 
-export type ConceptSite = { slug: string; label: string; name: string; url: string };
+export type ExampleSite = { slug: string; label: string; name: string };
 export type BusinessKind = { slug: string; label: string; example: string; a: string };
 type LiveSite = ComponentType<{ type: string; name: string; town?: string }>;
 
@@ -28,7 +29,7 @@ type LiveSite = ComponentType<{ type: string; name: string; town?: string }>;
 type Face = { site: string; screen: Screen; kind: string };
 
 const imageFor = (site: string, screen: Screen) => ({
-  src: `/work/screens/${site}-${screen}.jpg`,
+  src: `/made/screens/${site}-${screen}.jpg`,
   width: screens[screen].width,
   height: screens[screen].height,
   sizes: screen === "computer" ? "(min-width: 54rem) 58vw, 94vw" : "(min-width: 54rem) 30vw, 60vw",
@@ -44,8 +45,8 @@ function getReady(site: string, screen: Screen) {
   return image.decode().catch(() => {});
 }
 
-/** One website on a computer, a tablet and a phone: a few concept sites, and a live one with the visitor's name on it. */
-export default function Screens({ sites, kinds }: { sites: ConceptSite[]; kinds: BusinessKind[] }) {
+/** One website on a computer, a tablet and a phone: a few made-up examples, and a live one with the visitor's name on it. */
+export default function Screens({ sites, kinds }: { sites: ExampleSite[]; kinds: BusinessKind[] }) {
   const visitor = useVisitor();
   const [picked, setPicked] = useState<string | null>(null);
   const [screen, setScreen] = useState<Screen>("computer");
@@ -56,7 +57,7 @@ export default function Screens({ sites, kinds }: { sites: ConceptSite[]; kinds:
   // Someone who has already told another page their business's name sees it here first.
   const site = picked ?? (visitor.name ? YOURS : sites[0].slug);
   const kind = kinds.find((option) => option.slug === visitor.type) ?? kinds[0];
-  const concept = sites.find((option) => option.slug === site);
+  const example = sites.find((option) => option.slug === site);
   const shown = sites.find((option) => option.slug === face.site);
   const shownKind = kinds.find((option) => option.slug === face.kind) ?? kinds[0];
   const name = visitor.name.trim() || shownKind.example;
@@ -129,12 +130,12 @@ export default function Screens({ sites, kinds }: { sites: ConceptSite[]; kinds:
           Every site has to work on every screen.
         </h2>
         <p className="type-lede mt-[min(1.25rem,2.4vh)] max-w-[34em] text-quiet">
-          Pick a business, or type in your own, then see its site on a computer, a tablet and a phone.
+          Pick a trade, or type in your own name, then see the site on a computer, a tablet and a phone.
         </p>
       </div>
 
       <fieldset className="tabs screens-sites">
-        <legend>Business</legend>
+        <legend>Trade</legend>
         {[...sites, { slug: YOURS, label: "Yours" }].map((option) => (
           <label key={option.slug} onPointerEnter={() => option.slug !== YOURS && getReady(option.slug, screen)}>
             <input
@@ -157,7 +158,7 @@ export default function Screens({ sites, kinds }: { sites: ConceptSite[]; kinds:
               <Image
                 key={`${face.site}-${face.screen}`}
                 {...imageFor((shown ?? sites[0]).slug, face.screen)}
-                alt={`${(shown ?? sites[0]).name}, a concept website, on a ${face.screen}`}
+                alt={`${(shown ?? sites[0]).name}, an example website we made up, on a ${face.screen}`}
               />
             </div>
           ) : (
@@ -179,7 +180,7 @@ export default function Screens({ sites, kinds }: { sites: ConceptSite[]; kinds:
         {(Object.keys(screens) as Screen[]).map((key) => {
           const { label, Icon } = screens[key];
           return (
-            <label key={key} onPointerEnter={() => concept && getReady(concept.slug, key)}>
+            <label key={key} onPointerEnter={() => example && getReady(example.slug, key)}>
               <input
                 type="radio"
                 name="screens-size"
@@ -215,7 +216,7 @@ export default function Screens({ sites, kinds }: { sites: ConceptSite[]; kinds:
         </div>
         <div className="field">
           <label htmlFor="screens-kind" className="field-label">
-            Kind of business
+            Your trade
           </label>
           <select
             id="screens-kind"
@@ -233,12 +234,12 @@ export default function Screens({ sites, kinds }: { sites: ConceptSite[]; kinds:
       </div>
 
       <p className="type-small screens-note text-quiet" aria-live="polite">
-        {concept ? (
+        {example ? (
           <>
-            {concept.name} is a concept project, not a real business.{" "}
-            <a href={concept.url} target="_blank" rel="noopener" className="link font-semibold">
-              Open the full site
-            </a>
+            {curly(example.name)} is a company we made up, not a client.{" "}
+            <Link href={`/industries/${example.slug}/`} className="link font-semibold">
+              What goes into a site like this
+            </Link>
           </>
         ) : (
           <>
@@ -251,8 +252,8 @@ export default function Screens({ sites, kinds }: { sites: ConceptSite[]; kinds:
       </p>
 
       <div className="screens-more">
-        <Button href="/work/" variant="outline" className="max-sm:w-full">
-          See all our work
+        <Button href="/industries/" variant="outline" className="max-sm:w-full">
+          See all {kinds.length} trades
         </Button>
       </div>
     </section>

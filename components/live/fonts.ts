@@ -1,5 +1,5 @@
 import {
-  Bodoni_Moda,
+  Big_Shoulders,
   Bowlby_One,
   Bricolage_Grotesque,
   Caprasimo,
@@ -29,8 +29,8 @@ const newsreader = Newsreader({ subsets: ["latin"], weight: "500", variable: "--
 const gloock = Gloock({ subsets: ["latin"], weight: "400", variable: "--lv-font", preload: false });
 const bowlby = Bowlby_One({ subsets: ["latin"], weight: "400", variable: "--lv-font", preload: false });
 const fredoka = Fredoka({ subsets: ["latin"], weight: "600", variable: "--lv-font", preload: false });
-// Kanit and Bodoni Moda are italic only here. Safari skips an italic face unless the text asks for
-// italic, so their themes also set --lv-style (app/styles/live.css and live-more.css).
+// Kanit is italic only here. Safari skips an italic face unless the text asks for italic, so its
+// theme also sets --lv-style (app/styles/live-more.css).
 const kanit = Kanit({ subsets: ["latin"], weight: "700", style: "italic", variable: "--lv-font", preload: false });
 const instrument = Instrument_Serif({ subsets: ["latin"], weight: "400", variable: "--lv-font", preload: false });
 const bricolage = Bricolage_Grotesque({
@@ -45,33 +45,27 @@ const caslon = Libre_Caslon_Display({ subsets: ["latin"], weight: "400", variabl
 const titan = Titan_One({ subsets: ["latin"], weight: "400", variable: "--lv-font", preload: false });
 const grandstander = Grandstander({ subsets: ["latin"], weight: "800", variable: "--lv-font", preload: false });
 const josefin = Josefin_Sans({ subsets: ["latin"], weight: "600", variable: "--lv-font", preload: false });
-const bodoni = Bodoni_Moda({
-  subsets: ["latin"],
-  weight: "500",
-  style: "italic",
-  variable: "--lv-font",
-  preload: false,
-});
+const shoulders = Big_Shoulders({ subsets: ["latin"], weight: "800", variable: "--lv-font", preload: false });
 const ultra = Ultra({ subsets: ["latin"], weight: "400", variable: "--lv-font", preload: false });
 const knewave = Knewave({ subsets: ["latin"], weight: "400", variable: "--lv-font", preload: false });
 
 export const liveFonts: Record<string, string> = {
   contractors: youngSerif.variable,
-  restaurants: caprasimo.variable,
-  churches: newsreader.variable,
-  "salons-barbers": gloock.variable,
-  fitness: bowlby.variable,
-  nonprofits: fredoka.variable,
-  "auto-shops": kanit.variable,
-  retail: instrument.variable,
+  "home-builders": josefin.variable,
+  "kitchens-baths": gloock.variable,
+  framing: shoulders.variable,
+  roofing: ultra.variable,
+  siding: caslon.variable,
+  decks: caprasimo.variable,
   landscaping: bricolage.variable,
-  cleaning: outfit.variable,
-  "health-wellness": marcellus.variable,
-  "professional-services": caslon.variable,
-  "pet-services": titan.variable,
-  "childcare-education": grandstander.variable,
-  "real-estate": josefin.variable,
-  "photographers-events": bodoni.variable,
-  "breweries-bars": ultra.variable,
-  "outdoor-recreation": knewave.variable,
+  fencing: titan.variable,
+  concrete: outfit.variable,
+  excavation: bowlby.variable,
+  masonry: marcellus.variable,
+  hvac: fredoka.variable,
+  plumbing: grandstander.variable,
+  electrical: kanit.variable,
+  painting: knewave.variable,
+  flooring: instrument.variable,
+  "windows-doors": newsreader.variable,
 };

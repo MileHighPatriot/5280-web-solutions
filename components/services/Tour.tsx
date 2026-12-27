@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import TourStage from "@/components/services/TourStage";
 import CheckItem from "@/components/ui/CheckItem";
-import type { Service } from "@/data/services";
+import type { WebsitePart } from "@/data/services";
 import { curly } from "@/lib/text";
 
 /**
@@ -12,32 +12,32 @@ import { curly } from "@/lib/text";
  */
 export default function Tour({
   children,
-  services,
+  parts,
   notes,
 }: {
   /** The page's heading. */
   children: ReactNode;
-  services: Service[];
-  /** Small print under a service, by its id. */
+  parts: WebsitePart[];
+  /** Small print under a part, by its id. */
   notes: Record<string, ReactNode>;
 }) {
   return (
     <div className="tour night under-bar">
       <header className="tour-block tour-top">{children}</header>
       <TourStage />
-      {services.map((service) => (
-        <section key={service.id} id={service.id} aria-labelledby={`${service.id}-title`} className="tour-block">
-          <h2 id={`${service.id}-title`} className="type-1">
-            {service.title}
+      {parts.map((part) => (
+        <section key={part.id} id={part.id} aria-labelledby={`${part.id}-title`} className="tour-block">
+          <h2 id={`${part.id}-title`} className="type-1">
+            {part.title}
           </h2>
-          <p className="type-lede mt-6">{curly(service.short)}</p>
-          <p className="type-body mt-4 text-quiet">{curly(service.body)}</p>
+          <p className="type-lede mt-6">{curly(part.short)}</p>
+          <p className="type-body mt-4 text-quiet">{curly(part.body)}</p>
           <ul className="type-body mt-7 grid gap-3">
-            {service.points?.map((point) => (
+            {part.points.map((point) => (
               <CheckItem key={point}>{curly(point)}</CheckItem>
             ))}
           </ul>
-          {notes[service.id] ? <p className="type-small mt-7 text-quiet">{notes[service.id]}</p> : null}
+          {notes[part.id] ? <p className="type-small mt-7 text-quiet">{notes[part.id]}</p> : null}
         </section>
       ))}
     </div>

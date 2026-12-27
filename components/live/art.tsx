@@ -1,9 +1,10 @@
 /**
- * Flat illustrations for the preview sites, one per business type. All hand-drawn SVG: they weigh
- * a few KB together, scale to any width, and never look like stock.
+ * Flat illustrations for the example sites, one per trade. All hand-drawn SVG: they weigh a few KB
+ * each, scale to any width, and never look like stock. The other nine are in moreArt.tsx.
  */
 
-const range = (n: number) => Array.from({ length: n }, (_, i) => i);
+export const range = (n: number) => Array.from({ length: n }, (_, i) => i);
+export const round = (n: number) => Math.round(n * 10) / 10;
 
 function Pine({ x, y, h, fill }: { x: number; y: number; h: number; fill: string }) {
   const w = h * 0.52;
@@ -93,388 +94,622 @@ export function HouseArt() {
   );
 }
 
-/** Restaurant: a table seen from above. Each dish is its own piece so the layout can move them. */
-export function TableArt() {
+const brick = "#b5452c";
+const plaster = "#fff1d6";
+const mustard = "#e7a62c";
+const pine = "#1f6f6b";
+const dusk = "#10153a";
+const lit = "#ffe08a";
+
+function Window({ x, y, w = 30, h = 40, on = true }: { x: number; y: number; w?: number; h?: number; on?: boolean }) {
+  return (
+    <g>
+      <path d={`M${x} ${y}h${w}v${h}h${-w}z`} fill={on ? lit : "#4b5aa8"} stroke={dusk} strokeWidth="5" />
+      <path d={`M${x} ${y + h / 2}h${w}`} stroke={dusk} strokeWidth="4" />
+    </g>
+  );
+}
+
+/** One and a half stories with a deep porch. (x, 300) is its front left corner. */
+function Bungalow({ x, wall, roof, door }: { x: number; wall: string; roof: string; door: string }) {
+  return (
+    <g transform={`translate(${x} 0)`}>
+      <path d="M150 96h26v60h-26z" fill={brick} />
+      <path d="M0 196h210v104H0z" fill={wall} />
+      <path d="M-16 200 105 104l121 96-10 14L105 126-6 214Z" fill={roof} />
+      <path d="m10 200 95-75 95 75Z" fill={wall} />
+      <Window x={88} y={150} w={34} h={32} />
+      <path d="M-10 214h230v14H-10z" fill={roof} />
+      <Window x={28} y={240} w={44} h={38} />
+      <path d="M96 238h34v62H96z" fill={door} />
+      <Window x={148} y={240} w={36} h={38} on={false} />
+      <path d="M0 228h12v72H0zM198 228h12v72h-12z" fill={plaster} stroke={dusk} strokeWidth="3" />
+    </g>
+  );
+}
+
+/** A Denver square: two full floors under a hipped roof. */
+function Foursquare({ x, wall, roof, door }: { x: number; wall: string; roof: string; door: string }) {
+  return (
+    <g transform={`translate(${x} 0)`}>
+      <path d="M0 112h180v188H0z" fill={wall} />
+      <path d="M-14 116 40 62h100l54 54Z" fill={roof} />
+      <path d="M68 58h44l10 32H58Z" fill={wall} />
+      <path d="M58 62 90 38l32 24Z" fill={roof} />
+      <Window x={22} y={134} />
+      <Window x={75} y={134} on={false} />
+      <Window x={128} y={134} />
+      <path d="M-6 200h192v13H-6z" fill={roof} />
+      <Window x={22} y={234} w={52} h={40} />
+      <path d="M108 230h42v70h-42z" fill={door} />
+      <path d="M0 213h10v87H0zM170 213h10v87h-10z" fill={plaster} stroke={dusk} strokeWidth="3" />
+    </g>
+  );
+}
+
+/** Tall, narrow, and a little proud of itself. */
+function Victorian({ x, wall, roof, door }: { x: number; wall: string; roof: string; door: string }) {
+  return (
+    <g transform={`translate(${x} 0)`}>
+      <path d="M0 122h128v178H0z" fill={wall} />
+      <path d="M-14 128 64 14l78 114-14 6L64 40 0 134Z" fill={roof} />
+      <path d="m8 126 56-82 56 82Z" fill={wall} />
+      <circle cx="64" cy="96" r="14" fill={lit} stroke={dusk} strokeWidth="5" />
+      <Window x={20} y={140} h={46} />
+      <Window x={78} y={140} h={46} />
+      <path d="M0 206h128v10H0z" fill={roof} />
+      <Window x={18} y={230} w={40} h={44} on={false} />
+      <path d="M78 228h34v72H78z" fill={door} />
+    </g>
+  );
+}
+
+/** The next one up. It's only lumber so far, with a little tree on top, the way framers finish a house. */
+function Framed({ x }: { x: number }) {
+  return (
+    <g transform={`translate(${x} 0)`}>
+      <path d="M0 218h64v78H0z" fill="#5fae83" />
+      <g stroke="#ffc873" fill="none">
+        <path
+          d="M34 128v12M34 188v22M94 128v12M94 188v22M64 134v76M22 134v76M106 134v76M49 134v76M79 134v76M38 218v12M38 276v22M95 218v10M64 218v80M34 86v42M94 86v42M64 44v84"
+          strokeWidth="4"
+        />
+        <path d="M17 140h34v48H17zM77 140h34v48H77zM16 230h42v46H16zM77 300v-72h36v72" strokeWidth="6" />
+        <path d="M4 128v172M124 128v172M-2 213h132M-2 298h132" strokeWidth="8" />
+        <path d="M-12 134 64 24l76 110M0 128h128" strokeWidth="9" />
+      </g>
+      <Pine x={64} y={24} h={30} fill={dusk} />
+    </g>
+  );
+}
+
+/** Home builders: a street at dusk with one house still going up. A tall window shows the last few houses, a wide one the whole street. */
+export function StreetArt() {
+  const tree = (x: number, r: number, h: number) => (
+    <g key={x}>
+      <path d={`M${x - 5} ${300 - h}h10v${h}h-10z`} fill={dusk} />
+      <circle cx={x} cy={300 - h} r={r} fill="#3f8a5c" />
+      <circle cx={x - r * 0.28} cy={300 - h - r * 0.26} r={r * 0.6} fill="#5aa974" />
+    </g>
+  );
+  return (
+    <svg viewBox="-1360 0 2720 340" preserveAspectRatio="xMaxYMax slice" className="lv-ground lv-street">
+      <circle cx="1286" cy="92" r="78" fill="#ffe3b0" />
+      {tree(-1182, 44, 92)}
+      {tree(-662, 42, 104)}
+      {tree(-8, 46, 100)}
+      <Victorian x={-1340} wall={plaster} roof={dusk} door={mustard} />
+      <Foursquare x={-1138} wall={pine} roof={brick} door={mustard} />
+      <Bungalow x={-918} wall={plaster} roof={pine} door={brick} />
+      <Victorian x={-624} wall={brick} roof={dusk} door={lit} />
+      <Foursquare x={-452} wall={mustard} roof={pine} door={dusk} />
+      <Bungalow x={-236} wall={brick} roof={dusk} door={plaster} />
+      {tree(250, 44, 92)}
+      {tree(674, 50, 112)}
+      {tree(1096, 40, 86)}
+      <Bungalow x={26} wall={pine} roof={dusk} door={mustard} />
+      <Victorian x={290} wall={plaster} roof={brick} door={pine} />
+      <Foursquare x={456} wall={brick} roof={dusk} door={plaster} />
+      <Bungalow x={724} wall={mustard} roof={brick} door={dusk} />
+      <Framed x={948} />
+      <Foursquare x={1140} wall={plaster} roof={pine} door={brick} />
+      {tree(1352, 46, 100)}
+      <path d="M-1360 298h2720v42h-2720z" fill="#3f8a5c" />
+      <path d="M-1360 316h2720v24h-2720z" fill={dusk} />
+      <path
+        d="M-1262 298h34v20h-34zM-1030 298h42v20h-42zM-822 298h34v20h-34zM-546 298h34v20h-34zM-344 298h42v20h-42zM-140 298h34v20h-34zM118 298h42v20h-42zM372 298h34v20h-34zM566 298h42v20h-42zM822 298h34v20h-34zM1028 298h34v20h-34zM1250 298h42v20h-42z"
+        fill="#cfd5ef"
+      />
+    </svg>
+  );
+}
+
+/** Kitchens: what's on the counter. Breadboards, a loaf, and a deep sink with a tall faucet. */
+export function CounterArt() {
   return (
     <>
-      <svg viewBox="0 0 240 240" className="lv-dish lv-dish-a">
-        <circle cx="120" cy="120" r="118" fill="#fff6df" />
-        <circle cx="120" cy="120" r="94" fill="#ecd9ab" />
-        <circle cx="120" cy="120" r="84" fill="#6f9a3b" />
-        <path d="M62 104c18-26 44-34 66-22s40 6 56 20-2 40-22 46-34-8-54 4-52 4-54-16 0-22 8-32Z" fill="#8fb74c" />
-        <g fill="#f6cf6a">
-          <path d="m84 96 20-6 6 18-20 8ZM140 132l22-2 2 20-22 4ZM108 150l16-10 12 14-18 10Z" />
-        </g>
-        <g fill="#d8482b">
-          <circle cx="146" cy="96" r="11" />
-          <circle cx="92" cy="136" r="8" />
-          <circle cx="168" cy="118" r="7" />
-        </g>
+      <span className="lv-under lv-tile-wall" />
+      <span className="lv-ground lv-counter" />
+      <svg viewBox="0 0 700 420" className="lv-piece lv-stand lv-kitchen">
+        <circle cx="262" cy="284" r="118" fill="#e9bd80" />
+        <circle cx="262" cy="284" r="98" fill="none" stroke="#d6a05c" strokeWidth="6" />
         <path
-          d="M112 118c10-12 28-8 28 4s-20 16-26 6"
+          d="M50 404V156c0-18 12-28 30-30 16-2 22-9 22-22V46a20 20 0 0 1 40 0v58c0 13 6 20 22 22 18 2 30 12 30 30v248Z"
+          fill="#b56a33"
+        />
+        <path
+          d="M82 392c4-70-8-150 4-232M122 392c-6-90 6-160 0-250M160 392c-8-80 6-160-2-226"
+          stroke="#9c5727"
+          strokeWidth="5"
           fill="none"
-          stroke="#fff6df"
+        />
+        <circle cx="122" cy="48" r="8" fill="#14473c" />
+
+        {/* The loaf. */}
+        <path d="M112 404c-22-66 40-118 140-118s162 52 140 118Z" fill="#a4521f" />
+        <path d="M128 366c10-44 58-68 124-68s114 24 124 68c-60-20-188-20-248 0Z" fill="#d98b40" />
+        <path
+          d="M164 350c4-24 16-40 34-48 2 20-6 38-22 50ZM216 344c2-24 14-40 32-46 2 20-6 36-20 48ZM270 344c0-22 10-38 28-44 4 18-2 34-16 46ZM322 352c-2-20 6-36 22-42 6 16 2 32-10 46Z"
+          fill="#ffe3b3"
+        />
+        <circle cx="418" cy="384" r="22" fill="#ffd23e" />
+        <path d="M434 366c6-6 12-6 14-2-2 6-6 8-12 8Z" fill="#ffd23e" />
+        <circle cx="411" cy="377" r="6" fill="#ffeb9c" />
+
+        {/* The faucet, and the bowl in front of it. */}
+        <path d="M640 404V148a64 64 0 0 0-128 0v36" stroke="#d39a2c" strokeWidth="24" fill="none" />
+        <path d="M634 404V148a58 58 0 0 0-112-20" stroke="#ffdc8d" strokeWidth="6" fill="none" />
+        <path d="M498 176h28v20h-28z" fill="#a8741a" />
+        <path d="M506 196h12v112h-12z" fill="#cdeee4" />
+        <path d="M640 246h44" stroke="#d39a2c" strokeWidth="14" strokeLinecap="round" />
+        <path d="M426 300h258c-4 66-40 104-84 104h-90c-44 0-80-38-84-104Z" fill="#fff8ea" />
+        <path d="M640 300h44c-4 66-40 104-84 104h-32c44-8 70-46 72-104Z" fill="#dde6da" />
+        <ellipse cx="555" cy="300" rx="129" ry="20" fill="#eef3e8" />
+        <ellipse cx="555" cy="301" rx="115" ry="13" fill="#93c6b7" />
+        <ellipse cx="512" cy="302" rx="26" ry="5" fill="#fff" />
+      </svg>
+    </>
+  );
+}
+
+/** Framing: a wall and its trusses, standing. A plumb bob, a level, and a square are on the job too. */
+export function FramingArt() {
+  const wood = "#f3b862";
+  const truss = "M34 270 340 76 646 270M52 262H628M187 173 246 262 340 76 434 262 493 173";
+  // Every 16 inches, leaving out the door and the window.
+  const studs = range(15).filter((i) => i !== 7 && i !== 11 && i !== 12);
+  return (
+    <>
+      <svg viewBox="0 0 720 500" className="lv-under lv-stand">
+        <circle cx="430" cy="236" r="232" fill="#e5532d" />
+      </svg>
+      <span className="lv-ground lv-lot" />
+      <svg viewBox="0 0 720 500" className="lv-piece lv-stand lv-walls">
+        {["#6b4a32", "#8d6540", "#b98548"].map((tone, i) => (
+          <path
+            key={tone}
+            d={truss}
+            transform={`translate(${(3 - i) * 22} ${(i - 3) * 13})`}
+            stroke={tone}
+            strokeWidth="10"
+            fill="none"
+          />
+        ))}
+        <g fill="#c98c45">
+          <path d="M306 298h9v42h-9zM340 298h9v42h-9zM500 298h9v30h-9zM540 298h9v30h-9zM500 402h9v72h-9zM540 402h9v72h-9z" />
+        </g>
+        <path d={truss} stroke={wood} strokeWidth="13" fill="none" />
+        <g fill={wood}>
+          <path d="M52 270h576v13H52zM52 286h576v13H52zM52 474h248v14H52zM388 474h240v14H388z" />
+          {studs.map((i) => (
+            <path key={i} d={`M${56 + i * 40} 298h11v177h-11z`} />
+          ))}
+          <path d="M296 334h100v24H296zM456 322h132v22H456zM456 394h132v11H456z" />
+        </g>
+        <path d="M296 346h100M456 333h132" stroke="#c98c45" strokeWidth="2.5" />
+        <path d="M322 62h36v28l-18 12-18-12Z" fill="#dfe6f7" />
+
+        {/* Square, plumb, level. */}
+        <path d="M150 318h72v14h-58v104h-14z" fill="#cfd8ee" />
+        <path d="M157 344v84M172 325h44" stroke="#7f8db0" strokeWidth="2.5" strokeDasharray="3 5" />
+        <path d="M346 299v112" stroke="#fff1d0" strokeWidth="2.5" />
+        <path d="M337 410h18l5 14-14 42-14-42Z" fill="#fff1d0" />
+        <path d="M466 378h112v16H466z" fill="#fff1d0" />
+        <path d="M508 381h28v10h-28z" fill="#9bd24a" />
+        <circle cx="522" cy="386" r="3.6" fill="#fff" />
+      </svg>
+    </>
+  );
+}
+
+/** Roofing: a whole roof, a ladder that goes past it, and hail that isn't getting in. */
+export function RoofArt() {
+  const eave = 414;
+  const ridge = 124;
+  const row = (eave - ridge) / 10;
+  const left = (y: number) => 44 + (eave - y) * 0.64;
+  const right = (y: number) => 716 - (eave - y) * 0.64;
+  const rows = range(10).map((i) => ridge + i * row);
+  // Where two shingles meet, half a shingle over on every other row.
+  const seams = rows.flatMap((y, i) =>
+    range(17)
+      .map((n) => 24 + n * 44 + (i % 2) * 22)
+      .filter((x) => x > left(y) + 4 && x < right(y) - 4)
+      .map((x) => `M${x} ${round(y)}v${row}`),
+  );
+  const pale = [
+    [1, 7],
+    [1, 11],
+    [2, 5],
+    [3, 9],
+    [3, 13],
+    [4, 4],
+    [4, 11],
+    [5, 6],
+    [6, 3],
+    [6, 12],
+    [7, 8],
+    [7, 14],
+    [8, 2],
+    [8, 10],
+    [9, 5],
+    [9, 13],
+  ].map(([i, n]) => `M${24 + n * 44 + (i % 2) * 22} ${round(rows[i])}h44v${row}h-44z`);
+  return (
+    <>
+      <svg viewBox="0 0 760 500" className="lv-under lv-stand lv-hail">
+        <g stroke="#e4513f" strokeWidth="9" strokeLinecap="round">
+          {hail.map(([x, y, r]) => (
+            <path key={x} d={`M${x + r * 0.9} ${y - r * 1.6}l${r * 1.5} ${-r * 4.4}`} strokeWidth={r * 0.9} />
+          ))}
+        </g>
+        <g fill="#fff3e2">
+          {hail.map(([x, y, r]) => (
+            <circle key={x} cx={x} cy={y} r={r} />
+          ))}
+        </g>
+      </svg>
+      <svg viewBox="0 0 760 500" className="lv-piece lv-stand lv-roof">
+        <path d="M556 40h66v150h-66z" fill="#f6c98a" />
+        <path d="M556 64h66M556 88h66M556 112h66M556 136h66M578 40v24M600 64v24M578 88v24M600 112v24" stroke="#d9984f" strokeWidth="4" />
+        <path d="M546 26h86v18h-86z" fill="#2b2f3a" />
+
+        <path d="M92 414h576v86H92z" fill="#fff3e2" />
+        <path d="M92 414h576v18H92z" fill="#eccfa9" />
+        <path d="M150 456h96v44h-96zM332 456h96v44h-96zM514 456h96v44h-96z" fill="#ffd23f" stroke="#2b2f3a" strokeWidth="8" />
+
+        <path d={`M44 ${eave} ${round(left(ridge))} ${ridge}H${round(right(ridge))}L716 ${eave}Z`} fill="#333846" />
+        <path d={pale.join("")} fill="#4b5263" />
+        <path d={seams.join("")} stroke="#1f222b" strokeWidth="3" />
+        <path
+          d={rows.map((y) => `M${round(left(y + row))} ${round(y + row - 2)}H${round(right(y + row))}`).join("")}
+          stroke="#1f222b"
+          strokeWidth="4.5"
+        />
+        <path d={`M${round(left(ridge) - 8)} ${ridge - 8}H${round(right(ridge) + 8)}v15H${round(left(ridge) - 8)}z`} fill="#5b6377" />
+
+        {/* A dormer with somebody home. */}
+        <path d="M320 232 392 170l72 62v112H320Z" fill="#fff3e2" />
+        <path d="M356 246h72v74h-72z" fill="#ffd23f" stroke="#2b2f3a" strokeWidth="8" />
+        <path d="M392 246v74M356 283h72" stroke="#2b2f3a" strokeWidth="6" />
+        <path d="M392 146 298 226l11 14 83-70 83 70 11-14Z" fill="#1f222b" />
+
+        <path d="M34 408h692v16l-10 10H44l-10-10Z" fill="#fff3e2" />
+        <path d="M34 418h692" stroke="#eccfa9" strokeWidth="4" />
+
+        {/* The tall ladder. */}
+        <path
+          d={range(18)
+            .map((i) => `M${round(112 + i * 5.6)} ${490 - i * 30}h52`)
+            .join("")}
+          stroke="#e0a912"
+          strokeWidth="8"
+        />
+        <path d="m108 508 104-560M164 508l104-560" stroke="#ffd23f" strokeWidth="11" strokeLinecap="round" />
+      </svg>
+    </>
+  );
+}
+
+/** Hailstones: x, y, and size. */
+const hail = [
+  [36, 150, 13],
+  [92, 40, 10],
+  [148, 236, 9],
+  [186, 92, 14],
+  [300, 60, 12],
+  [352, -20, 9],
+  [420, 90, 13],
+  [478, 18, 11],
+  [676, 96, 14],
+  [724, 214, 11],
+  [738, 20, 9],
+  [650, -26, 11],
+];
+
+/** Siding: the last few boards going on a gable. */
+export function SidingArt() {
+  const boards = range(12).map((i) => 498 - i * 22);
+  return (
+    <>
+      <span className="lv-ground lv-lot" />
+      <svg viewBox="0 0 680 520" className="lv-piece lv-stand lv-gable">
+        <path d="M112 520V242L340 56l228 186v278Z" fill="#fdf7e8" />
+        {/* Wrap, and the tape on its seams. */}
+        <path d="M205 166h270M140 218h400" stroke="#dccfae" strokeWidth="5" />
+        <path
+          d={[
+            [250, 206],
+            [330, 206],
+            [410, 206],
+            [290, 152],
+            [370, 152],
+            [330, 106],
+            [170, 250],
+            [490, 250],
+          ]
+            .map(([x, y]) => `M${x} ${y}l10-14 10 14`)
+            .join("")}
+          stroke="#e3a72c"
+          strokeWidth="5"
+          fill="none"
+        />
+        {boards.map((y, i) => (
+          <path key={y} d={`M112 ${y}h456v22H112z`} fill={["#2f63b4", "#2b5aa6", "#3369bd"][i % 3]} />
+        ))}
+        <path d={boards.map((y) => `M112 ${y + 20}h456`).join("")} stroke="#1b3c78" strokeWidth="4" />
+        <path
+          d={[4, 9, 2, 7, 11, 5, 1, 8, 3, 10, 6].map((n, i) => `M${120 + n * 38} ${498 - i * 22}v20`).join("")}
+          stroke="#1b3c78"
+          strokeWidth="2.5"
+        />
+        <path d="M100 236h22v284h-22zM558 236h22v284h-22z" fill="#fffdf6" />
+
+        <path d="M272 312h136v138H272z" fill="#fffdf6" />
+        <path d="M286 326h108v110H286z" fill="#ffd977" />
+        <path d="M340 326v110M286 381h108" stroke="#fffdf6" strokeWidth="9" />
+        <path d="M262 448h156v13H262z" fill="#fffdf6" />
+        <path d="M262 461h156v5H262z" fill="#1b3c78" />
+
+        <circle cx="340" cy="146" r="24" fill="#fffdf6" stroke="#dccfae" strokeWidth="5" />
+        <path d="M322 138h36M318 147h44M322 156h36" stroke="#c7b78f" strokeWidth="4" />
+
+        <path d="M340 18 66 242l14 19L340 50l260 211 14-19Z" fill="#7a3b12" />
+        <path d="M340 50 80 261l8 10L340 66l252 205 8-10Z" fill="#fffdf6" />
+
+        {/* The next board, not quite up yet. */}
+        <g transform="rotate(-7 340 250)">
+          <path d="M44 236h604v24H44z" fill="#3f79d2" />
+          <path d="M44 257h604" stroke="#1b3c78" strokeWidth="5" />
+        </g>
+        <g transform="translate(168 208) rotate(-32)">
+          <path d="M-7-2H7l5 96a12 12 0 0 1-24 0Z" fill="#d9482b" />
+          <path d="M-40-26h52c10 0 20 4 26 12l-10 8-6-4H12v8h-24v-8h-28c-8 0-8-16 0-16Z" fill="#3a2606" />
+        </g>
+      </svg>
+    </>
+  );
+}
+
+/** Decks: a pavilion with its lights on, two chairs, and a fire. */
+export function PavilionArt() {
+  const lights = range(13).map((i) => {
+    const t = (i / 6) % 1;
+    const x = 118 + i * 47;
+    return [x, round(172 + 78 * t * (1 - t) * 1.5)] as const;
+  });
+  const chair = (
+    <>
+      <path d="M-46-128c4-10 22-10 24 0L2-40l-22 12Z" fill="#ffe3c2" />
+      <path d="M-30-46h92v13h-92z" fill="#ffe3c2" />
+      <path d="M-34-70h84v12h-84z" fill="#ffd0a0" />
+      <path d="M36-70h13V0H36zM-34-34h13V0h-13z" fill="#e8a877" />
+    </>
+  );
+  return (
+    <>
+      <svg viewBox="0 0 1280 420" preserveAspectRatio="xMaxYMax slice" className="lv-ground lv-dusk">
+        <circle cx="900" cy="196" r="156" fill="#ffc861" />
+        <path d="M0 300c150-50 300-66 470-40 150 22 260-34 410-52 150-18 280 20 400 60v152H0Z" fill="#b5446a" />
+        <path d="M0 346c220-52 420-30 600-20 240 14 420-52 680-6v100H0Z" fill="#7a2a5a" />
+      </svg>
+      <span className="lv-ground lv-lot" />
+      <svg viewBox="0 0 800 460" className="lv-piece lv-stand lv-pavilion">
+        <path d="M208 150h18v240h-18zM574 150h18v240h-18z" fill="#6e3226" />
+        <path d="M150 168h500v14H150z" fill="#6e3226" />
+        {/* String lights, back to front. */}
+        <path
+          d={`M112 174${range(2)
+            .map((i) => `Q${254 + i * 282} 246 ${396 + i * 282} 174`)
+            .join("")}`}
+          stroke="#3a1338"
+          strokeWidth="4"
+          fill="none"
+        />
+        {lights.map(([x, y]) => (
+          <g key={x}>
+            <circle cx={x} cy={y + 12} r="17" fill="#ffd98a" opacity="0.45" />
+            <circle cx={x} cy={y + 12} r="7.5" fill="#fff3c4" />
+          </g>
+        ))}
+        <path d="M88 150h24v248H88zM688 150h24v248h-24z" fill="#a8502f" />
+        <path d="M112 214 172 162h22l-82 74zM688 214l-60-52h-22l82 74z" fill="#8a3f2a" />
+        <path d="M46 142h708v24H46z" fill="#c4683a" />
+        <path d="M30 142 236 38h328l206 104Z" fill="#4a1a47" />
+        <path
+          d="M96 142 262 38M170 142 296 38M244 142 330 38M322 142 366 38M400 142V38M478 142 434 38M556 142 470 38M630 142 504 38M704 142 538 38"
+          stroke="#6b2d62"
+          strokeWidth="5"
+        />
+        <path d="M22 136h756v12H22z" fill="#32102f" />
+
+        {/* The deck. */}
+        <path d="M20 390h760v22H20z" fill="#c4683a" />
+        <path d="M36 412h728v32H36z" fill="#7d3527" />
+        <path d={range(18).map((i) => `M${56 + i * 41} 412v32`).join("")} stroke="#5d231f" strokeWidth="4" />
+        <path d="M330 412h140v18H330zM310 430h180v18H310z" fill="#a8502f" />
+
+        <g transform="translate(270 390)">{chair}</g>
+        <g transform="translate(530 390) scale(-1 1)">{chair}</g>
+        <path d="M352 348h96v42h-96z" fill="#32102f" />
+        <path d="M344 340h112v12H344z" fill="#6b2d62" />
+        <path d="M400 268c24 26 34 42 28 72h-58c-6-26 4-34 12-46 2 10 6 12 10 12 8-10 4-24 8-38Z" fill="#ff7a2f" />
+        <path d="M402 302c12 14 16 24 12 38h-28c-4-14 6-18 8-26 4 4 6 4 8-12Z" fill="#ffe08a" />
+      </svg>
+    </>
+  );
+}
+
+/** A tree from straight above: a ring of leaf clumps and a lighter crown toward the sun. */
+function Canopy({ x, y, r, tones }: { x: number; y: number; r: number; tones: [string, string, string] }) {
+  const ring = (n: number, at: number, size: number, dx = 0, dy = 0) =>
+    range(n).map((i) => {
+      const a = (i / n) * Math.PI * 2 + n;
+      return (
+        <circle key={i} cx={round(x + dx + Math.cos(a) * at)} cy={round(y + dy + Math.sin(a) * at)} r={round(size)} />
+      );
+    });
+  return (
+    <g>
+      <g fill={tones[0]}>{ring(11, r * 0.72, r * 0.32)}</g>
+      <circle cx={x} cy={y} r={r * 0.78} fill={tones[0]} />
+      <g fill={tones[1]}>{ring(9, r * 0.5, r * 0.26, -r * 0.08, -r * 0.1)}</g>
+      <circle cx={x - r * 0.08} cy={y - r * 0.1} r={r * 0.5} fill={tones[1]} />
+      <g fill={tones[2]}>{ring(6, r * 0.2, r * 0.13, -r * 0.18, -r * 0.22)}</g>
+    </g>
+  );
+}
+
+/** Landscaper: a yard from above, half mowed. */
+export function YardArt() {
+  const oak: [string, string, string] = ["#123f1f", "#1b5a2b", "#2c7a3d"];
+  const maple: [string, string, string] = ["#b8431f", "#e0622b", "#f38b4a"];
+  const bed = range(17).map((i) => {
+    const a = Math.PI + (i / 16) * (Math.PI / 2);
+    return [round(640 + Math.cos(a) * 262), round(560 + Math.sin(a) * 262), i] as const;
+  });
+  return (
+    <>
+      <span className="lv-ground lv-lawn" />
+      <svg viewBox="0 0 640 560" className="lv-piece lv-stand lv-yard">
+        {/* A curved bed around a flagstone patio. */}
+        <path d="M344 560A296 296 0 0 1 640 264V560Z" fill="#5a3620" />
+        <path d="M412 560A228 228 0 0 1 640 332V560Z" fill="#e2d6c1" />
+        <path
+          d="M640 390c-40-4-70 6-94 24l-60 20M546 414l20 70-78 24-56-6M566 484l74 16M488 508l14 52M584 398l-22-56M602 494l-10 66"
+          stroke="#b9a98d"
+          strokeWidth="6"
+          fill="none"
+        />
+        {bed.map(([x, y, i]) => (
+          <g key={i}>
+            <circle cx={x} cy={y} r={i % 3 === 1 ? 17 : 24} fill={["#2f8042", "#f2b8d4", "#6fae3e"][i % 3]} />
+            <circle cx={x - 4} cy={y - 5} r={i % 3 === 1 ? 7 : 12} fill={["#4aa15c", "#c2437c", "#93cc5c"][i % 3]} />
+          </g>
+        ))}
+        {/* A table on the patio. */}
+        <circle cx="586" cy="452" r="34" fill="#fff" />
+        <g fill="#d9482b">
+          {range(4).map((i) => (
+            <circle
+              key={i}
+              cx={round(586 + Math.cos(0.8 + (i * Math.PI) / 2) * 54)}
+              cy={round(452 + Math.sin(0.8 + (i * Math.PI) / 2) * 54)}
+              r="15"
+            />
+          ))}
+        </g>
+        {/* Stepping stones across the grass. */}
+        <g fill="#cfc3ac">
+          {[
+            [322, 470, 24],
+            [262, 446, 21],
+            [204, 462, 23],
+            [146, 500, 22],
+            [92, 524, 24],
+          ].map(([x, y, r]) => (
+            <ellipse key={x} cx={x} cy={y} rx={r} ry={r * 0.76} />
+          ))}
+        </g>
+        <Canopy x={540} y={142} r={124} tones={oak} />
+        <Canopy x={352} y={330} r={58} tones={maple} />
+        <Canopy x={96} y={392} r={64} tones={oak} />
+        {/* The mower, from above, on its way across. */}
+        <g transform="translate(268 176)">
+          <path d="M-320-36H-20V36H-320Z" fill="#4c9e57" />
+          <path d="M-92-30h42v60h-42z" fill="#1d1d1b" />
+          <path d="M-50-26h-70M-50 26h-70M-120-26v52" stroke="#fff" strokeWidth="6" fill="none" strokeLinecap="round" />
+          <rect x="-52" y="-42" width="92" height="84" rx="18" fill="#d9482b" />
+          <circle cx="-4" cy="0" r="22" fill="#1d1d1b" />
+          <circle cx="-4" cy="0" r="9" fill="#fff" />
+          <path d="M-44-54h24v14h-24zM8-54h24v14H8zM-44 40h24v14h-24zM8 40h24v14H8z" fill="#1d1d1b" />
+        </g>
+      </svg>
+    </>
+  );
+}
+
+/** Fencing: the whole back fence, and who it's for. */
+export function FenceArt() {
+  const board = 54;
+  const boards = range(51).map((i) => -1360 + i * board);
+  const tones = ["#c26a35", "#b45e2c", "#cd7740"];
+  return (
+    <>
+      <svg viewBox="0 0 90 170" className="lv-tail">
+        <path d="M44 170C30 120 6 100 14 58 18 30 38 12 56 6c-4 14-2 24 6 34 10 14 4 34 2 54-2 26 8 46 14 76Z" fill="#8a4a22" />
+        <path d="M56 6c-4 14-2 24 6 34-16-2-30 0-44 8C24 28 40 12 56 6Z" fill="#fff1dc" />
+      </svg>
+      <svg viewBox="-1360 0 2720 300" preserveAspectRatio="xMaxYMax slice" className="lv-ground lv-fence">
+        {tones.map((tone, t) => (
+          <path
+            key={tone}
+            d={boards
+              .filter((_, i) => (i * 2 + (i % 5 === 0 ? 1 : 0)) % 3 === t)
+              .map((x) => `M${x + 2} 300V28l12-14h${board - 28}l12 14v272z`)
+              .join("")}
+            fill={tone}
+          />
+        ))}
+        <path
+          d={boards.map((x) => `M${x + 18} 84h.1M${x + 34} 84h.1M${x + 18} 222h.1M${x + 34} 222h.1`).join("")}
+          stroke="#6b3214"
           strokeWidth="6"
           strokeLinecap="round"
         />
-        <g fill="#2f6b3a">
-          <path d="M126 78c10-8 20-6 24 2-10 6-18 6-24-2ZM72 118c-4-10 0-18 8-20 4 8 2 16-8 20Z" />
-        </g>
-      </svg>
-
-      <svg viewBox="0 0 330 190" className="lv-dish lv-dish-b">
-        <ellipse cx="165" cy="95" rx="163" ry="93" fill="#fff6df" />
-        <ellipse cx="165" cy="95" rx="140" ry="74" fill="#f3e3bb" />
-        <path d="M52 96c30-44 110-56 168-24l44-28-14 52 16 46-46-26c-58 32-138 22-168-20Z" fill="#f08a5f" />
-        <path d="M60 92c36-34 104-40 158-14-54-14-112-10-158 14Z" fill="#ffd0b5" />
-        <path d="M94 70c10 14 10 34 0 50" stroke="#c65a34" strokeWidth="4" fill="none" />
-        <circle cx="76" cy="90" r="4.5" fill="#2a0d03" />
-        <g fill="#c65a34">
-          {range(9).map((i) => (
-            <circle key={i} cx={118 + (i % 5) * 20} cy={88 + (i % 2) * 14} r="2.6" />
-          ))}
-        </g>
-        {[
-          [214, 140],
-          [246, 126],
-        ].map(([x, y]) => (
-          <g key={x}>
-            <circle cx={x} cy={y} r="19" fill="#ffd23e" />
-            <circle cx={x} cy={y} r="14" fill="#fff0ae" />
-            <path
-              d={`M${x} ${y - 14}v28M${x - 12} ${y - 7}l24 14M${x - 12} ${y + 7}l24-14`}
-              stroke="#ffd23e"
-              strokeWidth="2.5"
-            />
-          </g>
-        ))}
         <path
-          d="M104 146c26-10 52-8 76 4M120 142l-6-12M136 139l-2-13M152 140l3-13M166 144l8-11"
-          stroke="#4c8a3f"
-          strokeWidth="5"
-          fill="none"
-          strokeLinecap="round"
-        />
-      </svg>
-
-      <svg viewBox="0 0 240 240" className="lv-dish lv-dish-c">
-        <circle cx="120" cy="120" r="112" fill="#c9762f" />
-        <circle cx="120" cy="120" r="112" fill="none" stroke="#e8a552" strokeWidth="16" strokeDasharray="22 7" />
-        <circle cx="120" cy="120" r="92" fill="#8a1f3d" />
-        <g stroke="#e8a552" strokeWidth="13">
-          <path d="M60 52v136M96 34v172M132 32v176M168 44v150" />
-          <path d="M44 74h152M30 110h180M32 146h176M52 182h138" stroke="#f0b566" />
-        </g>
-      </svg>
-
-      <svg viewBox="0 0 140 140" className="lv-dish lv-dish-d">
-        <circle cx="70" cy="70" r="66" fill="#ffd9a0" />
-        <circle cx="70" cy="70" r="54" fill="#ff9b52" />
-        <rect x="40" y="44" width="26" height="26" rx="4" fill="#ffd9a0" transform="rotate(-14 53 57)" />
-        <rect x="72" y="70" width="24" height="24" rx="4" fill="#ffd9a0" transform="rotate(20 84 82)" />
-        <circle cx="86" cy="46" r="17" fill="#8fb74c" />
-        <circle cx="86" cy="46" r="12" fill="#dcebae" />
-        <path d="M86 34v24M76 40l20 12M76 52l20-12" stroke="#8fb74c" strokeWidth="2.5" />
-      </svg>
-
-      <svg viewBox="0 0 260 90" className="lv-dish lv-dish-e">
-        <path d="M6 66C80 60 170 40 252 12" stroke="#7fb3a4" strokeWidth="5" fill="none" strokeLinecap="round" />
-        <path
-          d={range(15)
-            .map((i) => {
-              const x = 18 + i * 16;
-              const y = 65 - i * 1.4 - i * i * 0.16;
-              return `M${x} ${y}l14 -20M${x} ${y}l19 13`;
-            })
+          d={boards
+            .filter((_, i) => i % 4 === 1)
+            .map((x) => `M${x + 25} 128c-10 20 10 34 0 58`)
             .join("")}
-          stroke="#7fb3a4"
-          strokeWidth="4.5"
+          stroke="#9c4c20"
+          strokeWidth="4"
           fill="none"
-          strokeLinecap="round"
         />
+        <path d="M-1360 280c60-12 120 2 200-4 140-10 260 8 420 0 200-10 360 8 560 0 220-8 380 8 560-2 160-8 340 10 520 2 160-8 300 6 460 2v24h-2720z" fill="#3f9a4c" />
       </svg>
-    </>
-  );
-}
-
-/** Church: a chapel in front of the first light over the ridges. The chapel is its own piece, so each layout can size it. */
-export function ChapelArt() {
-  return (
-    <>
-      <svg viewBox="0 0 1280 300" preserveAspectRatio="xMidYMax slice" className="lv-ground lv-ridges">
-        <path
-          d="M0 120 96 56l70 40 104-84 88 70 96-46 92 62 94-30 70 26 88-70 110 72 86-50 96 58 104-76 186 92v180H0Z"
-          fill="#e98f72"
-        />
-        <path
-          d="M0 176 130 100l92 54 120-66 104 62 94-34 100 44 110-34 98 40 116-78 104 62 92-40 220 82v108H0Z"
-          fill="#a2638f"
-        />
-        <path d="M0 220c140-60 260-54 400-22 90 20 330 24 480-6 150-30 270-24 400 14v94H0Z" fill="#5c4390" />
-        <path d="M0 260c220-34 430-24 640-18 230 8 430-12 640 8v50H0Z" fill="#2c2662" />
-        {[
-          [94, 200],
-          [150, 150],
-          [214, 178],
-          [296, 128],
-          [372, 104],
-          [902, 112],
-          [980, 140],
-          [1046, 184],
-          [1120, 140],
-          [1196, 208],
-        ].map(([x, h]) => (
-          <Pine key={x} x={x} y={272} h={h} fill="#2c2662" />
-        ))}
-      </svg>
-      <svg viewBox="0 0 280 300" className="lv-piece lv-chapel">
-        <circle cx="140" cy="128" r="112" fill="#fff0cf" />
-        <path d="M60 190h160v110H60z" fill="#fff6e6" />
-        <path d="m140 122-94 72 10 12 84-64 84 64 10-12Z" fill="#2c2662" />
-        <path d="m60 196 80-60 80 60Z" fill="#fff6e6" />
-        <path d="M116 76h48v66h-48z" fill="#fff6e6" />
-        <path d="m108 78 32-60 32 60Z" fill="#2c2662" />
-        <path d="M137 0h6v26h-6z" fill="#2c2662" />
-        <path d="M128 7h24v6h-24z" fill="#2c2662" />
-        <path d="M132 122v-18a8 8 0 0 1 16 0v18Z" fill="#ffb84d" />
-        <path d="M116 300v-58a24 24 0 0 1 48 0v58Z" fill="#f2b233" />
-        <path d="M140 218v82" stroke="#2c2662" strokeWidth="3" />
-        <path d="M76 268v-34a11 11 0 0 1 22 0v34ZM182 268v-34a11 11 0 0 1 22 0v34Z" fill="#ffcf6b" />
-      </svg>
-    </>
-  );
-}
-
-/** Salon: long hair, brushed. */
-export function HairArt() {
-  const tones = ["#7d1f3a", "#a93350", "#d8606a", "#5c1430", "#ee9387"];
-  return (
-    <svg viewBox="0 0 640 520" preserveAspectRatio="xMidYMid slice" className="lv-art">
-      <g fill="none" strokeWidth="25">
-        {range(27).map((i) => (
-          <path
-            key={i}
-            d={`M${-190 + i * 25} -30C${-250 + i * 27} 150 ${120 + i * 17} 210 ${-70 + i * 26} 550`}
-            stroke={tones[(i * 3 + (i % 4)) % tones.length]}
-          />
-        ))}
-      </g>
-      <g transform="translate(330 250) rotate(-24)" className="lv-comb">
-        <path d="M-160 -30h320a14 14 0 0 1 14 14V6h-348v-22a14 14 0 0 1 14-14Z" fill="#fff4ee" />
-        {range(22).map((i) => (
-          <path key={i} d={`M${-170 + i * 15.6} 4h9v${i < 2 || i > 19 ? 58 : 66}l-4.5 8-4.5-8Z`} fill="#fff4ee" />
-        ))}
-      </g>
-    </svg>
-  );
-}
-
-/** Gym: a kettlebell in front of contour lines, because the gym is called Elevation. */
-export function KettlebellArt() {
-  return (
-    <svg viewBox="0 0 440 500" preserveAspectRatio="xMidYMax meet" className="lv-piece lv-bell">
-      <path d="M126 268C62 132 96 62 220 62s158 70 94 206" fill="none" stroke="#140003" strokeWidth="50" />
-      <path d="M118 246C72 140 104 82 220 82" fill="none" stroke="#5d0a18" strokeWidth="7" strokeLinecap="round" />
-      <path
-        d="M220 190c96 0 168 72 168 160 0 62-34 112-82 140H134c-48-28-82-78-82-140 0-88 72-160 168-160Z"
-        fill="#140003"
-      />
-      <path d="M86 320c10-54 48-90 96-100" fill="none" stroke="#5d0a18" strokeWidth="9" strokeLinecap="round" />
-      <circle cx="220" cy="346" r="80" fill="#fff" />
-      <path d="m160 384 38-56 20 28 26-44 38 72Z" fill="#e5203a" />
-    </svg>
-  );
-}
-
-export function ContourArt() {
-  return (
-    <svg viewBox="0 0 1280 520" preserveAspectRatio="xMidYMid slice" className="lv-contour">
-      <g fill="none" stroke="#b90f28" strokeWidth="7">
-        {range(9).map((i) => {
-          const k = 1 + i * 0.42;
-          const p = (x: number, y: number) => `${900 + x * k} ${270 + y * k}`;
-          return (
-            <path
-              key={i}
-              d={`M${p(-90, 10)}C${p(-104, -46)} ${p(-40, -72)} ${p(4, -60)}S${p(96, -70)} ${p(112, -10)} ${p(70, 58)} ${p(16, 52)} ${p(-78, 62)} ${p(-90, 10)}Z`}
-            />
-          );
-        })}
-      </g>
-    </svg>
-  );
-}
-
-/** Food share: Saturday's crate. */
-export function CrateArt() {
-  return (
-    <svg viewBox="30 30 580 450" className="lv-piece lv-crate">
-      {/* Greens at the back */}
-      <g fill="#2f7a3b">
-        <path d="M96 250c-34-20-40-66-8-86-8-40 40-62 66-34 26-30 74-8 66 32 34 14 28 66-6 84Z" />
-        <path d="M416 236c-20-36 10-70 40-62 4-36 58-38 66-2 36-6 54 36 28 62Z" />
-      </g>
-      <g stroke="#dff0c2" strokeWidth="6" fill="none" strokeLinecap="round">
-        <path d="M156 248v-92M156 196l-30-26M156 206l32-30M486 234v-46M486 210l24-18" />
-      </g>
-      {/* Baguette, corn, carrots */}
-      <path d="M250 268 326 58c8-20 46-14 44 10l-34 204Z" fill="#dd9a45" />
-      <path
-        d="m300 146 40 14M288 182l42 14M312 108l40 14M276 218l46 14"
-        stroke="#f3c983"
-        strokeWidth="9"
-        strokeLinecap="round"
-      />
-      <path d="M210 270c-24-62-10-118 18-134 30 16 44 72 22 134Z" fill="#ffcf3b" />
-      <path d="M216 150v112M230 144v120M244 152v112" stroke="#eab01c" strokeWidth="4" strokeDasharray="8 6" />
-      <path
-        d="M204 272c-28-30-34-78-18-104 14 32 26 64 40 104ZM256 272c24-34 30-70 14-98-10 30-22 60-34 98Z"
-        fill="#5fa84a"
-      />
-      {[
-        [392, 108, 8],
-        [430, 128, 16],
-      ].map(([x, y, r]) => (
-        <g key={x} transform={`translate(${x} ${y}) rotate(${r})`}>
-          <path d="M-4-6c-20-22-26-46-14-60 8 16 14 30 18 46 0-24 6-44 20-52 4 20-4 42-12 66Z" fill="#3f9147" />
-          <path d="M-24 4C-22-12 22-12 24 4L6 150c-2 12-10 12-12 0Z" fill="#ff8a1f" />
-          <path d="M-18 34h16M2 66h12M-12 92h12" stroke="#d96a08" strokeWidth="5" strokeLinecap="round" />
-        </g>
-      ))}
-      {/* Tomatoes and an eggplant */}
-      <circle cx="122" cy="262" r="44" fill="#e23f2c" />
-      <circle cx="196" cy="276" r="38" fill="#c9301f" />
-      <path d="m122 226 8 12 16-2-10 12 6 14-18-6-14 10 0-16-14-8 16-4Z" fill="#2f7a3b" />
-      <path d="M452 288c-10-52 34-88 72-62 36 26 20 72-10 80Z" fill="#5b2a6e" />
-      <path d="M520 222c8-22 28-26 40-18-4 14-14 26-30 30Z" fill="#3f9147" />
-      <circle cx="372" cy="282" r="36" fill="#e23f2c" />
-      <path d="m372 254 7 10 14-1-9 10 4 12-14-5-12 7 0-13-11-7 13-3Z" fill="#2f7a3b" />
-      {/* Crate */}
-      <path d="M52 288h536l-22 192H74Z" fill="#8c5a2b" />
-      <path d="M40 286h560v54H40zM48 352h544v54H48zM56 418h528v62H56z" fill="#cf9250" />
-      <path d="M40 286h28v194H60ZM572 286h28l-16 194h-12ZM306 286h28v194h-28z" fill="#b87a3a" />
-      <g fill="#7a4a1f">
-        {[54, 320, 586].map((x) => [312, 378, 448].map((y) => <circle key={`${x}${y}`} cx={x} cy={y} r="4.5" />))}
-      </g>
-    </svg>
-  );
-}
-
-/** Auto shop: a '70s two-tone pickup and the stripes that came on it. */
-export function TruckArt() {
-  const stripes = ["#17324d", "#e4572e", "#f3a712", "#fff3d9"];
-  return (
-    <>
-      <span className="lv-ground lv-road" />
-      <svg viewBox="180 92 1100 388" className="lv-piece lv-truck">
-        <g fill="none" strokeWidth="27">
-          {stripes.map((color, i) => (
-            <path
-              key={color}
-              d={`M${240 - i * 8} 520C${470 + i * 4} 520 ${650 - i * 6} ${116 + i * 27} 890 ${116 + i * 27}H1320`}
-              stroke={color}
-            />
-          ))}
-        </g>
-        <path d="M180 440h1100v40H180Z" fill="#17324d" />
-        {/* Truck: cab, bed, and hood */}
-        <path
-          d="M640 396v-92l14-14h190l46-86c6-12 16-18 30-18h112c14 0 24 6 30 20l28 82 108 16c20 4 32 16 32 36v56Z"
-          fill="#e4572e"
-        />
-        <path d="M640 340h590v56H640Z" fill="#fff3d9" />
-        <path d="M640 334h590v8H640z" fill="#17324d" />
-        <path d="M906 286 936 224c4-8 10-12 18-12h34v74ZM1002 212h26c8 0 14 4 18 12l20 62h-64Z" fill="#d7f0ee" />
-        <path d="M654 290h190v12H654z" fill="#b83c18" />
-        <path d="M892 300v92M1080 300v92" stroke="#b83c18" strokeWidth="4" />
-        <path d="M916 316h26v7h-26z" fill="#17324d" />
-        <circle cx="1206" cy="326" r="15" fill="#fff3d9" stroke="#17324d" strokeWidth="6" />
-        <path d="M1216 386h40v18h-40zM616 386h36v18h-36z" fill="#93a4b3" />
-        {[752, 1130].map((x) => (
+      <svg viewBox="0 0 400 310" className="lv-piece lv-peek">
+        <path d="M84 92C40 74 8 120 14 186c4 44 32 60 52 40 22-24 24-70 40-96Z" fill="#5f2f14" />
+        <path d="M316 92c44-18 76 28 70 94-4 44-32 60-52 40-22-24-24-70-40-96Z" fill="#5f2f14" />
+        <path d="M200 26c78 0 126 48 126 118 0 78-50 124-126 124S74 222 74 144C74 74 122 26 200 26Z" fill="#8a4a22" />
+        <path d="M200 26c16 0 26 2 34 4-12 40-10 74 8 104h-84c18-30 20-64 8-104 8-2 18-4 34-4Z" fill="#fff1dc" />
+        <path d="M200 122c62 0 96 32 96 76 0 46-38 74-96 74s-96-28-96-74c0-44 34-76 96-76Z" fill="#fff1dc" />
+        <circle cx="136" cy="126" r="15" fill="#23130c" />
+        <circle cx="264" cy="126" r="15" fill="#23130c" />
+        <circle cx="141" cy="121" r="5" fill="#fff" />
+        <circle cx="269" cy="121" r="5" fill="#fff" />
+        <path d="M108 92c10-12 26-16 40-10M292 92c-10-12-26-16-40-10" stroke="#5f2f14" strokeWidth="9" fill="none" strokeLinecap="round" />
+        <path d="M164 154c8-14 64-14 72 0 6 14-20 38-36 38s-42-24-36-38Z" fill="#23130c" />
+        <path d="M178 156c6-6 18-8 26-6" stroke="#6d5a50" strokeWidth="6" fill="none" strokeLinecap="round" />
+        <path d="M176 226h50v44a25 25 0 0 1-50 0Z" fill="#ff7f86" />
+        <path d="M201 230v36" stroke="#e05a66" strokeWidth="5" strokeLinecap="round" />
+        <path d="M200 192v18c-6 20-44 24-60 6M200 210c6 20 44 24 60 6" stroke="#23130c" strokeWidth="8" fill="none" strokeLinecap="round" />
+        {[30, 292].map((x) => (
           <g key={x}>
-            <path d={`M${x - 66} 396a66 66 0 0 1 132 0Z`} fill="#17324d" />
-            <circle cx={x} cy="400" r="50" fill="#0c1c2c" />
-            <circle cx={x} cy="400" r="27" fill="#f0ede4" />
-            <circle cx={x} cy="400" r="10" fill="#93a4b3" />
+            <path d={`M${x} 262a39 32 0 0 1 78 0v20a26 26 0 0 1-26 26h-26a26 26 0 0 1-26-26Z`} fill="#fff1dc" />
+            <path d={`M${x + 26} 284v22M${x + 52} 284v22`} stroke="#c79b74" strokeWidth="6" strokeLinecap="round" />
           </g>
         ))}
-        {/* A canoe in the bed */}
-        <path d="M602 284c50 22 170 22 236 0l-8-10c-60 14-160 14-220 0Z" fill="#f3a712" />
-      </svg>
-    </>
-  );
-}
-
-/** Shop: one shelf, stocked by hand. */
-export function ShelfArt() {
-  const clay = "#a5472c";
-  return (
-    <>
-      <span className="lv-ground lv-boards" />
-      <svg viewBox="40 24 960 276" className="lv-piece lv-shelf">
-        {/* Folded wool */}
-        <g>
-          <rect x="66" y="218" width="176" height="42" rx="18" fill="#fbf3e4" />
-          <rect x="74" y="178" width="164" height="42" rx="18" fill="#3d5a73" />
-          <rect x="70" y="138" width="170" height="42" rx="18" fill={clay} />
-          <path d="M98 218v42M118 218v42M188 218v42M208 218v42" stroke={clay} strokeWidth="7" />
-          <path d="M104 138v42M122 138v42M186 138v42M204 138v42" stroke="#fbf3e4" strokeWidth="7" />
-          <path d="M102 178v42M206 178v42" stroke="#e9a826" strokeWidth="9" />
-        </g>
-        {/* Candle */}
-        <path d="M296 196h70v64h-70z" fill={clay} />
-        <path d="M306 212h50v30h-50z" fill="#fbf3e4" />
-        <path d="M330 196v-14" stroke="#24261a" strokeWidth="3" />
-        <path d="M331 146c14 16 14 34 0 38-14-4-14-20 0-38Z" fill="#e9a826" />
-        {/* Stacked bowls */}
-        <g transform="translate(-6)">
-          <path d="M420 230h132c-6 20-18 30-34 30h-64c-16 0-28-10-34-30Z" fill={clay} />
-          <path d="M428 200h116c-4 18-14 28-28 28h-60c-14 0-24-10-28-28Z" fill="#fbf3e4" />
-          <path d="M436 172h100c-4 18-12 26-24 26h-52c-12 0-20-8-24-26Z" fill="#3d5a73" />
-        </g>
-        {/* Framed print */}
-        <g transform="translate(-14)" className="lv-far">
-          <path d="M612 92h150v168H612z" fill="#6b4224" />
-          <path d="M624 104h126v144H624z" fill="#fbf3e4" />
-          <path d="M638 118h98v116h-98z" fill="#cfe0dc" />
-          <path d="m638 234 32-58 18 24 24-42 24 44v32Z" fill="#3d5a73" />
-          <circle cx="712" cy="138" r="10" fill="#e9a826" />
-        </g>
-        {/* Mug, past the end of all but the widest screens */}
-        <g transform="translate(250)" className="lv-spare">
-          <path d="M822 194h74v50c0 10-6 16-16 16h-42c-10 0-16-6-16-16Z" fill="#fbf3e4" />
-          <path d="M896 206c30-2 30 38 0 36v-10c14 0 14-16 0-16Z" fill="#fbf3e4" />
-          <path d="m838 238 14-22 8 10 8-16 14 28Z" fill="#3d5a73" />
-        </g>
-        {/* Aspen branch in a jug */}
-        <g transform="translate(-205)" className="lv-far">
-          <path d="M1092 260c-32 0-44-20-44-48 0-30 22-36 22-60h56c0 24 22 30 22 60 0 28-10 48-44 48Z" fill="#fbf3e4" />
-          <path d="M1068 144h60v13h-60zM1146 178c30-4 34 44-6 48v-13c18-4 18-24 6-24Z" fill="#fbf3e4" />
-          <path
-            d="M1094 146c-12-42-36-70-68-94M1096 144c4-46 22-78 58-102M1093 118c-16-16-40-24-66-26M1100 100c18-10 38-12 58-10"
-            stroke="#efe9da"
-            strokeWidth="5"
-            fill="none"
-          />
-          <g fill="#e9a826">
-            {[
-              [1022, 44, 18],
-              [1050, 64, 14],
-              [1000, 70, 14],
-              [1024, 92, 16],
-              [1056, 94, 12],
-              [1158, 36, 18],
-              [1132, 58, 14],
-              [1178, 66, 14],
-              [1166, 94, 16],
-              [1134, 92, 12],
-              [1088, 28, 14],
-              [1110, 48, 11],
-            ].map(([x, y, r]) => (
-              <circle key={`${x}-${y}`} cx={x} cy={y} r={r} />
-            ))}
-          </g>
-        </g>
       </svg>
     </>
   );

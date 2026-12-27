@@ -35,7 +35,7 @@ function matches(item: Item, query: string[]) {
 }
 
 /**
- * All 18 industries, with a search that knows what trades call themselves. At the top, an example site
+ * All 18 trades, with a search that knows what they call themselves. At the top, an example site
  * for each is on a curved wall, and the eye goes up to whichever ones match (lib/wall). Below that
  * they're posters in their own colors, with words. Styles: app/styles/wall.css and industries.css.
  */
@@ -48,7 +48,7 @@ export default function IndustryPicker({
   title: ReactNode;
   lede: ReactNode;
   groups: IndustryGroup[];
-  /** The same industries in the order they hang on the wall. */
+  /** The same trades in the order they hang on the wall. */
   wall: { slug: string; label: string }[];
 }) {
   const router = useRouter();
@@ -80,7 +80,7 @@ export default function IndustryPicker({
             value={text}
             onChange={(event) => setText(event.target.value)}
             onKeyDown={(event) => event.key === "Enter" && only && router.push(`/industries/${only.slug}/`)}
-            placeholder="Plumber, food truck, yoga"
+            placeholder="Plumber, framer, deck builder"
             autoComplete="off"
             enterKeyHint="search"
           />
