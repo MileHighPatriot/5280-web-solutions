@@ -24,8 +24,11 @@ export type Tier = {
   highlight?: string;
 };
 
-/** Monthly plans start with a commitment that begins at launch, then go month-to-month. */
-export const monthlyTerms = { commitmentMonths: 6, noticeDays: 30 };
+/**
+ * Monthly plans start with a commitment that begins at launch, then go month-to-month. From launch on, an
+ * invoice is emailed each month, and it's due this many days later.
+ */
+export const monthlyTerms = { commitmentMonths: 6, noticeDays: 30, invoiceDueDays: 7 };
 
 /** Work past what a plan includes, per hour: extra edits, changes to a custom build, and so on. */
 export const hourlyRate = 75;
@@ -39,6 +42,13 @@ export const customBuild = {
   careFrom: 49,
   pages: 5,
 };
+
+/**
+ * Buying a monthly site outright. A starting price: the setup fee the client already paid comes off it, and
+ * the monthly price of any months left in the commitment goes on. It's the custom build's price for now, but
+ * it's set on its own.
+ */
+export const buyoutFrom = 1995;
 
 export const money = (value: number) => `$${value.toLocaleString("en-US")}`;
 export const moneyRange = (min: number, max: number) =>

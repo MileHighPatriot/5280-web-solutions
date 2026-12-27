@@ -22,7 +22,7 @@ Everything editable lives in `data/`:
 
 | File | What's in it |
 |---|---|
-| `data/pricing.ts` | **All prices and terms**: the monthly plans (setup fee, pages, edit minutes), the custom build, hosting, the hourly rate, add-ons, the six-month commitment, "every build includes," comparison table |
+| `data/pricing.ts` | **All prices and terms**: the monthly plans (setup fee, pages, edit minutes), the custom build, hosting, the hourly rate, add-ons, the six-month commitment, when monthly invoices are due, the price to buy a site out, "every build includes," comparison table |
 | `data/site.ts` | Business name, slogan, phone, email, hours, cities served |
 | `data/services.ts` | Services, the logos, graphics and video list, and the 4-step process |
 | `data/projects.ts` | Portfolio / case studies, and the order they show in |

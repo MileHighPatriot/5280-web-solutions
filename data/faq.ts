@@ -1,4 +1,4 @@
-import { customBuild, hourlyRate, money, monthlyTerms, tierById } from "@/data/pricing";
+import { buyoutFrom, customBuild, hourlyRate, money, monthlyTerms, tierById } from "@/data/pricing";
 import { inWords } from "@/lib/text";
 
 export type FaqItem = {
@@ -28,9 +28,8 @@ export const pricingFaq: FaqItem[] = [
   },
   {
     question: "Can I buy my site outright later?",
-    answer:
-      "Yes. You can buy your site outright at any time, and we'll hand over the files and help you move it wherever you like. The buyout price depends on how far into your term you are. Just ask and we'll give you a number.",
-    words: "own ownership owner keep leave transfer purchase",
+    answer: `Yes. You can buy your site outright at any time, and we'll hand over the files and help you move it wherever you like. The price starts at ${money(buyoutFrom)}, minus the setup fee you've already paid. If you're still in your first ${commitment} months, the monthly price for the months left is added. Ask, and we'll give you the exact price in writing.`,
+    words: "own ownership owner keep leave transfer purchase buyout",
   },
   {
     question: "Who owns my domain name?",
@@ -51,9 +50,8 @@ export const pricingFaq: FaqItem[] = [
   },
   {
     question: "How do I pay?",
-    answer:
-      "The setup fee (or the custom build) is invoiced upfront. Monthly plans bill automatically each month to a card or bank account. No paperwork to chase.",
-    words: "payment payments credit debit billing",
+    answer: `The setup fee (or the custom build) is invoiced upfront. On a monthly plan, we email you an invoice each month, starting when your site launches, and it's due in ${inWords(monthlyTerms.invoiceDueDays)} days.`,
+    words: "payment payments credit debit card bank billing autopay automatic automatically",
   },
   {
     question: "Why aren't these prices higher (or lower) than other agencies'?",
