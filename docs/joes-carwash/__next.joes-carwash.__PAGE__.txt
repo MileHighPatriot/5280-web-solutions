@@ -1,0 +1,21 @@
+1:"$Sreact.fragment"
+2:I[22016,["/_next/static/chunks/1ybl7dknk__wc.js","/_next/static/chunks/1_mvd294gr9ig.js"],""]
+3:I[97367,["/_next/static/chunks/1ybl7dknk__wc.js","/_next/static/chunks/1_mvd294gr9ig.js"],"OutletBoundary"]
+4:"$Sreact.suspense"
+8:I[97367,["/_next/static/chunks/1ybl7dknk__wc.js","/_next/static/chunks/1_mvd294gr9ig.js"],"ViewportBoundary"]
+9:I[97367,["/_next/static/chunks/1ybl7dknk__wc.js","/_next/static/chunks/1_mvd294gr9ig.js"],"MetadataBoundary"]
+a:I[27201,["/_next/static/chunks/1ybl7dknk__wc.js","/_next/static/chunks/1_mvd294gr9ig.js"],"IconMark"]
+c:I[39756,["/_next/static/chunks/1ybl7dknk__wc.js","/_next/static/chunks/1_mvd294gr9ig.js"],"default"]
+d:I[37457,["/_next/static/chunks/1ybl7dknk__wc.js","/_next/static/chunks/1_mvd294gr9ig.js"],"default"]
+7:X
+f:X
+f:C
+0:{"buildId":"NUl7jW80CYs_c7i6Yxv4q","data":[{"rsc":["$","$1","c",{"children":[["$","div",null,{"className":"wrap section","children":[["$","meta",null,{"httpEquiv":"refresh","content":"0;url=/work/"}],["$","h1",null,{"className":"type-1","children":"This page has moved."}],["$","p",null,{"className":"type-lede mt-6","children":["$","$L2",null,{"href":"/work/","className":"link font-semibold","children":"Go to the Work page"}]}]]}],null,["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":"$@6","staleTime":"$7","varyParams":null},{"rsc":["$","$1","h",{"children":[null,["$","$L8",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#1b1c1f"}]]}],["$","div",null,{"hidden":true,"children":["$","$L9",null,{"children":["$","$4",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"This page has moved | 5280 Web Solutions"}],["$","meta","1",{"name":"description","content":"Websites for Front Range contractors, designed, built, and looked after by a local developer. Monthly plans or a one-time build, from Fort Collins to Colorado Springs."}],["$","link","2",{"rel":"canonical","href":"https://5280webs.com/work/"}],["$","meta","3",{"property":"og:title","content":"Our Work | 5280 Web Solutions"}],["$","meta","4",{"property":"og:description","content":"New projects will go here. Until then, see example websites for 18 building trades, or plan your own."}],["$","meta","5",{"property":"og:url","content":"https://5280webs.com/work/"}],["$","meta","6",{"property":"og:site_name","content":"5280 Web Solutions"}],["$","meta","7",{"property":"og:locale","content":"en_US"}],["$","meta","8",{"property":"og:image","content":"https://5280webs.com/og.png"}],["$","meta","9",{"property":"og:image:width","content":"1200"}],["$","meta","10",{"property":"og:image:height","content":"630"}],["$","meta","11",{"property":"og:image:alt","content":"5280 Web Solutions: websites that elevate your business"}],["$","meta","12",{"property":"og:type","content":"website"}],["$","meta","13",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","14",{"name":"twitter:title","content":"Our Work | 5280 Web Solutions"}],["$","meta","15",{"name":"twitter:description","content":"New projects will go here. Until then, see example websites for 18 building trades, or plan your own."}],["$","meta","16",{"name":"twitter:image","content":"https://5280webs.com/og.png"}],["$","link","17",{"rel":"icon","href":"/favicon.ico?favicon.28ba5ygyw3h4p.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","18",{"rel":"icon","href":"/icon.svg?icon.18fyh0u3fqii-.svg","sizes":"any","type":"image/svg+xml"}],["$","link","19",{"rel":"apple-touch-icon","href":"/apple-icon.png?apple-icon.3yx7ghern53th.png","sizes":"180x180","type":"image/png"}],["$","$La","20",{}]]}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"isPartial":"$@b","staleTime":"$7","varyParams":null},{"rsc":["$","$1","c",{"children":[null,["$","$Lc",null,{"parallelRouterKey":"children","template":["$","$Ld",null,{}]}]]}],"isPartial":"$@e","staleTime":"$7","varyParams":"$f"}],"isUpgradeableISRFallback":false,"a":"$@10","rootVaryParams":null,"needsRuntimeRequest":"$@11"}
+5:null
+11:true
+7:300
+7:C
+10:0
+b:"$undefined"
+e:"$undefined"
+6:"$undefined"
