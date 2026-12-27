@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { buttonClass } from "@/components/ui/Button";
 import CheckItem from "@/components/ui/CheckItem";
-import { foundingOffer, money, planFeatures, type Tier, tiers, yearOne } from "@/data/pricing";
-import { inWords } from "@/lib/text";
+import { money, planFeatures, type Tier, tiers, yearOne } from "@/data/pricing";
 
 /** The monthly plans in full. */
 export default function Plans() {
@@ -38,12 +37,6 @@ function Plan({ tier }: { tier: Tier }) {
             {/* Setup fee on its own lines so it's never mistaken for part of the monthly price. */}
             <p className="type-3">+ {money(tier.setupFee)} setup fee</p>
             <p className="mt-1 text-quiet">One-time, paid upfront</p>
-            {foundingOffer.open ? (
-              <p className="mt-2">
-                <strong className="font-semibold text-accent">Free</strong> for the first{" "}
-                {inWords(foundingOffer.clients)} eligible monthly clients
-              </p>
-            ) : null}
             <p className="mt-4">
               A full first year: <strong className="font-semibold">{money(yearOne(tier))}</strong>
             </p>

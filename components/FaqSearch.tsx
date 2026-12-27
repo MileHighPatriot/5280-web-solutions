@@ -131,7 +131,7 @@ export default function FaqSearch({ groups }: { groups: Group[] }) {
               Send us the question. We&rsquo;ll reply within {site.replyTime}, usually sooner.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Button href={`/contact/?ask=${encodeURIComponent(text.trim())}#request`}>Send my question</Button>
+              <Button href={`/contact/?question=${encodeURIComponent(text.trim())}#request`}>Send my question</Button>
               <Button href={site.smsHref} variant="outline">
                 Text it instead
               </Button>

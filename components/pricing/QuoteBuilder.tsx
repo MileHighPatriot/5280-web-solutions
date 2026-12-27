@@ -5,7 +5,7 @@ import { useState } from "react";
 import GlassWord from "@/components/glass/GlassWord";
 import { buttonClass } from "@/components/ui/Button";
 import Stepper from "@/components/ui/Stepper";
-import { type AddOn, addOnGroups, addOnPrice, customBuild, extraPagePrice, foundingOffer, money } from "@/data/pricing";
+import { type AddOn, addOnGroups, addOnPrice, customBuild, extraPagePrice, money } from "@/data/pricing";
 import { site } from "@/data/site";
 import {
   betterPlan,
@@ -29,7 +29,7 @@ import {
   showRange,
   tierOf,
 } from "@/lib/quote";
-import { curly, inWords } from "@/lib/text";
+import { curly } from "@/lib/text";
 
 /**
  * Pick a plan, a page count, and any extras, and see the real total. It knows what each plan
@@ -226,7 +226,7 @@ function Receipt({
   better: ReturnType<typeof betterPlan>;
   onChange: (quote: Quote) => void;
 }) {
-  const { lines, once, monthly, firstYear, founding } = priceQuote(quote);
+  const { lines, once, monthly, firstYear } = priceQuote(quote);
   const [copied, setCopied] = useState(false);
   const pages = pageCount(quote);
   const params = quoteParams(quote);
@@ -262,13 +262,6 @@ function Receipt({
         <Sum label="Each month" range={monthly} />
         <Sum label="Full first year" range={firstYear} big />
       </dl>
-
-      {founding && foundingOffer.open ? (
-        <p className="mt-4 text-quiet">
-          One of the first {inWords(foundingOffer.clients)} eligible monthly clients? Setup is free, so your first year
-          is <strong className="font-semibold text-strong">{showRange(founding)}</strong>.
-        </p>
-      ) : null}
 
       {better ? (
         <p className="mt-5 rounded-md bg-wash p-4 text-ink">

@@ -102,12 +102,12 @@ export default function LeadForm({
 
   // Buttons all over the site link here with something filled in: ?plan=growth from a price,
   // ?plan=logo-design from the services page, a whole quote from the quote builder, ?business= and
-  // ?blueprint= from the website planner, ?website= from the homepage, or ?ask= from the FAQ.
+  // ?blueprint= from the website planner, ?website= from the homepage, or ?question= from the FAQ.
   const params = useSearch();
   const visitor = useVisitor();
   const business = (params.get("business")?.trim() || visitor.name).slice(0, 80);
   const website = params.get("website")?.trim().slice(0, 200) ?? "";
-  const question = params.get("ask")?.trim().slice(0, 500) ?? "";
+  const question = params.get("question")?.trim().slice(0, 500) ?? "";
   const quote = dropped.includes("quote") ? null : readQuote(params);
   const blueprint = dropped.includes("blueprint") ? null : readBlueprint(params);
   const asked = params.get("plan");

@@ -5,7 +5,6 @@ import {
   customBuild,
   customBuildFeatures,
   extraPagePrice,
-  foundingOffer,
   hourlyRate,
   money,
   monthlyTerms,
@@ -19,9 +18,8 @@ import { inWords } from "@/lib/text";
 const commitment = inWords(monthlyTerms.commitmentMonths);
 
 /**
- * The prices at a glance: the two monthly plans, the one-time build, then the founding offer and the
- * terms. `pick` marks the plan that suits this page's reader, in place of its own label. `full` adds
- * what each one includes.
+ * The prices at a glance: the two monthly plans, the one-time build, then the terms. `pick` marks the
+ * plan that suits this page's reader, in place of its own label. `full` adds what each one includes.
  */
 export default function PriceList({ pick, full = false }: { pick?: TierId; full?: boolean }) {
   return (
@@ -67,14 +65,6 @@ export default function PriceList({ pick, full = false }: { pick?: TierId; full?
       </ul>
 
       <div className="mt-[clamp(3rem,8vh,5.5rem)] grid gap-x-[clamp(1.75rem,4vw,4.5rem)] gap-y-6 border-t-2 border-strong pt-6 lg:auto-cols-fr lg:grid-flow-col">
-        {foundingOffer.open ? (
-          <p>
-            <strong className="font-semibold">{foundingOffer.label}.</strong> Free setup for the first{" "}
-            {inWords(foundingOffer.clients)} eligible monthly clients, which saves you{" "}
-            {tiers.map((tier) => `${money(tier.setupFee)} on ${tier.name}`).join(" or ")}. The monthly price and the{" "}
-            {commitment}-month commitment stay the same.
-          </p>
-        ) : null}
         <p>
           Monthly plans start with a {commitment}-month commitment at launch, then go month-to-month with{" "}
           {monthlyTerms.noticeDays} days&rsquo; notice. Buy your site outright any time.

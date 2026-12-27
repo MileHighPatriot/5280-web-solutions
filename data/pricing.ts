@@ -27,16 +27,6 @@ export type Tier = {
 /** Monthly plans start with a commitment that begins at launch, then go month-to-month. */
 export const monthlyTerms = { commitmentMonths: 6, noticeDays: 30 };
 
-/**
- * The first few eligible monthly clients get free setup. When the last spot is taken, set `open`
- * to false: every mention of the offer comes off the site.
- */
-export const foundingOffer = {
-  open: true,
-  clients: 3,
-  label: "Founding client offer",
-};
-
 /** Work past what a plan includes, per hour: extra edits, changes to a custom build, and so on. */
 export const hourlyRate = 75;
 

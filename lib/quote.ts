@@ -93,8 +93,6 @@ export type Total = {
   once: Range;
   monthly: Range;
   firstYear: Range;
-  /** The first year for a founding client, whose setup is free. Only on a monthly plan. */
-  founding?: Range;
 };
 
 export function priceQuote(quote: Quote): Total {
@@ -152,14 +150,7 @@ export function priceQuote(quote: Quote): Total {
     lines.filter((line) => Boolean(line.monthly) === monthly).reduce((total, line) => add(total, line.price), zero);
   const once = sum(false);
   const monthly = sum(true);
-  const firstYear = add(once, times(monthly, 12));
-  return {
-    lines,
-    once,
-    monthly,
-    firstYear,
-    founding: tier && add(firstYear, { min: -tier.setupFee, max: -tier.setupFee }),
-  };
+  return { lines, once, monthly, firstYear: add(once, times(monthly, 12)) };
 }
 
 /**

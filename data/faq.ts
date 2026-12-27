@@ -1,4 +1,4 @@
-import { customBuild, foundingOffer, hourlyRate, money, monthlyTerms, tierById } from "@/data/pricing";
+import { customBuild, hourlyRate, money, monthlyTerms, tierById } from "@/data/pricing";
 import { inWords } from "@/lib/text";
 
 export type FaqItem = {
@@ -14,10 +14,6 @@ const basic = tierById("basic");
 const growth = tierById("growth");
 const hourly = `${money(hourlyRate)} an hour`;
 const commitment = inWords(monthlyTerms.commitmentMonths);
-const spots = inWords(foundingOffer.clients);
-
-/** What the founding client buttons ask on the contact form. */
-export const foundingQuestion = "Is a founding client spot still open?";
 
 export const pricingFaq: FaqItem[] = [
   {
@@ -30,19 +26,6 @@ export const pricingFaq: FaqItem[] = [
     answer: `Yes, ${commitment} months, starting when your site launches. That's because a monthly plan spreads the cost of designing and building it over time instead of charging it all upfront. After those ${commitment} months you're month-to-month, and you can cancel with ${monthlyTerms.noticeDays} days' notice.`,
     words: "contract contracts commitment lock locked quit stop end cancel",
   },
-  ...(foundingOffer.open
-    ? [
-        {
-          question: "What is the founding client offer?",
-          answer: `The first ${spots} eligible monthly clients get free setup. That saves you ${money(basic.setupFee)} on ${basic.name} or ${money(growth.setupFee)} on ${growth.name}. The monthly price and the ${commitment}-month commitment stay the same, and it doesn't apply to custom builds. There are only ${spots} spots, so ask if one is still open.`,
-          link: {
-            text: "ask if one is still open",
-            href: `/contact/?ask=${encodeURIComponent(foundingQuestion)}#request`,
-          },
-          words: "discount deal promotion promo sale free first",
-        },
-      ]
-    : []),
   {
     question: "Can I buy my site outright later?",
     answer:
@@ -150,7 +133,7 @@ export const generalFaq: FaqItem[] = [
 /** The two money questions on the HVAC and roofing pages. */
 export const costQuestion: FaqItem = {
   question: "What does it cost?",
-  answer: `Monthly plans start at ${money(basic.setupFee)} to set up and ${money(basic.monthly)} a month, with hosting, security, and updates included. ${growth.name} is ${money(growth.setupFee)} to set up and ${money(growth.monthly)} a month.${foundingOffer.open ? ` Setup is free for the first ${spots} eligible monthly clients.` : ""} If you'd rather own it outright, a custom build starts at ${money(customBuild.from)}, with optional hosting and maintenance from ${money(customBuild.careFrom)} a month. Full details are on the pricing page.`,
+  answer: `Monthly plans start at ${money(basic.setupFee)} to set up and ${money(basic.monthly)} a month, with hosting, security, and updates included. ${growth.name} is ${money(growth.setupFee)} to set up and ${money(growth.monthly)} a month. If you'd rather own it outright, a custom build starts at ${money(customBuild.from)}, with optional hosting and maintenance from ${money(customBuild.careFrom)} a month. Full details are on the pricing page.`,
   link: { text: "pricing page", href: "/pricing/" },
 };
 export const contractQuestion: FaqItem = {

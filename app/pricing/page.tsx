@@ -9,7 +9,7 @@ import PricingTools from "@/components/pricing/PricingTools";
 import Button from "@/components/ui/Button";
 import CheckItem from "@/components/ui/CheckItem";
 import SectionHead from "@/components/ui/SectionHead";
-import { foundingQuestion, pricingFaq } from "@/data/faq";
+import { pricingFaq } from "@/data/faq";
 import {
   alternativeColumns,
   alternatives,
@@ -19,7 +19,6 @@ import {
   customBuildFeatures,
   everyBuild,
   extraPagePrice,
-  foundingOffer,
   hourlyRate,
   money,
   monthlyTerms,
@@ -37,7 +36,6 @@ export const metadata: Metadata = pageMeta({
   path: "/pricing/",
 });
 
-const spots = inWords(foundingOffer.clients);
 const commitment = inWords(monthlyTerms.commitmentMonths);
 
 export default function PricingPage() {
@@ -58,29 +56,6 @@ export default function PricingPage() {
           </>
         }
       />
-
-      {foundingOffer.open ? (
-        <section aria-label={foundingOffer.label} className="wrap pt-[clamp(3rem,8vh,5.5rem)]">
-          <div className="slab grid gap-x-16 gap-y-5 p-6 sm:p-10 lg:grid-cols-[1fr_1.2fr] lg:items-center">
-            <p className="type-2 max-w-[14ch]">Free setup for our first {spots} monthly clients.</p>
-            <div>
-              <p className="type-body max-w-[68ch]">
-                <strong className="font-semibold">{foundingOffer.label}:</strong> the first {spots} eligible monthly
-                clients get free setup, which saves you{" "}
-                {tiers.map((tier) => `${money(tier.setupFee)} on ${tier.name}`).join(" or ")}. The monthly price and the{" "}
-                {commitment}-month commitment stay the same.
-              </p>
-              <Button
-                href={`/contact/?ask=${encodeURIComponent(foundingQuestion)}#request`}
-                variant="ink"
-                className="mt-5"
-              >
-                Ask if a spot is open
-              </Button>
-            </div>
-          </div>
-        </section>
-      ) : null}
 
       <section id="monthly" aria-labelledby="monthly-title" className="wrap section">
         <SectionHead

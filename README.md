@@ -22,7 +22,7 @@ Everything editable lives in `data/`:
 
 | File | What's in it |
 |---|---|
-| `data/pricing.ts` | **All prices and terms**: the monthly plans (setup fee, pages, edit minutes), the custom build, hosting, the hourly rate, add-ons, the six-month commitment, the founding client offer, "every build includes," comparison table |
+| `data/pricing.ts` | **All prices and terms**: the monthly plans (setup fee, pages, edit minutes), the custom build, hosting, the hourly rate, add-ons, the six-month commitment, "every build includes," comparison table |
 | `data/site.ts` | Business name, slogan, phone, email, hours, cities served |
 | `data/services.ts` | Services, the logos, graphics and video list, and the 4-step process |
 | `data/projects.ts` | Portfolio / case studies, and the order they show in |
@@ -59,10 +59,6 @@ The cards, flyer, post, mug and other samples further down the homepage (`public
 The list is `designGroups` in `data/services.ts`. The Services page, the contact form's choices, and the business details Google reads all follow it, so to stop offering something, delete its entry. Then search the project for its name: a few sentences, like the FAQ answer, are written by hand.
 
 None of them has a price of its own. Logos, business cards and flyers show the price of the matching add-on in `data/pricing.ts`, for people who are also getting a website. Everything else says to ask, and the link opens the contact form with that service picked.
-
-### When the founding client spots are gone
-
-Set `open: false` under `foundingOffer` in `data/pricing.ts`, then deploy. The offer comes off the pricing page and everywhere else it's mentioned, and the standard setup fees stay.
 
 ## Contact forms
 
