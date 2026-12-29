@@ -1,0 +1,1105 @@
+/* The things to try on the example pages: a sign to turn, a PDF to page through, posts to flick, a card to
+   turn over, wires to bend, a photo to send and a search to change (components/examples). */
+
+/* ---------- A sign with four sides (SiteSign.tsx) ----------
+   Two of them stand on the same ground: a part of the page as a computer shows it, and as a phone does.
+   --w is how wide a side is, which is also how deep the sign is. */
+.sign {
+  display: grid;
+  gap: 2.5rem;
+  padding-block: clamp(5rem, 13vh, 9.5rem);
+}
+
+.sign-show {
+  display: grid;
+  justify-items: center;
+  gap: 2.25rem;
+}
+
+.sign-stage {
+  --wide: min(25rem, 49vw, 64svh);
+  width: 100%;
+  padding-top: 2.5rem;
+  perspective: 80rem;
+  perspective-origin: 50% 10%;
+}
+
+.sign-ground {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: calc(var(--wide) * 0.24);
+  transform: rotateX(calc(-7deg + var(--lean-y, 0) * 3deg)) rotateY(calc(var(--lean-x, 0) * 7deg));
+  transform-origin: 50% 100%;
+  transform-style: preserve-3d;
+}
+
+.sign-post {
+  --w: var(--wide);
+  position: relative;
+  width: var(--w);
+  aspect-ratio: 1280 / 750;
+  transform-style: preserve-3d;
+
+  /* Its shadow on the ground. */
+  & > i {
+    position: absolute;
+    inset: auto -14% -1.5rem;
+    height: 3.25rem;
+    background: radial-gradient(closest-side, rgb(20 44 140 / 0.5), transparent);
+    transform: translateZ(calc(var(--w) * -0.4));
+  }
+}
+
+.sign-tall {
+  --w: calc(var(--wide) * 0.5);
+  aspect-ratio: 780 / 1310;
+}
+
+.sign-body {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(calc(var(--w) / -2));
+  transform-style: preserve-3d;
+
+  /* The top of it, in glass. */
+  & > i {
+    position: absolute;
+    top: calc(var(--w) / -2);
+    left: 0;
+    width: var(--w);
+    height: var(--w);
+    background: linear-gradient(135deg, #fff, #c3d2ff 42%, #8fabff 72%, #dbe5ff);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.9),
+      inset 0 0 calc(var(--w) * 0.16) rgb(43 82 255 / 0.4);
+    transform: rotateX(90deg);
+  }
+}
+
+.sign-face {
+  position: absolute;
+  inset: 0;
+  background: var(--color-white);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+
+  & img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgb(9 18 68 / var(--shade, 0));
+    box-shadow: inset 0 0 0 1px rgb(120 145 215 / 0.35);
+  }
+}
+
+.sign-list {
+  position: relative;
+  margin-inline: calc(clamp(0.75rem, 2vw, 1.5rem) * -1);
+
+  & ul {
+    display: grid;
+  }
+
+  & button {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 0.25rem;
+    width: 100%;
+    height: 100%;
+    padding: 1rem clamp(0.75rem, 2vw, 1.5rem) 1.125rem;
+    border-radius: var(--radius-lg);
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.15s var(--ease-settle);
+
+    &:active {
+      transform: scale(0.985);
+    }
+  }
+
+  & button > :last-child {
+    color: var(--tone-quiet);
+  }
+
+  /* The glass behind the one that's showing. */
+  & > i {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(150deg, rgb(255 255 255 / 0.95), rgb(190 209 255 / 0.55) 55%, rgb(150 178 255 / 0.5));
+    box-shadow:
+      inset 0 1px 0 var(--color-white),
+      inset 0 0 0 1px rgb(120 145 215 / 0.35),
+      0 1.25rem 2rem -1.125rem rgb(20 44 140 / 0.5);
+    will-change: transform;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sign-list button:hover .type-4 {
+    color: var(--color-blue-deep);
+  }
+}
+
+/* A phone has room for one, so it gets the one it would show. */
+@media (width < 40rem) {
+  .sign-stage {
+    --wide: min(28rem, 118vw, 74svh);
+  }
+
+  .sign-wide {
+    display: none;
+  }
+}
+
+@media (40rem <= width < 64rem) and (height > 32.5rem) {
+  .sign-list ul {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Side by side, with room at the corners for them to turn. */
+@media (width >= 64rem), (width >= 40rem) and (height <= 32.5rem) {
+  .sign {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(1.5rem, 5vw, 4.5rem);
+  }
+
+  .sign-show {
+    grid-area: 1 / 2 / 3;
+    align-self: center;
+  }
+
+  .sign-stage {
+    --wide: min(27.5rem, 27vw, 50svh);
+  }
+}
+
+/* Too short for the whole list, so the signs stay while it goes by. */
+@media (width >= 64rem) and (height < 47rem), (width >= 40rem) and (height <= 32.5rem) {
+  .sign-show {
+    position: sticky;
+    top: calc(var(--header) + 0.5rem);
+    align-self: start;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* They come round to face you as they come up the page. */
+    .sign-post {
+      animation: sign-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 42%;
+    }
+
+    .sign-wide {
+      --from: 62deg;
+    }
+
+    .sign-tall {
+      --from: -62deg;
+    }
+  }
+}
+
+@keyframes sign-in {
+  from {
+    transform: translateY(3rem) translateZ(calc(var(--w) / -2)) rotateY(var(--from)) translateZ(calc(var(--w) / 2));
+  }
+}
+
+/* ---------- A video, and its film (Film.tsx) ----------
+   The film runs round a drum that stands behind the page, so the middle of it is nearest. --w is how wide one
+   picture is, and --r how far it is from the middle of the drum: that, divided by 2 tan(360deg / 25 / 2). */
+.film {
+  --w: min(9.25rem, 25vw);
+  --r: calc(var(--w) * 3.958);
+  display: grid;
+  align-items: start;
+  gap: 2.5rem clamp(1.5rem, 4vw, 4rem);
+  padding-bottom: clamp(5rem, 13vh, 9.5rem);
+  scroll-margin-top: 1.5rem;
+}
+
+.film-tall {
+  max-width: 18.5rem;
+}
+
+.film-run {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  min-width: 0;
+
+  /* It needs scripts. */
+  .film:not([data-ready]) > & {
+    visibility: hidden;
+  }
+}
+
+.film-strip {
+  position: relative;
+  width: 100%;
+  height: calc(var(--w) * 0.92);
+  perspective: calc(var(--w) * 8);
+  perspective-origin: 50% -60%;
+
+  /* The picture that's on the screen. */
+  & > i {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(50% - 1px);
+    width: 2px;
+    border-radius: 1px;
+    background: var(--color-sun);
+  }
+}
+
+.film-drum {
+  position: absolute;
+  top: calc(var(--w) * 0.12);
+  left: calc(50% - var(--w) / 2);
+  width: var(--w);
+  height: calc(var(--w) * 0.72);
+  transform-origin: 50% 50% calc(var(--r) * -1);
+  transform-style: preserve-3d;
+
+  /* One picture's worth of it, with the holes along both edges. */
+  & > span {
+    --hole: linear-gradient(90deg, transparent 28%, rgb(160 184 255 / 0.55) 28% 72%, transparent 72%);
+    position: absolute;
+    inset: 0 -0.5px;
+    background:
+      var(--hole) 0 calc(var(--w) * 0.028) / calc(100% / 7) calc(var(--w) * 0.044) repeat-x,
+      var(--hole) 0 calc(100% - var(--w) * 0.028) / calc(100% / 7) calc(var(--w) * 0.044) repeat-x,
+      #040926;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+
+  & > span > i {
+    position: absolute;
+    inset: calc(var(--w) * 0.094) 1.5px;
+    background: var(--film) 0 0 / 600% 400% no-repeat;
+  }
+}
+
+.shot {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  transition: transform 0.16s var(--ease-settle);
+
+  & > span {
+    position: absolute;
+    bottom: 0.875rem;
+    left: 0.875rem;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: linear-gradient(150deg, rgb(255 255 255 / 0.95), rgb(205 219 255 / 0.85));
+    box-shadow:
+      inset 0 1px 0 var(--color-white),
+      0 0.75rem 1.25rem -0.5rem rgb(4 9 38 / 0.7);
+    color: var(--color-blue-deep);
+    transition: transform 0.2s var(--ease-settle);
+  }
+
+  &:active {
+    transform: scale(0.985);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .shot:hover > span {
+    transform: scale(1.1);
+  }
+}
+
+@media (width < 64rem) {
+  /* Out to the edges of the screen. */
+  .film-strip {
+    width: calc(100% + 2 * var(--edge));
+    overflow: hidden;
+    overflow: clip;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+}
+
+@media (width >= 64rem) {
+  .film {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 18.5rem);
+    grid-template-rows: auto 1fr;
+    row-gap: 1.5rem;
+  }
+
+  .film-tall {
+    grid-area: 1 / 2 / 3;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* It winds on as it comes up the page. */
+    .film-strip {
+      view-timeline: --film;
+    }
+
+    .film-drum {
+      animation: film-in linear both;
+      animation-timeline: --film;
+      animation-range: entry 0% cover 16%;
+    }
+  }
+}
+
+@keyframes film-in {
+  from {
+    rotate: y 64deg;
+  }
+}
+
+/* ---------- Pages you turn (Booklet.tsx) ----------
+   The spine is the left edge of .booklet-body, and stands in the middle of the table once it's open. */
+.booklet {
+  --w: min(24rem, 74vw, 60svh);
+  display: grid;
+  justify-items: center;
+  gap: 2.75rem;
+}
+
+.booklet-table {
+  width: 100%;
+  perspective: 105rem;
+  perspective-origin: 50% 20%;
+
+  & img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.booklet-body {
+  position: relative;
+  left: 50%;
+  width: var(--w);
+  aspect-ratio: 816 / 1056;
+  transform: rotateX(15deg) rotateZ(-3.5deg) translate3d(calc(var(--w) * -0.5), 0, 0);
+  transform-origin: 0 50%;
+  transform-style: preserve-3d;
+
+  /* Its shadow: under the back of it, and under the cover once that's open. */
+  & > i {
+    position: absolute;
+    inset: 4% 3% -4% 0;
+    background: rgb(20 44 140 / 0.55);
+    filter: blur(1.5rem);
+    transform: translateZ(-2px);
+  }
+
+  & > i + i {
+    inset: 4% 0 -4% 3%;
+    opacity: calc((var(--turned, 0) - 0.5) * 2);
+    transform: translate3d(-100%, 0, -2px);
+  }
+}
+
+.booklet-page {
+  position: absolute;
+  inset: 0;
+  background: var(--color-white);
+
+  /* The dip by the spine. */
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgb(11 19 68 / 0.3), rgb(11 19 68 / 0.07) 5%, transparent 14%);
+  }
+
+  /* What the cover throws on it as it goes over. */
+  &::after {
+    background: linear-gradient(90deg, rgb(11 19 68 / 0.75), transparent 85%);
+    opacity: calc(min(var(--turned, 0) * 2.4, (1 - var(--turned, 0)) * 1.4));
+  }
+}
+
+.booklet-strip {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 100%;
+  width: 100%;
+  transform-origin: 0 50%;
+  transform-style: preserve-3d;
+
+  .booklet-body > & {
+    left: 0;
+    width: calc(var(--w) / 9);
+    /* Clear of the page under it. */
+    translate: 0 0 0.75px;
+  }
+}
+
+/* The leaf when it's flat, one way or the other. */
+.booklet-sheet {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(0.75px);
+
+  & + & {
+    transform: translate3d(-100%, 0, 0.75px);
+
+    /* The dip by the spine. */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(270deg, rgb(11 19 68 / 0.2), rgb(11 19 68 / 0.05) 5%, transparent 14%);
+    }
+  }
+}
+
+.booklet-body:not([data-flat=""]) > .booklet-strip,
+.booklet-body:not([data-flat="shut"]) > .booklet-sheet,
+.booklet-body[data-flat="shut"] > .booklet-sheet + .booklet-sheet {
+  visibility: hidden;
+}
+
+.booklet-body[data-flat="open"] > .booklet-sheet + .booklet-sheet {
+  visibility: visible;
+}
+
+/* Each strip shows its own ninth of the page, and a little of the next, so no light gets through. */
+.booklet-front,
+.booklet-back {
+  position: absolute;
+  inset: 0 -1.5px 0 0;
+  overflow: hidden;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+
+  .booklet-table & img {
+    position: absolute;
+    top: 0;
+    left: calc(var(--i) * var(--w) / -9);
+    width: var(--w);
+    max-width: none;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #0b1344;
+    opacity: var(--front, 0);
+  }
+}
+
+.booklet-back {
+  transform: rotateY(180deg);
+
+  .booklet-table & img {
+    left: calc((8 - var(--i)) * var(--w) / -9 + 1.5px);
+  }
+
+  &::after {
+    opacity: var(--back, 0);
+  }
+}
+
+/* ---------- Posts in a fan (PostFan.tsx) ----------
+   --o is how many places each one is from the front: -1 is the one on the left. */
+.fan {
+  --w: min(21rem, 64vw, 54svh);
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+  margin-inline: calc(var(--edge) * -1);
+  overflow-x: clip;
+
+  & > ul {
+    position: relative;
+    width: 100%;
+    height: calc(var(--w) * 1.25 + 8.5rem);
+    perspective: 75rem;
+    perspective-origin: 50% 38%;
+  }
+
+  & li {
+    --far: max(var(--o), var(--o) * -1);
+    position: absolute;
+    z-index: calc(12 - var(--far) * 4);
+    top: 0;
+    left: 50%;
+    width: var(--w);
+    margin-left: calc(var(--w) * -0.5);
+    transform: translate3d(calc(var(--o) * var(--w) * 0.76), 0, calc(var(--far) * -8rem))
+      rotateY(calc(clamp(-1, var(--o), 1) * -34deg));
+
+    & img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: var(--radius-md);
+      box-shadow: 0 2.25rem 2.75rem -1.5rem rgb(20 44 140 / 0.6);
+    }
+
+    & p {
+      margin-top: 1.25rem;
+      color: var(--tone-quiet);
+      line-height: 1.45;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    &[data-front] p {
+      opacity: 1;
+    }
+
+    &:not([data-front]) {
+      cursor: pointer;
+    }
+  }
+
+  & .turner {
+    justify-self: center;
+  }
+}
+
+/* ---------- A card that turns over (FlipCard.tsx) ---------- */
+.flip {
+  display: grid;
+  justify-items: center;
+  gap: 1.75rem;
+}
+
+.flip-stage {
+  container-type: inline-size;
+  width: min(100%, 38rem, 125svh);
+  padding: 1.25rem clamp(0.25rem, 2vw, 1.5rem);
+  perspective: 75rem;
+}
+
+.flip-card {
+  position: relative;
+  aspect-ratio: 1050 / 600;
+  border-radius: 0.5rem;
+  transform: rotateX(9deg) rotateY(-14deg) rotateZ(-3deg);
+
+  &.solid {
+    --deep: 0.25rem;
+    --side: #d8b51f;
+  }
+
+  & > div {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+
+    & img {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* The light off it. */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: -20% -10%;
+      background: linear-gradient(104deg, transparent 32%, rgb(255 255 255 / 0.5) 49%, transparent 64%);
+      transform: translateX(calc(var(--light, -1) * 90%));
+    }
+  }
+
+  & > div:first-of-type {
+    box-shadow: 0 2.75rem 3rem -1.75rem rgb(20 44 140 / 0.6);
+  }
+
+  & > div:last-of-type {
+    transform: translateZ(calc(var(--deep) * -1)) rotateY(180deg);
+    box-shadow: 0 2.75rem 3rem -1.75rem rgb(20 44 140 / 0.6);
+
+    &::after {
+      background: linear-gradient(104deg, transparent 32%, rgb(180 195 255 / 0.28) 49%, transparent 64%);
+    }
+  }
+}
+
+/* ---------- Wires that bend into the logo (BendWires.tsx) ---------- */
+.bend-stage {
+  position: relative;
+  container-type: inline-size;
+  overflow: hidden;
+  /* The wires run off the bottom of it. How much of them shows doesn't matter. */
+  aspect-ratio: 128 / 72;
+  border-radius: var(--radius-lg);
+  background: #ffe14a;
+  box-shadow: var(--tone-depth);
+  color: #0e0f12;
+
+  & > svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    fill: none;
+    stroke-linejoin: round;
+  }
+}
+
+.bend-wire path {
+  stroke: currentColor;
+  stroke-width: 8;
+
+  &[data-spark] {
+    stroke: #fff;
+  }
+}
+
+@media (width >= 64rem), (width >= 40rem) and (orientation: landscape) {
+  .bend-stage {
+    aspect-ratio: 128 / 61;
+  }
+}
+
+/* Round and lit while they're wires. Flat once they're the logo. */
+.bend-shine path {
+  stroke: rgb(255 255 255 / 0.32);
+  stroke-width: 1.7;
+  translate: -0.9px -1.5px;
+
+  &[data-spark] {
+    stroke: rgb(20 40 110 / 0.2);
+    stroke-width: 2.4;
+    translate: 1.2px 1.9px;
+  }
+}
+
+.bend-shadow path {
+  stroke: rgb(150 110 0 / 0.4);
+  stroke-width: 8;
+  translate: 1.6px 3px;
+}
+
+.bend-tip path {
+  stroke: #c96f35;
+  stroke-width: 4.4;
+}
+
+.bend-strap rect {
+  fill: var(--color-blue);
+  stroke: rgb(9 18 68 / 0.35);
+  stroke-width: 0.5;
+}
+
+.bend :is(.bend-shine, .bend-shadow, .bend-strap, .bend-grip) {
+  transition: opacity 0.35s;
+}
+
+.bend[data-done] :is(.bend-shine, .bend-shadow, .bend-strap, .bend-grip) {
+  opacity: 0;
+}
+
+.bend-grip {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: max(3.25rem, 9cqw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-white);
+  box-shadow:
+    0 0 0 0.25rem var(--color-blue),
+    0 0.75rem 1.25rem 0.125rem rgb(9 18 68 / 0.45);
+  color: var(--color-blue-deep);
+  cursor: grab;
+  touch-action: none;
+  translate: -50% -50%;
+  user-select: none;
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  & svg {
+    width: 50%;
+  }
+
+  .bend[data-done] & {
+    pointer-events: none;
+  }
+}
+
+.bend-name {
+  position: absolute;
+  top: 7cqw;
+  right: 6cqw;
+  font-size: 10.5cqw;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.96;
+  text-align: right;
+  opacity: 0;
+  transform: translate3d(2.5cqw, 0, 0);
+
+  .bend[data-done] & {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.3s 0.12s,
+      transform 0.6s 0.12s var(--ease-settle);
+  }
+}
+
+.bend-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2.5rem;
+  margin-top: 1.5rem;
+
+  & label {
+    flex: 1 1 14rem;
+    max-width: 30rem;
+    font-weight: 560;
+  }
+}
+
+/* ---------- An edit by email (SendPhoto.tsx) ---------- */
+.send {
+  position: relative;
+  display: grid;
+  gap: 2.5rem clamp(1.5rem, 3vw, 3rem);
+  perspective: 80rem;
+}
+
+/* The email, with the answer on the back of it. */
+.send-card {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.75s cubic-bezier(0.5, 0, 0.15, 1);
+
+  .send[data-step="up"] & {
+    transform: rotateY(180deg);
+    transition-delay: 0.7s;
+  }
+
+  & > div {
+    grid-area: 1 / 1;
+    padding: 1.5rem;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+
+  & > div:last-child {
+    display: grid;
+    align-content: center;
+    transform: rotateY(180deg);
+  }
+}
+
+.send-mail {
+  align-self: center;
+
+  & > button {
+    margin-top: 1.5rem;
+  }
+}
+
+.send-files {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 9rem));
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+
+  & li {
+    overflow: hidden;
+    aspect-ratio: 3 / 2;
+    border-radius: 0.5rem;
+    background: var(--color-stone);
+  }
+
+  & img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* The same photo again, up close, where there's only stone. */
+  & li:last-child img {
+    scale: 3.6;
+    transform-origin: 27% 96%;
+  }
+
+  .send[data-step="going"] & li:first-child img {
+    visibility: hidden;
+  }
+}
+
+.send-phone {
+  justify-self: center;
+  width: min(100%, 19.5rem);
+  padding: 0.5rem;
+  border-radius: 2.5rem;
+  background: #0a0d1c;
+  box-shadow: var(--tone-depth);
+
+  & > div {
+    height: 33rem;
+    overflow: hidden;
+    padding: 1.25rem 1.125rem 0;
+    border-radius: 2rem;
+    background: var(--color-white);
+  }
+
+  & img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    border-radius: 0.625rem;
+    object-fit: cover;
+  }
+
+  & .type-3 {
+    margin-bottom: 1rem;
+  }
+
+  & .type-4 {
+    margin-top: 0.75rem;
+  }
+}
+
+.send-name {
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.875rem;
+  border-bottom: 1px solid var(--tone-rule);
+  color: #1f5f2c;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Room opens up for it at the top, and what was there moves down. */
+.send-new {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+
+  & > div {
+    min-height: 0;
+    overflow: hidden;
+
+    &::after {
+      content: "";
+      display: block;
+      height: 1.5rem;
+    }
+  }
+
+  .send:not([data-step="draft"]) & {
+    grid-template-rows: 1fr;
+    transition: grid-template-rows 0.7s 0.25s cubic-bezier(0.5, 0, 0.15, 1);
+  }
+
+  .send[data-step="up"] & {
+    visibility: visible;
+  }
+
+  /* The words, once the photo's there. */
+  & p {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  .send[data-step="up"] & p {
+    clip-path: inset(0);
+    transition: clip-path 0.5s linear;
+  }
+
+  .send[data-step="up"] & p + p {
+    transition-delay: 0.3s;
+  }
+}
+
+.send-fly {
+  position: absolute;
+  z-index: 3;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  border-radius: 0.625rem;
+  box-shadow: 0 2rem 2.5rem -1rem rgb(9 18 68 / 0.55);
+  visibility: hidden;
+  pointer-events: none;
+
+  & img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .send[data-step="going"] & {
+    visibility: visible;
+  }
+}
+
+@media (width >= 48rem) {
+  .send {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .send-phone {
+    width: 19.5rem;
+  }
+}
+
+/* ---------- A search to change (TrySearch.tsx) ---------- */
+.try-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 3.75rem;
+  margin-top: 0.75rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 2rem;
+  background: linear-gradient(180deg, #e6eeff, #f4f8ff);
+  box-shadow:
+    inset 0 0 0 1px rgb(120 145 215 / 0.4),
+    inset 0 0.375rem 0.75rem -0.25rem rgb(40 70 170 / 0.25);
+
+  & i {
+    width: 2px;
+    height: 1.15em;
+    margin-left: 0.125rem;
+    background: var(--color-blue);
+    opacity: 0;
+  }
+
+  .try[data-busy] & i {
+    opacity: 1;
+  }
+}
+
+.try-picks {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+
+  & legend {
+    margin-bottom: 0.5rem;
+    color: var(--tone-quiet);
+  }
+
+  & .choices {
+    gap: 0.375rem;
+  }
+
+  & .choices span {
+    padding-inline: clamp(0.75rem, 1.4vw, 1.0625rem);
+    font-size: clamp(0.9375rem, 1.2vw, 1.0625rem);
+  }
+}
+
+/* A sheet that hangs from the search and swings up with each new one. */
+.try-page {
+  display: grid;
+  margin: 2rem -0.5rem 0;
+  perspective: 60rem;
+  perspective-origin: 50% 0;
+}
+
+.try-result {
+  min-height: 15.5rem;
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  background: linear-gradient(170deg, var(--color-white), #f5f8ff);
+  box-shadow:
+    0 0 0 1px rgb(120 145 215 / 0.3),
+    0 2rem 2.5rem -1.5rem rgb(20 44 140 / 0.45);
+  transform: rotateX(calc(var(--lean-y, 0) * -3deg)) rotateY(calc(var(--lean-x, 0) * 4deg));
+  transform-origin: 50% 0;
+}
+
+/* Marked with a pen, wherever it says what was searched for. */
+.try-mark {
+  background: linear-gradient(rgb(43 80 255 / 0.17) 0 0) 0 88% / 0 0.42em no-repeat;
+  transition: background-size 0.45s var(--ease-settle);
+
+  &[data-on] {
+    background-size: 100% 0.42em;
+  }
+
+  .try-profile &[data-on] {
+    color: var(--tone-strong);
+    font-weight: 600;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .try-result {
+    animation: try-up 0.55s var(--ease-settle);
+    transition:
+      opacity 0.18s,
+      rotate 0.3s var(--ease-settle);
+  }
+
+  .try-result .try-mark {
+    animation: try-mark 0.45s 0.3s var(--ease-settle) backwards;
+  }
+
+  .try[data-busy] .try-result {
+    opacity: 0.35;
+    rotate: x -16deg;
+  }
+}
+
+@keyframes try-up {
+  from {
+    opacity: 0;
+    rotate: x -62deg;
+  }
+}
+
+@keyframes try-mark {
+  from {
+    background-size: 0 0.42em;
+  }
+}
+
+/* ---------- With less motion, things are just where they end up ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .booklet-body,
+  .flip-card {
+    transform: none;
+  }
+
+  .booklet-body {
+    transform: translate3d(calc(var(--w) * -0.5), 0, 0);
+  }
+
+  .fan li p,
+  .bend *,
+  .send *,
+  .try * {
+    transition: none !important;
+  }
+}

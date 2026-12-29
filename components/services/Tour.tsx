@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import ExampleLink from "@/components/examples/ExampleLink";
 import TourStage from "@/components/services/TourStage";
 import CheckItem from "@/components/ui/CheckItem";
 import type { WebsitePart } from "@/data/services";
@@ -37,6 +38,9 @@ export default function Tour({
               <CheckItem key={point}>{curly(point)}</CheckItem>
             ))}
           </ul>
+          <p className="type-body mt-6">
+            <ExampleLink of={part.id} />
+          </p>
           {notes[part.id] ? <p className="type-small mt-7 text-quiet">{notes[part.id]}</p> : null}
         </section>
       ))}

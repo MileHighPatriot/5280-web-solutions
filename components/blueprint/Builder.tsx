@@ -341,7 +341,9 @@ export default function Builder({
                   <p className="bp-help md:hidden">Use the arrows to reorder sections. There are more to add below.</p>
                 </>
               ) : (
-                <p className="bp-help">Names, photos, and numbers here are placeholders. Yours go in.</p>
+                <p className="bp-help">
+                  The photos are stock photos, and the names and numbers are placeholders. Yours go in.
+                </p>
               )}
               <p id="bp-keys" className="sr-only">
                 Arrow keys move this section. Shift and arrow keys resize it. Delete removes it.

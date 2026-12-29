@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import TradeExamples from "@/components/examples/TradeExamples";
 import TradeStage from "@/components/industries/TradeStage";
 import Moved, { movedMeta } from "@/components/Moved";
 import PriceList from "@/components/PriceList";
 import Button from "@/components/ui/Button";
 import CheckItem from "@/components/ui/CheckItem";
 import { CloseIcon } from "@/components/ui/icons";
+import Layers from "@/components/ui/Layers";
 import SectionHead from "@/components/ui/SectionHead";
 import SiteCard from "@/components/work/SiteCard";
 import { industries, trades } from "@/data/industries";
@@ -85,10 +87,11 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
       <section aria-labelledby="needs" className="wrap section">
         <SectionHead
           id="needs"
+          size="type-mega"
           title="Built around how your customers decide."
           lede="Every site we build starts with what the people visiting it are actually trying to do."
         />
-        <ul className="mt-12 grid gap-x-12 gap-y-10 sm:mt-16 md:grid-cols-3">
+        <ul className="drawn mt-12 grid gap-x-12 gap-y-10 sm:mt-16 md:grid-cols-3">
           {industry.customerNeeds.map((need) => (
             <li key={need.title} className="border-t border-rule pt-6">
               <h3 className="type-3">{curly(need.title)}</h3>
@@ -98,16 +101,17 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
         </ul>
       </section>
 
-      <section aria-labelledby="included" className="bg-stone">
+      <section aria-labelledby="included" className="laying bay bg-stone">
         <div className="wrap section grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
           <div>
-            <h2 id="included" className="type-1">
+            <h2 id="included" className="type-1 grows">
               What we build into your site
             </h2>
             <p className="type-lede mt-6 max-w-[46ch] text-quiet">
               Plus everything every site gets: fast loading, built for phones, set up for Google, and a local developer
               who answers the phone.
             </p>
+            <Layers count={industry.mustHaves.length} className="mt-10" />
           </div>
           <ul className="type-lede grid content-start gap-5 lg:pt-3">
             {industry.mustHaves.map((item) => (
@@ -121,7 +125,7 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
         aria-labelledby="problems"
         className="wrap section grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]"
       >
-        <h2 id="problems" className="type-1">
+        <h2 id="problems" className="type-1 grows">
           Problems worth fixing
         </h2>
         <ul className="lg:pt-1">
@@ -165,7 +169,7 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
 
       <section aria-labelledby="fit" className="wrap section">
         <div className="mb-14 grid gap-x-16 gap-y-6 sm:mb-20 lg:grid-cols-[1.35fr_1fr] lg:items-end">
-          <h2 id="fit" className="type-1 max-w-[14ch]">
+          <h2 id="fit" className="type-1 grows max-w-[14ch]">
             {tier.name} is usually the right fit.
           </h2>
           <div>
@@ -189,6 +193,8 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
         </div>
         <PriceList pick={tier.id} />
       </section>
+
+      <TradeExamples trade={industry.slug} />
 
       <nav aria-labelledby="others" className="wrap pb-[clamp(5rem,13vh,9.5rem)]">
         <h2 id="others" className="type-2">

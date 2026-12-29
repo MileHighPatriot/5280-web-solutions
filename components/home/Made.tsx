@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import ExampleLink from "@/components/examples/ExampleLink";
 import DeckStarter from "@/components/home/DeckStarter";
 import Planned from "@/components/Planned";
 import Chain from "@/components/services/Chain";
@@ -23,7 +24,7 @@ const Picture = ({ src, w, h, size }: { src: string; w: number; h: number; size:
 /** One for each service in `otherServices` (data/services.ts), by its id. */
 const samples: Partial<Record<ServiceId, Sample>> = {
   estimators: { art: <Picture src="estimator.webp" w={1452} h={1000} size="w-[84%] h-auto rounded-md" /> },
-  configurators: { tone: "slate", art: <Picture src="pavilion.webp" w={1160} h={940} size="w-[92%] h-auto" /> },
+  configurators: { tone: "slate", art: <Picture src="doors.webp" w={1160} h={940} size="w-[84%] h-auto rounded-md" /> },
   "case-studies": { tone: "stone", art: <Picture src="profile.webp" w={1000} h={1300} size="h-[90%] w-auto" /> },
   "marketing-packages": {
     tone: "stone",
@@ -90,6 +91,9 @@ export default function Made() {
                     <Planned when={line.planned} className="ml-2" />
                   </span>
                 ))}
+              </p>
+              <p>
+                <ExampleLink of={service.id} />
               </p>
               <p className="type-small text-quiet">
                 <Keep>{`Shown: ${shown[service.id]}`}</Keep>

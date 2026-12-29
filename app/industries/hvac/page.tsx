@@ -42,7 +42,7 @@ export default function HvacPage() {
 
       <section aria-labelledby="no-heat">
         <div className="wrap section">
-          <h2 id="no-heat" className="type-1 mb-14">
+          <h2 id="no-heat" className="type-1 grows mb-14">
             Built for the no-heat call.
           </h2>
           <TradePoints
@@ -64,9 +64,9 @@ export default function HvacPage() {
         </div>
       </section>
 
-      <section aria-labelledby="problems" className="bg-stone">
+      <section aria-labelledby="problems" className="bay night azure">
         <div className="wrap section">
-          <h2 id="problems" className="type-1 mb-14 max-w-[18ch]">
+          <h2 id="problems" className="type-1 grows mb-14 max-w-[18ch]">
             What I keep running into on HVAC sites
           </h2>
           <TradePoints
@@ -108,7 +108,7 @@ export default function HvacPage() {
             </div>
           </div>
           <div>
-            <h2 id="example" className="type-1">
+            <h2 id="example" className="type-1 grows">
               {example.example}
             </h2>
             <p className="mt-4 text-quiet">An example we made up</p>
@@ -126,7 +126,7 @@ export default function HvacPage() {
 
       <section aria-labelledby="plans" className="wrap section">
         <div className="mb-12 grid gap-x-16 gap-y-6 lg:grid-cols-[1.35fr_1fr] lg:items-end">
-          <h2 id="plans" className="type-1">
+          <h2 id="plans" className="type-1 grows">
             Turn one&#8209;time calls into yearly plans
           </h2>
           <p className="type-lede">

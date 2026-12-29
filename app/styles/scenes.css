@@ -1,0 +1,847 @@
+/* Scenes that move with the scroll, on the pages that have no 3D drawing of their own. All CSS: the
+   browser runs them off the main thread, and nothing is hidden waiting for a script. Everything is
+   in its finished place by default. What moves is inside @supports and prefers-reduced-motion.
+
+   Every piece of a 3D scene carries its whole place in its own transform, right under the element
+   with the perspective, so nothing depends on preserve-3d. To check these in Safari's engine, look
+   at a real window: Playwright's WebKit screenshots leave out CSS perspective and look flat. */
+
+@property --tip {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 48deg;
+}
+
+/* How far the end of the hall is from the middle of the screen. */
+@property --aside {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --below {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+/* Whoever's looking around the hall faces front again by the time they're at the door. */
+@property --around {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+@property --spin {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: -27deg;
+}
+
+/* ---------- /examples/: a hallway of examples (components/examples/Hall.tsx) ----------
+   Sizes are in --u. Pairs of frames hang --gap apart, and the eye travels --walk down the hall. */
+.hall {
+  --u: max(1vw, 0.62svh);
+  --half: 41;
+  --gap: 50;
+  --eye: 90;
+  --walk: calc((var(--pairs) * var(--gap) + 34) * var(--u));
+  position: relative;
+}
+
+.hall-dark {
+  position: absolute;
+  inset: 0;
+}
+
+/* The first list on the page, which the doorway opens onto. */
+.hall-out {
+  position: relative;
+  padding-top: clamp(4rem, 10vh, 7rem);
+}
+
+.hall-pin {
+  position: relative;
+  height: 100svh;
+  min-height: 34rem;
+  margin-top: calc(var(--header) * -1);
+  overflow: hidden;
+  overflow: clip;
+  background: radial-gradient(46vw 60svh at 69% 50%, #2a4fe0 0%, #162a96 46%, transparent 100%) var(--color-ink);
+}
+
+.hall-view {
+  position: absolute;
+  inset: 0;
+  --aside: 19vw;
+  perspective: calc(var(--eye) * var(--u));
+  perspective-origin: calc(50% + var(--aside)) calc(50% + var(--below));
+}
+
+.hall-frame,
+.hall-door {
+  position: absolute;
+  top: calc(50% + var(--below));
+  left: calc(50% + var(--aside));
+  display: block;
+  /* Looking around turns all of it about the eye, which is this far in front of the screen. Each --z
+     takes that back off. */
+  translate: 0 0 calc(var(--eye) * var(--u));
+  rotate: y calc((var(--turn-x, 0deg) + var(--lean-x, 0) * 3deg) * var(--around));
+}
+
+.hall-frame {
+  --turn: 58deg;
+  --x: calc(var(--half) * var(--u) * -1);
+  --z: calc((var(--pair) * var(--gap) + 18 + var(--eye)) * var(--u) * -1);
+  width: calc(var(--u) * 44);
+  margin: calc(var(--u) * -14.5) 0 0 calc(var(--u) * -22);
+  border-radius: calc(var(--u) * 0.9);
+  overflow: hidden;
+  background: var(--color-raised);
+  box-shadow: 0 0 0 calc(var(--u) * 0.12) rgb(237 243 255 / 0.22);
+  transform: translate3d(var(--x), 0, var(--z)) rotateY(var(--turn));
+}
+
+.hall-frame[data-side="right"] {
+  --turn: -58deg;
+  --x: calc(var(--half) * var(--u));
+}
+
+.hall-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1280 / 800;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* The way out: the same paper as the page it opens onto. */
+.hall-door {
+  width: calc(var(--u) * 44);
+  height: calc(var(--u) * 62);
+  margin: calc(var(--u) * -31) 0 0 calc(var(--u) * -22);
+  background: var(--color-paper);
+  box-shadow: 0 0 calc(var(--u) * 40) calc(var(--u) * 6) rgb(157 176 255 / 0.5);
+  --turn: 0deg;
+  --x: 0px;
+  --z: calc(var(--walk) * -1 + var(--u) * (74 - var(--eye)));
+  transform: translateZ(var(--z));
+}
+
+.hall-head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* A hair short of the window, so the bar along the top goes by .hall-dark instead. */
+  width: min(43rem, 100% - 1px);
+  background: none;
+  height: 100%;
+  padding: var(--header) 0 2rem var(--edge);
+  pointer-events: none;
+
+  & a {
+    pointer-events: auto;
+  }
+}
+
+.hall-turner {
+  position: absolute;
+  z-index: 2;
+  right: var(--edge);
+  bottom: clamp(1rem, 4svh, 2.25rem);
+}
+
+/* The wall behind the words stays dark enough to read them on. */
+.hall-pin::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--color-ink) 24%, rgb(9 18 68 / 0.82) 42%, transparent 62%);
+  pointer-events: none;
+}
+
+.hall-head .type-lede {
+  max-width: 27em;
+  margin-top: 1.5rem;
+}
+
+.hall-head > div {
+  margin-top: 2rem;
+}
+
+@media (width < 64rem) and (not ((orientation: landscape) and (height <= 32.5rem))) {
+  /* Any closer together, and the last picture still sticks in at the side once you're through the door. */
+  .hall {
+    --half: 38;
+  }
+
+  .hall-pin {
+    background: radial-gradient(90vw 36svh at 50% 74%, #2a4fe0 0%, #162a96 46%, transparent 100%) var(--color-ink);
+  }
+
+  .hall-pin::after {
+    background: linear-gradient(var(--color-ink) 46%, transparent 66%);
+  }
+
+  .hall-view {
+    --aside: 0px;
+    --below: 25svh;
+  }
+
+  .hall-head {
+    justify-content: flex-start;
+    width: calc(100% - 1px);
+    padding: calc(var(--header) + 1.75rem) var(--edge) 0;
+  }
+
+  .hall-head .type-hero {
+    --cap: 7.6svh;
+  }
+
+  .hall-turner {
+    right: 50%;
+    translate: 50% 0;
+  }
+}
+
+/* It moves out of the way of the call bar (components/MobileBar.tsx) while that's there. */
+@media (width < 40rem) {
+  .hall-turner {
+    transition: translate 0.3s var(--ease-settle);
+
+    :root:has([aria-label="Quick contact"]:not([inert])) & {
+      translate: 50% calc(-4rem - env(safe-area-inset-bottom));
+    }
+  }
+}
+
+/* A phone on its side. */
+@media (orientation: landscape) and (height <= 32.5rem) {
+  .hall-pin {
+    min-height: 0;
+  }
+
+  .hall-head {
+    width: 50%;
+    padding-block: var(--header) 0.75rem;
+
+    & .type-hero {
+      --cap: min(9.5svh, 4.3vw);
+    }
+
+    & .type-lede {
+      margin-top: 1rem;
+    }
+
+    & > div {
+      margin-top: 1.125rem;
+    }
+  }
+
+  .hall-pin::after {
+    background: linear-gradient(90deg, var(--color-ink) 46%, transparent 68%);
+  }
+}
+
+/* ---------- /free-website-check/: one site, taken apart (components/check/Look.tsx) ---------- */
+.look {
+  --u: min(0.56vw, 0.92svh, 9px);
+  overflow-x: clip;
+  padding: clamp(4rem, 10vh, 7rem) var(--edge);
+  background: radial-gradient(60vw 80svh at 72% 46%, #2340c4 0%, #16288f 42%, transparent 78%) no-repeat var(--color-ink);
+}
+
+.look-pin {
+  display: grid;
+  gap: 3rem;
+}
+
+.look-stage {
+  position: relative;
+  height: calc(var(--u) * 84);
+  perspective: calc(var(--u) * 260);
+}
+
+/* They all turn around the middle of the stage, wherever they lie. */
+.look-page,
+.look-piece {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin: var(--my) 0 0 var(--mx);
+  transform-origin: calc(var(--mx) * -1) calc(var(--my) * -1);
+  transform: rotateX(var(--tip)) rotateZ(var(--spin)) translateZ(var(--lift, 0px));
+}
+
+.look-page {
+  width: calc(var(--u) * 92);
+  --mx: calc(var(--u) * -46);
+  --my: calc(var(--u) * -24.75);
+  border-radius: calc(var(--u) * 1.4);
+  background: #2340c4;
+  box-shadow: 0 calc(var(--u) * 3) calc(var(--u) * 5) calc(var(--u) * -1.5) rgb(2 5 32 / 0.8);
+
+  & img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: inherit;
+  }
+
+  & i {
+    position: absolute;
+    inset: 0 -3%;
+    display: none;
+  }
+
+  & i::before {
+    content: "";
+    position: absolute;
+    inset: -1px 0 auto;
+    height: calc(var(--u) * 0.7);
+    border-radius: 99px;
+    background: var(--color-sky);
+    box-shadow: 0 calc(var(--u) * 0.4) calc(var(--u) * 5) calc(var(--u) * 0.6) var(--color-blue);
+  }
+}
+
+.look-piece {
+  overflow: hidden;
+  border-radius: calc(var(--u) * 1.4);
+  box-shadow: calc(var(--u) * -1.2) calc(var(--u) * 1.6) 0 rgb(13 14 16 / 0.55);
+}
+
+.look-google,
+.look-call {
+  background: var(--color-pane);
+  line-height: 1.3;
+}
+
+.look-google {
+  width: calc(var(--u) * 50);
+  --mx: calc(var(--u) * -44);
+  --my: calc(var(--u) * -21);
+  --lift: calc(var(--u) * 12);
+  padding: calc(var(--u) * 2.4) calc(var(--u) * 2.8);
+  font-size: calc(var(--u) * 2.2);
+
+  & p:nth-child(2) {
+    margin-block: 0.15em 0.2em;
+    color: var(--color-blue-deep);
+    font-size: 1.5em;
+    font-weight: 560;
+  }
+}
+
+.look-phone {
+  width: calc(var(--u) * 21);
+  --mx: calc(var(--u) * 17);
+  --my: calc(var(--u) * -22);
+  --lift: calc(var(--u) * 22);
+  border: calc(var(--u) * 0.7) solid var(--color-pit);
+  border-radius: calc(var(--u) * 3);
+
+  & img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+.look-call {
+  width: calc(var(--u) * 40);
+  --mx: calc(var(--u) * -14);
+  --my: calc(var(--u) * 13);
+  --lift: calc(var(--u) * 30);
+  padding: calc(var(--u) * 2.6);
+  font-size: calc(var(--u) * 2.5);
+  font-weight: 560;
+
+  & p:nth-child(2) {
+    margin-top: 0.7em;
+    padding: 0.6em;
+    border-radius: 99px;
+    background: var(--color-blue);
+    color: var(--color-white);
+    text-align: center;
+  }
+}
+
+.look-tell {
+  & dl {
+    display: grid;
+    gap: 1.75rem;
+    margin-block: 2.25rem;
+  }
+
+  & dd {
+    max-width: 34em;
+    margin-top: 0.5rem;
+  }
+}
+
+@media (width >= 64rem), (orientation: landscape) and (height <= 32.5rem) {
+  .look-pin {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+  }
+
+  .look-tell {
+    order: -1;
+  }
+}
+
+@media (width < 64rem) and (not ((orientation: landscape) and (height <= 32.5rem))) {
+  .look {
+    --u: min(0.98vw, 0.56svh);
+  }
+}
+
+/* ---------- /pricing/: each plan is a sheet (components/pricing/Plans.tsx) ---------- */
+.plan-sheets {
+  display: grid;
+  gap: 2rem;
+}
+
+.plan-sheet {
+  padding: clamp(1.5rem, 3.4vw, 3.25rem);
+  border-radius: var(--radius-xl);
+  background: var(--tone-sheet);
+  box-shadow: var(--tone-depth);
+}
+
+/* ---------- The next example, at the end of each one ---------- */
+.next-pic {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--tone-depth);
+
+  & img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+/* A last example with nobody beside it lies across the row. */
+@media (min-width: 64rem) {
+  .work-list .work-item:last-child:nth-child(odd) {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+    column-gap: clamp(2rem, 4vw, 4rem);
+  }
+}
+
+/* ---------- What moves ---------- */
+@supports (animation-timeline: view()) and (animation-range: contain 0% contain 100%) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* The hall. */
+    .hall {
+      height: 420svh;
+      view-timeline: --hall;
+    }
+
+    .hall-dark {
+      bottom: 196svh;
+    }
+
+    /* The first list is already standing in the doorway as you step through, so there's no empty page
+       to cross. Until then it's under your hand but out of sight, so it lets the hall be turned. */
+    .hall-out {
+      z-index: 1;
+      margin-top: -165svh;
+      transform-origin: 50% 40svh;
+      animation: room-arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 55svh entry 71svh;
+    }
+
+    /* Each of these is on its own: two in one rule come out of the build lasting no time at all. */
+    .hall-pin {
+      position: sticky;
+      top: 0;
+      animation: hall-front ease-in-out both;
+      animation-timeline: --hall;
+      animation-range: contain 40% contain 56%;
+    }
+
+    .hall-view {
+      animation: hall-center ease-in-out both;
+      animation-timeline: --hall;
+      animation-range: contain 2% contain 24%;
+    }
+
+    .hall-frame,
+    .hall-door {
+      animation: hall-walk linear both;
+      animation-timeline: --hall;
+      animation-range: contain 0% contain 72%;
+    }
+
+    .hall-pin::after {
+      animation: scene-leave linear both;
+      animation-timeline: --hall;
+      animation-range: contain 6% contain 22%;
+    }
+
+    /* It goes before the doorway opens onto the page. */
+    .hall-turner {
+      animation: hall-turner linear both;
+      animation-timeline: --hall;
+      animation-range: contain 46% contain 56%;
+    }
+
+    .hall-head {
+      animation: hall-head linear both;
+      animation-timeline: --hall;
+      animation-range: contain 4% contain 17%;
+    }
+
+    /* The site being checked. */
+    .look {
+      height: 440svh;
+      padding-block: 0;
+      background: var(--color-ink);
+      view-timeline: --look;
+    }
+
+    .look-pin {
+      position: sticky;
+      top: var(--header);
+      height: calc(100svh - var(--header));
+      margin-inline: calc(var(--edge) * -1);
+      padding-inline: var(--edge);
+      overflow: hidden;
+      overflow: clip;
+      background: radial-gradient(60vw 80svh at 72% 46%, #2340c4 0%, #16288f 42%, transparent 78%) no-repeat
+        var(--color-ink);
+    }
+
+    .look-stage {
+      animation: look-turn linear both;
+      animation-timeline: --look;
+      animation-range: entry 40% contain 100%;
+    }
+
+    .look-page img {
+      animation: look-load linear both;
+      animation-timeline: --look;
+      animation-range: entry 70% contain 16%;
+    }
+
+    .look-page i {
+      display: block;
+      animation: look-scan linear both;
+      animation-timeline: --look;
+      animation-range: entry 70% contain 16%;
+    }
+
+    .look-piece {
+      --from: 25%;
+      animation: look-lift cubic-bezier(0.3, 0, 0.2, 1) both;
+      animation-timeline: --look;
+      animation-range: contain var(--from) contain calc(var(--from) + 14%);
+    }
+
+    .look-phone {
+      --from: 47%;
+    }
+
+    .look-call {
+      --from: 70%;
+    }
+
+    .look-tell dl {
+      display: grid;
+    }
+
+    .look-tell dl > div {
+      --from: -10%;
+      --to: 25%;
+      grid-area: 1 / 1;
+      animation: look-say linear both;
+      animation-timeline: --look;
+      animation-range: contain var(--from) contain var(--to);
+    }
+
+    .look-tell dl > :nth-child(2) {
+      --from: 25%;
+      --to: 49%;
+    }
+
+    .look-tell dl > :nth-child(3) {
+      --from: 49%;
+      --to: 73%;
+    }
+
+    .look-tell dl > :nth-child(4) {
+      --from: 73%;
+      --to: 130%;
+    }
+
+    @media (width < 64rem) and (not ((orientation: landscape) and (height <= 32.5rem))) {
+      .look-pin {
+        grid-template-rows: minmax(0, 1fr) auto;
+        gap: 0;
+        padding-bottom: clamp(5.5rem, 13svh, 7rem);
+      }
+
+      .look-stage {
+        height: auto;
+      }
+
+      .look-tell dl {
+        gap: 0;
+        margin-block: 1rem;
+      }
+    }
+
+    /* The plans, each laid over the last where a whole one fits on the screen. */
+    @media (width >= 64rem) and (height >= 44rem) {
+      .plan-sheets {
+        grid-auto-rows: 1fr;
+        gap: 34svh;
+        view-timeline: --plans;
+      }
+
+      .plan-sheet {
+        position: sticky;
+        top: calc(var(--header) + 1.25rem + var(--n) * 0.9rem);
+        transform-origin: 50% 0;
+      }
+
+      .plan-sheet:not(:last-child) {
+        animation: sheet-back linear both;
+        animation-timeline: --plans;
+        animation-range: contain 14% contain 56%;
+      }
+
+      .plan-sheet:nth-child(2) {
+        animation-range: contain 60% contain 100%;
+      }
+    }
+
+    /* Pictures of examples tip up off the table. */
+    .work-grid .work-shot,
+    .next-pic {
+      transform-origin: 50% 100%;
+      animation: tip-up cubic-bezier(0.2, 0.6, 0.3, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 38%;
+    }
+
+    /* The posters are dealt off the first one in the row. */
+    .picker-group li,
+    .poster-row li {
+      position: relative;
+      animation: deal cubic-bezier(0.2, 0.6, 0.3, 1) both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 36%;
+    }
+
+    @media (width >= 40rem) {
+      .picker-group li:nth-child(3n + 1) {
+        --deal: 0;
+        z-index: 3;
+      }
+
+      .picker-group li:nth-child(3n + 2) {
+        --deal: 1;
+        z-index: 2;
+      }
+
+      .picker-group li:nth-child(3n) {
+        --deal: 2;
+        z-index: 1;
+      }
+    }
+
+    /* Questions, and the parts of the legal pages, unfold from the line above them. */
+    .faq,
+    .fold {
+      transform-origin: 50% 0;
+      animation: unfold cubic-bezier(0.2, 0.6, 0.3, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 16%;
+    }
+
+    /* Steps: the line between them is drawn as you reach each one. */
+    .drawn > li {
+      position: relative;
+      border-top-color: transparent;
+    }
+
+    .drawn > li::before {
+      content: "";
+      position: absolute;
+      inset: -1px 0 auto;
+      height: 2px;
+      background: var(--tone-accent);
+      transform-origin: 0 50%;
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: cover 8% cover 40%;
+    }
+
+    /* The phone on the heating and cooling page turns to face you. */
+    [aria-labelledby="example"] .phone {
+      animation: face-in cubic-bezier(0.2, 0.6, 0.3, 1) both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 42%;
+    }
+  }
+}
+
+@keyframes hall-walk {
+  to {
+    transform: translate3d(var(--x), 0, calc(var(--z) + var(--walk))) rotateY(var(--turn));
+  }
+}
+
+@keyframes hall-center {
+  to {
+    --aside: 0px;
+    --below: 0px;
+  }
+}
+
+@keyframes hall-head {
+  to {
+    opacity: 0;
+    transform: translateX(-4rem);
+    visibility: hidden;
+  }
+}
+
+@keyframes hall-front {
+  to {
+    --around: 0;
+  }
+}
+
+@keyframes room-arrive {
+  from {
+    opacity: 0;
+    transform: scale(0.93);
+    pointer-events: none;
+  }
+}
+
+@keyframes hall-turner {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes scene-leave {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes look-turn {
+  from {
+    --tip: 24deg;
+    --spin: -6deg;
+  }
+  30% {
+    --tip: 46deg;
+    --spin: -22deg;
+  }
+  to {
+    --tip: 50deg;
+    --spin: -34deg;
+  }
+}
+
+@keyframes look-load {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes look-scan {
+  from {
+    transform: none;
+  }
+  92% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+@keyframes look-lift {
+  from {
+    opacity: 0;
+    transform: rotateX(var(--tip)) rotateZ(var(--spin)) translateZ(0);
+  }
+  25% {
+    opacity: 1;
+  }
+}
+
+@keyframes look-say {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+  12%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-1.5rem);
+  }
+}
+
+@keyframes sheet-back {
+  to {
+    transform: perspective(1600px) rotateX(5deg) scale(0.93);
+  }
+}
+
+@keyframes tip-up {
+  from {
+    transform: perspective(1400px) rotateX(38deg) scale(0.94);
+  }
+}
+
+@keyframes deal {
+  from {
+    transform: translateX(calc(var(--deal, 0.12) * -104%)) rotate(calc(var(--deal, 0.7) * -4deg));
+  }
+}
+
+@keyframes unfold {
+  from {
+    transform: perspective(900px) rotateX(-42deg);
+  }
+}
+
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes face-in {
+  from {
+    transform: perspective(1500px) rotateY(34deg) rotateX(10deg) scale(0.94);
+  }
+}

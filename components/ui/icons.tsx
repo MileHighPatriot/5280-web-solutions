@@ -34,7 +34,7 @@ export const TextIcon = (props: Props) => (
 
 export const CheckIcon = (props: Props) => (
   <Icon {...props}>
-    <path d="m4 10.5 4 4L16.5 6" />
+    <path d="m4 10.5 4 4L16.5 6" pathLength={1} />
   </Icon>
 );
 
@@ -59,6 +59,12 @@ export const CloseIcon = (props: Props) => (
 export const ChevronIcon = (props: Props) => (
   <Icon {...props}>
     <path d="m5 7.5 5 5 5-5" />
+  </Icon>
+);
+
+export const PlayIcon = (props: Props) => (
+  <Icon {...props}>
+    <path d="M6.5 4v12l9.5-6Z" fill="currentColor" />
   </Icon>
 );
 

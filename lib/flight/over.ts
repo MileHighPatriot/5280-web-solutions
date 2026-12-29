@@ -13,6 +13,8 @@ import {
   smooth,
   wake,
 } from "@/lib/motion";
+import { createTurn } from "@/lib/turn";
+import { around } from "./around";
 import { createFlight, type Eye } from "./draw";
 import { type Box, type Flyer, fromStreets, lift, regroup } from "./lift";
 import { towns } from "./map";
@@ -21,7 +23,8 @@ import { createTags } from "./tags";
 
 /**
  * One city at night, on its own page (components/areas/CityTop.tsx): its lights come on, some of them
- * take off and spell something over it, and they change places when it changes. Scrolling flies you closer.
+ * take off and spell something over it, and they change places when it changes. Scrolling flies you closer,
+ * and dragging flies you around it.
  */
 
 const DEG = Math.PI / 180;
@@ -35,7 +38,7 @@ export async function runCity(root: HTMLElement, city: string, first: string, go
   const stage = root.querySelector<HTMLElement>(".city-stage")!;
   const canvas = stage.querySelector("canvas")!;
   const [sky, ground] = [".city-sky", ".city-ground"].map((part) => root.querySelector<HTMLElement>(part)!);
-  const covers = [...root.querySelectorAll<HTMLElement>(".city-words, .city-field")];
+  const covers = [...root.querySelectorAll<HTMLElement>(".city-words, .city-field, .city-turner")];
   const tags = createTags(stage);
   const calm = isCalm();
 
@@ -110,6 +113,7 @@ export async function runCity(root: HTMLElement, city: string, first: string, go
   let coasting = COASTING;
   let closer = 0;
   const lean = { x: 0, y: 0 };
+  const hold = createTurn(stage, { most: [62, 13], pull: 0.15, root });
 
   function draw(now: number) {
     pace.refit();
@@ -122,6 +126,7 @@ export async function runCity(root: HTMLElement, city: string, first: string, go
     const nearer = closer * 2.6;
     eye.x -= Math.sin(rest.turn) * nearer;
     eye.z += Math.cos(rest.turn) * nearer;
+    around(eye, approaches[city].back - nearer, hold.x, hold.y);
     eye.turn += lean.x * 2.2 * DEG;
     eye.x -= lean.x * 0.12 * Math.cos(eye.turn);
     eye.up -= lean.y * 0.05;
@@ -140,14 +145,15 @@ export async function runCity(root: HTMLElement, city: string, first: string, go
     lean.x = mix(lean.x, toX, ease(dt, 3));
     lean.y = mix(lean.y, toY, ease(dt, 3));
     const leaning = Math.abs(lean.x - toX) + Math.abs(lean.y - toY) > 0.004;
+    const turning = hold.step(dt);
     if (since === null && now - born > (OPENING * 0.4 + HOLD) * 1000) since = now;
     formed = calm ? 1 : since === null ? 0 : smooth(0, 1, (now - since) / 1000 / FORMING);
     const forming = !calm && formed < 1;
     const opening = !calm && now - born < OPENING * 1900;
-    coasting = moving || forming || opening ? COASTING : Math.max(0, coasting - dt);
+    coasting = moving || turning || forming || opening ? COASTING : Math.max(0, coasting - dt);
     if (!calm) driven += dt * smooth(0, 1, coasting / COASTING);
     draw(now);
-    const more = moving || leaning || forming || opening || (!calm && coasting > 0);
+    const more = moving || leaning || turning || forming || opening || (!calm && coasting > 0);
     if (!pace.felt(now, more)) gone();
     return more;
   });
@@ -186,6 +192,7 @@ export async function runCity(root: HTMLElement, city: string, first: string, go
     },
     remove() {
       stop();
+      hold.remove();
       resized.disconnect();
       flight.remove();
       delete root.dataset.running;

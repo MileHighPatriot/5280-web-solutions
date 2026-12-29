@@ -1,26 +1,5 @@
+import Image from "next/image";
 import type { ReactNode } from "react";
-import {
-  CounterArt,
-  FenceArt,
-  FramingArt,
-  HouseArt,
-  PavilionArt,
-  RoofArt,
-  SidingArt,
-  StreetArt,
-  YardArt,
-} from "@/components/live/art";
-import {
-  BulbArt,
-  DialArt,
-  DigArt,
-  DoorArt,
-  FloorArt,
-  HearthArt,
-  PipeArt,
-  RollerArt,
-  SlabArt,
-} from "@/components/live/moreArt";
 import { liveFonts } from "@/components/live/fonts";
 import { type BlueprintPreset, blueprintPresets } from "@/data/blueprint";
 import { liveCopy } from "@/data/liveSites";
@@ -39,26 +18,17 @@ export const siteDomain = (name: string) =>
 
 const fill = (copy: string, town = "") => curly(copy.replace("{town}", town));
 
-export const liveArt: Record<string, ReactNode> = {
-  contractors: <HouseArt />,
-  "home-builders": <StreetArt />,
-  "kitchens-baths": <CounterArt />,
-  framing: <FramingArt />,
-  roofing: <RoofArt />,
-  siding: <SidingArt />,
-  decks: <PavilionArt />,
-  landscaping: <YardArt />,
-  fencing: <FenceArt />,
-  concrete: <SlabArt />,
-  excavation: <DigArt />,
-  masonry: <HearthArt />,
-  hvac: <DialArt />,
-  plumbing: <PipeArt />,
-  electrical: <BulbArt />,
-  painting: <RollerArt />,
-  flooring: <FloorArt />,
-  "windows-doors": <DoorArt />,
-};
+/**
+ * The photo on a sample site: a real, licensed photograph, one for each trade (public/live, credits in
+ * data/photo-credits.json). The people and houses in them have nothing to do with the made-up companies.
+ */
+export function LivePhoto({ type }: { type: string }) {
+  return (
+    <span className="lv-piece lv-photo">
+      <Image src={`/live/${type}.jpg`} alt="" fill sizes="(min-width: 54rem) 40rem, 90vw" />
+    </span>
+  );
+}
 
 /**
  * A small, real website: live text, real CSS, and a layout that changes at tablet and desktop
@@ -79,7 +49,7 @@ export default function LiveSite({
   type: string;
   name: string;
   town?: string;
-  /** Leave the drawing out, and keep its place. */
+  /** Leave the photo out, and keep its place. */
   art?: boolean;
   /** Sections under the hero. */
   children?: ReactNode;
@@ -101,7 +71,7 @@ export default function LiveSite({
           <span className="lv-burger" />
         </div>
         <div className="lv-hero">
-          <div className="lv-art-box">{art ? liveArt[preset.slug] : null}</div>
+          <div className="lv-art-box">{art ? <LivePhoto type={preset.slug} /> : null}</div>
           <div className="lv-copy">
             <p className="lv-h">{fill(preset.headline, town)}</p>
             <p className="lv-sub">{fill(liveCopy[preset.slug], town)}</p>

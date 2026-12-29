@@ -53,7 +53,7 @@ void main() {
 /** For the second half of any program here. */
 export const shared = `
 /* The site's charcoal, so the room has no edges. */
-const vec3 INK = vec3(27., 28., 31.) / 255.;
+const vec3 INK = vec3(9., 18., 68.) / 255.;
 
 /* A different value for each pixel, without a pattern anyone can see. */
 float grain(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(.06711056, .00583715)))); }

@@ -33,7 +33,7 @@ export default function Header() {
 
   // The bar goes dark over the dark sections. The observer watches one line, just below the bar, so it
   // only has something to say when a section reaches it. A dark card on a light page is still a light
-  // page, so only what's as wide as the window counts.
+  // page, so only what's as wide as the window counts. The footer opens with a light room of its own.
   useEffect(() => {
     const root = document.documentElement;
     const under = new Set<Element>();
@@ -41,15 +41,16 @@ export default function Header() {
     const watch = () => {
       observer?.disconnect();
       under.clear();
-      const line = row.current!.offsetHeight + 1;
+      const line = row.current!.getBoundingClientRect().bottom + 1;
       observer = new IntersectionObserver(
         (entries) => {
           for (const { target, isIntersecting } of entries) under[isIntersecting ? "add" : "delete"](target);
-          root.dataset.bar = under.size ? "night" : "day";
+          const light = [...under].some((room) => room.matches(".day"));
+          root.dataset.bar = under.size && !light ? "night" : "day";
         },
         { rootMargin: `-${line}px 0px ${line + 1 - window.innerHeight}px 0px` },
       );
-      for (const room of document.querySelectorAll<HTMLElement>(":is(main, footer) .night, footer.night")) {
+      for (const room of document.querySelectorAll<HTMLElement>(":is(main, footer) .night, footer.night, footer > .day")) {
         if (room.offsetWidth >= root.clientWidth) observer.observe(room);
       }
     };
@@ -82,7 +83,7 @@ export default function Header() {
 
   return (
     <header className="site-header sticky top-0 z-50" data-open={open || undefined}>
-      <div ref={row} className="wrap flex h-(--header) items-center gap-3 sm:gap-6">
+      <div ref={row} className="site-bar gap-3 sm:gap-6">
         <Link
           href="/"
           aria-label={`${site.name} home`}
@@ -127,7 +128,7 @@ export default function Header() {
         </a>
         <button
           type="button"
-          className="-mr-2 min-h-11 cursor-pointer px-2 font-semibold lg:hidden"
+          className="min-h-11 cursor-pointer px-3 font-semibold lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen((value) => !value)}
@@ -139,7 +140,7 @@ export default function Header() {
       <div
         id="mobile-menu"
         hidden={!open}
-        className="h-[calc(100dvh-var(--header))] overflow-y-auto border-t border-rule bg-paper lg:hidden"
+        className="h-[calc(100dvh-var(--header))] overflow-y-auto bg-paper lg:hidden"
       >
         <nav
           aria-label="Mobile"

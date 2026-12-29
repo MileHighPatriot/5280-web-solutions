@@ -1,0 +1,495 @@
+{
+  "about": "Where every picture in /public comes from. The stock photos are from Pexels, taken by the people named here. They show other people's houses and work, never a client's. None of the pictures are made with AI.",
+  "license": {
+    "name": "Pexels License",
+    "page": "https://www.pexels.com/license/",
+    "terms": "Free to use and change, for business too, with no credit needed. Not for selling unchanged copies, for making it look like the people in them recommend something, or for a logo.",
+    "checked": "2026-12-28"
+  },
+  "stock": [
+    {
+      "photo": "https://www.pexels.com/photo/39052443/",
+      "by": "https://www.pexels.com/@creativelindseyphotos/",
+      "used": [
+        "contact/flatirons.jpg"
+      ]
+    },
+    {
+      "photo": "https://www.pexels.com/photo/28885519/",
+      "by": "https://www.pexels.com/@brettjordan/",
+      "used": [
+        "examples/addition.webp"
+      ]
+    },
+    {
+      "photo": "https://www.pexels.com/photo/12119389/",
+      "by": "https://www.pexels.com/@curtis-adams-1694007/",
+      "used": [
+        "examples/bath.webp"
+      ]
+    },
+    {
+      "photo": "https://www.pexels.com/photo/7601184/",
+      "by": "https://www.pexels.com/@curtis-adams-1694007/",
+      "used": [
+        "examples/contractors.webp",
+        "made/sales-sheet.webp"
+      ]
+    },
+    {
+      "photo": "https://www.pexels.com/photo/19227220/",
+      "by": "https://www.pexels.com/@curtis-adams-1694007/",
+      "used": [
+        "examples/door-hanger.webp"
+      ]
+    },
+    {
+      "photo": "https://www.pexels.com/photo/28950842/",
+      "by": "https://www.pexels.com/@ranjeet-860714737/",
+      "used": [
+        "examples/electrical.webp",
+        "examples/social.webp"
+      ]
+    },
+    {
+      "photo": "https://www.pexels.com/photo/922797/",
+      "by": "https://www.pexels.com/@gerritttisdale/",
+      "used": [
+        "examples/fence-cedar.webp",
+        "examples/stack/top.webp"
+      ]
+    },
+    {
+      "photo": "https://www.pexels.com/photo/12273997/",
+      "by": "https://www.pexels.com/@robertkso/",
+      "used": [
+        "examples/fence-rail.webp"
+      ]
+    },
+    {
+      "photo": "https://www.pexels.com/photo/5845539/",
+      "by": "https://www.pexels.com/@charles-parker/",
+      "used": [
+        "examples/fence-steel.webp"
+      ]
+    },
+    {
+      "photo": "https://www.pexels.com/photo/12278585/",
+      "by": "https://www.pexels.com/@nc-farm-bureau-mark/",
+      "used": [
+        "examples/framing-lumber.webp",
+        "examples/stack/ends.webp",
+        "examples/stack/side.webp"
+      ]
+    },
+    {
+      "photo": "https://www.pexels.com/photo/8109514/",
+      "by": "https://www.pexels.com/@ybrphotography/",
+      "used": [
+        "examples/house-outside.webp",
+        "examples/lawn-sign.webp"
+      ],
+      "changed": "The Three Wire yard sign was put in by hand."
+    },
+    {
+      "photo": "https://www.pexels.com/photo/10827337/",
+      "by": "https://www.pexels.com/@curtis-adams-1694007/",
+      "used": [
+        "examples/kitchen-job.webp",
+        "live/kitchens-baths.jpg"
+      ]
+    },
+    {
+      "photo": "https://www.pexels.com/photo/19688828/",
+      "by": "https://www.pexels.com/@gowtham-agm-609630353/",
+      "used": [
+        "examples/masonry-phone.webp",
+        "examples/masonry-tablet.webp",
+        "examples/masonry.webp",
+        "live/masonry.jpg"
+      ]
+    },
+    {
+      "photo": "https://www.pexels.com/photo/20181619/",
+      "by": "https://www.pexels.com/@gene-samit-546626702/",
+      "used": [
+        "examples/masonry-phone.webp",
+        "examples/masonry-tablet.webp",
+        "examples/masonry.webp",
+        "examples/roof-new-phone.webp",
+        "examples/roof-new.webp"
+      ]
+    },
+    {
+      "photo": "https://www.pexels.com/photo/11210095/",
+      "by": "https://www.pexels.com/@mikepercy123/",
+      "used": [
+        "examples/masonry-phone.webp",
+        "examples/masonry-tablet.webp",
+        "examples/masonry.webp"
+      ]
+    },
+    {
+      "photo": "https://www.pexels.com/photo/19166865/",
+      "by": "https://www.pexels.com/@jan-van-der-wolf-11680885/",
+      "used": [
+        "examples/masonry-phone.webp",
+        "examples/masonry-tablet.webp",
+        "examples/masonry.webp"
+      ]
+    },
+    {
+      "photo": "https://www.pexels.com/photo/5661021/",
+      "by": "https://www.pexels.com/@michaelgaultphotos/",
+      "used": [
+        "examples/patio.webp"
+      ]
+    },
+    {
+      "photo": "https://www.pexels.com/photo/6035315/",
+      "by": "https://www.pexels.com/@curtis-adams-1694007/",
+      "used": [
+        "examples/pdf-1.webp",
+        "examples/pdf-3.webp",
+        "examples/wet-edge-case-study.pdf"
+      ]
+    },
+    {
+      "photo": "https://www.pexels.com/photo/1669754/",
+      "by": "https://www.pexels.com/@maltelu/",
+      "used": [
+        "examples/pdf-2.webp",
+        "examples/wet-edge-case-study.pdf"
+      ]
+    },
+    {
+      "photo": "https://www.pexels.com/photo/5583052/",
+      "by": "https://www.pexels.com/@polina-tankilevitch/",
+      "used": [
+        "examples/pdf-2.webp",
+        "examples/wet-edge-case-study.pdf",
+        "examples/pavilion/textures.js"
+      ],
+      "changed": "The wood on the 3D pavilion is this board, with a lighter color."
+    },
+    {
+      "photo": "https://www.pexels.com/photo/7162333/",
+      "by": "https://www.pexels.com/@mart-production/",
+      "used": [
+        "examples/plumbing-sink.webp"
+      ]
+    },
+    {
+      "photo": "https://www.pexels.com/photo/35016079/",
+      "by": "https://www.pexels.com/@alex-khoury-2154662257/",
+      "used": [
+        "examples/plumbing-valve.webp"
+      ]
+    },
+    {
+      "photo": "https://www.pexels.com/photo/7937299/",
+      "by": "https://www.pexels.com/@pavel-danilyuk/",
+      "used": [
+        "examples/plumbing.webp"
+      ]
+    },
+    {
+      "photo": "https://www.pexels.com/photo/36511371/",
+      "by": "https://www.pexels.com/@charlotteblackcarservice/",
+      "used": [
+        "examples/post-1.webp",
+        "examples/kitchen.webp",
+        "examples/kitchen-lit.webp",
+        "examples/kitchen-low.webp",
+        "examples/kitchen-tile.webp",
+        "examples/kitchen-tap.webp",
+        "examples/kitchen-floor.webp"
+      ],
+      "changed": "A bottle on the counter was taken out. The evening one is the same photo, darkened by hand."
+    },
+    {
+      "photo": "https://www.pexels.com/photo/14463446/",
+      "by": "https://www.pexels.com/@humanistagram/",
+      "used": [
+        "examples/post-2.webp",
+        "made/doors.webp"
+      ]
+    },
+    {
+      "photo": "https://www.pexels.com/photo/8092383/",
+      "by": "https://www.pexels.com/@artbovich/",
+      "used": [
+        "examples/post-3.webp",
+        "live/landscaping.jpg"
+      ]
+    },
+    {
+      "photo": "https://www.pexels.com/photo/3935333/",
+      "by": "https://www.pexels.com/@curtis-adams-1694007/",
+      "used": [
+        "examples/post-4.webp",
+        "examples/drive-1.webp",
+        "examples/drive-2.webp",
+        "examples/drive-3.webp",
+        "examples/drive-4.webp",
+        "examples/drive-5.webp",
+        "examples/driveway-tall.mp4",
+        "examples/driveway-wide.mp4",
+        "examples/film.webp",
+        "examples/video-tall.webp",
+        "examples/video-wide.webp"
+      ],
+      "changed": "The video is camera moves through this one photo. The house number was taken off, and the ground behind the plants was filled in from the photo's own ground."
+    },
+    {
+      "photo": "https://www.pexels.com/photo/33404248/",
+      "by": "https://www.pexels.com/@rstephens/",
+      "used": [
+        "examples/post-5.webp",
+        "examples/roof-new-phone.webp",
+        "examples/roof-new.webp",
+        "live/roofing.jpg"
+      ]
+    },
+    {
+      "photo": "https://www.pexels.com/photo/4061591/",
+      "by": "https://www.pexels.com/@introspectivedsgn/",
+      "used": [
+        "examples/roof-new-phone.webp",
+        "examples/roof-new.webp"
+      ]
+    },
+    {
+      "photo": "https://www.pexels.com/photo/8325292/",
+      "by": "https://www.pexels.com/@brett-sayles/",
+      "used": [
+        "examples/roof-old-phone.webp",
+        "examples/roof-old.webp"
+      ]
+    },
+    {
+      "photo": "https://www.pexels.com/photo/3935327/",
+      "by": "https://www.pexels.com/@curtis-adams-1694007/",
+      "used": [
+        "examples/sales-sheet.webp",
+        "examples/sock-feet-sales-sheet.pdf"
+      ]
+    },
+    {
+      "photo": "https://www.pexels.com/photo/37627682/",
+      "by": "https://www.pexels.com/@d-goug-211350543/",
+      "used": [
+        "examples/web-desktop.webp",
+        "examples/web-phone.webp",
+        "live/framing.jpg",
+        "examples/banner.webp"
+      ],
+      "changed": "The builder's own sign was blanked. The Three Wire banner was put in by hand."
+    },
+    {
+      "photo": "https://www.pexels.com/photo/13871279/",
+      "by": "https://www.pexels.com/@bertellifotografia/",
+      "used": [
+        "examples/web-desktop.webp",
+        "examples/web-phone.webp",
+        "live/decks.jpg"
+      ]
+    },
+    {
+      "photo": "https://www.pexels.com/photo/8092381/",
+      "by": "https://www.pexels.com/@artbovich/",
+      "used": [
+        "examples/web-desktop.webp",
+        "examples/web-phone.webp",
+        "made/fourpost-tall.jpg",
+        "made/fourpost-wide.jpg",
+        "examples/pavilion/textures.js"
+      ],
+      "changed": "The patio under the 3D pavilion is this one laid flat, with browner pavers and the weeds taken out."
+    },
+    {
+      "photo": "https://www.pexels.com/photo/10847167/",
+      "by": "https://www.pexels.com/@d-huy-hoang-163344088/",
+      "used": [
+        "examples/web-desktop.webp",
+        "examples/web-phone.webp",
+        "made/estimator.webp"
+      ]
+    },
+    {
+      "photo": "https://www.pexels.com/photo/17086149/",
+      "by": "https://www.pexels.com/@hiroom/",
+      "used": [
+        "examples/web-desktop.webp",
+        "examples/web-phone.webp"
+      ]
+    },
+    {
+      "photo": "https://www.pexels.com/photo/12700434/",
+      "by": "https://www.pexels.com/@curtis-adams-1694007/",
+      "used": [
+        "examples/web-desktop.webp",
+        "examples/web-phone.webp"
+      ]
+    },
+    {
+      "photo": "https://www.pexels.com/photo/37121398/",
+      "by": "https://www.pexels.com/@betongsmcsg/",
+      "used": [
+        "live/concrete.jpg"
+      ]
+    },
+    {
+      "photo": "https://www.pexels.com/photo/4682075/",
+      "by": "https://www.pexels.com/@curtis-adams-1694007/",
+      "used": [
+        "live/contractors.jpg"
+      ]
+    },
+    {
+      "photo": "https://www.pexels.com/photo/34771380/",
+      "by": "https://www.pexels.com/@soc-nang-d-ng-2150345854/",
+      "used": [
+        "live/electrical.jpg"
+      ]
+    },
+    {
+      "photo": "https://www.pexels.com/photo/36102634/",
+      "by": "https://www.pexels.com/@andromeda99/",
+      "used": [
+        "live/excavation.jpg"
+      ]
+    },
+    {
+      "photo": "https://www.pexels.com/photo/12496933/",
+      "by": "https://www.pexels.com/@reelkillers/",
+      "used": [
+        "live/fencing.jpg"
+      ]
+    },
+    {
+      "photo": "https://www.pexels.com/photo/34578255/",
+      "by": "https://www.pexels.com/@leticia-alvares-1805702/",
+      "used": [
+        "live/flooring.jpg"
+      ]
+    },
+    {
+      "photo": "https://www.pexels.com/photo/3571200/",
+      "by": "https://www.pexels.com/@curtis-adams-1694007/",
+      "used": [
+        "live/home-builders.jpg"
+      ]
+    },
+    {
+      "photo": "https://www.pexels.com/photo/41253532/",
+      "by": "https://www.pexels.com/@introspectivedsgn/",
+      "used": [
+        "live/hvac.jpg"
+      ]
+    },
+    {
+      "photo": "https://www.pexels.com/photo/5799051/",
+      "by": "https://www.pexels.com/@ivan-s/",
+      "used": [
+        "live/painting.jpg"
+      ]
+    },
+    {
+      "photo": "https://www.pexels.com/photo/2574664/",
+      "by": "https://www.pexels.com/@nithin-pa-789164/",
+      "used": [
+        "live/plumbing.jpg"
+      ]
+    },
+    {
+      "photo": "https://www.pexels.com/photo/4070983/",
+      "by": "https://www.pexels.com/@introspectivedsgn/",
+      "used": [
+        "live/siding.jpg"
+      ]
+    },
+    {
+      "photo": "https://www.pexels.com/photo/30683471/",
+      "by": "https://www.pexels.com/@axp-photography-500641970/",
+      "used": [
+        "live/windows-doors.jpg"
+      ]
+    },
+    {
+      "photo": "https://www.pexels.com/photo/8583815/",
+      "by": "https://www.pexels.com/@curtis-adams-1694007/",
+      "used": [
+        "made/case-study.webp"
+      ]
+    },
+    {
+      "photo": "https://www.pexels.com/photo/16013802/",
+      "by": "https://www.pexels.com/@ebuuyildiz/",
+      "used": [
+        "made/doors.webp"
+      ]
+    },
+    {
+      "photo": "https://www.pexels.com/photo/34352084/",
+      "by": "https://www.pexels.com/@timothy-huliselan-205951426/",
+      "used": [
+        "made/doors.webp"
+      ]
+    },
+    {
+      "photo": "https://www.pexels.com/photo/36472102/",
+      "by": "https://www.pexels.com/@ivett/",
+      "used": [
+        "made/doors.webp"
+      ]
+    },
+    {
+      "photo": "https://www.pexels.com/photo/24245767/",
+      "by": "https://www.pexels.com/@curtis-adams-1694007/",
+      "used": [
+        "made/post.webp"
+      ]
+    },
+    {
+      "photo": "https://www.pexels.com/photo/5502260/",
+      "by": "https://www.pexels.com/@curtis-adams-1694007/",
+      "used": [
+        "made/profile.webp"
+      ]
+    }
+  ],
+  "ours": {
+    "why": "Drawn by the site's own code, or pictures of its own pages and tools with the photos above in them.",
+    "used": [
+      "about/",
+      "areas/",
+      "work/",
+      "made/screens/",
+      "made/sites.jpg",
+      "made/board.webp",
+      "made/lumber.webp",
+      "made/pavilion.webp",
+      "examples/cards/",
+      "examples/parts/",
+      "examples/pavilion-day.webp",
+      "examples/pavilion-day-tall.webp",
+      "examples/pavilion-day-wide.webp",
+      "examples/card-front.webp",
+      "examples/card-back.webp",
+      "examples/three-wire-logo.png",
+      "examples/three-wire-logo.svg",
+      "examples/three-wire-logo-white.svg",
+      "examples/three-wire-mark.svg",
+      "examples/three-wire-mark-black.svg",
+      "logo.png",
+      "og.png"
+    ]
+  },
+  "owner": {
+    "why": "Kohlton's own photo, added on 2026-12-29. It's cut so the face is in the middle, with a strip of the same wall and ceiling added above the head by hand, then enlarged with light sharpening and film grain so it looks clean on sharp screens. No AI was used, and nothing on the person was retouched.",
+    "used": [
+      "kohlton-luper.jpg"
+    ]
+  }
+}

@@ -4,33 +4,32 @@
 .screens {
   display: grid;
   grid-template:
-    ".     bench" minmax(0, 1fr)
-    "tell  bench" auto
-    "sites bench" auto
-    "yours bench" auto
-    "note  bench" auto
-    ".     bench" minmax(0, 1fr)
-    "more  sizes" auto / minmax(0, 4.6fr) minmax(0, 7.4fr);
-  column-gap: clamp(1.5rem, 4vw, 4.5rem);
-  align-items: center;
-  min-height: 100vh;
-  min-height: 100svh;
-  padding: calc(var(--header) + clamp(0.5rem, 2vh, 1.5rem)) var(--edge) clamp(2rem, 6vh, 4rem);
+    "tell  tell  tell" auto
+    "bench bench bench" auto
+    "sites yours sizes" auto
+    "note  note  more" auto / minmax(0, 1fr) minmax(0, 1.1fr) auto;
+  gap: clamp(0.875rem, 2.4vh, 1.5rem) clamp(1.25rem, 3vw, 3.5rem);
+  align-items: end;
+  padding-inline: var(--edge);
+  padding-top: calc(var(--header) + clamp(2.5rem, 9vh, 6rem));
   overflow: hidden;
   overflow: clip;
 }
 
 .screens-tell {
   grid-area: tell;
+  display: grid;
+  gap: 1rem clamp(2rem, 6vw, 7rem);
 }
 
-.screens-tell h2 {
-  font-size: min(clamp(2.3rem, 4.5vw, 4.75rem), 8.2vh);
+@media (width >= 64rem) {
+  .screens-tell {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .screens-sites {
   grid-area: sites;
-  margin-top: min(1.5rem, 2.8vh);
 }
 
 .screens-yours {
@@ -38,22 +37,34 @@
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   gap: 0.75rem;
-  margin-top: min(1.25rem, 2.2vh);
 }
 
 .screens-note {
   grid-area: note;
   min-height: 3em;
-  margin-top: min(1.25rem, 2.2vh);
+  align-self: center;
 }
 
 .screens-more {
   grid-area: more;
+  justify-self: end;
 }
 
 .screens-sizes {
   grid-area: sizes;
-  justify-content: center;
+  justify-content: flex-end;
+}
+
+/* Three controls in a row need room. Until then the sizes sit with the trades. */
+@media (width < 80rem) {
+  .screens {
+    grid-template:
+      "tell  tell" auto
+      "bench bench" auto
+      "sites sizes" auto
+      "yours yours" auto
+      "note  more" auto / minmax(0, 1fr) auto;
+  }
 }
 
 /* ---------- The device ---------- */
@@ -61,7 +72,7 @@
   grid-area: bench;
   display: grid;
   place-items: center;
-  height: min(74vh, 58vw);
+  height: min(80vh, 54vw);
   perspective: 1500px;
   container-type: size;
   touch-action: pan-y;
@@ -75,12 +86,11 @@
   aspect-ratio: 1600 / 861;
   padding: var(--rim);
   border-radius: var(--round);
-  background: #0c0d0f;
+  background: #0a0d1c;
   box-shadow:
-    inset 0 0 0 1px #5c606b,
-    -6px 9px 0 #0a0b0c,
+    inset 0 0 0 1px #5f6c9e,
     0 60px 90px -20px rgb(0 0 0 / 0.65);
-  transform: rotateX(var(--rx, 6deg)) rotateY(var(--ry, -13deg));
+  transform: rotateX(var(--rx, 6deg)) rotateY(var(--ry, -8deg));
 }
 
 .device[data-screen="tablet"] {
@@ -134,12 +144,7 @@
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    min-height: 0;
-    padding-block: 4.5rem;
-  }
-
-  .screens-tell h2 {
-    font-size: clamp(2.25rem, 10vw, 3.5rem);
+    padding-top: 4.5rem;
   }
 
   .screens .tabs span {

@@ -4,11 +4,11 @@ import {
   isPlanned,
   money,
   moneyRange,
+  monthlyPlans,
   type PriceLine,
   priceLines,
   tierById,
   type TierId,
-  tiers,
 } from "@/data/pricing";
 import { sentence } from "@/lib/text";
 
@@ -32,14 +32,15 @@ export type Quote = {
 /** `from` marks a starting price: `min` is known, and the real figure can be higher. */
 export type Range = { min: number; max: number; from?: boolean };
 
-export const planIds: PlanId[] = [...tiers.map((tier) => tier.id), "flat-fee", "none"];
+export const planIds: PlanId[] = [...monthlyPlans.map((tier) => tier.id), "flat-fee", "none"];
 export const isPlan = (value: string | null | undefined): value is PlanId => planIds.includes(value as PlanId);
-export const tierOf = (plan: PlanId) => tiers.find((tier) => tier.id === plan);
+export const tierOf = (plan: PlanId) => monthlyPlans.find((tier) => tier.id === plan);
 export const planName = (plan: PlanId) => tierOf(plan)?.name ?? (plan === "flat-fee" ? customBuild.name : "No website");
 
 export const pagesIncluded: Record<PlanId, number> = {
   basic: tierById("basic").pages,
   growth: tierById("growth").pages,
+  "contractor-pro": tierById("contractor-pro").pages,
   "flat-fee": customBuild.pages,
   none: 0,
 };
@@ -63,7 +64,10 @@ export const showRange = ({ min, max, from }: Range) => (from ? `from ${money(mi
  */
 export const goesWith = (plan: PlanId, line: PriceLine) =>
   line.service !== "websites" || plan === "flat-fee" || (plan !== "none" && line.id !== "care");
-const picked = ({ plan, picks }: Quote) => priceLines.filter((line) => picks[line.id] && goesWith(plan, line));
+/** Whether the plan already includes this price in full, so picking it adds nothing. */
+export const planIncludes = (plan: PlanId, line: PriceLine) => tierOf(plan)?.includesLine === line.id;
+const picked = ({ plan, picks }: Quote) =>
+  priceLines.filter((line) => picks[line.id] && goesWith(plan, line) && !planIncludes(plan, line));
 
 /** How many of each picked site feature the plan already includes. The dearest go first, in the client's favor. */
 export function includedCounts(quote: Quote): Record<string, number> {
@@ -109,6 +113,8 @@ export function priceQuote(quote: Quote): Total {
       { id: "setup", label: `${tier.name} setup, design, and build`, once: flat(tier.setupFee) },
       { id: "plan", label: `${tier.name} plan`, monthly: flat(tier.monthly) },
     );
+    const extra = priceLines.find((line) => planIncludes(quote.plan, line));
+    if (extra) lines.push({ id: extra.id, label: extra.name, once: zero, included: `Included with ${tier.name}` });
   } else if (quote.plan === "flat-fee") {
     lines.push({
       id: "setup",
@@ -166,11 +172,11 @@ export function priceQuote(quote: Quote): Total {
  * extra hours it covers.
  */
 export function betterPlan(quote: Quote): { quote: Quote; saves: number } | null {
-  const at = tiers.findIndex((tier) => tier.id === quote.plan);
-  const next = at < 0 ? undefined : tiers[at + 1];
+  const at = monthlyPlans.findIndex((tier) => tier.id === quote.plan);
+  const next = at < 0 ? undefined : monthlyPlans[at + 1];
   if (!next) return null;
   const { "extra-work": hours = 0, ...picks } = quote.picks;
-  const hoursLeft = hours - Math.floor((next.editMinutes - tiers[at].editMinutes) / 60);
+  const hoursLeft = hours - Math.floor((next.editMinutes - monthlyPlans[at].editMinutes) / 60);
   if (hoursLeft > 0) picks["extra-work"] = hoursLeft;
   const moved: Quote = { plan: next.id, pages: pageCount(quote), picks };
   const saves = priceQuote(quote).firstYear.min - priceQuote(moved).firstYear.min;

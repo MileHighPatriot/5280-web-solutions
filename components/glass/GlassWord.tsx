@@ -23,6 +23,7 @@ export default function GlassWord({
   dark = false,
   tip,
   main = false,
+  flick,
   className = "",
   style,
 }: {
@@ -46,6 +47,8 @@ export default function GlassWord({
   tip?: number;
   /** The largest glass on a page that has more than one draws the others too. */
   main?: boolean;
+  /** Someone took hold of it and flicked it to the right (1) or to the left (-1). Anyone can turn it. */
+  flick?: (way: 1 | -1) => void;
   className?: string;
   style?: CSSProperties;
 }) {
@@ -53,6 +56,7 @@ export default function GlassWord({
   const piece = useRef<Piece | null>(null);
   const wanted = useRef(text);
   const way = useRef(face);
+  const flicked = useRef(flick);
   const steps = climb?.join("") ?? "";
   const list = words?.join("|") ?? "";
 
@@ -77,6 +81,7 @@ export default function GlassWord({
           rings,
           letters: steps ? steps + wanted.current : letters,
           words: list ? list.split("|") : undefined,
+          flick: (way) => flicked.current?.(way),
         }));
         if (way.current !== undefined) made.face(way.current);
         if (!steps || matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -124,6 +129,10 @@ export default function GlassWord({
     way.current = face;
     if (face !== undefined) piece.current?.face(face);
   }, [face]);
+
+  useEffect(() => {
+    flicked.current = flick;
+  }, [flick]);
 
   return (
     <div ref={slot} className={`glass-word ${className}`} style={style} aria-hidden="true">

@@ -1,0 +1,189 @@
+/* One live site in a window you drag from desktop to phone width (components/home/Morph.tsx). --t runs from
+   0, a phone, to 1, a desktop. The window's width and the size its site is drawn at both come from it. */
+
+.morph {
+  display: grid;
+  gap: clamp(2rem, 6vh, 4rem);
+  padding: clamp(4rem, 11vh, 8rem) var(--edge) clamp(5rem, 14vh, 10rem);
+  background: linear-gradient(var(--color-paper), var(--color-stone) 60%, var(--color-paper));
+  overflow: clip;
+}
+
+.morph-tell {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.morph-stage {
+  --t: 1;
+  /* The window as a share of the stage, at each end. */
+  --slim: 0.33;
+  --broad: 0.94;
+  --units: calc(24.375 + 55.625 * var(--t));
+  --share: calc(var(--slim) + (var(--broad) - var(--slim)) * var(--t));
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: calc((100svh - 13rem) * 1.72);
+  margin-inline: auto;
+  aspect-ratio: 1 / 0.6;
+  container-type: inline-size;
+}
+
+.morph-frame {
+  position: relative;
+  width: calc(100cqi * var(--share));
+  height: calc(100cqi * (0.6 - 0.02 * var(--t)));
+  padding: calc(0.5rem - 0.125rem * var(--t));
+  border-radius: calc(2.25rem - 1.125rem * var(--t));
+  background: #0a0d1c;
+  box-shadow:
+    0 0 0 1px rgb(9 18 68 / 0.2),
+    0 60px 90px -40px rgb(9 18 68 / 0.6);
+}
+
+.morph-site {
+  height: 100%;
+  overflow: hidden;
+  border-radius: calc(1.75rem - 1rem * var(--t));
+  font-size: calc((100cqi * var(--share) - 2 * (0.5rem - 0.125rem * var(--t))) / var(--units));
+  contain: strict;
+}
+
+.morph-site .lv-screen {
+  height: 100%;
+}
+
+.morph-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* As wide as a thumb. Sideways is a drag, and up and down is still the page. */
+.morph-grip {
+  position: absolute;
+  top: 0;
+  right: -1.75rem;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.morph-grip i {
+  position: relative;
+  width: 0.875rem;
+  height: 5rem;
+  border-radius: 99px;
+  background: var(--color-blue);
+  box-shadow:
+    0 0 0 4px var(--color-white),
+    0 14px 26px -6px rgb(9 18 68 / 0.55);
+  transition: scale 0.18s var(--ease-settle);
+}
+
+.morph-grip i::after {
+  content: "";
+  position: absolute;
+  inset: 1.625rem 0.375rem;
+  border-radius: 1px;
+  background: var(--color-white);
+}
+
+.morph-stage[data-held] .morph-grip i {
+  scale: 1.12;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .morph-grip:hover i {
+    scale: 1.08;
+  }
+}
+
+.morph-range:focus-visible + .morph-grip i {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 6px;
+}
+
+.morph-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2.5rem;
+}
+
+.morph-says {
+  min-width: 14rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.morph-says strong {
+  margin-right: 0.5rem;
+  font-family: var(--font-wide);
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+
+.morph-sizes {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 99px;
+  background: var(--color-pane);
+  box-shadow: inset 0 0 0 1px var(--color-edge);
+}
+
+.morph-sizes button {
+  min-height: 2.75rem;
+  padding-inline: 1.25rem;
+  border-radius: 99px;
+  font-weight: 600;
+  transition:
+    background-color 0.18s,
+    color 0.18s;
+}
+
+.morph-sizes button[aria-pressed="true"] {
+  background: var(--color-blue);
+  color: var(--color-white);
+}
+
+@media (width <= 53.75rem) and (orientation: portrait) {
+  .morph-stage {
+    --slim: 0.68;
+    --broad: 1;
+    max-width: 32rem;
+    aspect-ratio: 1 / 1.3;
+  }
+
+  .morph-frame {
+    height: calc(100cqi * (1.3 - 0.62 * var(--t)));
+  }
+
+  /* The grip hangs over the edge of the window, so it keeps off the edge of the phone. */
+  .morph {
+    padding-inline: max(var(--edge), 1.5rem);
+  }
+
+  .morph-foot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .morph-sizes {
+    width: 100%;
+  }
+
+  .morph-sizes button {
+    flex: 1;
+    padding-inline: 0.5rem;
+  }
+}

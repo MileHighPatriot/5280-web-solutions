@@ -3,11 +3,11 @@ import type { ReactNode } from "react";
 
 type Variant = "primary" | "ink" | "outline";
 
-/** Blue is for the main thing to do. `outline` takes the colour of whichever room it's in. */
+/** The main thing to do is blue by day and white against the sky. The rest take the colour of the room. Styles: parts.css. */
 const variants: Record<Variant, string> = {
-  primary: "bg-blue text-white hover:bg-blue-deep",
-  ink: "bg-ink text-paper hover:bg-blue",
-  outline: "text-strong shadow-[inset_0_0_0_1.5px_var(--tone-strong)] hover:bg-strong hover:text-ground",
+  primary: "btn-primary",
+  ink: "btn-ink",
+  outline: "btn-outline",
 };
 
 const sizes = {
@@ -16,7 +16,7 @@ const sizes = {
 };
 
 export function buttonClass(variant: Variant = "primary", size: keyof typeof sizes = "lg", className = "") {
-  return `inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-full py-2.5 text-center leading-tight font-semibold transition-colors duration-150 ${sizes[size]} ${variants[variant]} ${className}`;
+  return `btn inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-full py-2.5 text-center leading-tight font-semibold ${sizes[size]} ${variants[variant]} ${className}`;
 }
 
 type ButtonProps = {

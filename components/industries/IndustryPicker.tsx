@@ -111,7 +111,7 @@ export default function IndustryPicker({
             <ul>
               {group.items.map((item) => (
                 <li key={item.slug}>
-                  <div className={`tile ${liveFonts[item.slug]}`} data-live={item.slug}>
+                  <div className={`tile ${liveFonts[item.slug]}`} data-live={item.slug} data-portal={`trade/${item.slug}`}>
                     <LivePoster type={item.slug} />
                     <h3 className="lv-h">{item.label}</h3>
                     <div className="tile-text">

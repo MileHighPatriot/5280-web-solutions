@@ -4,6 +4,7 @@ import { type CSSProperties, useEffect, useRef, useState } from "react";
 import Sides from "@/components/stage/Sides";
 import { leanWithMouse } from "@/lib/lean";
 import { isCalm } from "@/lib/motion";
+import { turnByHand } from "@/lib/turn";
 
 const towns = ["Longmont", "Aurora", "Castle Rock"];
 const others = [
@@ -16,7 +17,7 @@ const others = [
 /**
  * A search for a roofer in one town, before and after the roofer's site has a page for it. Until it
  * does, your place in the list is a card outside the phone. Then it turns over and drops into line.
- * It shows that once by itself. Styles: app/styles/phones.css.
+ * It shows that once by itself. Dragging turns the phone. Styles: app/styles/phones.css.
  */
 export default function TownSearch() {
   const stage = useRef<HTMLElement>(null);
@@ -32,6 +33,14 @@ export default function TownSearch() {
   }
 
   useEffect(() => leanWithMouse(stage.current!), []);
+  useEffect(() => {
+    const root = stage.current!;
+    return turnByHand(root, {
+      handle: root.querySelector<HTMLElement>(".find-stage")!,
+      most: [42, 0],
+      not: "label, input, fieldset",
+    });
+  }, []);
 
   useEffect(() => {
     if (isCalm()) return;

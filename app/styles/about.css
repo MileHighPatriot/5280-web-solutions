@@ -29,7 +29,7 @@
   line-height: 0.75;
 }
 
-/* The photo is a sheet too: it lies on the page with its edge showing. */
+/* The photo floats over the page and leans toward the pointer. */
 .about-photo {
   --lean-x: 0;
   --lean-y: 0;
@@ -42,7 +42,7 @@
   height: auto;
   aspect-ratio: 4 / 4.4;
   border-radius: var(--radius-xl);
-  box-shadow: calc(-9px - var(--lean-x) * 7px) calc(13px - var(--lean-y) * 6px) 0 var(--color-edge);
+  box-shadow: calc(var(--lean-x) * -14px) calc(44px - var(--lean-y) * 12px) 70px -28px rgb(20 44 140 / 0.5);
   object-fit: cover;
   object-position: 50% 22%;
   transform: rotateX(calc(var(--lean-y) * -2.6deg)) rotateY(calc(var(--lean-x) * 4deg));

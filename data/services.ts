@@ -48,7 +48,7 @@ export const services: Service[] = [
   {
     id: "estimators",
     name: "Interactive estimators",
-    status: "planned",
+    status: "now",
     short: "A customer answers a few questions and sees a ballpark price, worked out from numbers you set.",
     body: "A customer answers a few questions and sees a ballpark price, worked out from numbers you set. We can set up one you buy from another company, run one of ours for you by the month, or build you a custom one. It stands on its own, so you can have one whether or not we built your website.",
     scope:
@@ -57,7 +57,7 @@ export const services: Service[] = [
   {
     id: "configurators",
     name: "3D project configurators",
-    status: "planned",
+    status: "now",
     short: "Customers turn a project around in 3D and, in a configurator, try set materials, colors, and sizes.",
     body: "A simple viewer puts a web-ready 3D model you already have on your website, so people can turn it around and zoom in. A limited configurator lets them try a set list of materials, colors, and sizes. Anything past that is fully custom, by quote.",
     scope:
@@ -80,7 +80,7 @@ export const services: Service[] = [
   {
     id: "marketing-packages",
     name: "Project marketing packages",
-    status: "planned",
+    status: "now",
     short: "One finished job, turned into a set of pieces you can post, print, or send.",
     body: "Take one finished job and use it more than once. It starts with everything in a project profile, put on your website. Then you get a branded PDF case study, a one-page sales sheet, five social media posts, and a description to reuse in your proposals.",
     scope:
@@ -99,7 +99,7 @@ export const services: Service[] = [
   {
     id: "automation",
     name: "Business automation",
-    status: "planned",
+    status: "now",
     short: "Repeated office tasks, set up so you don't do them by hand.",
     body: "Tell us the office task you're tired of doing by hand. We'll tell you whether it can run on its own, what it would take, and what it would cost.",
     scope:
@@ -108,7 +108,7 @@ export const services: Service[] = [
   {
     id: "custom-software",
     name: "Custom contractor software",
-    status: "planned",
+    status: "now",
     short: "A tool built around how your company works, when nothing on the market fits.",
     body: "For the job no other software does the way you need. We start with a conversation and tell you whether we're the right fit. Then a paid planning step puts what you need in writing, and we quote the build from that. You'll have the price of the planning step before it starts.",
     scope:
@@ -187,7 +187,7 @@ export const websiteParts: WebsitePart[] = [
       "Hosting with SSL included",
       "Domain renewals handled",
       "Uptime monitoring",
-      "Content edits every month, on both plans",
+      "Content edits every month, on every plan",
     ],
   },
   {

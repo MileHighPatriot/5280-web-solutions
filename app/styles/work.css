@@ -15,7 +15,7 @@
   overflow: hidden;
   border-radius: var(--radius-lg);
   background: var(--color-stone);
-  box-shadow: -6px 9px 0 var(--tone-edge);
+  box-shadow: var(--tone-depth);
   transition:
     translate 0.25s var(--ease-settle),
     box-shadow 0.25s var(--ease-settle);
@@ -27,12 +27,12 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  box-shadow: inset 0 0 0 1px rgb(27 28 31 / 0.14);
+  box-shadow: inset 0 0 0 1px rgb(9 18 68 / 0.14);
 }
 
 @media (hover: hover) {
   .work-item:hover .work-shot {
-    box-shadow: -10px 15px 0 var(--tone-edge);
+    box-shadow: var(--tone-lifted);
     translate: 4px -6px;
   }
 }
@@ -104,7 +104,7 @@
   position: relative;
   overflow: hidden;
   border-radius: var(--radius-lg);
-  box-shadow: -6px 9px 0 var(--tone-edge);
+  box-shadow: var(--tone-depth);
 }
 
 .show .window-bar {
@@ -123,7 +123,7 @@
 .show-phone .show-sheet {
   padding: var(--rim);
   border-radius: 2rem;
-  background: #0c0d0f;
+  background: #0a0d1c;
 }
 
 /* The rim of the phone catches the light. */
@@ -132,7 +132,7 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  box-shadow: inset 0 0 0 1px #5c606b;
+  box-shadow: inset 0 0 0 1px #5f6c9e;
   pointer-events: none;
 }
 

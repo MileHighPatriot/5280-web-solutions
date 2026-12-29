@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import GlassWord from "@/components/glass/GlassWord";
+import TurnButtons from "@/components/stage/TurnButtons";
 import { buttonClass } from "@/components/ui/Button";
 import { customBuild, money, tiers } from "@/data/pricing";
 
@@ -31,7 +32,10 @@ const prices = ways.map((way) => way.price);
 /** The glass turns a little toward whichever price was picked. */
 const faces = [13, 2, -9];
 
-/** The top of the pricing page: the price in solid glass, which melts into the next as you pick a way to pay. */
+/**
+ * The top of the pricing page: the price in solid glass, which melts into the next as you pick a way to pay.
+ * It can be taken hold of and turned, and a flick is a way of picking too.
+ */
 export default function PriceStage({ title, lede }: { title: string; lede: React.ReactNode }) {
   const [picked, setPicked] = useState(0);
   const [over, setOver] = useState<number | null>(null);
@@ -39,7 +43,7 @@ export default function PriceStage({ title, lede }: { title: string; lede: React
   const { id, ask } = ways[picked];
 
   return (
-    <header className="price-stage night under-bar">
+    <header className="price-stage night under-bar" data-turns>
       <div className="price-head">
         <h1 className="type-1">{title}</h1>
         <div className="price-lede type-body">{lede}</div>
@@ -53,7 +57,14 @@ export default function PriceStage({ title, lede }: { title: string; lede: React
         floor={0.72}
         thick={0.25}
         tip={5}
+        flick={(way) => setPicked((now) => (now - way + ways.length) % ways.length)}
         className="price-glass"
+      />
+      <TurnButtons
+        what="Look through the prices"
+        hint="Drag, or flick for the next one"
+        labels={["The price before", "The next price"]}
+        className="price-turner"
       />
       <div className="price-desk">
         <fieldset className="price-ways">

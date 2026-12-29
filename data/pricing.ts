@@ -12,7 +12,7 @@ import { inWords } from "@/lib/text";
  */
 export const approvedToPublish: boolean = true;
 
-export type TierId = "basic" | "growth";
+export type TierId = "basic" | "growth" | "contractor-pro";
 
 export type Tier = {
   id: TierId;
@@ -25,6 +25,8 @@ export type Tier = {
   editMinutes: number;
   /** How many of the priced site features below it sets up at no extra charge. `features` says so in words. */
   siteFeatures: number;
+  /** The id of a price line this plan includes in full, whatever else is picked. */
+  includesLine?: string;
   summary: string;
   /** Everything else it includes. `planFeatures` puts the pages and edits first. */
   features: string[];
@@ -68,6 +70,7 @@ export const hourlyRate = 75;
 export const money = (value: number) => `$${value.toLocaleString("en-US")}`;
 export const moneyRange = (min: number, max: number) => (min === max ? money(min) : `${money(min)}–${money(max)}`);
 
+/** The first two plans. `monthlyPlans` below has all three. */
 export const tiers: Tier[] = [
   {
     id: "basic",
@@ -105,20 +108,31 @@ export const tiers: Tier[] = [
   },
 ];
 
-export const tierById = (id: TierId) => tiers.find((tier) => tier.id === id)!;
+const growthPlan = tiers.find((tier) => tier.id === "growth")!;
 
 /**
- * A third plan, for later. People can only ask about it, so it's a note under the plans on the pricing
- * page and a choice on the contact form. The plan finder, the comparison table and the quote builder
- * leave it out.
+ * The third plan: everything in Growth, more edit time, and a managed estimator. On the pricing page it's a
+ * shorter entry under the other two. The plan finder, the comparison table, the quote builder, and the
+ * contact form treat it like any other plan.
  */
-export const plannedPlan = {
+export const proPlan: Tier = {
   id: "contractor-pro",
   name: "Contractor Pro",
-  monthly: 499,
-  setupFee: 999,
-  summary: `Everything in ${tierById("growth").name}, with 120 minutes of content edits a month and an interactive estimator on your site.`,
+  monthly: 349,
+  setupFee: 699,
+  pages: growthPlan.pages,
+  editMinutes: 120,
+  siteFeatures: growthPlan.siteFeatures,
+  includesLine: "managed-estimator",
+  summary: `Everything in ${growthPlan.name}, with 120 minutes of content edits a month and a managed estimator on your site.`,
+  includesPrevious: `Everything in ${growthPlan.name}`,
+  features: ["A managed estimator on your site"],
 };
+
+/** Every monthly plan, smallest first. Each one includes everything in the one before it. */
+export const monthlyPlans: Tier[] = [...tiers, proPlan];
+
+export const tierById = (id: TierId) => monthlyPlans.find((tier) => tier.id === id)!;
 
 /** What a plan includes, in the order it's listed. */
 export const planFeatures = (tier: Tier) => [
@@ -154,25 +168,38 @@ export const everyBuild = [
 ];
 
 /** The same line of the comparison table for each plan. */
-const each = (value: (tier: Tier) => string) =>
-  Object.fromEntries(tiers.map((tier) => [tier.id, value(tier)])) as Record<TierId, string>;
+const each = <T extends boolean | string>(value: (tier: Tier) => T) =>
+  Object.fromEntries(monthlyPlans.map((tier) => [tier.id, value(tier)])) as Record<TierId, T>;
 
 /** Rows for the monthly comparison table. true = included, false = not, string = detail. */
 export const comparison: { label: string; values: Record<TierId, boolean | string> }[] = [
-  { label: "Custom website build", values: { basic: true, growth: true } },
+  { label: "Custom website build", values: each(() => true) },
   { label: "Pages at launch", values: each((tier) => `Up to ${tier.pages}`) },
   { label: "Content edits each month", values: each((tier) => `${tier.editMinutes} minutes`) },
-  { label: "Hosting & domain management", values: { basic: true, growth: true } },
-  { label: "SSL certificate (the padlock)", values: { basic: true, growth: true } },
-  { label: "Security & software updates", values: { basic: true, growth: true } },
-  { label: "Uptime monitoring", values: { basic: true, growth: true } },
+  { label: "Hosting & domain management", values: each(() => true) },
+  { label: "SSL certificate (the padlock)", values: each(() => true) },
+  { label: "Security & software updates", values: each(() => true) },
+  { label: "Uptime monitoring", values: each(() => true) },
   {
     label: "A site feature set up for you (an intake form for your trade, booking, or similar)",
-    values: { basic: false, growth: "1" },
+    values: each((tier) => (tier.siteFeatures ? String(tier.siteFeatures) : false)),
   },
-  { label: "Google Business Profile setup", values: { basic: false, growth: "Included, one-time" } },
-  { label: "Apple Maps, Bing & Yelp listings", values: { basic: false, growth: "Included, one-time" } },
-  { label: "Analytics & traffic summary", values: { basic: false, growth: "Monthly" } },
+  {
+    label: "Google Business Profile setup",
+    values: { basic: false, growth: "Included, one-time", "contractor-pro": "Included, one-time" },
+  },
+  {
+    label: "Apple Maps, Bing & Yelp listings",
+    values: { basic: false, growth: "Included, one-time", "contractor-pro": "Included, one-time" },
+  },
+  {
+    label: "Analytics & traffic summary",
+    values: { basic: false, growth: "Monthly", "contractor-pro": "Monthly" },
+  },
+  {
+    label: "A managed estimator on your site",
+    values: each((tier) => tier.includesLine === "managed-estimator"),
+  },
   {
     label: `The first ${inWords(monthlyTerms.commitmentMonths)} months, with setup`,
     values: each((tier) => money(planCost(tier, monthlyTerms.commitmentMonths))),
@@ -353,7 +380,6 @@ export const priceLines: PriceLine[] = [
     service: "lumber-comparison",
     name: "Builder partnership",
     monthly: { min: 1100 },
-    planned: true,
     covers: "Three complete lumber comparisons a month, within a size and turnaround we agree on in writing.",
   },
   {
@@ -457,12 +483,12 @@ const monthly = (id: string) => amount(lineById(id).monthly!);
 const named = (id: string, label = lineById(id).name) => (isPlanned(lineById(id)) ? `${label} (planned)` : label);
 
 export const charges: { label: string; values: Record<ChargeId, string> }[] = [
-  ...tiers.map((tier) => ({
+  ...monthlyPlans.map((tier) => ({
     label: `${tier.name} website`,
     values: {
       once: `${money(tier.setupFee)} setup`,
-      monthly: `${money(tier.monthly)}, with hosting and care`,
-      others: "Any paid app you connect",
+      monthly: `${money(tier.monthly)}, with ${tier.includesLine ? "hosting, care, and a managed estimator" : "hosting and care"}`,
+      others: tier.includesLine ? "Any paid app you connect, or software the estimator uses" : "Any paid app you connect",
     },
   })),
   {
@@ -484,7 +510,7 @@ export const charges: { label: string; values: Record<ChargeId, string> }[] = [
   {
     label: "Online booking or a custom form",
     values: {
-      once: `${money(bookingSetup)}, or ${money(customForm)} a form (${tierById("growth").name} includes one)`,
+      once: `${money(bookingSetup)}, or ${money(customForm)} a form (${tierById("growth").name} and ${proPlan.name} each include one)`,
       monthly: "Nothing",
       others: "The booking app or form service, if it charges",
     },

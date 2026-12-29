@@ -16,7 +16,7 @@ uniform vec2 view;               // canvas size on the page
 uniform float eye;               // how far away the viewer is
 uniform sampler2D a, b;          // the shapes, before and after a change of word
 uniform float change; uniform vec2 size, reach; uniform float texel, px;
-uniform float thick, bevel, rise, time, dark, shadow, clear_; // clear_: below this line on the sheet there are words, so the shadow is gone by then
+uniform float thick, bevel, rise, time, dark, shadow, clear_, soft; // clear_: below this line on the sheet there are words, so the shadow is gone by then. soft: how much of it is gone by the edge of the picture
 uniform vec2 light; uniform vec3 tint;
 uniform ivec4 most;              // how many steps to take. Kept outside the code so drivers don't copy each loop out by hand
 uniform mat4 pane, seat; uniform vec2 half_; uniform vec4 floor_; // the sheet below: from the page to it, from it to the letters, its size, and its plane
@@ -56,8 +56,8 @@ vec3 behind(vec2 q) { // the wall, where the lamp falls on it, and what's writte
 vec3 plaster(vec3 n) {
   vec3 r = normalize(turn * n), l = normalize(vec3(-0.50 + light.x * 0.9, -0.60 + light.y * 0.6, 0.55));
   float lit = max(dot(r, l), 0.0), back_ = max(dot(r, normalize(vec3(0.85, 0.15, 0.1))), 0.0);
-  vec3 c = vec3(0.96, 0.945, 0.915) * (0.10 + 0.95 * lit) + vec3(0.30, 0.40, 0.85) * back_ * 0.35;
-  return mix(vec3(0.961, 0.949, 0.922), c, smoothstep(0.03, 0.4, rise));
+  vec3 c = vec3(0.93, 0.955, 1.0) * (0.10 + 0.95 * lit) + vec3(0.30, 0.40, 0.85) * back_ * 0.35;
+  return mix(vec3(0.930, 0.953, 1.000), c, smoothstep(0.03, 0.4, rise));
 }
 // the room: a wide soft light overhead, a tall narrow one to the side, dark walls that draw the edges
 vec3 room(vec3 r) {
@@ -66,11 +66,14 @@ vec3 room(vec3 r) {
   float low = smoothstep(0.20, 0.06, abs(up + 0.70)) * smoothstep(0.75, 0.45, abs(r.x - 0.1));
   float high_ = smoothstep(-0.7, 0.8, up + r.x * 0.35);
   vec3 walls = mix(mix(vec3(0.02, 0.035, 0.16), vec3(0.20, 0.32, 0.86), high_), mix(vec3(0.02, 0.022, 0.03), vec3(0.17, 0.18, 0.21), high_), bare);
+  // the sun, low in front: a thin hot line along the horizon, brightest in the middle
+  float sun = smoothstep(0.12, 0.0, abs(up + 0.34 + light.y * 0.12)) * smoothstep(0.95, 0.1, abs(r.x + 0.22 - light.x * 0.3)) * (1.0 - bare);
+  walls += vec3(1.0, 0.36, 0.08) * sun * 1.1 + vec3(1.0, 0.8, 0.55) * sun * sun * sun * 0.7;
   return walls + vec3(1.0, 0.995, 0.985) * top * 1.7 + vec3(0.92, 0.95, 1.0) * side * 1.3 + mix(vec3(0.45, 0.62, 1.0), vec3(0.42, 0.46, 0.56), bare) * low * 0.9;
 }
 vec3 under(vec3 x) { // the sheet below, as seen through the glass
   float v = bands(x.xy); vec2 k = thrown(x);
-  vec3 day = vec3(0.961, 0.949, 0.922) * mix(0.66, 1.26, v) * (1.0 - k.x * 0.55) + vec3(0.9, 1.35, 1.5) * k.y * 1.5;
+  vec3 day = vec3(0.930, 0.953, 1.000) * mix(0.66, 1.26, v) * (1.0 - k.x * 0.55) + vec3(0.9, 1.35, 1.5) * k.y * 1.5;
   vec3 night = mix(vec3(0.02, 0.05, 0.40), vec3(0.95, 1.15, 1.2), v * v * v) + vec3(0.7, 1.1, 1.3) * k.y;
   if (making.w > 0.0) night = mix(night + behind((wall * vec4(x, 1.0)).xy) * 1.4, behind((wall * vec4(x, 1.0)).xy) * 2.1 + vec3(0.55, 0.58, 0.64) * k.y, bare);
   return mix(day, night, dark);
@@ -150,7 +153,7 @@ void main() {
     below = mix(below, vec4(0.62, 0.80, 1.0, 1.0), shine * 0.85);
     float glow = map(x.xy).b; below += vec4(vec3(0.09, 0.22, 1.0) * glow * 0.6 + vec3(0.3, 0.5, 1.0) * k.y, glow * 0.15) * dark * rise * making.y;
     if (making.w > 0.0) below += vec4(behind(q) * (1.0 - clamp(k.x * 1.15, 0.0, 0.9) * rise) + vec3(0.42, 0.45, 0.52) * k.y * rise * making.x * (1.0 - making.y), 0.0);
-    below *= inside * shadow * smoothstep(clear_, clear_ - 64.0, q.y);
+    below *= inside * shadow * smoothstep(clear_, clear_ - 64.0, q.y) * mix(1.0, smoothstep(0.0, 0.24, min(min(uv.x, 1.0 - uv.x), uv.y)), soft);
   }
   // one look at the middle of each pixel, and four more around it where there is an edge to smooth
   vec4 c = vec4(0.0); int looks = 1; vec2 off = vec2(0.0);

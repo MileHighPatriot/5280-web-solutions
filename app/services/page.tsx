@@ -5,8 +5,8 @@ import Spread from "@/components/services/Spread";
 import Tour from "@/components/services/Tour";
 import Button from "@/components/ui/Button";
 import CheckItem from "@/components/ui/CheckItem";
+import GlassSteps from "@/components/ui/GlassSteps";
 import SectionHead from "@/components/ui/SectionHead";
-import { BigSteps } from "@/components/ui/Steps";
 import { trades } from "@/data/industries";
 import { everyBuild } from "@/data/pricing";
 import { plannedNote, steps, websiteParts } from "@/data/services";
@@ -17,7 +17,7 @@ import { curly } from "@/lib/text";
 export const metadata: Metadata = pageMeta({
   title: "Services",
   description:
-    "Websites and care for Front Range contractors, plus project case studies and lumber bid comparison. Planned next: estimators, 3D, and project marketing.",
+    "Websites and care for Front Range contractors, plus estimators, 3D configurators, project marketing, lumber bid comparison, and automation.",
   path: "/services/",
 });
 
@@ -27,14 +27,14 @@ export default function ServicesPage() {
       <Tour
         parts={websiteParts}
         notes={{
-          redesigns: "An illustration of a typical redesign. Fourpost is not a real business.",
+          redesigns: "An illustration of a typical redesign. Fourpost is not a real business, and the pavilion is a stock photo.",
           "get-found": "An example. Where you land is up to Google, and nobody can honestly promise you first place.",
         }}
       >
         <h1 className="type-hero">Built, hosted, and found.</h1>
         <p className="type-lede mt-7 text-quiet">
-          Websites for contractors: designed, built, looked after, and set up for Google. Further down are project case
-          studies, lumber bid comparison, and what we plan to offer next. You&rsquo;ll work with one local developer who
+          Websites for contractors: designed, built, looked after, and set up for Google. Further down are
+          estimators, 3D, project marketing, and help for your office. You&rsquo;ll work with one local developer who
           explains everything in plain English.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
@@ -56,15 +56,20 @@ export default function ServicesPage() {
                   Call {site.phoneDisplay}
                 </Button>
               </div>
+              <p className="type-body mt-6">
+                <Link href="/examples/" className="link font-semibold">
+                  See all the examples
+                </Link>
+              </p>
             </div>
           }
         >
-          <h2 id="tools-title" className="type-1">
+          <h2 id="tools-title" className="type-1 grows">
             The rest of the job.
           </h2>
           <p className="type-lede mt-6">
             Pricing it, showing it, buying the lumber, and getting the next one. Everything on this table is a sample
-            from one made-up pavilion.
+            from a made-up job, with stock photos, and each service links to a fuller example from another made-up company.
           </p>
           {plannedNote ? <p className="type-body mt-4 text-quiet">{curly(plannedNote)}</p> : null}
         </Spread>
@@ -84,12 +89,9 @@ export default function ServicesPage() {
         </ul>
       </section>
 
-      <section aria-labelledby="how" className="wrap pb-[clamp(5rem,13vh,9.5rem)]">
-        <SectionHead id="how" title="Four simple steps." className="mb-12 sm:mb-16" />
-        <BigSteps steps={steps} />
-      </section>
+      <GlassSteps id="how" title="Four simple steps." steps={steps} />
 
-      <section aria-labelledby="launch" className="bg-stone">
+      <section aria-labelledby="launch" className="bay bg-stone">
         <div className="wrap section grid gap-x-[clamp(2rem,6vw,7rem)] gap-y-12 lg:grid-cols-2 lg:items-center">
           <SectionHead
             id="launch"

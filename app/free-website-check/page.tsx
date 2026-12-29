@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { TalkLine } from "@/components/BookCall";
+import Inspect from "@/components/check/Inspect";
+import Look from "@/components/check/Look";
 import ReportTools from "@/components/check/ReportTools";
 import Grade from "@/components/glass/Grade";
 import Button from "@/components/ui/Button";
@@ -26,6 +28,24 @@ const checks = [
     body: "Reviews, photos, and a clear way to call or ask for a quote. The stuff that makes people pick up the phone.",
   },
 ];
+
+/** What's wrong with the made-up roofer's old site, for each of those. */
+const finds = [
+  {
+    found:
+      "This photo stays sharp even this close up. The file is far bigger than it needs to be, and everyone waits for all of it.",
+    at: [0.6, 0.33],
+  },
+  {
+    found: "The main heading says “Welcome.” It should say what they do and where, like “Roof repair in Denver.”",
+    at: [0.413, 0.567],
+  },
+  {
+    found: "“Best viewed in 1024 x 768.” On a phone, the whole page shrinks until nobody can read it.",
+    at: [0.66, 0.917],
+  },
+  { found: "To ask for a quote, you have to print a form, fill it out, and fax it back.", at: [0.215, 0.465] },
+].map((find, i) => ({ ...find, at: find.at as [number, number], title: checks[i].title }));
 
 const steps = [
   {
@@ -68,6 +88,7 @@ export default function FreeWebsiteCheckPage() {
       </header>
 
       <ReportTools
+        practice={<Inspect finds={finds} />}
         aside={
           <section aria-labelledby="in-report">
             <h2 id="in-report" className="type-3">
@@ -91,7 +112,8 @@ export default function FreeWebsiteCheckPage() {
           </section>
         }
       >
-        <section aria-label="How the report works" className="bg-stone">
+        <Look checks={checks} />
+        <section aria-label="How the report works" className="bay bg-stone">
           <div className="wrap section grid gap-x-20 gap-y-14 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
             <div>
               <h2 className="type-2">How it works</h2>

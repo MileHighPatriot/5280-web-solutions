@@ -49,7 +49,7 @@ void main() {
   vec2 way = normalize(look.xz);
   /* A little daylight is left in the west. */
   float west = smoothstep(-.2, 1., -way.x);
-  vec3 low = mix(vec3(.05, .085, .2), vec3(.1, .175, .37), west);
+  vec3 low = mix(vec3(.055, .1, .4), vec3(.1, .2, .64), west);
   vec3 sky = mix(INK, low, exp(-max(up, 0.) * 5.5));
   for (int i = 0; i < 3; i++) {
     vec2 to = domes[i].xy - eye.xz;
@@ -58,8 +58,12 @@ void main() {
     float wide = 10. + eye.y * 2.;
     sky += vec3(.1, .135, .23) * domes[i].z * domes[i].w * exp(-off * off / (wide * wide) - max(up, 0.) * (6. + far * .3)) / (1. + far * .02);
   }
+  /* The last thin line of sun, behind the mountains. */
+  float dusk = exp(-max(up, 0.) * 70.) * west;
+  sky = mix(sky, vec3(1., .45, .16), dusk * .6);
+  sky += vec3(.1, .16, .4) * exp(-max(up, 0.) * 14.) * west;
   /* The ground fades into the same air. */
-  vec3 ground = mix(vec3(.02, .024, .036), sky, exp(min(up, 0.) * 30.) * .85);
+  vec3 ground = mix(vec3(.012, .022, .085), sky, exp(min(up, 0.) * 30.) * .85);
   vec3 c = mix(ground, sky, smoothstep(-.003, .003, up));
   color = vec4(c + (grain(gl_FragCoord.xy) - .5) * .01, 1.);
 }`;

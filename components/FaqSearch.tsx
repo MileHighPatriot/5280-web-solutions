@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import Faq from "@/components/Faq";
+import FaqCards from "@/components/FaqCards";
 import GlassWord from "@/components/glass/GlassWord";
 import Button from "@/components/ui/Button";
 import type { FaqItem } from "@/data/faq";
@@ -26,7 +27,8 @@ function root(word: string) {
 
 /**
  * The whole FAQ, with a search at the top that marks the words it found. The question mark is solid glass,
- * and melts into the number of answers as you type. Styles: app/styles/ask.css.
+ * and melts into the number of answers as you type. Between the lists is a pile of cards to draw from,
+ * until there's a search. Styles: app/styles/ask.css.
  */
 export default function FaqSearch({ groups }: { groups: Group[] }) {
   const [text, setText] = useState("");
@@ -94,47 +96,51 @@ export default function FaqSearch({ groups }: { groups: Group[] }) {
         </div>
       </header>
 
-      <div className="wrap grid gap-20 pt-[clamp(3rem,7vh,5rem)] pb-[clamp(5rem,13vh,9.5rem)]">
-        {shown.map((group) => (
-          <section
-            key={group.id}
-            aria-labelledby={group.id}
-            className="grid gap-x-16 gap-y-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]"
-          >
-            <div className="lg:sticky lg:top-[calc(var(--header)+2.5rem)] lg:self-start">
-              <h2 id={group.id} className="type-2">
-                {group.title}
-              </h2>
-              {group.more ? (
-                <Button href={group.more.href} variant="outline" className="mt-7 max-lg:hidden">
-                  {group.more.label}
-                </Button>
-              ) : null}
-            </div>
-            <div>
-              <Faq items={group.items} hit={query.length ? hit : undefined} open={query.length > 0 && count <= 3} />
-              {group.more ? (
-                <Button href={group.more.href} variant="outline" className="mt-7 lg:hidden">
-                  {group.more.label}
-                </Button>
-              ) : null}
-            </div>
-          </section>
+      <div className="ask-lists">
+        {shown.map((group, i) => (
+          <Fragment key={group.id}>
+            <section
+              aria-labelledby={group.id}
+              className="wrap grid gap-x-16 gap-y-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]"
+            >
+              <div className="lg:sticky lg:top-[calc(var(--header)+2.5rem)] lg:self-start">
+                <h2 id={group.id} className="type-2">
+                  {group.title}
+                </h2>
+                {group.more ? (
+                  <Button href={group.more.href} variant="outline" className="mt-7 max-lg:hidden">
+                    {group.more.label}
+                  </Button>
+                ) : null}
+              </div>
+              <div>
+                <Faq items={group.items} hit={query.length ? hit : undefined} open={query.length > 0 && count <= 3} />
+                {group.more ? (
+                  <Button href={group.more.href} variant="outline" className="mt-7 lg:hidden">
+                    {group.more.label}
+                  </Button>
+                ) : null}
+              </div>
+            </section>
+            {i || query.length ? null : <FaqCards items={groups.flatMap((each) => each.items)} />}
+          </Fragment>
         ))}
 
         {query.length ? (
-          <div className="slab p-7 sm:p-12">
-            <p className="type-2 [overflow-wrap:anywhere]">
-              {count ? "Not what you were asking?" : <>Nothing here about &ldquo;{text.trim()}&rdquo; yet.</>}
-            </p>
-            <p className="type-lede mt-5 max-w-[46ch] text-quiet">
-              Send us the question. We&rsquo;ll reply within {site.replyTime}, usually sooner.
-            </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Button href={`/contact/?question=${encodeURIComponent(text.trim())}#request`}>Send my question</Button>
-              <Button href={site.smsHref} variant="outline">
-                Text it instead
-              </Button>
+          <div className="wrap">
+            <div className="slab p-7 sm:p-12">
+              <p className="type-2 [overflow-wrap:anywhere]">
+                {count ? "Not what you were asking?" : <>Nothing here about &ldquo;{text.trim()}&rdquo; yet.</>}
+              </p>
+              <p className="type-lede mt-5 max-w-[46ch] text-quiet">
+                Send us the question. We&rsquo;ll reply within {site.replyTime}, usually sooner.
+              </p>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <Button href={`/contact/?question=${encodeURIComponent(text.trim())}#request`}>Send my question</Button>
+                <Button href={site.smsHref} variant="outline">
+                  Text it instead
+                </Button>
+              </div>
             </div>
           </div>
         ) : null}

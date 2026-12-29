@@ -1,0 +1,301 @@
+/* The message on the contact page, as a postcard (components/contact/Postcard.tsx). Everything on it is
+   sized from how wide it is. */
+
+/* It leaves by the side, which mustn't make the page any wider. */
+.postcard-room {
+  overflow-x: clip;
+}
+
+.postcard {
+  display: grid;
+  justify-items: center;
+  gap: 2.25rem;
+}
+
+.postcard-place {
+  position: relative;
+  container-type: inline-size;
+  width: min(100%, 30rem, 96svh);
+  aspect-ratio: 3 / 2;
+}
+
+.postcard-hold {
+  height: 100%;
+  perspective: 62rem;
+}
+
+.postcard-card {
+  position: relative;
+  height: 100%;
+  border-radius: 1.6cqw;
+
+  &.solid {
+    --deep: 0.3125rem;
+    --side: #a9bdec;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .postcard-card {
+    transform: rotateX(7deg) rotateY(-12deg) rotateZ(-2.5deg);
+  }
+}
+
+.postcard-front,
+.postcard-back {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--color-white);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.postcard-front {
+  padding: 2.2cqw;
+  box-shadow: 0 2.5rem 3.5rem -2rem rgb(20 44 140 / 0.5);
+  transform-style: preserve-3d;
+
+  & img {
+    width: 100%;
+    height: 100%;
+    border-radius: 0.6cqw;
+    object-fit: cover;
+    /* The sky's a deeper blue up here than the camera thought. */
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 2.2cqw;
+    border-radius: 0.6cqw;
+    background: linear-gradient(#1739c8, rgb(43 80 255 / 0.72) 34%, rgb(60 100 255 / 0) 74%);
+    mix-blend-mode: multiply;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+
+  /* The letters stand off the picture, so they move against it as it turns. */
+  & p {
+    position: absolute;
+    z-index: 1;
+    top: 5.4cqw;
+    left: 5.6cqw;
+    right: 4cqw;
+    display: grid;
+    gap: 1cqw;
+    color: var(--color-white);
+    font-family: var(--font-wide);
+    font-weight: 900;
+    letter-spacing: -0.035em;
+    transform: translateZ(1.75rem) scale(0.972);
+    transform-origin: 0 0;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+
+  & span {
+    font-size: 5cqw;
+    line-height: 0.97;
+    overflow-wrap: anywhere;
+    text-shadow:
+      0 0.012em 0 #c8d6ff,
+      0 0.024em 0 #aebff5,
+      0 0.036em 0 #8fa5ea,
+      0 0.09em 0.16em rgb(6 16 80 / 0.5);
+  }
+}
+
+.postcard-back {
+  --ink: #1b36c4;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 0 7cqw;
+  padding: 5cqw;
+  transform: translateZ(-0.3125rem) rotateY(180deg);
+  background: linear-gradient(115deg, #fff, #f1f5ff);
+  box-shadow:
+    0 0 0 1px rgb(120 145 215 / 0.45),
+    0 2.5rem 3.5rem -1.75rem rgb(20 44 140 / 0.55);
+  color: var(--ink);
+  font-size: max(0.75rem, 3.35cqw);
+  font-weight: 560;
+  line-height: 1.5;
+
+  /* Down the middle. */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 5cqw auto 5cqw 55.5%;
+    width: 1px;
+    background: var(--color-edge);
+  }
+}
+
+.postcard-note {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  gap: 0.35em;
+  min-height: 0;
+  overflow-wrap: anywhere;
+
+  & [data-empty] {
+    opacity: 0.5;
+  }
+
+  /* On ruled lines, which are all there is until something's written. */
+  & > :nth-child(2) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 6;
+    line-clamp: 6;
+    max-height: 9em;
+    min-height: 9em;
+    overflow: hidden;
+    background: linear-gradient(transparent calc(100% - 1px), rgb(43 80 255 / 0.3) 0) 0 0 / 100% 1.5em;
+    white-space: pre-line;
+  }
+
+  & > :nth-child(3) {
+    min-height: 1.5em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &[data-empty] {
+      width: 60%;
+      border-bottom: 1px solid rgb(43 80 255 / 0.6);
+    }
+  }
+
+  & > :nth-child(4) {
+    min-height: 1.5em;
+    overflow: hidden;
+    color: #475377;
+    font-size: 0.86em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.postcard-to {
+  position: relative;
+  display: grid;
+  align-content: end;
+  color: var(--color-ink);
+
+  & > p {
+    border-bottom: 1px solid var(--color-edge);
+    line-height: 1.9;
+    white-space: nowrap;
+  }
+}
+
+.postcard-stamp {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 15cqw;
+  aspect-ratio: 5 / 6;
+  filter: drop-shadow(0 1px 1px rgb(20 44 140 / 0.4));
+
+  & i {
+    --hole: 1.5cqw;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    background:
+      linear-gradient(#0b1c78, #2b50ff 58%, #b3caff) center / calc(100% - 2.4cqw) calc(100% - 2.4cqw) no-repeat,
+      var(--color-white);
+    color: var(--color-white);
+    font-family: var(--font-wide);
+    font-size: 4.1cqw;
+    font-style: normal;
+    font-weight: 900;
+    letter-spacing: -0.05em;
+    -webkit-mask:
+      linear-gradient(#000 0 0) center / calc(100% - var(--hole)) calc(100% - var(--hole)) no-repeat,
+      radial-gradient(circle, transparent 40%, #000 46%) calc(var(--hole) / -2) calc(var(--hole) / -2) / var(--hole)
+        var(--hole);
+    mask:
+      linear-gradient(#000 0 0) center / calc(100% - var(--hole)) calc(100% - var(--hole)) no-repeat,
+      radial-gradient(circle, transparent 40%, #000 46%) calc(var(--hole) / -2) calc(var(--hole) / -2) / var(--hole)
+        var(--hole);
+  }
+}
+
+.postcard-mark {
+  position: absolute;
+  top: 2.5cqw;
+  right: 5cqw;
+  width: 27cqw;
+  color: var(--color-ink);
+  opacity: 0;
+  transform: rotate(-8deg) scale(1.5);
+}
+
+/* What's left when it's gone: where it was, and where it went. */
+.postcard-gone {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--color-edge);
+  border-radius: 1.6cqw;
+  opacity: 0;
+}
+
+.postcard[data-sent] {
+  & .postcard-mark {
+    opacity: 0.8;
+    transform: rotate(-8deg);
+    transition:
+      opacity 0.1s 0.35s,
+      transform 0.2s 0.35s var(--ease-settle);
+  }
+
+  & .postcard-hold {
+    opacity: 0;
+    transform: translate3d(58vw, -62vh, 0) rotate(26deg) scale(0.6);
+    visibility: hidden;
+    transition:
+      transform 0.8s 0.95s cubic-bezier(0.5, 0, 0.9, 0.6),
+      opacity 0.2s 1.5s,
+      visibility 0s 1.75s;
+  }
+
+  & .postcard-gone {
+    opacity: 1;
+    transition: opacity 0.4s 1.5s;
+  }
+
+  & .turner {
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity 0.3s 0.9s,
+      visibility 0s 1.2s;
+  }
+}
+
+/* Back again, for another. */
+.postcard-hold {
+  transition:
+    transform 0.8s var(--ease-settle),
+    opacity 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .postcard,
+  .postcard[data-sent] {
+    & .postcard-hold,
+    & .postcard-mark,
+    & .postcard-gone,
+    & .turner {
+      transition: none;
+    }
+  }
+}

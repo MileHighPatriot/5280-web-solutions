@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
+import ExampleLink from "@/components/examples/ExampleLink";
 import Planned from "@/components/Planned";
 import Chain from "@/components/services/Chain";
 import { PavilionChoices, PavilionModel } from "@/components/services/Pavilion";
@@ -51,7 +52,7 @@ const things: Partial<Record<ServiceId, Thing>> = {
     size: [40, 52],
     turn: -4,
     art: (
-      <div className="thing-face [--deep:calc(var(--u)*0.6)] [--side:#c9c2b3]">
+      <div className="thing-face [--deep:calc(var(--u)*0.6)] [--side:#a9bdec]">
         <Sides />
         <Picture src="profile.webp" />
       </div>
@@ -178,11 +179,12 @@ export default function Spread({ children, after }: { children: ReactNode; after
                       );
                     })}
                   </ul>
-                  <p className="mt-5">
+                  <p className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
                     <Link href={`/contact/?plan=${service.id}#request`} className="link type-body font-semibold">
                       {service.status === "planned" ? "Ask about it" : "Get started"}
                       <span className="sr-only">: {service.name}</span>
                     </Link>
+                    <ExampleLink of={service.id} className="type-body" />
                   </p>
                   {service.id === "configurators" ? <PavilionChoices /> : null}
                   <p className="type-small mt-3 text-quiet">

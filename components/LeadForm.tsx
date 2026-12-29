@@ -6,7 +6,7 @@ import { flushSync } from "react-dom";
 import GlassWord from "@/components/glass/GlassWord";
 import { buttonClass } from "@/components/ui/Button";
 import Keep from "@/components/ui/Keep";
-import { customBuild, lineBrief, linesFor, money, plannedPlan, priceSplit, servicePrice, tiers } from "@/data/pricing";
+import { customBuild, lineBrief, linesFor, money, proPlan, priceSplit, servicePrice, tiers } from "@/data/pricing";
 import { otherServices, serviceGroups } from "@/data/services";
 import { site } from "@/data/site";
 import { priceQuote, quoteParams, quoteText, quoteTitle, readQuote, showDue, showTotal } from "@/lib/quote";
@@ -35,8 +35,8 @@ const optionGroups = [
       })),
       { value: "flat-fee", label: `${customBuild.name}, paid once: from ${money(customBuild.from)}` },
       {
-        value: plannedPlan.id,
-        label: `${plannedPlan.name}: planned, ${money(plannedPlan.monthly)}/mo + ${money(plannedPlan.setupFee)} setup`,
+        value: proPlan.id,
+        label: `${proPlan.name}: ${money(proPlan.monthly)}/mo + ${money(proPlan.setupFee)} setup`,
       },
     ],
   },
@@ -120,7 +120,7 @@ export default function LeadForm({
   const asked = params.get("plan");
   const plan = pickedPlan ?? (planOptions.some((option) => option.value === asked) ? asked! : notSure.value);
   const service = isCheck || quote ? undefined : otherServices.find((item) => item.id === plan);
-  const isPlannedPick = service ? service.status === "planned" : plan === plannedPlan.id;
+  const isPlannedPick = service?.status === "planned";
   const drop = (what: string) => setDropped((items) => [...items, what]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -174,6 +174,8 @@ export default function LeadForm({
       const response = await fetch(endpoint, { method: "POST", body });
       const result = (await response.json()) as { success?: boolean };
       if (!result.success) throw new Error("Submission failed");
+      // The postcard on the contact page goes when the message does.
+      form.dispatchEvent(new CustomEvent("sent", { bubbles: true }));
       setStatus("sent");
     } catch {
       setStatus("error");
@@ -373,12 +375,14 @@ export default function LeadForm({
               ))}
             </select>
           </label>
-          {service || isPlannedPick ? (
+          {service || plan === proPlan.id ? (
             <p className="field-hint mt-2">
               <Keep>
-                {isPlannedPick || !service
-                  ? "This one is planned and not open yet. We’ll tell you where it stands."
-                  : `${linesFor(service.id)
+                {!service
+                  ? proPlan.summary
+                  : isPlannedPick
+                    ? "This one is planned and not open yet. We’ll tell you where it stands."
+                    : `${linesFor(service.id)
                       .map(
                         (line) =>
                           `${line.name}${line.planned ? " (planned)" : ""}: ${priceSplit(line) || lineBrief(line)}`,

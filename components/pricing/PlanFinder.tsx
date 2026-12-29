@@ -4,7 +4,7 @@ import Link from "next/link";
 import { type CSSProperties, useId, useState } from "react";
 import { buttonClass } from "@/components/ui/Button";
 import CheckItem from "@/components/ui/CheckItem";
-import { customBuild, hourlyRate, money, monthlyTerms, tierById } from "@/data/pricing";
+import { customBuild, hourlyRate, money, monthlyTerms, priceLines, tierById } from "@/data/pricing";
 import type { PlanId } from "@/lib/quote";
 import { inWords } from "@/lib/text";
 
@@ -16,12 +16,17 @@ const updateOptions: Choice<"rarely" | "monthly" | "weekly">[] = [
   { value: "weekly", label: "Every week or more", hint: "New work to show off all the time" },
 ];
 
-const helpOptions: Choice<"online" | "found">[] = [
+const helpOptions: Choice<"online" | "found" | "priced">[] = [
   { value: "online", label: "Just keep it online", hint: "Hosting, security, and updates" },
   {
     value: "found",
     label: "Help people find me, too",
     hint: "Google profile, local listings, and a monthly traffic report",
+  },
+  {
+    value: "priced",
+    label: "All that, and an estimator",
+    hint: "A managed one, where customers see a ballpark price",
   },
 ];
 
@@ -35,21 +40,29 @@ const editMinutes = { rarely: 0, monthly: 40, weekly: 120 };
 /** What minutes of work cost by the hour. */
 const workCost = (minutes: number) => (Math.max(0, minutes) / 60) * hourlyRate;
 
+/** What the same managed estimator adds to a one-time website, where it's priced on its own. */
+const estimatorLine = priceLines.find((line) => line.id === "managed-estimator")!;
+const estimator = { setup: estimatorLine.min!, monthly: estimatorLine.monthly!.min };
+
 /** Three questions, one recommendation, and what it costs over one and two years next to the other way. */
 export default function PlanFinder({ onPriceIt }: { onPriceIt: (plan: PlanId) => void }) {
   const [updates, setUpdates] = useState<(typeof updateOptions)[number]["value"]>("monthly");
   const [help, setHelp] = useState<(typeof helpOptions)[number]["value"]>("online");
   const [pay, setPay] = useState<(typeof payOptions)[number]["value"]>("monthly");
 
-  const tier = tierById(updates === "rarely" && help === "online" ? "basic" : "growth");
+  const wantsEstimator = help === "priced";
+  const tier = tierById(
+    wantsEstimator ? "contractor-pro" : updates === "rarely" && help === "online" ? "basic" : "growth",
+  );
   const recommendCustom = pay === "once";
 
-  // Year totals, using the starting prices. The custom website's has hosting and care in it.
+  // Year totals, using the starting prices. The custom website's has hosting and care in it, and
+  // an estimator when they want one, so both sides cover the same things.
   const minutes = editMinutes[updates];
   const pastPlan = minutes - tier.editMinutes;
   const tierYears = [1, 2].map((years) => tier.setupFee + (tier.monthly + workCost(pastPlan)) * 12 * years);
-  const customMonthly = customBuild.careFrom + workCost(minutes);
-  const customYears = [1, 2].map((years) => customBuild.from + customMonthly * 12 * years);
+  const customMonthly = customBuild.careFrom + workCost(minutes) + (wantsEstimator ? estimator.monthly : 0);
+  const customYears = [1, 2].map((years) => customBuild.from + (wantsEstimator ? estimator.setup : 0) + customMonthly * 12 * years);
   const max = Math.max(...customYears, ...tierYears);
 
   const reasons = recommendCustom
@@ -59,10 +72,12 @@ export default function PlanFinder({ onPriceIt }: { onPriceIt: (plan: PlanId) =>
         minutes
           ? `Changes are billed as you go, about ${money(workCost(minutes))}/mo at your pace`
           : "No monthly edits needed at your pace",
+        ...(wantsEstimator ? [`A managed estimator is priced on its own: ${money(estimator.setup)} setup, then ${money(estimator.monthly)}/mo`] : []),
       ]
     : [
         `${money(tier.setupFee)} setup, then ${money(tier.monthly)}/mo. Build included`,
         `Up to ${tier.pages} pages and ${tier.editMinutes} minutes of content edits a month`,
+        ...(tier.includesLine ? tier.features : []),
         ...(pastPlan > 0 ? [`Anything past that is ${money(hourlyRate)} an hour, quoted before we start`] : []),
         `A ${inWords(monthlyTerms.commitmentMonths)}-month commitment from launch, then month-to-month`,
       ];
@@ -109,7 +124,7 @@ export default function PlanFinder({ onPriceIt }: { onPriceIt: (plan: PlanId) =>
             {minutes
               ? `Estimated with starting prices and about ${minutes < 60 ? `${minutes} minutes` : `${minutes / 60} hours`} of edits a month, at ${money(hourlyRate)} an hour for any time that isn\u2019t included.`
               : "Estimated with starting prices."}{" "}
-            The {customBuild.name.toLowerCase()} figure covers hosting and care too. We quote each one for the project,
+            The {customBuild.name.toLowerCase()} figure covers {wantsEstimator ? "hosting, care, and a managed estimator" : "hosting and care"} too. We quote each one for the project,
             so yours could cost more.
           </p>
         </div>

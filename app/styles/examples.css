@@ -1,0 +1,479 @@
+/* The example pages (components/examples). Everything here is made of the site's own parts; these are
+   the few pieces it didn't have yet. */
+
+/* A picture of a phone's screen, with a phone around it. */
+.ex-phone {
+  width: 100%;
+  height: auto;
+  border: clamp(0.25rem, 0.9vw, 0.5rem) solid #0a0d1c;
+  border-radius: clamp(1.25rem, 3vw, 2.25rem);
+  box-shadow: var(--tone-depth);
+}
+
+/* A long page in a window that scrolls. */
+.ex-scroll {
+  height: min(80svh, 46rem);
+  overflow-y: auto;
+}
+
+/* A row that scrolls sideways until there's room for all of it. */
+.ex-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(70vw, 17rem);
+  gap: 1.5rem;
+  margin-inline: calc(var(--edge) * -1);
+  padding-inline: var(--edge);
+  padding-bottom: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--edge);
+}
+
+.ex-row > li {
+  scroll-snap-align: start;
+}
+
+@media (min-width: 80rem) {
+  .ex-row {
+    grid-auto-columns: minmax(0, 1fr);
+  }
+}
+
+.ex-range {
+  display: block;
+  width: 100%;
+  height: 2.75rem;
+  accent-color: var(--color-blue);
+  cursor: pointer;
+}
+
+/* Choices with a picture. */
+.ex-picks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.5rem, 1.5vw, 1rem);
+}
+
+.ex-picks label {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--tone-sheet);
+  box-shadow: 0 0 0 1.5px var(--tone-rule);
+  cursor: pointer;
+  transition: box-shadow 0.15s;
+}
+
+.ex-picks label:hover {
+  box-shadow: 0 0 0 1.5px var(--tone-strong);
+}
+
+.ex-picks label:has(:checked) {
+  background: var(--color-wash);
+  box-shadow: 0 0 0 3px var(--color-blue);
+}
+
+.ex-picks label:has(:focus-visible) {
+  outline: 3px solid var(--tone-ring);
+  outline-offset: 5px;
+}
+
+.ex-picks img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.ex-picks label > span {
+  display: block;
+  padding: 0.75rem clamp(0.625rem, 1.5vw, 1rem) 0.875rem;
+  line-height: 1.3;
+}
+
+/* ---------- The pavilion ---------- */
+.ex-designer {
+  display: grid;
+  gap: 2rem clamp(2rem, 4vw, 4rem);
+  padding-bottom: clamp(5rem, 13vh, 9.5rem);
+}
+
+.ex-stage {
+  position: relative;
+  align-self: start;
+}
+
+.ex-canvas {
+  position: relative;
+  height: min(52svh, 30rem);
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: #dfe3ea;
+  box-shadow: var(--tone-depth);
+}
+
+.ex-canvas :is(canvas, img) {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+}
+
+.ex-canvas canvas {
+  cursor: grab;
+}
+
+.ex-canvas canvas:active {
+  cursor: grabbing;
+}
+
+.ex-canvas[data-live] img {
+  visibility: hidden;
+}
+
+.ex-views,
+.ex-wait {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-height: 2.875rem;
+  margin-top: 1.5rem;
+}
+
+.ex-wait {
+  align-items: center;
+  color: var(--tone-quiet);
+}
+
+.ex-views button {
+  min-height: 2.875rem;
+  padding-inline: 1.125rem;
+  border-radius: 99px;
+  box-shadow: inset 0 0 0 1.5px var(--tone-rule);
+  font-weight: 500;
+  cursor: pointer;
+  transition: box-shadow 0.15s;
+}
+
+.ex-views button:hover {
+  box-shadow: inset 0 0 0 1.5px var(--tone-strong);
+}
+
+.ex-views button[aria-pressed="true"] {
+  background: var(--tone-strong);
+  color: var(--tone-ground);
+}
+
+.ex-swatch {
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.55);
+}
+
+@media (min-width: 64rem) {
+  .ex-designer {
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  }
+
+  .ex-stage {
+    position: sticky;
+    top: calc(var(--header) + 1.5rem);
+  }
+
+  .ex-canvas {
+    height: min(100svh - var(--header) - 9rem, 44rem);
+  }
+}
+
+/* ---------- The lumber quotes ---------- */
+.ex-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.ex-table :is(th, td) {
+  padding: 0.8125rem clamp(0.625rem, 1.5vw, 1.25rem);
+  border-top: 1px solid var(--tone-rule);
+  text-align: right;
+  vertical-align: top;
+}
+
+.ex-table thead th {
+  border-top: 0;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-weight: 600;
+}
+
+.ex-table tr > th:first-child {
+  text-align: left;
+}
+
+.ex-table :is(tbody, tfoot) th {
+  font-weight: 600;
+}
+
+.ex-table small {
+  display: block;
+  color: var(--tone-quiet);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.ex-table tfoot :is(th, td) {
+  border-top: 2px solid var(--tone-strong);
+  padding-block: 1.125rem;
+  font-size: 1.1875rem;
+  font-weight: 620;
+}
+
+.ex-table tfoot small {
+  color: var(--tone-accent);
+  font-weight: 600;
+}
+
+/* Something's wrong with this one, or we put it back in. The words under the price say which. */
+.ex-table td[data-tone="short"],
+.ex-key[data-tone="short"]::before {
+  background: #c3d5ff;
+}
+
+.ex-table td[data-tone="short"] small {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.ex-table td[data-tone="added"],
+.ex-key[data-tone="added"]::before {
+  background: var(--color-wash);
+}
+
+.ex-table td[data-tone="added"] small {
+  color: var(--color-blue-deep);
+  font-weight: 600;
+}
+
+.ex-key::before {
+  content: "";
+  display: inline-block;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-right: 0.625rem;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px var(--tone-edge);
+  vertical-align: -0.2em;
+}
+
+/* On a phone, each line is what's needed, with the three prices side by side under it. */
+@media (width < 48rem) {
+  .ex-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .ex-table,
+  .ex-table :is(tbody, tfoot) {
+    display: block;
+  }
+
+  .ex-table :is(tbody, tfoot) tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--tone-rule);
+  }
+
+  .ex-table tbody tr:first-child {
+    border-top: 0;
+  }
+
+  .ex-table tfoot tr {
+    border-top: 2px solid var(--tone-strong);
+  }
+
+  .ex-table :is(tbody, tfoot) :is(th, td) {
+    padding: 0.875rem 0.75rem;
+    border-top: 0;
+    text-align: left;
+  }
+
+  .ex-table :is(tbody, tfoot) th {
+    grid-column: 1 / 3;
+    padding-bottom: 0.25rem;
+  }
+
+  .ex-table td:not([data-supplier]) {
+    padding-bottom: 0.25rem;
+    text-align: right;
+  }
+
+  .ex-table td[data-supplier]::before {
+    content: attr(data-supplier);
+    display: block;
+    color: var(--tone-quiet);
+    font-size: 0.875rem;
+    font-weight: 400;
+  }
+
+  .ex-table td[data-tone]::before {
+    color: var(--color-ink);
+  }
+}
+
+/* The narrowest phones: a little less room around the prices, so none of them breaks in two. */
+@media (width < 24rem) {
+  .ex-table :is(tbody, tfoot) :is(th, td) {
+    padding-inline: 0.5rem;
+    font-size: 0.9375rem;
+  }
+
+  .ex-table tfoot :is(th, td) {
+    font-size: 1.0625rem;
+  }
+}
+
+/* ---------- The invoice ---------- */
+.ex-tick {
+  display: grid;
+  flex-shrink: 0;
+  width: 1.625rem;
+  height: 1.625rem;
+  place-items: center;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--tone-edge);
+}
+
+.ex-tick[data-on] {
+  background: var(--color-blue);
+  box-shadow: none;
+  color: var(--color-white);
+}
+
+/* ---------- The job board ---------- */
+.ex-week-fit {
+  container-type: inline-size;
+}
+
+.ex-week {
+  display: grid;
+  grid-template-columns: 5.5rem repeat(5, minmax(6.25rem, 1fr));
+  gap: 0.5rem;
+  padding: 1.25rem;
+}
+
+.ex-week .ex-crew {
+  padding-top: 0.75rem;
+}
+
+.ex-week [data-block] {
+  display: flex;
+  grid-column: span var(--days);
+  flex-direction: column;
+  gap: 0.25rem;
+  min-height: 7rem;
+  padding: 0.875rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--color-stone);
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.ex-week [data-block] b {
+  font-weight: 620;
+}
+
+.ex-week [data-block]:hover {
+  box-shadow: inset 0 0 0 1.5px var(--tone-strong);
+}
+
+.ex-week [data-block][aria-pressed="true"] {
+  background: var(--color-wash);
+  box-shadow: inset 0 0 0 2px var(--color-blue);
+}
+
+/* Each job says its own days. The column headings show them when there's room, so there it's only read aloud. */
+@container (width >= 41rem) {
+  .ex-week .ex-when {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* Without room for five days side by side, the week is a list under each crew. */
+@container (width < 41rem) {
+  .ex-week {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ex-week > :is(span, .ex-day) {
+    display: none;
+  }
+
+  .ex-week > div + div .ex-crew {
+    padding-top: 1.25rem;
+  }
+
+  .ex-week [data-block] {
+    grid-column: auto;
+    min-height: 0;
+  }
+}
+
+.ex-handset {
+  width: 24rem;
+  max-width: 100%;
+  padding: 0.5rem;
+  border-radius: 2.5rem;
+  background: #0a0d1c;
+  box-shadow: var(--tone-depth);
+}
+
+.ex-handset > div {
+  padding: 2rem 1.25rem 1.5rem;
+  border-radius: 2rem;
+  background: var(--color-pane);
+}
+
+/* ---------- The logo and the video ---------- */
+.ex-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28em;
+  min-height: clamp(10rem, 20vw, 16rem);
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--tone-depth);
+  font-size: clamp(1.75rem, 3.6vw, 3.25rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.ex-logo svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+
+.ex-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+  background: var(--color-pit);
+  box-shadow: var(--tone-depth);
+}

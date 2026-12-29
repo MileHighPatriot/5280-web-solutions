@@ -4,8 +4,9 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 import LiveSections from "@/components/live/LiveSections";
 import LiveSite, { presetFor, siteDomain } from "@/components/live/LiveSite";
 import Sides from "@/components/stage/Sides";
+import TurnButtons from "@/components/stage/TurnButtons";
 import { aNoun, blocksFor } from "@/data/blueprint";
-import { isCalm, isSmall } from "@/lib/motion";
+import { isCalm, isSmall, wake } from "@/lib/motion";
 import { runTrade } from "@/lib/trade";
 import { setVisitor, useVisitor } from "@/lib/visitor";
 
@@ -23,6 +24,9 @@ export default function TradeStage({ type, title, children }: { type: string; ti
   const visitor = useVisitor();
   /** How many times the picture is cut out, one behind another, to give it some thickness. None until it moves. */
   const [copies, setCopies] = useState(0);
+  /** Whether it's been taken apart, and whether it ever was: the layers for that are only made when they're needed. */
+  const [apart, setApart] = useState(false);
+  const [layers, setLayers] = useState(false);
   const preset = presetFor(type);
   const name = visitor.name.trim() || preset.example;
   const all = blocksFor(preset);
@@ -40,6 +44,13 @@ export default function TradeStage({ type, title, children }: { type: string; ti
       stop();
     };
   }, []);
+
+  useEffect(() => wake(), [apart]);
+
+  function takeApart() {
+    setLayers(true);
+    setApart(!apart);
+  }
 
   const site = <LiveSite type={type} name={visitor.name} town={visitor.town} />;
   const page = (
@@ -59,8 +70,19 @@ export default function TradeStage({ type, title, children }: { type: string; ti
     </div>
   ) : null;
 
+  // Its words and its buttons, each on a sheet of its own.
+  const sheets = layers
+    ? ["words", "tap"].map((sheet) => (
+        <div key={sheet} className="sheet show-live" data-sheet={sheet} data-live={type} aria-hidden="true">
+          <div className="lv-screen">
+            <LiveSite type={type} name={visitor.name} town={visitor.town} art={false} />
+          </div>
+        </div>
+      ))
+    : null;
+
   return (
-    <div ref={root} className="trade night under-bar" data-trade={type}>
+    <div ref={root} className="trade night under-bar" data-trade={type} data-apart={apart ? "" : undefined}>
       <header className="trade-words">
         <div>{children}</div>
       </header>
@@ -101,6 +123,7 @@ export default function TradeStage({ type, title, children }: { type: string; ti
                   </div>
                 </div>
                 {pop}
+                {sheets}
               </div>
             </figure>
             <figure className="trade-phone">
@@ -120,8 +143,14 @@ export default function TradeStage({ type, title, children }: { type: string; ti
               </div>
             </figure>
           </div>
+          <TurnButtons what="Turn the example site" className="trade-turner">
+            <button type="button" className="turner-main" onClick={takeApart}>
+              {apart ? "Put it back" : "Take it apart"}
+            </button>
+          </TurnButtons>
           <p className="trade-note">
-            We made this one up to show the idea. The names, photos, and numbers are placeholders. Yours go in.
+            We made this company up, and the photos are stock photos.{" "}
+            <span>The names and numbers are placeholders too. Yours go in.</span>
           </p>
         </div>
       </section>

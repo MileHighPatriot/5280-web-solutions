@@ -1,0 +1,88 @@
+/* Things you can take hold of and turn (lib/turn.ts), and the buttons that turn them for you
+   (components/stage/TurnButtons.tsx). */
+
+/* A finger moving up or down is still scrolling the page. */
+[data-turn] {
+  touch-action: pan-y pinch-zoom;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-turn] {
+    cursor: grab;
+  }
+
+  /* On something you can also press, the hand that says so stays until it's being dragged. */
+  a [data-turn] {
+    cursor: pointer;
+  }
+}
+
+[data-turning],
+[data-turning] * {
+  cursor: grabbing !important;
+}
+
+.turner {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1875rem;
+  border-radius: 99px;
+  background: rgb(8 14 52 / 0.84);
+  box-shadow: inset 0 0 0 1px rgb(180 195 255 / 0.24);
+  color: var(--color-white);
+  font-size: 0.9375rem;
+  font-weight: 560;
+  line-height: 1.2;
+  white-space: nowrap;
+
+  /* Nothing to turn yet, or this device can't draw it. */
+  &:not([data-ready]) {
+    visibility: hidden;
+  }
+
+  & > span {
+    padding-inline: 0.25rem;
+    user-select: none;
+  }
+
+  & button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    border-radius: 99px;
+    cursor: pointer;
+    transition:
+      background-color 0.15s,
+      transform 0.15s var(--ease-settle);
+  }
+
+  & button:active {
+    transform: scale(0.94);
+  }
+
+  & button:focus-visible {
+    outline: 3px solid var(--color-sky);
+    outline-offset: -1px;
+  }
+}
+
+/* Something else to do with it. */
+.turner .turner-main {
+  margin-left: 0.25rem;
+  padding-inline: 1.125rem;
+  background: var(--color-white);
+  color: var(--color-ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .turner button:hover {
+    background: rgb(180 195 255 / 0.2);
+  }
+
+  .turner .turner-main:hover {
+    background: #dfe8ff;
+  }
+}

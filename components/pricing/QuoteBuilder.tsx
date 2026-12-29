@@ -30,6 +30,7 @@ import {
   pagesIncluded,
   type PlanId,
   planIds,
+  planIncludes,
   planName,
   priceQuote,
   type Quote,
@@ -108,7 +109,7 @@ export default function QuoteBuilder({ quote, onChange }: { quote: Quote; onChan
               {planIds.map((id) => {
                 const [price, detail] = planLines(id);
                 return (
-                  <label key={id} className="relative cursor-pointer">
+                  <label key={id} className="relative cursor-pointer sm:last:odd:col-span-2">
                     <input
                       type="radio"
                       name="quote-plan"
@@ -204,6 +205,8 @@ export default function QuoteBuilder({ quote, onChange }: { quote: Quote; onChan
                     <PickRow
                       key={line.id}
                       line={line}
+                      coveredBy={planIncludes(quote.plan, line) ? plan : ""}
+                      fixed={planIncludes(quote.plan, line)}
                       count={quote.picks[line.id] ?? 0}
                       onChange={(count) => setPick(line.id, count)}
                     />
@@ -223,6 +226,7 @@ function PickRow({
   line,
   note = "",
   coveredBy = "",
+  fixed = false,
   count,
   onChange,
 }: {
@@ -231,6 +235,8 @@ function PickRow({
   note?: string;
   /** The plan that already includes it, when one does. */
   coveredBy?: string;
+  /** Part of the plan, so it stays ticked. */
+  fixed?: boolean;
   count: number;
   onChange: (count: number) => void;
 }) {
@@ -241,7 +247,8 @@ function PickRow({
         <input
           type="checkbox"
           className="check mt-0.5"
-          checked={count > 0}
+          checked={fixed || count > 0}
+          disabled={fixed}
           onChange={(event) => onChange(event.target.checked ? 1 : 0)}
         />
         <span className="min-w-0 flex-1">

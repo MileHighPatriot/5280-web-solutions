@@ -66,7 +66,7 @@
   width: max-content;
   padding-inline: 1.25rem;
   border-radius: 99px;
-  background: rgb(20 21 24 / 0.86);
+  background: rgb(8 14 52 / 0.88);
   transition:
     opacity 0.3s,
     visibility 0.3s;
@@ -85,7 +85,7 @@
   width: 100%;
   height: auto;
   border-radius: var(--radius-lg);
-  box-shadow: -6px 9px 0 var(--tone-edge);
+  box-shadow: var(--tone-depth);
 }
 
 .sky[data-flat] .sky-still {
@@ -161,7 +161,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, rgb(27 28 31 / 0.92) 10%, rgb(27 28 31 / 0.78) 27%, transparent 42%);
+    background: linear-gradient(90deg, rgb(9 18 68 / 0.92) 10%, rgb(9 18 68 / 0.78) 27%, transparent 42%);
     pointer-events: none;
   }
 

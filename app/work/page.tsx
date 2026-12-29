@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Depth from "@/components/work/Depth";
 import Button from "@/components/ui/Button";
 import Skyline from "@/components/work/Skyline";
 import { trades } from "@/data/industries";
@@ -20,8 +21,15 @@ const lede = listedProjects.every((project) => project.client)
     : "These concept projects show the design, speed, and features we build into every site. Each is a fictional business, created as a portfolio piece. Real client work is added here as it launches.";
 
 export default function WorkPage() {
-  if (listedProjects.length) return <Skyline title="The work, up close." lede={lede} projects={listedProjects} />;
+  if (listedProjects.length)
+    return (
+      <>
+        <Skyline title="The work, up close." lede={lede} projects={listedProjects} />
+        <Depth projects={listedProjects} />
+      </>
+    );
   return (
+    <>
     <Skyline
       title="New work goes here."
       lede="We aren&rsquo;t showing any projects right now. When there&rsquo;s new work to show, it takes one of these spots."
@@ -31,6 +39,11 @@ export default function WorkPage() {
       <Button href="/blueprint/" variant="outline">
         Plan yours
       </Button>
+      <Button href="/examples/" variant="outline">
+        See service examples
+      </Button>
     </Skyline>
+    <Depth projects={[]} />
+    </>
   );
 }

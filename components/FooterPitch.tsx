@@ -13,11 +13,11 @@ export default function FooterPitch() {
   const pathname = usePathname();
   if (hiddenOn.includes(pathname)) return null;
   return (
-    <div className="night-lit [--lamp:26%_46%]">
+    <div className="day upland upland-low">
       <div className="wrap grid items-center gap-x-[clamp(1.5rem,5vw,5.5rem)] gap-y-2 py-[clamp(3rem,9vh,6rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        <Grade className="h-[42svh] max-h-[34rem] lg:h-[62vh]" />
+        <Grade day className="h-[42svh] max-h-[34rem] lg:h-[62vh]" />
         <div>
-          <h2 className="type-1 max-w-[14ch]">Let&rsquo;s get your business online right.</h2>
+          <h2 className="type-mega grows [--cap:5.4vw] max-lg:[--cap:10vw]">Let&rsquo;s get your business online right.</h2>
           <p className="type-lede mt-6 max-w-[52ch] text-quiet">
             Start with a free full website report. We&rsquo;ll look at what you have (or don&rsquo;t) and send honest
             notes, with no pressure and no jargon.

@@ -1,4 +1,5 @@
 import { addMover, clamp, ease, followPointer, hasMouse, isCalm, isSmall, mix, pointer, wake } from "@/lib/motion";
+import { createTurn } from "@/lib/turn";
 import { createGlass, fontReady, type Glass, type How, linesFor, type Size, sizeOf } from "./engine";
 import { createPace } from "./pace";
 
@@ -24,15 +25,18 @@ type Options = {
   left?: boolean;
   /** Rings like a phone when it arrives, and again when someone points at the link it's in. */
   rings?: boolean;
+  /** Someone took hold of it and flicked it to the right (1) or to the left (-1). */
+  flick?: (way: 1 | -1) => void;
 };
 
 /**
- * Glass that stands somewhere in a page: a grade, a name, "404". It rises as it scrolls into view and
- * leans toward the pointer. The slot holds the same words in plain blue, then a canvas; once glass is
- * drawn the slot gets data-drawn, which hides them (app/styles/glass.css).
+ * Glass that stands somewhere in a page: a grade, a name, "404". It rises as it scrolls into view,
+ * leans toward the pointer, and can be taken hold of and turned (lib/turn.ts). The slot holds the same
+ * words in plain blue, then a canvas; once glass is drawn the slot gets data-drawn, which hides them
+ * (app/styles/glass.css).
  */
 export function stand(slot: HTMLElement, options: Options = {}) {
-  const { dark = false, tip = 10, letters, words, floor, thick, left = false, rings = false } = options;
+  const { dark = false, tip = 10, letters, words, floor, thick, left = false, rings = false, flick } = options;
   const [canvas, mirror] = slot.querySelectorAll("canvas");
   let glass: Glass | null = null;
   let pace: ReturnType<typeof createPace> | null = null;
@@ -47,11 +51,14 @@ export function stand(slot: HTMLElement, options: Options = {}) {
   let until = 0;
   let size: Size = [0, 0];
   const lean = { x: 0, y: 0 };
+  /** How far it turns as the page carries it past, in degrees. A wide word only turns a little. */
+  const turn = isCalm() ? 0 : words || rings ? 6 : letters || !left ? 22 : 8;
   /** Which way it faces when nobody is moving it, in degrees, and where it is on its way there. */
   let face = dark ? 12 : 0;
   let facing = face;
   const calm = isCalm();
   let rang = rings ? 0 : -1e9;
+  const hold = createTurn(slot, { flick, root: slot.closest<HTMLElement>("[data-turns]") ?? slot });
 
   /** How to cut some words for a slot of this size. */
   function plan(text: string, [w, h]: Size): { lines: string[]; unit: number; how: How } {
@@ -89,6 +96,8 @@ export function stand(slot: HTMLElement, options: Options = {}) {
     unit = best.unit;
     aside = left ? size[0] / 2 - parseFloat(getComputedStyle(slot).paddingLeft) - (sizeOf(lines).W * unit) / 2 : 0;
     foot = ((how.room?.[1] ?? 0) / 2) * unit;
+    // A long word swings out of its own picture sooner than a single letter does.
+    hold.reach = [clamp(84 - ((sizeOf(lines).W * unit) / h) * 18, 30, 68), 18];
     pace.fit();
     until = performance.now() + DRIFT * 1000;
     wake();
@@ -127,23 +136,31 @@ export function stand(slot: HTMLElement, options: Options = {}) {
 
     facing = calm || Math.abs(face - facing) < 0.02 ? face : mix(facing, face, ease(dt, 3.6));
     const leaning = Math.abs(lean.x - x) + Math.abs(lean.y - y) > 0.002;
+    const turning = hold.step(dt);
     if (!rang && rise > 0.9) rang = now + 350;
     // Two short rings that start hard and die away.
     const since = calm ? RING : (now - rang) / 1000;
     const ringing = rang > 0 && since < RING;
     const beat = since % 0.62;
     const shake = ringing && since > 0 ? Math.sin(since * 118) * Math.max(0, 1 - beat / 0.46) : 0;
-    const stirred = leaning || rise !== up || facing !== face || glass.changing || ringing;
+    const stirred = leaning || turning || rise !== up || facing !== face || glass.changing || ringing;
     if (stirred) until = now + DRIFT * 1000;
     const drifting = until > now && !calm;
 
+    // Turned by hand, a word throws its light much further, so there's less of it, and none at the edges.
+    glass.soft = Math.min(1, (Math.abs(hold.x) + Math.abs(hold.y)) / 24);
+    glass.shade = 1 - glass.soft * 0.4;
     glass.eye = 1500;
     glass.rise = rise;
     glass.light = [lean.x * 0.9 - 0.1 + shake * 0.16, lean.y * 0.7];
     glass.sheet = new DOMMatrix().translate(0, 0, -(glass.thick * rise + 0.1) * unit);
     glass.matrix = new DOMMatrix()
       .translate(-aside, floor ? slot.clientHeight * (floor - 0.5) - foot : dark ? 0 : -slot.clientHeight * 0.045, 0)
-      .rotate(-lean.y * tip, lean.x * tip * 1.5 + facing, shake * 0.9)
+      .rotate(
+        -lean.y * tip - hold.y,
+        lean.x * tip * 1.5 + facing + clamp(middle, -0.9, 0.9) * (shown.length > 2 ? Math.min(turn, 9) : turn) + hold.x,
+        shake * 0.9,
+      )
       .scale(unit, unit, unit);
     pace.fit();
     glass.draw(drifting ? dt : 0);
@@ -181,6 +198,7 @@ export function stand(slot: HTMLElement, options: Options = {}) {
     },
     remove() {
       stop();
+      hold.remove();
       resized.disconnect();
       bell?.removeEventListener("pointerenter", ring);
       bell?.removeEventListener("focus", ring);

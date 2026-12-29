@@ -1,4 +1,5 @@
 import { along } from "@/lib/stage";
+import { createTurn } from "@/lib/turn";
 import {
   addMover,
   clamp,
@@ -19,10 +20,14 @@ import { fragment } from "./shader";
 /**
  * How the glass is made, on the about page (components/about/Making.tsx). The same two letters go from
  * flat, to thick, to clear, to blue as you scroll past the words about each. Behind the clear ones is
- * the start of the code that draws them, so there's something to see the light bend.
+ * the start of the code that draws them, so there's something to see the light bend. They can be turned by
+ * hand at any point along the way.
  */
 
 const LETTERS = ["Hi"];
+const DEG = Math.PI / 180;
+/** From the middle of them to their edges, in capital-letter heights: across, and up. */
+const REACH = [0.86, 0.5];
 /** Seconds the light inside keeps drifting after the last thing that moved. */
 const DRIFT = 3;
 
@@ -103,6 +108,7 @@ export function runMaking(root: HTMLElement, gone: () => void) {
   let at = -1;
   let until = 0;
   const lean = { x: 0, y: 0 };
+  const hold = createTurn(stage, { most: [66, 24], pull: 0.3, not: ".making-turner" });
 
   /** Which stop's words are being read, and how far along to the next. */
   function reading() {
@@ -139,7 +145,8 @@ export function runMaking(root: HTMLElement, gone: () => void) {
     lean.x = mix(lean.x, toX, ease(dt, 5));
     lean.y = mix(lean.y, toY, ease(dt, 5));
     const leaning = Math.abs(lean.x - toX) + Math.abs(lean.y - toY) > 0.002;
-    if (moving || leaning) until = now + DRIFT * 1000;
+    const turning = hold.step(dt);
+    if (moving || leaning || turning) until = now + DRIFT * 1000;
     const drifting = until > now && !calm;
 
     const { rise, face, tip, ...making } = look();
@@ -148,15 +155,17 @@ export function runMaking(root: HTMLElement, gone: () => void) {
     glass.eye = 1500;
     glass.light = [lean.x * 0.9 - 0.1 + Math.sin(at * 1.7) * 0.22, lean.y * 0.7];
     const [x, y] = middle;
-    glass.sheet = new DOMMatrix().translate(x, y, -(glass.thick * rise + 0.03 + 0.42 * rise) * unit);
+    // The wall backs away from letters that are turned, so they never swing through it.
+    const swing = Math.abs(Math.sin(hold.x * DEG)) * REACH[0] + Math.abs(Math.sin(hold.y * DEG)) * REACH[1];
+    glass.sheet = new DOMMatrix().translate(x, y, -(glass.thick * rise + 0.03 + 0.42 * rise + swing) * unit);
     glass.matrix = new DOMMatrix()
       .translate(x, y, 0)
-      .rotate(-lean.y * 9 * rise + tip, lean.x * 15 * rise + face, 0)
+      .rotate(-lean.y * 9 * rise + tip - hold.y, lean.x * 15 * rise + face + hold.x, 0)
       .scale(unit, unit, unit);
     pace.refit();
     glass.draw(drifting ? dt : 0);
     stage.dataset.drawn = "";
-    const more = moving || leaning || drifting;
+    const more = moving || leaning || turning || drifting;
     if (!pace.felt(now, more)) giveUp();
     return more;
   });
@@ -182,6 +191,7 @@ export function runMaking(root: HTMLElement, gone: () => void) {
   return () => {
     over = true;
     stop();
+    hold.remove();
     resized.disconnect();
     glass?.remove();
     glass = null;

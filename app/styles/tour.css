@@ -10,6 +10,11 @@
   overflow: clip;
 }
 
+/* No wider than its words, so it lines up with the card it came from (lib/portal.ts). */
+.tour-block h2 {
+  width: fit-content;
+}
+
 .tour-block {
   position: relative;
   z-index: 1;
@@ -64,7 +69,7 @@
 
 .tour-lights :nth-child(1),
 .tour-lights :nth-child(2) {
-  --light: #464b57;
+  --light: #2647d8;
 }
 
 .tour-lights :nth-child(3) {
@@ -76,19 +81,19 @@
 }
 
 .tour-lights :nth-child(5) {
-  --light: #30353f;
+  --light: #2440c0;
 }
 
 /* ---------- The phone, and the page on it ---------- */
 .tour-phone {
   --deep: calc(var(--u) * 1.5);
-  --side: #3b3e47;
+  --side: #24389c;
   width: calc(var(--u) * 37);
   height: calc(var(--u) * 77);
   padding: calc(var(--u) * 0.9);
   border-radius: calc(var(--u) * 5);
-  background: #0b0c0e;
-  box-shadow: inset 0 0 0 1px #6a6e79;
+  background: #0a0d1c;
+  box-shadow: inset 0 0 0 1px #5f6c9e;
 }
 
 .tour-screen {
@@ -96,7 +101,7 @@
   height: 100%;
   overflow: hidden;
   border-radius: calc(var(--u) * 4.1);
-  background: #17181b;
+  background: #101a5c;
 }
 
 /* 24.375 of the site's own units across, like a real phone. */
@@ -180,7 +185,7 @@
   width: calc(var(--u) * 40);
   height: calc(var(--u) * 72);
   border-radius: calc(var(--u) * 4.4);
-  background: linear-gradient(200deg, #474c5a, #24272e 75%);
+  background: linear-gradient(200deg, #3350d0, #101d66 75%);
   box-shadow:
     inset 0 0 0 calc(var(--u) * 0.24) rgb(143 165 255 / calc(0.2 + var(--on) * 0.8)),
     0 0 calc(var(--on) * var(--u) * 7) rgb(43 80 255 / 0.65);
@@ -205,7 +210,7 @@
   width: 0.36em;
   height: 0.36em;
   border-radius: 50%;
-  background: color-mix(in srgb, #8fa5ff calc(var(--on) * 100%), #4a4d56);
+  background: color-mix(in srgb, #a3b6ff calc(var(--on) * 100%), #3c50ad);
   box-shadow: 0 0 calc(var(--on) * 0.8em) calc(var(--on) * 0.16em) var(--color-blue);
 }
 
@@ -275,7 +280,7 @@
   width: calc(var(--u) * 62);
   border-radius: var(--radius-lg);
   background: var(--color-pane);
-  box-shadow: calc(var(--u) * -0.7) calc(var(--u) * 1) 0 var(--color-edge);
+  box-shadow: 0 calc(var(--u) * 2) calc(var(--u) * 4) calc(var(--u) * -1) rgb(2 5 32 / 0.6);
   font-size: calc(var(--u) * 2.1);
   line-height: 1.45;
 }

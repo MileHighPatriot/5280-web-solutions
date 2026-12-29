@@ -54,7 +54,7 @@
   place-items: center;
   overflow: hidden;
   border-radius: var(--radius-lg);
-  background: #0f1013;
+  background: #0a1030;
   color: var(--color-white);
   container-type: size;
 }
@@ -69,7 +69,7 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: rgb(27 28 31 / var(--dim, 0));
+  background: rgb(9 18 68 / var(--dim, 0));
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.28);
 }
 
@@ -78,11 +78,11 @@
 }
 
 .made-card[data-tone="stone"] {
-  background: #ddd6c8;
+  background: #cfdcfb;
 }
 
 .made-card[data-tone="slate"] {
-  background: radial-gradient(#4d5362, #2a2c31);
+  background: radial-gradient(#3a58e0, #13206a);
 }
 
 .made-card img {

@@ -26,6 +26,8 @@ Everything editable lives in `data/`:
 | `data/site.ts` | Business name, slogan, phone, email, hours, cities served |
 | `data/services.ts` | The eight services, whether each one is open yet, the four parts of the website work, and the 4-step process |
 | `data/samples.ts` | What the made-up sample next to each service is |
+| `data/examples.ts` | The example pages under `/examples/`, and what's made up in each one |
+| `data/photo-credits.json` | Where every picture comes from: who took it, its license, and which files it's in |
 | `data/projects.ts` | What's on the Work page, and the order it shows in. It's empty until there's new work to show |
 | `data/industries.ts` | The trade pages, and how all 18 trades are grouped on `/industries/`. Heating & cooling and roofing have pages written by hand in `app/industries/` |
 | `data/areas.ts` | City pages (`/areas/denver/` etc.) |
@@ -42,7 +44,7 @@ Change a number in `data/pricing.ts` and the pricing page, plan finder, quote bu
 Five things to know:
 
 - **A lock on new prices.** While `approvedToPublish` in `data/pricing.ts` is `false`, `npm run pages` stops, so new services and prices can't go live by accident. Once the prices, and what each one covers, are approved, set it to `true`.
-- **Open or planned.** Each service in `data/services.ts` has a `status`. With `"planned"`, the site says so wherever the service is listed, and its button asks about it. Change it to `"now"` when people can hire you for it, and the lists, prices, buttons, and FAQ follow. One price can be planned while its service is open: give it `planned: true` in `data/pricing.ts`. Then read the three lines about it that are written by hand: the intro and description in `app/services/page.tsx`, and that page's share text in `data/og.ts`.
+- **Open or planned.** Each service in `data/services.ts` has a `status`. With `"planned"`, the site says so wherever the service is listed, and its button asks about it. Change it to `"now"` when people can hire you for it, and the lists, prices, buttons, and FAQ follow. One price can be planned while its service is open: give it `planned: true` in `data/pricing.ts`. As of now, everything is open. If something goes back to planned, read the three lines that are written by hand: the intro and description in `app/services/page.tsx`, and that page's share text in `data/og.ts`.
 - **Features a plan includes.** Growth includes one priced feature, online booking or a custom form. The number is `siteFeatures` in `data/pricing.ts`. If it changes, change the words too: search `data/` for "site feature" and "includes one".
 - **Quotes and apostrophes** can be typed plain (`'` and `"`). The pages print the curly ones.
 - **New towns** go in `site.cities` *and* `data/road.ts`.
@@ -55,7 +57,11 @@ Each project needs four screenshots in `public/work/`: `-desktop` (1280 × 800),
 
 ### The samples
 
-The sample pictures next to the services (`public/made/`) and the example sites (`components/live/`, `public/made/screens/`) are for made-up businesses, and the pages say so. When there's real work to show, swap it in and change the words in `data/samples.ts`.
+The sample pictures next to the services (`public/made/`), the example pages (`public/examples/`) and the example sites (`components/live/`, `public/live/`, `public/made/screens/`) are for made-up businesses, and the pages say so. When there's real work to show, swap it in and change the words in `data/samples.ts`.
+
+The photos in them are real photographs from [Pexels](https://www.pexels.com/license/), free to use for business with no credit needed. None of them show a client's work, so keep the words that say that. Each sample shows a different kind of job. Two different photos are never passed off as one job: where a sample needs several pictures of the same place, they're all cut from one photo (the kitchen in the project case study, and the driveway video). The Three Wire banner and yard sign were placed into stock photos by hand.
+
+To add or swap a photo, put it in `public/`, add it to `data/photo-credits.json`, and run `node scripts/optimize-images.mjs` (it also runs before `dev` and `build`).
 
 ### Old addresses
 
@@ -93,13 +99,16 @@ Each of these is empty in `data/site.ts` (marked `TODO(Kohlton)`). Until it's fi
 The idea is **"take this page apart"**: a website is a stack of layers, and here you can see into it. The homepage opens as a normal page, then comes apart as you scroll.
 
 - **One thing is loud: solid blue glass.** It's drawn live in the visitor's browser, and it only ever spells something real: the company's number, a grade, a price, the visitor's own name. If it isn't saying anything, leave it out.
-- **Everything else stays quiet**: warm white pages, a charcoal "studio" for the dark sections, one typeface, and flat sheets with a visible edge. No blurry shadows, no gradients, no stock photos.
+- **Everything else stays quiet**: pale sky-blue pages, deep navy for the dark sections, one typeface, and white sheets that stand a little off the page. Orange is only ever a thin line or a small dot.
+- **Every page has something to pick up.** The glass, the example sites, the cards and the postcard can be dragged, flicked, or turned with their buttons and the arrow keys. They all share one feel, which is in `lib/turn.ts` (the buttons are `components/stage/TurnButtons.tsx`). None of it is needed to read the page or use a form.
+- **On the example pages, the thing to pick up is the job itself**: a yard sign to spin, a film strip to pull, a tape measure to draw out, an invoice to tear or throw, a crew's day to drag. Those pieces are in `components/examples/`, and most of their styles are in `app/styles/tools.css` and `parts.css`.
+- **Pictures of work are photographs**, not drawings. See "The samples" above.
 - **Colors** are the tokens at the top of `app/globals.css`. The electric blue is kept for the glass and for things you can press. Change one there and every page follows.
 - **Type** is Mona Sans, a free font served from this site. The glass and the number in the logo use its widest, heaviest cut, which is in `assets/fonts/`.
 - **The glass is extra, never needed.** Its code loads after the page is up. Until then, and on devices without 3D, the same letters show in plain blue. It draws fewer dots on slower devices, and rests when nothing is moving.
 - **The slogan** ("Websites that elevate your business.") is `tagline` in `data/site.ts`. It's also written in the share image.
 - **The share image** (`public/og.png`, 1200 × 630) is a picture of the real glass. The icons are `app/icon.svg`, `app/favicon.ico` and `app/apple-icon.png`, and the logo Google reads is `public/logo.png`. To change one, replace the file.
-- **The preview sites** (homepage, trade pages, website planner) are real HTML that reacts to the width of its window. Each of the 18 has its own colors, headline font and drawing. The drawings are in `components/live/`, and the looks are in `app/styles/live.css` and `live-more.css`.
-- **Motion** stops for visitors who ask their device to reduce it.
+- **The preview sites** (homepage, trade pages, website planner) are real HTML that reacts to the width of its window. Each of the 18 has its own colors, headline font and photo. The photos are in `public/live/`, and the looks are in `app/styles/live.css` and `live-more.css`.
+- **Motion** stops for visitors who ask their device to reduce it. What can be turned still can, without the swing.
 
 Styles for one part of the site live in `app/styles/`, named after the part.

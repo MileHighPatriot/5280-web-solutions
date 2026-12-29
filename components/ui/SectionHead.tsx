@@ -12,14 +12,14 @@ export default function SectionHead({
   id: string;
   title: ReactNode;
   lede?: ReactNode;
-  size?: "type-1" | "type-2";
+  size?: "type-mega" | "type-1" | "type-2";
   className?: string;
   /** Buttons or links under the lede. */
   children?: ReactNode;
 }) {
   return (
     <div className={className}>
-      <h2 id={id} className={`${size} max-w-[19ch]`}>
+      <h2 id={id} className={`${size} grows ${size === "type-mega" ? "" : "max-w-[19ch]"}`}>
         {title}
       </h2>
       {lede || children ? (

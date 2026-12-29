@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import Flight from "@/components/areas/Flight";
 import { areas } from "@/data/areas";
 import { site } from "@/data/site";
@@ -20,14 +21,18 @@ export default function AreasPage() {
         lede="We work with contractors from Fort Collins and Greeley to Colorado Springs, meeting in person or working fully remote, whichever is easier for you."
       />
 
-      <section aria-labelledby="cities" className="wrap section">
+      <section aria-labelledby="cities" className="towns wrap section">
         <h2 id="cities" className="type-2">
           Every city we serve
         </h2>
-        <ul className="city-names">
-          {site.cities.map((city) => {
+        <ul className="city-names" style={{ "--count": site.cities.length } as CSSProperties}>
+          {site.cities.map((city, n) => {
             const area = areas.find((it) => it.city === city);
-            return <li key={city}>{area ? <Link href={`/areas/${area.slug}/`}>{city}</Link> : city}</li>;
+            return (
+              <li key={city} style={{ "--n": n } as CSSProperties}>
+                {area ? <Link href={`/areas/${area.slug}/`}>{city}</Link> : city}
+              </li>
+            );
           })}
         </ul>
         <div className="mt-10 grid gap-x-16 gap-y-4 sm:mt-14 lg:grid-cols-2">

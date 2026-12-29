@@ -1,5 +1,5 @@
-/* The top of the FAQ (components/FaqSearch.tsx): a glass question mark on a dark floor. It becomes the
-   number of answers as you type. */
+/* The FAQ. At the top (components/FaqSearch.tsx) a glass question mark on a dark floor, which becomes the
+   number of answers as you type. Further down, a pile of cards to draw from. */
 
 .ask-stage {
   display: grid;
@@ -7,7 +7,7 @@
   overflow: clip;
   background:
     radial-gradient(38% 46% at var(--lamp, 74%) 74%, rgb(53 72 160 / 0.5), transparent) no-repeat,
-    radial-gradient(60% 80% at var(--lamp, 74%) 56%, #33363f 0%, #24262c 52%, transparent) no-repeat,
+    radial-gradient(60% 80% at var(--lamp, 74%) 56%, #2340c4 0%, #15268a 52%, transparent) no-repeat,
     var(--color-ink);
 }
 
@@ -88,5 +88,195 @@
   .ask-desk {
     grid-area: desk;
     padding: 1.75rem 0 1.5rem var(--edge);
+  }
+}
+
+/* ---------- The lists, and the cards between them ---------- */
+.ask-lists {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5rem;
+  padding-block: clamp(3rem, 7vh, 5rem) clamp(5rem, 13vh, 9.5rem);
+}
+
+/* A pile of question cards (components/FaqCards.tsx). --n is how many are on top of this one. The top one
+   follows a hand (lib/turn.ts), and the styles take it from there. */
+.ask-cards {
+  --wide: min(25rem, 100vw - 4.5rem);
+  --tall: max(var(--wide) * 1.26, 29rem);
+  margin-bottom: 0;
+  overflow: hidden;
+  overflow: clip;
+
+  & > .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem 4rem;
+    align-items: center;
+  }
+}
+
+.ask-table {
+  display: grid;
+  justify-items: center;
+  gap: 2.5rem;
+}
+
+.ask-pile {
+  display: grid;
+  width: var(--wide);
+  height: var(--tall);
+  perspective: 80rem;
+  perspective-origin: 50% 40%;
+}
+
+.ask-card {
+  z-index: calc(9 - var(--n));
+  grid-area: 1 / 1;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(var(--lean-y, 0) * -4deg)) rotateY(calc(var(--lean-x, 0) * 6deg))
+    translate3d(calc(var(--n) * var(--wide) * 0.034), calc(var(--n) * -1.15rem), calc(var(--n) * -4rem))
+    rotateZ(calc(var(--n) * 2.1deg));
+  transition:
+    transform 0.62s var(--ease-settle),
+    opacity 0.25s;
+
+  /* Another one comes up at the back. */
+  &[data-n="4"] {
+    opacity: 0;
+  }
+
+  /* Off the table, the way it was thrown. */
+  &[data-n="gone"] {
+    transform: translate3d(calc(var(--way) * min(44rem, 120vw)), -2.5rem, 7rem) rotateY(calc(var(--way) * 30deg))
+      rotateZ(calc(var(--way) * 16deg));
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      transform 0.72s var(--ease-settle),
+      opacity 0.2s 0.22s,
+      visibility 0s 0.5s;
+  }
+
+  &[data-held] {
+    transition: none;
+  }
+}
+
+.ask-card-body {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  border-radius: 1.5rem;
+  transition: transform 0.6s var(--ease-settle);
+
+  &.solid {
+    --deep: 0.4rem;
+    --side: #0d1c6e;
+  }
+
+  &[data-over] {
+    transform: translateZ(-0.4rem) rotateY(180deg);
+  }
+}
+
+.ask-front,
+.ask-back {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.375rem, 7%, 2rem);
+  border-radius: inherit;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+/* A sheet of blue glass, with the light coming in at the top. The ones further down are in the shade. */
+.ask-front {
+  justify-content: space-between;
+  background:
+    linear-gradient(rgb(9 18 68 / calc(var(--n) * 0.17)) 0 0),
+    radial-gradient(120% 70% at 18% 0%, rgb(160 184 255 / 0.34), transparent 70%),
+    linear-gradient(165deg, #2b50ff, #1b3ad6 46%, #13279a);
+  box-shadow:
+    inset 0 0 0 1px rgb(200 214 255 / 0.36),
+    0 1.75rem 3rem -1.5rem rgb(2 5 32 / 0.8);
+  color: var(--color-white);
+  font-weight: 560;
+
+  & > :first-child {
+    font-family: var(--font-wide);
+    font-weight: 900;
+    font-size: calc(var(--wide) * 0.1);
+    line-height: 1.03;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+}
+
+.ask-back {
+  gap: 0.75rem;
+  transform: translateZ(-0.4rem) rotateY(180deg);
+  background: var(--color-pane);
+  color: var(--color-ink);
+  font-size: clamp(0.9375rem, var(--wide) * 0.0445, 1.125rem);
+  line-height: 1.5;
+}
+
+@media (width >= 64rem) {
+  .ask-cards > .wrap {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  }
+}
+
+/* On a phone on its side they lie flat, so a whole one shows at once. */
+@media (40rem <= width < 64rem) and (orientation: landscape) and (height <= 32.5rem) {
+  .ask-cards {
+    --wide: 30rem;
+    --tall: 18.5rem;
+
+    & > .wrap {
+      padding-block: 2.5rem;
+    }
+  }
+
+  .ask-table {
+    gap: 1.25rem;
+  }
+
+  .ask-front > :first-child {
+    font-size: 2.125rem;
+  }
+
+  .ask-back {
+    padding: 1.125rem 1.375rem;
+    gap: 0.5rem;
+    font-size: 0.9375rem;
+  }
+}
+
+/* It's dealt onto the table as you get there. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ask-pile {
+      animation: ask-dealt linear backwards;
+      animation-timeline: view();
+      animation-range: entry 10% cover 46%;
+    }
+  }
+}
+
+@keyframes ask-dealt {
+  from {
+    transform: translateY(26%) rotate(-7deg) scale(0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ask-card,
+  .ask-card[data-n="gone"],
+  .ask-card-body {
+    transition: none;
   }
 }

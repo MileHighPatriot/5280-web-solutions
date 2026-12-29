@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { buttonClass } from "@/components/ui/Button";
 import CheckItem from "@/components/ui/CheckItem";
 import {
   customBuild,
@@ -25,7 +26,7 @@ const commitment = inWords(monthlyTerms.commitmentMonths);
 export default function PriceList({ pick, full = false }: { pick?: TierId; full?: boolean }) {
   return (
     <>
-      <ul className="grid gap-x-[clamp(1.75rem,4vw,4.5rem)] gap-y-14 lg:grid-cols-3">
+      <ul className="brochure grid gap-x-[clamp(1rem,1.6vw,1.5rem)] gap-y-5 lg:grid-cols-3">
         {tiers.map((tier) => (
           <Option
             key={tier.id}
@@ -112,12 +113,12 @@ function Option({
   children: ReactNode;
 }) {
   return (
-    <li className="flex flex-col">
+    <li className={`price-pane flex flex-col ${label ? "night" : ""}`}>
       <h3 className="type-3 flex flex-wrap items-baseline gap-x-3">
         {name}
         {label ? <span className="text-[0.9375rem] font-semibold tracking-normal text-accent">{label}</span> : null}
       </h3>
-      <p className="type-num mt-4 text-[clamp(3.75rem,6.6vw,7rem)] whitespace-nowrap">{price}</p>
+      <p className="type-num mt-4 text-[clamp(3rem,4.7vw,5rem)] whitespace-nowrap">{price}</p>
       <p className="mt-2 font-semibold">{also}</p>
       <p className="text-quiet">{total}</p>
       <p className="mt-4">{children}</p>
@@ -131,7 +132,7 @@ function Option({
         </ul>
       ) : null}
       <p className="mt-auto pt-5">
-        <Link href={href} className="link inline-block py-2 font-semibold">
+        <Link href={href} className={buttonClass(label ? "primary" : "outline", "lg", "w-full")}>
           {action}
         </Link>
       </p>

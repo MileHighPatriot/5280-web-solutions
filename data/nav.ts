@@ -10,6 +10,7 @@ export const footerNav = [
   ...primaryNav,
   { href: "/free-website-check/", label: "Free full website report" },
   { href: "/blueprint/", label: "Website planner" },
+  { href: "/examples/", label: "Examples" },
   { href: "/industries/", label: "Trades" },
   { href: "/areas/", label: "Service areas" },
   { href: "/faq/", label: "FAQ" },

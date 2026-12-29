@@ -6,7 +6,7 @@
   display: grid;
   place-items: center;
   container-type: size;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
 }
 
 .glass-word canvas {
@@ -57,4 +57,11 @@
 .glass-lost p {
   font-size: min(31cqw, 90cqh);
   line-height: 0.8;
+}
+
+/* These two stop inside the page, so what they throw to the side fades out as well. */
+.glass-grade canvas,
+.glass-lost canvas {
+  mask-image: linear-gradient(#000 84%, transparent), linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  mask-composite: intersect;
 }

@@ -7,7 +7,7 @@
   height: 2rem;
   padding-inline: 1.25rem;
   background: var(--color-stone);
-  color: #54565c;
+  color: #475377;
   font-size: 0.8125rem;
   line-height: 1;
 }
@@ -29,7 +29,7 @@
 .compare {
   overflow: hidden;
   border-radius: var(--radius-lg);
-  box-shadow: -6px 9px 0 var(--color-pit);
+  box-shadow: var(--tone-depth);
 }
 
 /* It moves once by itself when it comes into view, to show that it can. */

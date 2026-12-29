@@ -5,7 +5,7 @@ import { buttonClass } from "@/components/ui/Button";
 /** The free report: the grade it ends in, and a place to put your address. The next page asks for the rest. */
 export default function ReportPitch() {
   return (
-    <section aria-labelledby="report" className="night night-lit [--lamp:26%_46%]">
+    <section aria-labelledby="report" className="opens night night-lit [--lamp:26%_46%]">
       <div className="wrap grid items-center gap-x-[clamp(1.5rem,5vw,5.5rem)] gap-y-4 py-16 lg:min-h-svh lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:py-24">
         <Grade className="h-[42svh] lg:h-[min(76vh,41rem)]" />
         <div>

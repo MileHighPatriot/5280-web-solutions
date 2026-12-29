@@ -68,10 +68,11 @@
 
 /* As large as other pages' headlines, until a short screen needs the room. */
 .trade-title {
-  font-weight: 560;
-  font-size: min(clamp(2.3rem, 4.7vw, 4.875rem), 7.4svh);
+  font-family: var(--font-wide);
+  font-weight: 900;
+  font-size: min(clamp(min(1.8125rem, 7.7vw), 3.5vw, 3.75rem), 6svh);
   line-height: 1;
-  letter-spacing: -0.037em;
+  letter-spacing: -0.034em;
 }
 
 .trade-bar {
@@ -162,7 +163,7 @@
 
 .trade-phone .trade-face {
   padding: var(--rim);
-  background: #0c0d0f;
+  background: #0a0d1c;
 }
 
 .trade-phone .show-view {
@@ -197,13 +198,8 @@
   background: none;
 }
 
-.trade-body[data-out] .pop :is(.lv-piece, .lv-street) {
+.trade-body[data-out] .pop .lv-piece {
   visibility: visible;
-}
-
-/* A scene still ends where the page does. */
-.pop .lv-scene {
-  overflow: hidden;
 }
 
 /* The ones behind are its sides. */
@@ -224,12 +220,84 @@
 }
 
 /* While it's out, what's left on the glass is its shadow. */
-.trade-body[data-out] .show-page :is(.lv-piece, .lv-street) {
+.trade-body[data-out] .show-page .lv-piece {
   filter: brightness(0) blur(0.7em);
   opacity: 0.34;
 }
 
+/* ---------- Taken apart ---------- */
+/* Its words, and what you press, each on a sheet of glass of its own. */
+.sheet {
+  position: absolute;
+  inset: var(--bar) 0 0;
+  opacity: 0;
+  visibility: hidden;
+  font-size: var(--part);
+  pointer-events: none;
+
+  /* The glass. */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 0 0 calc(var(--part) * 1.1) calc(var(--part) * 1.1);
+    background: linear-gradient(115deg, rgb(255 255 255 / 0.2), rgb(214 226 255 / 0.07) 42%, rgb(214 226 255 / 0.13));
+    box-shadow:
+      inset 0 0 0 1px rgb(214 226 255 / 0.5),
+      0 calc(var(--part) * 1.4) calc(var(--part) * 3) calc(var(--part) * -1.2) rgb(4 8 41 / 0.6);
+  }
+
+  & > .lv-screen {
+    position: absolute;
+    inset: 0;
+  }
+
+  & :is(.live, .lv-hero, .lv-nav, .lv-copy) {
+    background: none;
+    border-color: transparent;
+  }
+}
+
+.trade-body[data-open] .sheet {
+  opacity: min(1, var(--open) * 4);
+}
+
+.trade-body[data-open] .sheet::before,
+.trade-body[data-open] [data-sheet="words"] :is(.lv-h, .lv-sub),
+.trade-body[data-open] [data-sheet="tap"] :is(.lv-btn, .lv-nav, .lv-nav *) {
+  visibility: visible;
+}
+
+/* What's come off the page leaves its shadow there. */
+.trade-body[data-open] .show-page > .lv-screen :is(.lv-h, .lv-sub, .lv-btns, .lv-nav > *) {
+  filter: blur(calc(var(--open) * 0.35em));
+  opacity: calc(1 - var(--open) * 0.82);
+}
+
+.trade-turner {
+  z-index: 2;
+
+  &[data-ready] {
+    transition:
+      opacity 0.25s,
+      visibility 0.25s;
+  }
+
+  .trade[data-facing] & {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
 @media (width > 53.75rem), (width >= 40rem) and (orientation: landscape) and (height <= 32.5rem) {
+  /* Under the site, while that stands beside the words. The note comes to the same place later. */
+  .trade-turner {
+    position: absolute;
+    bottom: 0.875rem;
+    left: 68.5vw;
+    translate: -50% 0;
+  }
+
   .trade {
     display: grid;
   }
@@ -243,7 +311,8 @@
     align-items: safe center;
     width: 44%;
     height: calc(100svh - var(--header));
-    padding-block: 0 5vh;
+    /* Clear of the note along the bottom. */
+    padding-block: 0 max(5vh, 3.75rem);
     padding-right: 0;
 
     :is(h1, p) {
@@ -279,7 +348,19 @@
     width: clamp(15.75rem, 20vw, 18rem);
   }
 
-  .trade[data-running] :is(.trade-bar h2, .trade-note) {
+  .trade[data-running] :is(.trade-bar h2, .trade-note span) {
+    opacity: var(--facing, 0);
+  }
+
+  /* Level with the buttons until the site faces front. */
+  .trade[data-running] .trade-note {
+    translate: 0 calc((1 - var(--facing, 0)) * 0.7rem);
+  }
+}
+
+/* In a small window the words need its place, so it waits until they've left. */
+@media (53.75rem < width < 62.5rem), (width > 53.75rem) and (height < 40rem) {
+  .trade[data-running] .trade-note {
     opacity: var(--facing, 0);
   }
 }
@@ -292,8 +373,21 @@
     padding-bottom: 7rem;
   }
 
+  /* The site stands in the room it leaves at the bottom, and has to be in reach there. */
   .trade-words {
-    padding-block: 1.75rem calc(var(--desk) * 50 + 6rem);
+    padding-block: 1.75rem calc(var(--desk) * 50 + 8.25rem);
+    pointer-events: none;
+
+    & > div {
+      pointer-events: auto;
+    }
+  }
+
+  .trade-turner {
+    position: absolute;
+    bottom: calc(100% + 1.25rem);
+    left: 50%;
+    translate: -50% 0;
   }
 
   .trade-track {
@@ -337,7 +431,7 @@
     --part: var(--desk);
     --bar: 1.25rem;
     position: absolute;
-    bottom: calc(100% + 3.25rem);
+    bottom: calc(100% + 5.5rem);
     left: var(--edge);
     perspective: calc(var(--desk) * 150);
 
@@ -393,6 +487,11 @@
 
   .trade-row {
     grid-area: 2 / 2;
+  }
+
+  /* The words and their buttons are where it goes, until they've left. */
+  .trade[data-running] .trade-note {
+    opacity: var(--facing, 0);
   }
 
   .trade-note {

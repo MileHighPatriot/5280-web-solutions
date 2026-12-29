@@ -2,13 +2,15 @@
 .quote-running {
   position: sticky;
   z-index: 5;
-  top: var(--header);
+  top: calc(var(--header) + 0.5rem);
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 1rem;
-  margin: 0 calc(var(--edge) * -1) 2.25rem;
-  padding: 0.875rem var(--edge);
+  margin: 0 0 2.25rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--tone-lifted);
   background: var(--color-ink);
   color: var(--color-paper);
 }
@@ -23,7 +25,7 @@
   flex-direction: column;
   padding: 1.75rem 1.5rem;
   border-radius: var(--radius-lg);
-  box-shadow: -6px 9px 0 var(--color-edge);
+  box-shadow: var(--tone-depth);
 
   > * {
     flex-shrink: 0;
@@ -79,7 +81,7 @@
   width: 1.75rem;
   height: 1.75rem;
   margin: 0;
-  border: 1.5px solid #8a877f;
+  border: 1.5px solid #7081ad;
   border-radius: 7px;
   background: var(--color-white);
   transition:
@@ -102,7 +104,7 @@ label:hover > .check:enabled {
 .cost-bar {
   flex-shrink: 0;
   height: 1.375rem;
-  width: calc(var(--share) * (100% - 4.75rem));
+  width: calc(var(--share) * (100% - 5.75rem));
   border-radius: 99px;
   transition: width 0.5s var(--ease-settle);
 }

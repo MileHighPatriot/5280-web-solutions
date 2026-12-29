@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
+import LegalList from "@/components/LegalList";
 import PageHead from "@/components/ui/PageHead";
 
-/** The privacy policy and the terms: each heading beside what it covers, so it can be skimmed. */
+/** The privacy policy and the terms: what's in them down the side, and the words. */
 export default function Legal({
   title,
   updated,
@@ -13,20 +14,26 @@ export default function Legal({
   intro: ReactNode;
   sections: { title: string; body: ReactNode }[];
 }) {
+  const parts = sections.map((section) => ({
+    ...section,
+    id: section.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
+  }));
   return (
     <>
       <PageHead title={title} lede={`Last updated ${updated}.`} />
-      <div className="wrap grid gap-10 pb-[clamp(5rem,13vh,9.5rem)] sm:gap-14">
-        <p className="type-lede max-w-[62ch]">{intro}</p>
-        {sections.map((section) => (
-          <section
-            key={section.title}
-            className="grid gap-x-16 gap-y-4 border-t border-rule pt-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]"
-          >
-            <h2 className="type-3">{section.title}</h2>
-            <div className="type-body grid max-w-[68ch] gap-4">{section.body}</div>
-          </section>
-        ))}
+      <div className="legal wrap">
+        <LegalList parts={parts.map(({ id, title }) => ({ id, title }))} />
+        <div className="legal-text">
+          <p className="type-lede max-w-[62ch]">{intro}</p>
+          {parts.map((part) => (
+            <section key={part.id} id={part.id} aria-labelledby={`${part.id}-title`} className="fold">
+              <h2 id={`${part.id}-title`} className="type-3">
+                {part.title}
+              </h2>
+              <div className="type-body grid max-w-[68ch] gap-4">{part.body}</div>
+            </section>
+          ))}
+        </div>
       </div>
     </>
   );

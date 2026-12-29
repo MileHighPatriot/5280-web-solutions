@@ -4,9 +4,10 @@ import Faq, { faqJsonLd } from "@/components/Faq";
 import Grade from "@/components/glass/Grade";
 import JsonLd from "@/components/JsonLd";
 import Button from "@/components/ui/Button";
+import GlassSteps from "@/components/ui/GlassSteps";
 import { CheckIcon, CloseIcon, PhoneIcon } from "@/components/ui/icons";
 import Keep from "@/components/ui/Keep";
-import { BigSteps } from "@/components/ui/Steps";
+import Layers from "@/components/ui/Layers";
 import type { FaqItem } from "@/data/faq";
 import { site } from "@/data/site";
 import { curly } from "@/lib/text";
@@ -53,7 +54,7 @@ export function TradeHead({ title, lede, children }: { title: string; lede: stri
 /** Three points side by side, or a list of things found wrong. */
 export function TradePoints({ points, wrong = false }: { points: TradePoint[]; wrong?: boolean }) {
   return (
-    <ul className="grid gap-x-12 gap-y-10 md:grid-cols-3">
+    <ul className="drawn grid gap-x-12 gap-y-10 md:grid-cols-3">
       {points.map((point) => (
         <li key={point.title} className="border-t border-rule pt-6">
           {wrong ? <CloseIcon className="mb-4 h-7 w-7 text-quiet" /> : null}
@@ -75,15 +76,18 @@ const includes: TradePoint[] = [
 /** Same on every trade page. */
 export function TradeIncludes() {
   return (
-    <section aria-labelledby="includes" className="bg-stone">
+    <section aria-labelledby="includes" className="laying bay bg-stone">
       <div className="wrap section grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
-        <h2 id="includes" className="type-1">
-          What every site includes
-        </h2>
+        <div>
+          <h2 id="includes" className="type-1 grows">
+            What every site includes
+          </h2>
+          <Layers count={includes.length} className="mt-10" />
+        </div>
         <ul className="grid gap-7 lg:pt-2">
           {includes.map((item) => (
             <li key={item.title} className="flex gap-4">
-              <CheckIcon className="mt-0.5 h-7 w-7 text-accent" />
+              <CheckIcon className="tick mt-0.5 h-7 w-7 text-accent" />
               <div>
                 <h3 className="type-3">{item.title}</h3>
                 <p className="type-body mt-1 text-quiet">{item.body}</p>
@@ -99,12 +103,10 @@ export function TradeIncludes() {
 /** Same on every trade page. */
 export function TradeSteps() {
   return (
-    <section aria-labelledby="how-it-works" className="wrap section">
-      <h2 id="how-it-works" className="type-1 mb-12">
-        How it works
-      </h2>
-      <BigSteps
-        steps={[
+    <GlassSteps
+      id="how-it-works"
+      title="How it works"
+      steps={[
           {
             title: "Free full website report.",
             body: "I look at what you have (or don't) and send you honest notes.",
@@ -114,9 +116,8 @@ export function TradeSteps() {
             title: "Build and launch.",
             body: "I build it, you approve it before it goes live, and I take care of it after.",
           },
-        ]}
-      />
-    </section>
+      ]}
+    />
   );
 }
 
@@ -139,11 +140,11 @@ export function TradeFaq({ items }: { items: FaqItem[] }) {
 /** Closing call to action, just above the site footer. */
 export function TradeCta({ title, line }: { title: string; line: string }) {
   return (
-    <section aria-labelledby="trade-cta" className="night night-lit [--lamp:26%_46%]">
+    <section aria-labelledby="trade-cta" className="opens day upland upland-low">
       <div className="wrap grid items-center gap-x-[clamp(1.5rem,5vw,5.5rem)] gap-y-2 py-[clamp(3rem,9vh,6rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        <Grade className="h-[42svh] max-h-[34rem] lg:h-[62vh]" />
+        <Grade day className="h-[42svh] max-h-[34rem] lg:h-[62vh]" />
         <div>
-          <h2 id="trade-cta" className="type-1 max-w-[13ch]">
+          <h2 id="trade-cta" className="type-1 grows max-w-[13ch]">
             {title}
           </h2>
           <p className="type-lede mt-6 max-w-[46ch] text-quiet">

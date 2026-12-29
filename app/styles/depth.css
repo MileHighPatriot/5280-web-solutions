@@ -1,0 +1,189 @@
+/* The gallery on the work page (components/work/Depth.tsx): projects hung one behind another, which you walk
+   past by scrolling. lib/depth.ts places them. Without it they're a plain grid of the same cards. */
+
+.depth {
+  /* How much of the example site fits across its window: 80 is a computer, 24.375 a phone. */
+  --across: 80;
+  --tall: 50;
+  position: relative;
+  padding-inline: var(--edge);
+  padding-block: clamp(5rem, 14vh, 10rem) clamp(4rem, 10vh, 7rem);
+  background: linear-gradient(var(--color-ink), #12258a 45%, #12258a 70%, var(--color-ink));
+}
+
+.depth-tell {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.depth-cue {
+  display: none;
+}
+
+.depth-view {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr));
+  gap: 3.5rem 2.5rem;
+  margin-top: 4rem;
+}
+
+.depth-shot {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-raised);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.24),
+    0 50px 90px -30px rgb(2 5 32 / 0.85);
+  container-type: inline-size;
+}
+
+.depth-shot .lv-screen {
+  height: calc(100cqi * var(--tall) / var(--across));
+  font-size: calc(100cqi / var(--across));
+}
+
+.depth-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.depth-words {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-top: 1.375rem;
+}
+
+.depth-open {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding-inline: 1.5rem;
+  border-radius: 99px;
+  background: var(--color-white);
+  color: var(--color-ink);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: scale 0.16s var(--ease-settle);
+}
+
+.depth-open:active {
+  scale: 0.97;
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .depth {
+    padding-inline: 0;
+  }
+
+  .depth-tell {
+    padding-inline: var(--edge);
+  }
+
+  .depth-cue {
+    display: block;
+    margin-top: 1rem;
+    color: var(--color-sky);
+  }
+
+  .depth-track {
+    height: calc(var(--count) * 85vh + 30vh);
+  }
+
+  .depth-view {
+    position: sticky;
+    top: 0;
+    display: block;
+    height: 100vh;
+    height: 100lvh;
+    margin-top: 0;
+    overflow: hidden;
+    overflow: clip;
+    perspective: 1500px;
+    perspective-origin: 50% 44%;
+  }
+
+  .depth-item {
+    --wide: min(64vw, (100svh - var(--header) - 11rem) * var(--across) / var(--tall));
+    position: absolute;
+    top: calc(50% + var(--header) / 2);
+    left: 50%;
+    width: var(--wide);
+    will-change: transform, opacity;
+  }
+
+  .depth-words {
+    opacity: var(--words, 0);
+  }
+
+  .depth-item[data-gone] .depth-shot {
+    visibility: hidden;
+  }
+
+  .depth-item:not([data-near]) .depth-words {
+    pointer-events: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .depth-shot {
+      transition: box-shadow 0.2s;
+    }
+
+    .depth-shot:hover {
+      box-shadow:
+        0 0 0 3px var(--color-sky),
+        0 50px 90px -30px rgb(2 5 32 / 0.85);
+    }
+  }
+}
+
+/* On a phone they're phone sites. */
+@media (width <= 53.75rem) and (orientation: portrait) {
+  .depth:has(.lv-screen) {
+    --across: 24.375;
+    --tall: 40;
+  }
+
+  .depth-words {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.875rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .depth-item {
+      --wide: min(78vw, (100svh - var(--header) - 17.5rem) * var(--across) / var(--tall));
+      top: calc((100svh + var(--header) - 5rem) / 2);
+    }
+
+    .depth:not(:has(.lv-screen)) .depth-item {
+      --wide: 86vw;
+    }
+
+    .depth-words {
+      width: max(100%, 78vw);
+      margin-inline: calc((100% - max(100%, 78vw)) / 2);
+      align-items: center;
+      text-align: center;
+    }
+  }
+}
+
+@media (orientation: landscape) and (height <= 32.5rem) and (prefers-reduced-motion: no-preference) {
+  .depth-item {
+    --wide: min(64vw, (100svh - var(--header) - 6.5rem) * var(--across) / var(--tall));
+  }
+
+  /* Wider than the picture, so it all fits on one row. */
+  .depth-words {
+    flex-wrap: nowrap;
+    width: 36rem;
+    margin: 0.625rem calc((100% - 36rem) / 2) 0;
+  }
+}

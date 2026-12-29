@@ -309,6 +309,9 @@ export class Glass {
   rise = 1;
   /** Below this line on the sheet there are words, so the shadow is gone by then. */
   clear = 1e5;
+  /** How much of their shadow and glow there is, and how much of that is gone by the edge of the canvas. */
+  shade = 1;
+  soft = 0;
   /** Where the letters are, and the sheet they stand over, in page pixels from the canvas's middle. */
   matrix = new DOMMatrix();
   sheet = new DOMMatrix();
@@ -504,7 +507,8 @@ export class Glass {
     gl.uniform1f(at.bevel, options.bevel);
     gl.uniform3f(at.tint, ...options.tint);
     gl.uniform1f(at.rise, Math.max(0.02, this.rise));
-    gl.uniform1f(at.shadow, 1);
+    gl.uniform1f(at.shadow, this.shade);
+    gl.uniform1f(at.soft, this.soft);
     gl.uniform1f(at.clear_, this.clear);
     gl.uniform1f(at.time, this.time);
     gl.uniform1f(at.dark, this.dark);

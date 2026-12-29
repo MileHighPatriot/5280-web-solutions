@@ -23,6 +23,7 @@ export type FaqItem = {
 
 const basic = tierById("basic");
 const growth = tierById("growth");
+const pro = tierById("contractor-pro");
 const hourly = `${money(hourlyRate)} an hour`;
 const commitment = inWords(monthlyTerms.commitmentMonths);
 /** "interactive estimators, 3D project configurators, and custom contractor software" */
@@ -38,7 +39,7 @@ const deckStudioIsPlanned = serviceById("configurators").status === "planned";
 export const pricingFaq: FaqItem[] = [
   {
     question: "What's the setup fee for?",
-    answer: `The one-time setup fee (${money(basic.setupFee)} on ${basic.name}, ${money(growth.setupFee)} on ${growth.name}) is paid upfront, before we start building. It covers the early design work and gets your project on the calendar. It's separate from your monthly price and never hidden inside it.`,
+    answer: `The one-time setup fee (${money(basic.setupFee)} on ${basic.name}, ${money(growth.setupFee)} on ${growth.name}, ${money(pro.setupFee)} on ${pro.name}) is paid upfront, before we start building. It covers the early design work and gets your project on the calendar. It's separate from your monthly price and never hidden inside it.`,
     words: "how much cost deposit upfront charge",
   },
   {
@@ -53,7 +54,7 @@ export const pricingFaq: FaqItem[] = [
   },
   {
     question: "Can I add online booking or a custom form?",
-    answer: `Yes, to any website we build. Online booking is ${money(bookingSetup)} to set up, and a custom form is ${money(customForm)}. ${growth.name} includes one of them. If the booking app or form service charges a fee, that's separate. For any other feature, we'll give you a price before we start.`,
+    answer: `Yes, to any website we build. Online booking is ${money(bookingSetup)} to set up, and a custom form is ${money(customForm)}. ${growth.name} and ${pro.name} each include one of them. If the booking app or form service charges a fee, that's separate. For any other feature, we'll give you a price before we start.`,
     words:
       "feature features add on addon extra extras store shop intake application schedule scheduling appointment appointments calendly square upload photos plans",
   },
@@ -76,7 +77,7 @@ export const pricingFaq: FaqItem[] = [
   },
   {
     question: "What counts as a content edit?",
-    answer: `A content edit is something like updating hours, swapping photos, adding a finished job, or posting a seasonal offer. ${basic.name} includes ${basic.editMinutes} minutes of them a month, and ${growth.name} includes ${growth.editMinutes}. Past that it's ${hourly}, and we'll quote it before we start. Building a brand-new section or page is a separate project, and we'll quote it upfront. Extra pages start at ${money(extraPageFrom)} each.`,
+    answer: `A content edit is something like updating hours, swapping photos, adding a finished job, or posting a seasonal offer. ${basic.name} includes ${basic.editMinutes} minutes of them a month, ${growth.name} includes ${growth.editMinutes}, and ${pro.name} includes ${pro.editMinutes}. Past that it's ${hourly}, and we'll quote it before we start. Building a brand-new section or page is a separate project, and we'll quote it upfront. Extra pages start at ${money(extraPageFrom)} each.`,
     words: "small edits minutes update updates maintenance extra",
   },
   {

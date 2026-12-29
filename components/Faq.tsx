@@ -16,29 +16,36 @@ export default function Faq({
 }) {
   return (
     <div className="border-t border-rule">
-      {items.map(({ question, answer, link }) => {
-        const [before, after] = link ? answer.split(link.text) : [answer];
-        return (
-          <details key={question} open={open} className="faq border-b border-rule">
-            <summary className="flex cursor-pointer items-start justify-between gap-6 py-5 sm:py-6">
-              <h3 className="type-4 text-[1.25rem] sm:text-[1.4375rem]">
-                <Marked text={question} hit={hit} />
-              </h3>
-              <span aria-hidden="true" className="faq-mark" />
-            </summary>
-            <p className="type-body max-w-[68ch] pb-7 text-quiet">
-              <Marked text={before} hit={hit} />
-              {link ? (
-                <Link href={link.href} className="link">
-                  <Marked text={link.text} hit={hit} />
-                </Link>
-              ) : null}
-              {after ? <Marked text={after} hit={hit} /> : null}
-            </p>
-          </details>
-        );
-      })}
+      {items.map((item) => (
+        <details key={item.question} open={open} className="faq border-b border-rule">
+          <summary className="flex cursor-pointer items-start justify-between gap-6 py-5 sm:py-6">
+            <h3 className="type-4 text-[1.25rem] sm:text-[1.4375rem]">
+              <Marked text={item.question} hit={hit} />
+            </h3>
+            <span aria-hidden="true" className="faq-mark" />
+          </summary>
+          <p className="type-body max-w-[68ch] pb-7 text-quiet">
+            <Answer item={item} hit={hit} />
+          </p>
+        </details>
+      ))}
     </div>
+  );
+}
+
+/** An answer, with one phrase of it as a link if it has one. */
+export function Answer({ item: { answer, link }, hit }: { item: FaqItem; hit?: (word: string) => boolean }) {
+  const [before, after] = link ? answer.split(link.text) : [answer];
+  return (
+    <>
+      <Marked text={before} hit={hit} />
+      {link ? (
+        <Link href={link.href} className="link">
+          <Marked text={link.text} hit={hit} />
+        </Link>
+      ) : null}
+      {after ? <Marked text={after} hit={hit} /> : null}
+    </>
   );
 }
 

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { type CSSProperties, useEffect, useRef, useState } from "react";
+import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
 import { ChevronIcon } from "@/components/ui/icons";
 import { fourpost } from "@/lib/fourpost";
 
@@ -15,7 +15,24 @@ const START = 38;
  * it can (see .compare in app/styles/compare.css). With `driven`, whatever it's in sets --split
  * instead, until someone takes hold of it.
  */
-export default function BeforeAfterSlider({ driven = false }: { driven?: boolean }) {
+export default function BeforeAfterSlider({
+  driven = false,
+  bar = "Fourpost Decks & Pavilions",
+  before = <BeforeSite />,
+  after = <AfterSite />,
+  tags = ["Before", "After"],
+  label = "Compare the old website with the redesign. Slide left to see more of the redesign.",
+}: {
+  driven?: boolean;
+  /** Two other things to compare: what the bar along the top says, and the two sides. */
+  bar?: string;
+  before?: ReactNode;
+  after?: ReactNode;
+  /** What each side is called, in the bottom corners. */
+  tags?: [before: string, after: string];
+  /** What the slider does, for a screen reader. */
+  label?: string;
+}) {
   const [split, setSplit] = useState<number | null>(null);
   const [seen, setSeen] = useState(false);
   const frame = useRef<HTMLDivElement>(null);
@@ -43,15 +60,15 @@ export default function BeforeAfterSlider({ driven = false }: { driven?: boolean
       style={split === null ? undefined : ({ "--split": split } as CSSProperties)}
     >
       <div className="window-bar" aria-hidden="true">
-        <span>Fourpost Decks &amp; Pavilions</span>
+        <span>{bar}</span>
       </div>
       <div className="@container relative aspect-[4/5] select-none sm:aspect-[16/10]">
-        <AfterSite />
+        {after}
         <div className="compare-before">
-          <BeforeSite />
+          {before}
         </div>
-        <span className="compare-tag left-3.5">Before</span>
-        <span className="compare-tag right-3.5">After</span>
+        <span className="compare-tag left-3.5">{tags[0]}</span>
+        <span className="compare-tag right-3.5">{tags[1]}</span>
         <div aria-hidden="true" className="compare-handle">
           <span>
             <ChevronIcon className="h-5 w-5 rotate-90" />
@@ -66,7 +83,7 @@ export default function BeforeAfterSlider({ driven = false }: { driven?: boolean
           value={split ?? START}
           onChange={(event) => setSplit(Number(event.target.value))}
           onPointerDown={() => setSplit((value) => value ?? START)}
-          aria-label="Compare the old website with the redesign. Slide left to see more of the redesign."
+          aria-label={label}
           className="compare-range"
         />
       </div>
@@ -136,7 +153,7 @@ function AfterSite() {
         src="/made/fourpost-wide.jpg"
         alt=""
         fill
-        sizes="(min-width: 90rem) 81rem, 92vw"
+        sizes="98vw"
         className="object-cover max-sm:hidden"
       />
       <Image src="/made/fourpost-tall.jpg" alt="" fill sizes="92vw" className="object-cover sm:hidden" />

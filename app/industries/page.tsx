@@ -37,10 +37,10 @@ export default function IndustriesPage() {
         wall={wallIndustries}
       />
 
-      <section aria-labelledby="not-listed" className="bg-stone">
+      <section aria-labelledby="not-listed" className="bay night azure">
         <div className="wrap section flex flex-col gap-x-16 gap-y-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <h2 id="not-listed" className="type-1">
+            <h2 id="not-listed" className="type-mega grows">
               Don&rsquo;t see your trade?
             </h2>
             <p className="type-lede mt-5 max-w-[52ch] text-quiet">

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Route from "@/components/areas/Route";
+import TradeExamples from "@/components/examples/TradeExamples";
 import TownSearch from "@/components/industries/TownSearch";
 import {
   TradeCallBar,
@@ -42,9 +43,9 @@ export default function RoofingPage() {
         <TownSearch />
       </TradeHead>
 
-      <section aria-labelledby="three-signs" className="bg-stone">
+      <section aria-labelledby="three-signs" className="bay night azure">
         <div className="wrap section">
-          <h2 id="three-signs" className="type-1 mb-14 max-w-[18ch]">
+          <h2 id="three-signs" className="type-1 grows mb-14 max-w-[18ch]">
             Three signs your site is getting passed over
           </h2>
           <TradePoints
@@ -87,7 +88,7 @@ export default function RoofingPage() {
 
       <section aria-labelledby="towns" className="wrap section">
         <div className="mb-14 grid gap-x-16 gap-y-6 lg:grid-cols-[1.35fr_1fr] lg:items-end">
-          <h2 id="towns" className="type-1">
+          <h2 id="towns" className="type-1 grows">
             A page for every town you work
           </h2>
           <p className="type-lede">
@@ -115,6 +116,8 @@ export default function RoofingPage() {
           <Route />
         </div>
       </section>
+
+      <TradeExamples trade="roofing" />
 
       <TradeIncludes />
       <TradeSteps />

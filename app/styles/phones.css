@@ -41,10 +41,11 @@
 }
 
 .trade-top h1 {
-  font-weight: 560;
-  font-size: min(clamp(min(2.75rem, 12.2vw), 5.7vw, 6.25rem), 11.5svh);
-  line-height: 0.97;
-  letter-spacing: -0.042em;
+  font-family: var(--font-wide);
+  font-weight: 900;
+  font-size: min(clamp(min(2.125rem, 8.9vw), 4.2vw, 4.75rem), 8.6svh);
+  line-height: 1;
+  letter-spacing: -0.034em;
 }
 
 @media (width > 53.75rem), (width >= 40rem) and (orientation: landscape) and (height <= 32.5rem) {
@@ -107,6 +108,7 @@
   width: var(--wide);
   height: var(--tall);
   transform-style: preserve-3d;
+  rotate: y var(--turn-x, 0deg);
 }
 
 .tap-theirs {
@@ -119,12 +121,12 @@
 
 .tap-body {
   --deep: calc(var(--wide) * 0.055);
-  --side: #3b3f49;
+  --side: #24389c;
   height: 100%;
   padding: var(--rim);
   border-radius: var(--rounded);
-  background: #0c0d0f;
-  box-shadow: inset 0 0 0 1px #5c606b;
+  background: #0a0d1c;
+  box-shadow: inset 0 0 0 1px #5f6c9e;
 }
 
 .tap-theirs .tap-body {
@@ -378,7 +380,7 @@ button.tap-main {
     transform: translate3d(0, 0, calc(var(--wide) * 0.24)) rotateX(calc(2deg - var(--lean-y, 0) * 4deg))
       rotateY(calc(-17deg + var(--lean-x, 0) * 7deg));
     box-shadow:
-      inset 0 0 0 1px #5c606b,
+      inset 0 0 0 1px #5f6c9e,
       0 0 calc(var(--wide) * 0.5) rgb(66 214 142 / 0.4);
     transition:
       transform 1.15s 0.5s var(--settle),
@@ -541,15 +543,16 @@ button.tap-main {
 
 .find-phone {
   --deep: 1.1rem;
-  --side: #3b3f49;
+  --side: #24389c;
   position: relative;
   width: min(100%, 21.5rem);
   padding: 0.5rem;
   border-radius: 2.75rem;
-  background: #0c0d0f;
-  box-shadow: inset 0 0 0 1px #5c606b;
+  background: #0a0d1c;
+  box-shadow: inset 0 0 0 1px #5f6c9e;
   transform: rotateX(calc(13deg - var(--lean-y, 0) * 5deg)) rotateY(calc(-25deg + var(--lean-x, 0) * 8deg))
     rotateZ(3deg);
+  rotate: y var(--turn-x, 0deg);
   animation: find-arrive 1.5s var(--settle) backwards;
 }
 
@@ -585,7 +588,7 @@ button.tap-main {
 
 .find-result {
   margin-top: 0.5rem;
-  border: 1px solid #dedad0 !important;
+  border: 1px solid #d3def8 !important;
   border-radius: 0.75rem;
   background: var(--color-white);
   box-shadow: 0 1.1rem 1.4rem -0.9rem rgb(20 24 40 / 0.55);
@@ -657,7 +660,7 @@ button.tap-main {
   display: block;
   align-content: center;
   border: 2px dashed #7f8698;
-  background: #23262d;
+  background: #101d66;
   color: #d9dce4;
   font-size: 0.9375rem;
   line-height: 1.35;

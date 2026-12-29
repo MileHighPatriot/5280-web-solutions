@@ -67,8 +67,8 @@ export default function AboutPage() {
           <Image
             src="/kohlton-luper.jpg"
             alt={`${site.founder}, ${site.founderTitle} at ${site.name}`}
-            width={724}
-            height={1086}
+            width={1400}
+            height={2100}
             sizes="(min-width: 64rem) 560px, 100vw"
             loading="eager"
             fetchPriority="high"
@@ -81,7 +81,7 @@ export default function AboutPage() {
         aria-labelledby="story"
         className="wrap section grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]"
       >
-        <h2 id="story" className="type-1">
+        <h2 id="story" className="type-1 grows">
           Why I started 5280 Web Solutions
         </h2>
         <div className="type-lede grid max-w-[60ch] gap-6 lg:pt-2">
@@ -106,8 +106,8 @@ export default function AboutPage() {
       <Making />
 
       <section aria-labelledby="promises" className="wrap section">
-        <SectionHead id="promises" title="What you can count on." className="mb-12 sm:mb-16" />
-        <ul className="grid gap-x-16 gap-y-12 sm:grid-cols-2">
+        <SectionHead id="promises" size="type-mega" title="What you can count on." className="mb-12 sm:mb-16" />
+        <ul className="drawn grid gap-x-16 gap-y-12 sm:grid-cols-2">
           {promises.map((item) => (
             <li key={item.title} className="border-t border-rule pt-6">
               <h3 className="type-3">{curly(item.title)}</h3>

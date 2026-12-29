@@ -6,6 +6,7 @@ import Analytics from "@/components/Analytics";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import InPageLinks from "@/components/InPageLinks";
+import Portals from "@/components/Portals";
 import JsonLd, { businessJsonLd } from "@/components/JsonLd";
 import MobileBar from "@/components/MobileBar";
 import { openGraphBase, site } from "@/data/site";
@@ -64,6 +65,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <MobileBar />
         <InPageLinks />
+        <Portals />
         <Analytics />
       </body>
     </html>

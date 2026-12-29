@@ -7,7 +7,16 @@ import SectionHead from "@/components/ui/SectionHead";
 import { selfChecks } from "@/data/selfCheck";
 
 /** The report request form and the self-check under it, which can send its answers along. */
-export default function ReportTools({ aside, children }: { aside: ReactNode; children: ReactNode }) {
+export default function ReportTools({
+  aside,
+  practice,
+  children,
+}: {
+  aside: ReactNode;
+  /** Something to try between the two. */
+  practice: ReactNode;
+  children: ReactNode;
+}) {
   const [answers, setAnswers] = useState<Answers>({});
   const [attached, setAttached] = useState(false);
   const passed = Object.values(answers).filter(Boolean).length;
@@ -39,6 +48,8 @@ export default function ReportTools({ aside, children }: { aside: ReactNode; chi
           />
         </section>
       </div>
+
+      {practice}
 
       <section id="self-check" aria-labelledby="self-check-heading" className="night night-lit [--lamp:78%_40%]">
         <div className="wrap section">

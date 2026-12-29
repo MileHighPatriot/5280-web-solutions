@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { type CSSProperties, Fragment, type ReactNode } from "react";
 import { liveFonts } from "@/components/live/fonts";
 import { presetFor } from "@/components/live/LiveSite";
@@ -84,9 +85,43 @@ export default function LiveSections({
   );
 }
 
-/** Stand-ins for photos: flat shapes in the site's own colors. */
-function Tiles({ count, start = 0 }: { count: number; start?: number }) {
-  return Array.from({ length: count }, (_, i) => <span key={i} className="lv-tile" data-art={(i + start) % 4} />);
+/** More stock photos for each trade, besides its main one: another trade's from public/live, or one from public/examples. */
+const others: Record<string, string[]> = {
+  contractors: ["examples/bath", "live/decks", "examples/addition"],
+  "home-builders": ["live/framing", "live/contractors", "examples/contractors"],
+  "kitchens-baths": ["examples/bath", "examples/contractors", "examples/plumbing-sink"],
+  framing: ["examples/framing-lumber", "examples/addition", "live/home-builders"],
+  roofing: ["live/home-builders", "live/contractors", "examples/house-outside"],
+  siding: ["live/contractors", "live/home-builders", "examples/house-outside"],
+  decks: ["made/fourpost-wide", "examples/patio", "live/landscaping"],
+  landscaping: ["examples/patio", "made/fourpost-wide", "examples/fence-rail"],
+  fencing: ["examples/fence-cedar", "examples/fence-rail", "examples/fence-steel"],
+  concrete: ["examples/fence-cedar", "examples/patio", "live/excavation"],
+  excavation: ["live/concrete", "live/framing", "examples/fence-rail"],
+  masonry: ["examples/fence-steel", "examples/patio", "live/home-builders"],
+  hvac: ["examples/plumbing", "examples/addition", "live/siding"],
+  plumbing: ["examples/plumbing-sink", "examples/plumbing", "examples/plumbing-valve"],
+  electrical: ["examples/electrical", "live/decks", "examples/contractors"],
+  painting: ["live/siding", "live/windows-doors", "examples/house-outside"],
+  flooring: ["examples/contractors", "live/kitchens-baths", "examples/bath"],
+  "windows-doors": ["live/siding", "examples/house-outside", "live/contractors"],
+};
+
+const isJpg = (name: string) => !name.startsWith("examples/");
+
+/** One photo in a section, the trade's own first and then its others. */
+function Tile({ type, at }: { type: string; at: number }) {
+  const all = [`live/${type}`, ...(others[type] ?? others.contractors)];
+  const name = all[at % all.length];
+  return (
+    <span className="lv-tile">
+      <Image src={`/${name}.${isJpg(name) ? "jpg" : "webp"}`} alt="" fill sizes="16rem" />
+    </span>
+  );
+}
+
+function Tiles({ type, count, start = 0 }: { type: string; count: number; start?: number }) {
+  return Array.from({ length: count }, (_, i) => <Tile key={i} type={type} at={i + start} />);
 }
 
 function Lines({ rows }: { rows: [string, string][] }) {
@@ -113,7 +148,7 @@ function Body({ block, type, town }: { block: Block; type: string; town: string 
         <div className="lv-three">
           {block.items?.map((item, i) => (
             <div key={item} className="lv-card">
-              <span className="lv-tile" data-art={i % 4} />
+              <Tile type={type} at={i} />
               <p className="lv-h3">{item}</p>
             </div>
           ))}
@@ -122,13 +157,13 @@ function Body({ block, type, town }: { block: Block; type: string; town: string 
     case "gallery":
       return (
         <div className="lv-mosaic">
-          <Tiles count={4} />
+          <Tiles type={type} count={4} />
         </div>
       );
     case "social":
       return (
         <div className="lv-four">
-          <Tiles count={4} start={1} />
+          <Tiles type={type} count={4} start={1} />
         </div>
       );
     case "products":
@@ -136,7 +171,7 @@ function Body({ block, type, town }: { block: Block; type: string; town: string 
         <div className="lv-three">
           {builtProducts.map(([item, price], i) => (
             <div key={item}>
-              <span className="lv-tile" data-art={(i + 3) % 4} />
+              <Tile type={type} at={i + 3} />
               <p className="lv-item">
                 <span>{item}</span>
                 <span>{price}</span>
@@ -241,7 +276,7 @@ function Body({ block, type, town }: { block: Block; type: string; town: string 
     case "media":
       return (
         <div className="lv-video">
-          <Tiles count={1} start={type.length} />
+          <Tiles type={type} count={1} start={type.length} />
           <span className="lv-play" />
         </div>
       );
@@ -263,7 +298,8 @@ function Body({ block, type, town }: { block: Block; type: string; town: string 
     case "compare":
       return (
         <div className="lv-compare">
-          <Tiles count={2} />
+          <Tile type={type} at={0} />
+          <Tile type={type} at={0} />
           <span>Before</span>
           <span>After</span>
         </div>
@@ -288,7 +324,7 @@ function Body({ block, type, town }: { block: Block; type: string; town: string 
     case "split":
       return (
         <div className="lv-split">
-          <Tiles count={1} start={1} />
+          <Tiles type={type} count={1} start={1} />
         </div>
       );
     case "banner":

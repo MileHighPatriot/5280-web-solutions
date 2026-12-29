@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "docs/**",
+    // The 3D library and the scene the pavilion example loads.
+    "public/**",
     "next-env.d.ts",
   ]),
 ]);

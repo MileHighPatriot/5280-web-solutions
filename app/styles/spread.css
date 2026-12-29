@@ -31,7 +31,7 @@
   overflow: hidden;
   overflow: clip;
   perspective: calc(var(--u) * 190);
-  background: radial-gradient(closest-side, #4d5362, transparent);
+  background: radial-gradient(closest-side, #3a58e0, transparent);
 }
 
 /* The table runs out into the dark on every side. */
@@ -259,7 +259,7 @@
     z-index: 2;
     height: 47svh;
     margin-inline: calc(var(--edge) * -1);
-    background: radial-gradient(closest-side, #4d5362, transparent) var(--color-ink);
+    background: radial-gradient(closest-side, #3a58e0, transparent) var(--color-ink);
   }
 
   .spread-stage::after {

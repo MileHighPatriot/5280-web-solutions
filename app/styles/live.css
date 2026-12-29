@@ -139,12 +139,6 @@
 
 /* Ground runs edge to edge along the bottom. A piece stands on it and is sized by the room left
    over, so nothing gets its roof cut off in a short window. */
-.lv-ground {
-  position: absolute;
-  inset: auto 0 0;
-  display: block;
-  width: 100%;
-}
 
 .lv-piece {
   position: absolute;
@@ -256,75 +250,7 @@
   }
 }
 
-/* The rest put it to the right of them. In the heights below, "100cqb - n" keeps it under the menu
-   and "(100cqi - n) / ratio" keeps it beside the words, which matters most on a laptop: big type,
-   and not much width to share. */
-
-/* Most pieces share one arrangement. On a phone they stand in the middle, and on wider sites at the
-   right, as tall as the room left over allows. Each site says how wide its piece is for its height
-   (--ratio), how far up it stands (--up), how tall it may get, and how much width its words need
-   (--beside). If only the headline is wider than that (--head), the piece can also grow until it
-   reaches the headline (--clear). What's drawn behind a piece (.lv-under) keeps to the same place, but
-   stays on the page when the piece comes out of the glass (trade.css). */
-.lv-stand {
-  right: 50%;
-  translate: 50% 0;
-  bottom: var(--up, 0em);
-  height: min(100% - var(--up, 0em), clamp(9em, 100cqb - 24em, var(--art-m, 14em)));
-  aspect-ratio: var(--ratio);
-}
-
-.lv-under {
-  position: absolute;
-  display: block;
-  overflow: visible;
-}
-
-@container live (min-width: 48em) {
-  .lv-stand {
-    right: 1em;
-    translate: none;
-    height: clamp(12em, 100cqb - 14em, var(--art-t, 18em));
-  }
-}
-
-@container live (min-width: 64em) {
-  .lv-stand {
-    right: 3em;
-    height: min(
-      clamp(12em, 100cqb - 6em, var(--art-d, 26em)),
-      max(
-        (100cqi - var(--head, var(--beside))) / var(--ratio),
-        min(100cqb - var(--clear, 12.5em), (100cqi - var(--beside)) / var(--ratio))
-      )
-    );
-  }
-}
-
-/* A few are one big scene instead. A narrow site shows the right end of it, a short one the bottom, and
-   on a tall one it starts below the words (--above). */
-.lv-scene {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-@container live (min-width: 48em) {
-  .lv-scene {
-    inset: auto 0 0;
-    height: min(100%, max(57cqi, 100cqb - var(--above, 24em)));
-  }
-}
-
-/* A strip of ground or floor along the bottom, in the site's own color. */
-.lv-lot {
-  height: 1.8em;
-  background: var(--lot);
-}
-
-/* ---------- Contractor: sky, timber, one orange door ---------- */
+/* ---------- Contractor ---------- */
 [data-live="contractors"] {
   --paper: #cfe6ee;
   --ink: #123a33;
@@ -338,37 +264,8 @@
   --p4: #5f9a72;
 }
 
-.lv-hills {
-  height: min(100% + 1em, 11em);
-}
-
-.lv-house {
-  right: -0.5em;
-  height: min(100%, clamp(9em, 100cqb - 23.5em, 15em));
-  aspect-ratio: 640 / 372;
-}
-
-@container live (min-width: 48em) {
-  .lv-hills {
-    height: clamp(8em, 31cqi - 7em, 13em);
-  }
-  .lv-house {
-    right: -5.5em;
-    height: clamp(12em, 100cqb - 13em, 19em);
-  }
-}
-
 @container live (min-width: 64em) {
   [data-live="contractors"] .lv-h {
     max-width: 8.5em;
-  }
-  .lv-hills {
-    /* A short window sinks the hills so they stay out of the copy. */
-    height: clamp(12em, 42cqi - 14.9em, 18.75em);
-    bottom: clamp(-4.2em, 100cqb - 25.5em, 0em);
-  }
-  .lv-house {
-    right: 0.5em;
-    height: min(clamp(12em, 100cqb - 5.5em, 24em), (100cqi - 37em) / 1.72);
   }
 }

@@ -23,7 +23,7 @@ export default function PricingTools() {
 
   return (
     <>
-      <section id="plan-finder" aria-labelledby="finder" className="night">
+      <section id="plan-finder" aria-labelledby="finder" className="opens night">
         <div className="wrap section">
           <SectionHead
             id="finder"

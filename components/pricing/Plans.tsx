@@ -1,48 +1,26 @@
 import Link from "next/link";
-import Planned from "@/components/Planned";
+import type { CSSProperties } from "react";
 import { buttonClass } from "@/components/ui/Button";
 import CheckItem from "@/components/ui/CheckItem";
-import { money, planFeatures, plannedPlan, type Tier, tiers, yearOne } from "@/data/pricing";
-import { curly } from "@/lib/text";
+import { money, monthlyPlans, planFeatures, type Tier, yearOne } from "@/data/pricing";
 
-/** The monthly plans in full, then a note about the one that's still planned. */
+/** Every monthly plan in full. Each is a sheet, laid over the last as you scroll (app/styles/scenes.css). */
 export default function Plans() {
   return (
-    <div className="grid gap-20 sm:gap-28">
-      {tiers.map((tier) => (
-        <Plan key={tier.id} tier={tier} />
+    <div className="plan-sheets">
+      {monthlyPlans.map((tier, n) => (
+        <Plan key={tier.id} tier={tier} n={n} />
       ))}
-      <div className="grid gap-x-[clamp(2rem,6vw,7rem)] gap-y-5 border-t border-rule pt-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-        <div>
-          <h3 className="type-2 flex flex-wrap items-baseline gap-x-4">
-            {plannedPlan.name}
-            <Planned when />
-          </h3>
-          <p className="type-lede mt-3">
-            {money(plannedPlan.monthly)} a month + {money(plannedPlan.setupFee)} setup fee
-          </p>
-        </div>
-        <div className="type-body">
-          <p className="lg:pt-1.5">
-            {curly(`${plannedPlan.summary} It isn't open yet. Ask, and we'll tell you where it stands.`)}
-          </p>
-          <p className="mt-3">
-            <Link href={`/contact/?plan=${plannedPlan.id}#request`} className="link inline-block py-2 font-semibold">
-              Ask about it
-              <span className="sr-only">: {plannedPlan.name}</span>
-            </Link>
-          </p>
-        </div>
-      </div>
     </div>
   );
 }
 
-function Plan({ tier }: { tier: Tier }) {
+function Plan({ tier, n }: { tier: Tier; n: number }) {
   return (
     <article
       aria-labelledby={`tier-${tier.id}`}
-      className="grid gap-x-[clamp(2rem,6vw,7rem)] gap-y-9 border-t border-rule pt-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]"
+      className="plan-sheet grid gap-x-[clamp(2rem,6vw,7rem)] gap-y-9 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]"
+      style={{ "--n": n } as CSSProperties}
     >
       <div>
         <h3 id={`tier-${tier.id}`} className="type-2 flex flex-wrap items-baseline gap-x-4">
@@ -51,7 +29,7 @@ function Plan({ tier }: { tier: Tier }) {
             <span className="text-[1.0625rem] font-semibold tracking-normal text-accent">{tier.highlight}</span>
           ) : null}
         </h3>
-        <p className="type-num mt-4 text-[clamp(4.75rem,8.4vw,8.5rem)] leading-[0.9] whitespace-nowrap">
+        <p className="type-num mt-4 text-[clamp(min(4.75rem,19vw),8.4vw,8.5rem)] leading-[0.9] whitespace-nowrap">
           {money(tier.monthly)}
           <small className="ml-[0.16em] text-[0.24em] tracking-[-0.02em]">a month</small>
         </p>

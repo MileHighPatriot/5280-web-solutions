@@ -1,4 +1,4 @@
-/* Colors and layout for the other seventeen example sites (components/live/art.tsx and moreArt.tsx).
+/* Colors and layout for the other seventeen example sites, one block each. Their photos are in public/live.
    Units and breakpoints work as in live.css. */
 
 /* ---------- Home builder ---------- */
@@ -21,18 +21,7 @@
   }
 }
 
-/* Never shorter than it takes to fit the whole street, or it'd lose its roofs. If there isn't room
-   for that, the front yards go below the fold. */
-.lv-street {
-  --least: 12.6cqi;
-  bottom: min(0em, 100% - var(--least));
-  height: max(var(--least), min(100%, clamp(9em, 100cqb - 23em, 15em)));
-}
-
 @container live (min-width: 48em) {
-  .lv-street {
-    height: max(var(--least), min(100%, 17em));
-  }
   [data-live="home-builders"] {
     .lv-copy {
       display: grid;
@@ -51,9 +40,6 @@
 }
 
 @container live (min-width: 64em) {
-  .lv-street {
-    height: max(var(--least), min(100%, 21em));
-  }
   [data-live="home-builders"] .lv-h {
     font-size: 6.4em;
   }
@@ -74,28 +60,11 @@
   --p4: #fff3dc;
   --foot: #0c2f28;
   --foot-ink: #fff3dc;
-  --ratio: 1.6667;
-  --up: 0.9em;
-  --beside: 31em;
-  --art-t: 20em;
-  --art-d: 28em;
 
   .lv-h {
     line-height: 1;
     letter-spacing: -0.02em;
   }
-}
-
-.lv-tile-wall {
-  inset: 0;
-  background:
-    repeating-linear-gradient(90deg, #1a5346 0 0.12em, transparent 0.12em 2.2em),
-    repeating-linear-gradient(0deg, #1a5346 0 0.12em, transparent 0.12em 6.6em);
-}
-
-.lv-counter {
-  height: 2.5em;
-  background: linear-gradient(#efbd80 0.5em, #c98a45 0.5em);
 }
 
 /* ---------- Framing ---------- */
@@ -114,13 +83,6 @@
   --p4: #cfd8ee;
   --foot: #0b142c;
   --foot-ink: #fff1d0;
-  --lot: #0b142c;
-  --ratio: 1.44;
-  --up: 1.1em;
-  --beside: 33em;
-  --art-m: 16.5em;
-  --art-t: 21em;
-  --art-d: 33em;
 
   .lv-h {
     font-size: 3.7em;
@@ -165,11 +127,6 @@
   --p4: #f6c98a;
   --foot: #2b2f3a;
   --foot-ink: #fff3e2;
-  --ratio: 1.52;
-  --beside: 31em;
-  --art-m: 16em;
-  --art-t: 20em;
-  --art-d: 32em;
 
   .lv-h {
     font-size: 2.6em;
@@ -205,13 +162,6 @@
   --p2: #2f63b4;
   --p3: #7a3b12;
   --p4: #fdf7e8;
-  --lot: #86a03d;
-  --ratio: 1.3077;
-  --up: 1em;
-  --beside: 35em;
-  --art-m: 18em;
-  --art-t: 21em;
-  --art-d: 32em;
 
   .lv-h {
     font-size: 3.2em;
@@ -247,30 +197,13 @@
   --p4: #7a2a5a;
   --foot: #32102f;
   --foot-ink: #ffe3c2;
-  --lot: #571c48;
-  --ratio: 1.7391;
-  --up: 0.9em;
-  --beside: 32em;
-  --head: 40em;
-  --art-t: 20em;
-  --art-d: 30em;
 
   .lv-h {
     line-height: 1;
   }
 }
 
-.lv-dusk {
-  height: min(100% + 1em, 17em);
-}
-
-@container live (min-width: 64em) {
-  .lv-dusk {
-    height: clamp(8em, 100cqb - 17em, 27em);
-  }
-}
-
-/* ---------- Landscaper: the yard from above ---------- */
+/* ---------- Landscaping ---------- */
 [data-live="landscaping"] {
   --paper: #226b35;
   --ink: #f6ffe6;
@@ -293,41 +226,13 @@
   }
 }
 
-.lv-lawn {
-  height: 100cqb;
-  background: repeating-linear-gradient(0deg, #226b35 0 4.5em, #28753c 4.5em 9em);
-}
-
-.lv-yard {
-  --art-m: 18em;
-  --art-t: 26em;
-  --art-d: 38em;
-  aspect-ratio: 640 / 560;
-}
-
-@container live (max-width: 47.99em) {
-  .lv-yard {
-    right: -1px;
-    translate: none;
-    height: max(9em, min(100%, 100cqb - 20em, 19em));
-  }
-}
-
 @container live (min-width: 48em) {
-  .lv-yard {
-    right: -1px;
-    height: min(clamp(14em, 100cqb - 8em, 26em), (100cqi - 28.5em) / 1.143);
-  }
   [data-live="landscaping"] .lv-copy {
     max-width: 30em;
   }
 }
 
 @container live (min-width: 64em) {
-  .lv-yard {
-    right: -1px;
-    height: min(clamp(16em, 100cqb, 38em), (100cqi - 38.5em) / 1.143);
-  }
   [data-live="landscaping"] .lv-copy {
     max-width: 42em;
   }
@@ -347,72 +252,26 @@
   --p3: #3f9a4c;
   --p4: #ffd23e;
 
-  .lv-page {
-    --fence: min(100% - 5em, 10em);
-  }
   .lv-h {
     line-height: 1;
     letter-spacing: -0.01em;
   }
 }
 
-.lv-fence {
-  height: var(--fence);
-}
-
 /* It rests its chin on the fence, wherever the top of that is. */
-.lv-peek {
-  right: 2.5em;
-  bottom: calc(var(--fence) - 2.6em);
-  height: 9em;
-  aspect-ratio: 400 / 310;
-}
-
-.lv-tail {
-  display: none;
-  position: absolute;
-  bottom: calc(var(--fence) - 1.5em);
-  height: 7em;
-}
 
 @container live (min-width: 48em) {
   [data-live="fencing"] {
-    .lv-page {
-      --fence: max(3em, min(100% - 7em, 15em));
-    }
     .lv-copy {
       max-width: 40em;
     }
-  }
-  .lv-peek {
-    right: 4em;
-    bottom: calc(var(--fence) - 3.4em);
-    height: 13em;
   }
 }
 
 @container live (min-width: 64em) {
   [data-live="fencing"] {
-    .lv-page {
-      --fence: max(4.5em, min(100% - 6em, 19em));
-    }
     .lv-copy {
       max-width: 48em;
-    }
-  }
-  .lv-peek {
-    right: 7em;
-    height: 18em;
-    bottom: calc(var(--fence) - 4.6em);
-  }
-  .lv-tail {
-    display: block;
-    left: 7em;
-  }
-
-  @container screen (max-height: 32em) {
-    .lv-tail {
-      display: none;
     }
   }
 }
@@ -431,7 +290,6 @@
   --band-accent-ink: #1c2204;
   --p2: #ff6a2b;
   --p3: #8f8d86;
-  --above: 27em;
   --p4: #d99a4e;
 
   .lv-h {
@@ -485,21 +343,11 @@
     max-width: 8em;
     font-size: 3.6em;
   }
-  .lv-dirt {
-    bottom: min(0em, 100cqb - 23.5cqi - var(--grass, 21em));
-    height: max(57cqi, 100cqb - 24em);
-  }
 }
 
 @container live (min-width: 64em) {
   [data-live="excavation"] .lv-h {
     font-size: 4.6em;
-  }
-
-  @container screen (min-height: 28.01em) {
-    .lv-dirt {
-      --grass: 27em;
-    }
   }
 }
 
@@ -519,21 +367,13 @@
   --p4: #a63f26;
   --foot: #33100a;
   --foot-ink: #ffe9d6;
-  --lot: #33100a;
-  --ratio: 1.1429;
-  --up: 1em;
-  --beside: 34em;
-  --head: 40em;
-  --art-m: 19em;
-  --art-t: 22em;
-  --art-d: 33em;
 
   .lv-h {
     letter-spacing: -0.02em;
   }
 }
 
-/* ---------- Heating and cooling: the thermostat ---------- */
+/* ---------- Heating and cooling ---------- */
 [data-live="hvac"] {
   --paper: #1f44d6;
   --ink: #fff;
@@ -558,31 +398,9 @@
   }
 }
 
-.lv-degrees {
-  font-family: var(--lv-font);
-  letter-spacing: -0.04em;
-}
-
 /* On a phone it comes up from the bottom edge, like a sunrise. */
-.lv-dial {
-  --dial: 21em;
-  left: 50%;
-  top: max(1em, 100% - 17em);
-  bottom: auto;
-  width: var(--dial);
-  height: var(--dial);
-  translate: -50% 0;
-}
 
 @container live (min-width: 48em) {
-  .lv-dial {
-    --dial: min(100cqb - 9em, 24em);
-    top: auto;
-    left: auto;
-    right: 1.5em;
-    bottom: 1.5em;
-    translate: none;
-  }
 
   @container screen (max-height: 28em) {
     [data-live="hvac"] .lv-copy {
@@ -592,11 +410,6 @@
 }
 
 @container live (min-width: 64em) {
-  .lv-dial {
-    --dial: min(100cqb - 6em, 100cqi - 40em, 38em);
-    right: 4em;
-    bottom: max(1em, (100cqb - 4.5em - var(--dial)) / 2);
-  }
   [data-live="hvac"] .lv-copy {
     max-width: 37em;
     padding-top: 3em;
@@ -616,14 +429,6 @@
   --p2: #cf6f33;
   --p3: #1f93c9;
   --p4: #ffd23e;
-  --lot: #7cc7b4;
-  --ratio: 1.0769;
-  --up: 0.6em;
-  --beside: 36em;
-  --head: 43em;
-  --art-m: 20em;
-  --art-t: 23em;
-  --art-d: 33em;
 
   .lv-h {
     letter-spacing: -0.03em;
@@ -647,11 +452,6 @@
   --p4: #a89d80;
   --foot: #000;
   --foot-ink: #fff6da;
-  --ratio: 0.7188;
-  --art-m: 22em;
-  --art-t: 26em;
-  --art-d: 40em;
-  --beside: 44em;
 
   .lv-h {
     line-height: 0.95;
@@ -665,9 +465,6 @@
 @container live (min-width: 64em) {
   [data-live="electrical"] .lv-h {
     font-size: 7em;
-  }
-  .lv-bulb {
-    right: 9em;
   }
 }
 
@@ -762,17 +559,100 @@
   --p2: #8b6bd8;
   --p3: #ffd23e;
   --p4: #8fd3f4;
-  --lot: #6a4bb8;
-  --ratio: 1.1429;
-  --up: 0.9em;
-  --beside: 35em;
-  --head: 47em;
-  --art-m: 19.5em;
-  --art-t: 23em;
-  --art-d: 34em;
 
   .lv-h {
     letter-spacing: -0.03em;
     line-height: 1;
+  }
+}
+
+/* ---------- The photo ---------- */
+/* On a phone it fills what's left under the words. On wider sites it takes the right side of the page,
+   top to bottom, and the words keep to the rest (--photo is its share of the width). */
+.lv-photo {
+  inset: 0;
+  overflow: hidden;
+  background: var(--band);
+
+  img {
+    object-fit: cover;
+    object-position: var(--focus, 50% 50%);
+  }
+}
+
+.live,
+[data-live] {
+  --photo: 46%;
+}
+
+[data-live="contractors"] {
+  --photo: 48%;
+}
+[data-live="framing"],
+[data-live="excavation"] {
+  --photo: 42%;
+}
+[data-live="kitchens-baths"] {
+  --photo: 47%;
+}
+[data-live="windows-doors"] {
+  --photo: 40%;
+}
+[data-live="fencing"] {
+  --focus: 62% 42%;
+}
+[data-live="plumbing"] {
+  --focus: 62% 50%;
+}
+
+/* Beside the words when the window is wider than it's tall; an upright tablet stacks them like a phone. */
+@container live (min-width: 48em) {
+  @container screen (min-aspect-ratio: 1) {
+    [data-live]:not([data-live="home-builders"], [data-live="fencing"]) {
+      .lv-photo {
+        left: auto;
+        width: var(--photo);
+      }
+      .lv-copy {
+        margin-block: auto;
+        max-width: calc(100% - var(--photo) - var(--keep, 0em));
+        padding: 0.5em 1.25em 1.5em 2.25em;
+      }
+      .lv-h {
+        max-width: none;
+      }
+    }
+    /* The rounder brands frame theirs. */
+    [data-live]:is([data-live="hvac"], [data-live="plumbing"], [data-live="landscaping"], [data-live="decks"]) {
+      .lv-copy {
+        --keep: 2.25em;
+      }
+      .lv-photo {
+        inset: 0.5em 2.25em 2.25em auto;
+        border-radius: 1.4em;
+      }
+    }
+    /* A black page, so the lamps can hang in it. */
+    [data-live="electrical"] .lv-photo {
+      width: 62%;
+      mask-image: linear-gradient(90deg, transparent, #000 42%);
+    }
+  }
+  @container screen (max-aspect-ratio: 1) {
+    [data-live] .lv-art-box {
+      position: relative;
+      inset: auto;
+    }
+    [data-live] .lv-copy {
+      padding-bottom: 1.75em;
+    }
+  }
+}
+
+@container live (min-width: 64em) {
+  @container screen (min-aspect-ratio: 1) {
+    [data-live]:not([data-live="home-builders"], [data-live="fencing"]) .lv-copy {
+      padding-left: 3.5em;
+    }
   }
 }

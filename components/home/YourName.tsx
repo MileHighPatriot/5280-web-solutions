@@ -9,9 +9,9 @@ export default function YourName() {
   const visitor = useVisitor();
   const name = visitor.name.replace(/\s+/g, " ").trim();
   return (
-    <section aria-labelledby="your-name" className="overflow-x-clip pt-[clamp(4rem,12vh,9rem)] pb-16 sm:pb-20">
+    <section aria-labelledby="your-name" className="name-sky overflow-x-clip pt-[clamp(4rem,12vh,9rem)] pb-16 sm:pb-20">
       <div className="wrap">
-        <h2 id="your-name" className="type-1 max-w-[19ch]">
+        <h2 id="your-name" className="type-mega grows">
           Now picture your name up there.
         </h2>
         <form className="field mt-7 max-w-[29rem]" onSubmit={(event) => event.preventDefault()}>
@@ -32,7 +32,7 @@ export default function YourName() {
       </div>
       <GlassWord text={name || "Your name"} tip={7} className="mt-2 h-[40svh] lg:h-[clamp(16rem,58vh,39rem)]" />
       <div className="wrap flex flex-wrap items-baseline justify-between gap-x-12 gap-y-3">
-        <p className="type-num text-[clamp(min(2.9rem,13.5vw),6.4vw,6.5rem)]">
+        <p className="type-num text-[clamp(min(2.25rem,9.6vw),5vw,5.25rem)] whitespace-nowrap">
           <a
             href={site.phoneHref}
             className="underline decoration-[0.04em] underline-offset-[0.12em] hover:decoration-[0.07em]"
@@ -40,9 +40,9 @@ export default function YourName() {
             {site.phoneDisplay}
           </a>
         </p>
-        <p className="type-lede max-w-[26em] text-quiet">
+        <p className="type-lede max-w-[26em]">
           Call or{" "}
-          <a href={site.smsHref} className="link">
+          <a href={site.smsHref} className="link-plain font-semibold">
             text
           </a>
           , Monday to Friday, 8am to 6pm. You&rsquo;ll hear back within {site.replyTime}.

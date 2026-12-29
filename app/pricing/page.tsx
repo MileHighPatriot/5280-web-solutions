@@ -23,10 +23,10 @@ import {
   extraPageFrom,
   hourlyRate,
   money,
+  monthlyPlans,
   monthlyTerms,
   startingMonthly,
   tierById,
-  tiers,
 } from "@/data/pricing";
 import { plannedNote } from "@/data/services";
 import { site } from "@/data/site";
@@ -84,7 +84,7 @@ export default function PricingPage() {
         </p>
       </section>
 
-      <section id="flat-fee" aria-labelledby="flat-fee-title" className="bg-stone">
+      <section id="flat-fee" aria-labelledby="flat-fee-title" className="bay night azure">
         <div className="wrap section grid gap-x-16 gap-y-10 lg:grid-cols-2">
           <div>
             <h2 id="flat-fee-title" className="type-2 max-w-[17ch]">
@@ -130,12 +130,12 @@ export default function PricingPage() {
         </ul>
       </section>
 
-      <section id="services" aria-labelledby="services-title" className="bg-stone">
+      <section id="services" aria-labelledby="services-title" className="bay bg-stone">
         {/* The deeper blue is easier to read as text on stone. */}
         <div className="wrap section [--tone-accent:var(--color-blue-deep)]">
           <SectionHead
             id="services-title"
-            size="type-2"
+            size="type-mega"
             className="mb-12 sm:mb-16"
             title="Everything else has its own price."
             lede={curly(
@@ -148,7 +148,7 @@ export default function PricingPage() {
 
       <PricingTools />
 
-      <section aria-labelledby="charges" className="bg-stone">
+      <section aria-labelledby="charges" className="bay bg-stone">
         <div className="wrap section">
           <SectionHead
             id="charges"
@@ -175,14 +175,14 @@ export default function PricingPage() {
       <section aria-labelledby="compare" className="wrap section">
         <SectionHead
           id="compare"
-          size="type-2"
+          size="type-mega"
           className="mb-10 sm:mb-12"
-          title="Both plans side by side"
-          lede={`Both monthly plans include your custom website build. ${tierById("growth").name} adds more pages, more edit time, and the setup that helps people nearby find you.`}
+          title="All three plans side by side"
+          lede={`Every monthly plan includes your custom website build. ${tierById("growth").name} adds more pages, more edit time, and the setup that helps people nearby find you. ${tierById("contractor-pro").name} adds still more edit time and a managed estimator.`}
         />
         <CompareTable
           caption="Monthly plan comparison"
-          columns={tiers.map((tier) => ({
+          columns={monthlyPlans.map((tier) => ({
             id: tier.id,
             name: tier.name,
             detail: `${money(tier.monthly)}/mo + ${money(tier.setupFee)} setup`,

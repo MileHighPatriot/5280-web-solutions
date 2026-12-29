@@ -36,6 +36,12 @@
   position: absolute;
 }
 
+.making-turner {
+  position: absolute;
+  width: max-content;
+  margin-inline: auto;
+}
+
 .making-steps {
   position: relative;
   z-index: 1;
@@ -68,6 +74,10 @@
     inset: calc(var(--header) + 5vh) 47vw 9vh var(--edge);
   }
 
+  .making-turner {
+    inset: auto 47vw 4vh var(--edge);
+  }
+
   .making-steps {
     margin-left: calc(100vw - var(--edge) - 43vw);
   }
@@ -91,6 +101,10 @@
 
   .making-slot {
     inset: 4% var(--edge) 14%;
+  }
+
+  .making-turner {
+    inset: auto var(--edge) 0.25rem;
   }
 
   .making-step {

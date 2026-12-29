@@ -13,6 +13,8 @@ import {
   wake,
 } from "@/lib/motion";
 import { along } from "@/lib/stage";
+import { createTurn } from "@/lib/turn";
+import { around } from "./around";
 import { createFlight, type Eye } from "./draw";
 import { type Box, lift } from "./lift";
 import { towns } from "./map";
@@ -21,7 +23,8 @@ import { createTags } from "./tags";
 /**
  * The night flight on the areas page (components/areas/Flight.tsx). One number runs it: `at`, from 0 at
  * the page's heading through 1 for the first city to the last one. You rest a mile up in front of each
- * city while its lights spell its name, then fly on to the next.
+ * city while its lights spell its name, then fly on to the next. Drag the picture to fly around whatever
+ * is ahead.
  */
 
 const DEG = Math.PI / 180;
@@ -50,6 +53,7 @@ export async function runFlight(root: HTMLElement, cities: { name: string; mile:
   const tags = createTags(stage);
   const [mileText, upText] = [".fly-mile", ".fly-up"].map((part) => stage.querySelector(part)!);
   const where = stage.querySelector<HTMLElement>(".fly-where")!;
+  const turner = stage.querySelector<HTMLElement>(".fly-turner")!;
   const calm = isCalm();
   const last = cities.length;
 
@@ -127,6 +131,9 @@ export async function runFlight(root: HTMLElement, cities: { name: string; mile:
   let driven = 3;
   let coasting = COASTING;
   const lean = { x: 0, y: 0 };
+  const hold = createTurn(stage, { most: [62, 13], pull: 0.15, not: ".fly-turner" });
+  /** How far ahead the middle of the picture is: the city, once you're there. */
+  const ahead = [11, ...cities.map(({ name }) => approaches[name].back)];
 
   const reading = () =>
     along(blocks.map((block, i) => (i ? block.getBoundingClientRect().top - line : root.getBoundingClientRect().top)));
@@ -173,8 +180,8 @@ export async function runFlight(root: HTMLElement, cities: { name: string; mile:
       taken.push({ left: left - box.left, top: top - box.top, width, height });
     }
     if (here && spelled(here - 1) > 0.1) taken.push(name);
-    const { offsetLeft: left, offsetTop: top, offsetWidth: width, offsetHeight: height } = where;
-    if (width) taken.push({ left, top, width, height });
+    for (const { offsetLeft: left, offsetTop: top, offsetWidth: width, offsetHeight: height } of [where, turner])
+      if (width) taken.push({ left, top, width, height });
     const inLights = cities.filter((_, k) => spelled(k) > 0.04).map((city) => city.name);
     tags.place(view, [w, h], { on, taken, without: inLights });
   }
@@ -200,6 +207,7 @@ export async function runFlight(root: HTMLElement, cities: { name: string; mile:
     mileText.textContent = `I-25, mile ${mile}`;
     upText.textContent = `${(Math.round((view.up * FEET) / 10) * 10).toLocaleString("en-US")} feet up`;
 
+    around(view, mix(ahead[i], ahead[i + 1], at - i), hold.x, hold.y);
     view.turn += lean.x * 2.2 * DEG;
     view.x -= lean.x * 0.12 * Math.cos(view.turn);
     view.tip += lean.y * 0.8 * DEG;
@@ -213,23 +221,26 @@ export async function runFlight(root: HTMLElement, cities: { name: string; mile:
     if (box.bottom < -40 || box.top > innerHeight + 40) return false;
     const goal = calm ? Math.round(reading()) : reading();
     const moving = Math.abs(goal - at) > 0.0004;
+    // With less motion a picture stays how it was turned, until the next one.
+    if (calm && moving) hold.go(0);
     at = calm || at < 0 || !moving ? goal : mix(at, goal, ease(dt, 5));
     const live = !calm && hasMouse();
     const [toX, toY] = live ? [pointer.x, pointer.y] : [0, 0];
     lean.x = mix(lean.x, toX, ease(dt, 3));
     lean.y = mix(lean.y, toY, ease(dt, 3));
     const leaning = Math.abs(lean.x - toX) + Math.abs(lean.y - toY) > 0.004;
+    const turning = hold.step(dt);
     const opening = !calm && born !== null && now - born < OPENING * 1650;
 
     // The cars drive while you're moving, then coast to a stop.
-    coasting = moving || opening ? COASTING : Math.max(0, coasting - dt);
+    coasting = moving || turning || opening ? COASTING : Math.max(0, coasting - dt);
     if (!calm) driven += dt * smooth(0, 1, coasting / COASTING);
 
     // On a phone a city's words wait until they're in place, so you never read them over its lights.
     const early = small ? 0.03 : 0.16;
     blocks.forEach((block, i) => block.toggleAttribute("data-here", at - i > -early && at - i < (i ? 0.42 : 0.29)));
     draw();
-    const more = moving || leaning || opening || (!calm && coasting > 0);
+    const more = moving || leaning || turning || opening || (!calm && coasting > 0);
     if (!pace.felt(now, more)) gone();
     return more;
   });
@@ -260,6 +271,7 @@ export async function runFlight(root: HTMLElement, cities: { name: string; mile:
   return {
     remove() {
       stop();
+      hold.remove();
       root.removeEventListener("focusin", visit);
       resized.disconnect();
       flight.remove();

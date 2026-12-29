@@ -70,35 +70,27 @@
   font-size: 1.15em;
 }
 
-/* Photos-to-be: four flat pictures made of the site's colors. */
+/* Photos in the sections, and flat faces for the team: nobody real is standing in for a made-up crew. */
 .lv-tile,
+.lv-face {
+  display: block;
+  aspect-ratio: 4 / 3;
+}
+
+.lv-tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: min(var(--round, 0.3em), 1em);
+  background: var(--p2);
+
+  img {
+    object-fit: cover;
+  }
+}
+
 .lv-face {
   --a: var(--p2);
   --b: var(--p3);
-  --c: var(--p4);
-  display: block;
-  aspect-ratio: 4 / 3;
-  border-radius: min(var(--round, 0.3em), 1em);
-  background:
-    radial-gradient(circle at 68% 42%, var(--b) 0 21%, transparent 21.6%), linear-gradient(var(--a) 64%, var(--c) 64%);
-}
-
-.lv-tile[data-art="1"] {
-  background: conic-gradient(from 135deg at 50% 24%, var(--a) 90deg, transparent 0), linear-gradient(var(--c) 0 0);
-}
-
-.lv-tile[data-art="2"] {
-  background: repeating-linear-gradient(90deg, var(--b) 0 12.5%, var(--a) 12.5% 25%);
-}
-
-.lv-tile[data-art="3"] {
-  background:
-    radial-gradient(circle at 50% 50%, var(--c) 0 26%, transparent 26.6%),
-    linear-gradient(var(--c) 0 0) 50% 100% / 39% 50% no-repeat,
-    var(--a);
-}
-
-.lv-face {
   width: 7em;
   aspect-ratio: 1;
   border-radius: 50%;

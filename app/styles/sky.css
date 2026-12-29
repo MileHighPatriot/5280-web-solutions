@@ -1,0 +1,132 @@
+/* The sky itself: what a room is painted with. Colours for things in it are in app/globals.css. */
+
+/* Where a dark room meets the day: the Front Range, one ridge behind another, each a little nearer the
+   morning. The tallest summit is off to the right, so nothing sits in the middle. One thread of warm
+   light runs along the far crest. Drawn once by a script; the files are ridge-*.svg. */
+.horizon {
+  --tone-quiet: #d3deff;
+  --range: max(100%, 84rem);
+  background:
+    url("./ridge-near.svg") 64% calc(100% + 1px) / var(--range) auto no-repeat,
+    url("./ridge-mid.svg") 64% 100% / var(--range) auto no-repeat,
+    url("./ridge-far.svg") 64% 100% / var(--range) auto no-repeat,
+    linear-gradient(var(--color-ink), #0f1f7c 58%, #2447d6);
+  padding-bottom: clamp(17rem, 21vw, 26rem);
+}
+
+/* Open sky. Full blue, wall to wall, with white on it. */
+.azure {
+  --tone-ground: #2346ec;
+  --tone-quiet: #e8eeff;
+  --tone-rule: rgb(255 255 255 / 0.35);
+  --tone-accent: var(--color-white);
+  --tone-ring: var(--color-white);
+  background:
+    radial-gradient(70% 120% at 100% 0%, #3f69ff, transparent 70%),
+    linear-gradient(#2346ec, #1f3fdc);
+}
+
+/* From daylight up into the blue. */
+.name-sky {
+  background: linear-gradient(var(--color-paper) 6%, #c3d6ff 34%, #a4c0ff 56%, #dfe9ff 82%, var(--color-paper));
+}
+
+/* A page that doesn't start in the dark starts low in the sky, and the bar floats over it. */
+main:not(:has(> .under-bar, > .opening)) {
+  margin-top: calc(var(--header) * -1);
+  padding-top: var(--header);
+  background: linear-gradient(#6f97ff, #b3caff 34%, #e1eaff 66%, var(--color-paper)) 0 0 / 100% min(60rem, 110svh) no-repeat;
+
+  & > :first-child {
+    --tone-quiet: #2e3b6b;
+    --tone-accent: #1531b8;
+  }
+}
+
+/* A section on its own pane of sky, a little in from the edges of the window. */
+.bay {
+  --in: clamp(0.5rem, 1.25vw, 1.25rem);
+  margin: 0 var(--in) var(--in);
+  border-radius: var(--radius-xl);
+
+  &.bg-stone {
+    --tone-accent: #1a37cc;
+    --tone-quiet: #3a4670;
+    background: linear-gradient(155deg, #e1eaff, #bfd3ff);
+  }
+
+  /* What's on it still lines up with the rest of the page. */
+  & > .wrap {
+    padding-inline: calc(var(--edge) - var(--in));
+  }
+}
+
+/* A level band of last light behind it, and one warm line where it meets the ground, off to one side. */
+.footer-dusk {
+  margin-inline: calc(var(--edge-w) * -1);
+  padding-inline: var(--edge-w);
+  background:
+    linear-gradient(90deg, transparent 52%, var(--color-sun) 72%, #ffb27a 80%, transparent 96%) 0 100% / 100% 2px no-repeat,
+    linear-gradient(transparent 30%, rgb(52 92 255 / 0.5) 74%, rgb(143 176 255 / 0.75)) no-repeat;
+}
+
+/* The number again, setting into the horizon at the foot of every page. */
+.footer-mark {
+  height: 0.5em;
+  overflow: hidden;
+  color: var(--color-blue);
+  font-size: calc((100vw - 2 * var(--edge-w)) * 0.352);
+  line-height: 0.76;
+  text-align: center;
+  letter-spacing: -0.0073em;
+  white-space: nowrap;
+  user-select: none;
+}
+
+:root {
+  --edge-w: max(clamp(1.25rem, 5vw, 5.5rem), (100vw - 96rem) / 2);
+}
+
+@supports (animation-timeline: view()) and (animation-range: contain 0% contain 100%) {
+  @media (prefers-reduced-motion: no-preference) {
+    .footer-mark {
+      animation: mark-rise cubic-bezier(0.2, 0.6, 0.3, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+
+    .footer-dusk {
+      animation: dusk linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+
+    /* Big headings come up from the horizon at half their size. */
+    .grows {
+      transform-origin: 0 100%;
+      animation: grow cubic-bezier(0.2, 0.6, 0.3, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 38%;
+    }
+  }
+}
+
+@keyframes mark-rise {
+  from {
+    transform: translateY(62%);
+  }
+}
+
+@keyframes dusk {
+  from {
+    background-position:
+      0 100%,
+      0 9rem;
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: translateY(3.5rem) scale(0.52);
+  }
+}

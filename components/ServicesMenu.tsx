@@ -99,11 +99,10 @@ export default function ServicesMenu({ active }: { active: boolean }) {
       <div
         id="services-menu"
         inert={!open}
-        className={`day absolute inset-x-0 top-full z-50 max-h-[calc(100svh-var(--header))] overflow-y-auto border-t border-rule bg-pane transition-[clip-path,visibility] duration-300 ease-settle ${
-          open ? "visible [clip-path:inset(0)]" : "invisible [clip-path:inset(0_0_100%_0)]"
-        }`}
+        className="day services-panel"
+        data-open={open || undefined}
       >
-        <div className="wrap grid grid-cols-[1.35fr_1fr] gap-x-12 pt-10 pb-9 xl:gap-x-24">
+        <div className="grid px-10 grid-cols-[1.35fr_1fr] gap-x-12 pt-10 pb-9 xl:gap-x-24">
           <div>
             <h2 className="type-small text-quiet">What we do</h2>
             <ul className="mt-4 grid grid-cols-2 gap-x-10 gap-y-7">
@@ -150,9 +149,10 @@ export default function ServicesMenu({ active }: { active: boolean }) {
           </div>
         </div>
         <div className="bg-stone">
-          <ul className="wrap flex gap-9 text-[1rem] font-semibold">
+          <ul className="flex gap-9 px-10 text-[1rem] font-semibold">
             {[
               ["/services/", "All services"],
+              ["/examples/", "Examples"],
               ["/industries/", `All ${trades.length} trades`],
               ["/areas/", "Service areas"],
               ["/blueprint/", "Website planner"],

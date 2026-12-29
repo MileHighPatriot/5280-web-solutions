@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef } from "react";
 import ChipCheck from "@/components/stage/ChipCheck";
+import TurnButtons from "@/components/stage/TurnButtons";
 import { isPlain, points } from "@/lib/chip";
 import type { runCity } from "@/lib/flight/over";
 import { setVisitor, useVisitor } from "@/lib/visitor";
@@ -83,6 +84,7 @@ export default function CityStage({ city, towns }: { city: string; towns: string
           spellCheck={false}
         />
       </form>
+      <TurnButtons what={`Look around over ${city}`} hint="Drag to look around" className="city-turner" />
     </>
   );
 }

@@ -1,0 +1,510 @@
+/* What ties the pages together as you scroll, and the moments that belong to one of them. The idea is
+   always the same: blue glass and its light lead the way, and dark rooms open around you. CSS drives
+   it all except the number in "steps". Everything is finished and readable by default. What moves is
+   inside @supports and prefers-reduced-motion at the end. Bigger scenes: app/styles/scenes.css. */
+
+/* ---------- Glass steps (components/ui/GlassSteps.tsx) ---------- */
+.steps {
+  padding-block: clamp(5rem, 13vh, 9.5rem);
+}
+
+.steps-glass {
+  display: none;
+}
+
+.steps ol {
+  display: grid;
+  gap: 2.5rem clamp(1.75rem, 4vw, 4.5rem);
+  margin-top: clamp(3rem, 8vh, 4rem);
+}
+
+.steps li {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--tone-rule);
+
+  & .type-num {
+    display: block;
+    margin-bottom: 1.25rem;
+    color: var(--tone-accent);
+    font-size: clamp(3rem, 5.4vw, 5.5rem);
+    line-height: 0.85;
+  }
+
+  & p {
+    max-width: 48ch;
+    margin-top: 0.625rem;
+  }
+}
+
+@media (width >= 40rem) {
+  .steps ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 64rem) {
+  .steps ol {
+    grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  }
+}
+
+/* ---------- A site in sheets of glass (components/ui/Layers.tsx) ---------- */
+.layers {
+  --w: clamp(9.5rem, 17vw, 17rem);
+  --lift: calc(var(--w) * 0.115);
+  position: relative;
+  width: calc(var(--w) * 1.42);
+  height: calc(var(--w) * 0.86 + var(--lift) * var(--count) * 0.85);
+
+  & i {
+    --z: calc(var(--lift) * var(--n));
+    position: absolute;
+    bottom: calc(var(--w) * 0.08);
+    left: calc(var(--w) * 0.21);
+    width: var(--w);
+    height: calc(var(--w) * 0.72);
+    border: 1.5px solid rgb(255 255 255 / 0.75);
+    border-radius: calc(var(--w) * 0.05);
+    background:
+      var(--lines),
+      linear-gradient(118deg, rgb(255 255 255 / 0.5), transparent 34%, transparent 66%, rgb(157 176 255 / 0.6)),
+      rgb(43 80 255 / 0.58);
+    background-repeat: no-repeat;
+    box-shadow: calc(var(--w) * -0.02) calc(var(--w) * 0.03) 0 rgb(26 60 224 / 0.75);
+    transform: rotateX(57deg) rotateZ(-38deg) translateZ(var(--z));
+  }
+
+  & i:first-child {
+    box-shadow:
+      calc(var(--w) * -0.02) calc(var(--w) * 0.03) 0 rgb(26 60 224 / 0.75),
+      calc(var(--w) * -0.1) calc(var(--w) * 0.14) calc(var(--w) * 0.16) rgb(43 80 255 / 0.34);
+  }
+
+  /* What's drawn on each: a heading and a button, cards, a form, lines of text. */
+  & i {
+    --ink: linear-gradient(rgb(255 255 255 / 0.9) 0 0);
+    --lines:
+      var(--ink) 12% 20% / 52% 12%, var(--ink) 12% 44% / 36% 7%, var(--ink) 12% 80% / 24% 14%;
+  }
+
+  & i[data-kind="1"] {
+    --lines:
+      var(--ink) 12% 50% / 21% 52%, var(--ink) 50% 50% / 21% 52%, var(--ink) 88% 50% / 21% 52%;
+  }
+
+  & i[data-kind="2"] {
+    --lines:
+      var(--ink) 50% 20% / 76% 11%, var(--ink) 50% 46% / 76% 11%, var(--ink) 12% 82% / 32% 14%;
+  }
+
+  & i[data-kind="3"] {
+    --lines:
+      var(--ink) 12% 22% / 64% 7%, var(--ink) 12% 42% / 76% 7%, var(--ink) 12% 62% / 70% 7%,
+      var(--ink) 12% 82% / 40% 7%;
+  }
+}
+
+/* ---------- How far down the page you are: a line of the glass's light under the bar ---------- */
+.site-header::after {
+  content: "";
+  position: absolute;
+  inset: auto calc(var(--bar-edge) + 1.25rem) 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--color-blue-deep), var(--color-blue) 70%, var(--color-sky));
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+/* ---------- What moves ---------- */
+@supports (animation-timeline: view()) and (animation-range: contain 0% contain 100%) {
+  @media (prefers-reduced-motion: no-preference) {
+    .site-header::after {
+      animation: grow-across linear both;
+      animation-timeline: scroll(root);
+    }
+
+    /* A dark room opens out to the edges of the screen as you walk into it. When the page is already
+       dark, there's no doorway to come through. */
+    .opens:not(footer),
+    main:not(:has(> .night:last-child)) + footer.opens {
+      animation: room-open cubic-bezier(0.3, 0, 0.2, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 72%;
+    }
+
+    /* Ticks are drawn as you get to them. */
+    .tick path {
+      stroke-dasharray: 1;
+      animation: pen linear both;
+      animation-timeline: view();
+      animation-range: cover 10% cover 30%;
+    }
+
+    /* The before and after picture stands up off the studio floor to face you. */
+    .stands {
+      transform-origin: 50% 100%;
+      animation: stand-up cubic-bezier(0.4, 0.25, 0.35, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 50%;
+    }
+
+    /* Three prices open like a folded brochure. */
+    @media (width >= 64rem) {
+      .brochure > li:first-child,
+      .brochure > li:last-child {
+        --way: 1;
+        transform-origin: 100% 50%;
+        animation: open-out cubic-bezier(0.2, 0.6, 0.3, 1) both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 40%;
+      }
+
+      .brochure > li:last-child {
+        --way: -1;
+        transform-origin: 0 50%;
+      }
+    }
+
+    /* One sheet of glass for each line. */
+    .laying {
+      view-timeline: --laying;
+    }
+
+    .layers i {
+      --from: calc(24% + var(--n) * (28% / var(--count)));
+      animation: lay cubic-bezier(0.2, 0.6, 0.3, 1) both;
+      animation-timeline: --laying;
+      animation-range: cover var(--from) cover calc(var(--from) + 13%);
+    }
+
+    /* The column to look at comes down the table with you, always to the same height on the screen. */
+    .compare-table tbody [data-pick] {
+      background: linear-gradient(var(--tone-sheet) 0 0) no-repeat;
+      animation: pour linear both;
+      animation-timeline: view();
+      animation-range: entry 24vh entry calc(100% + 24vh);
+    }
+
+    /* The towns light up from north to south. */
+    .towns {
+      view-timeline: --towns;
+    }
+
+    .towns li {
+      --from: calc(16% + var(--n) * (30% / var(--count)));
+      animation: light-up linear both;
+      animation-timeline: --towns;
+      animation-range: cover var(--from) cover calc(var(--from) + 8%);
+    }
+
+    /* I-25 is drawn southward as you read down the page beside it. */
+    .road {
+      view-timeline: --road;
+    }
+
+    .road-line {
+      transform-origin: 50% 0;
+      animation: grow-down linear both;
+      animation-timeline: --road;
+      animation-range: entry 10% exit 0%;
+    }
+
+    /* An example's own pictures and screens stand up on their bottom edge as you reach them. The
+       controls stay put. --level is how far down your eyes are: at the foot of something short, and
+       higher the taller it gets, up to its top edge. Seen from its foot, the top of something tall
+       would lie far off below the screen, and leave a hole in the page. */
+    .demo :is(.ex-handset, .ex-video, .ex-phone, .ex-scroll),
+    .demo .slab:not([class*="sticky"], [data-long], .slab .slab) {
+      --level: clamp(0px, 110svh - 100%, 100%);
+      transform-origin: 50% var(--level);
+      animation: stand-tall cubic-bezier(0.2, 0.6, 0.3, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover min(30%, 55svh);
+    }
+
+    /* What's several screens tall comes toward you from its top edge, which stays where it is. */
+    .demo .slab[data-long] {
+      transform-origin: 50% 0;
+      animation: come-closer linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90svh;
+    }
+
+    /* The planner's list of pages branches out from the home page. */
+    .bp-tree {
+      view-timeline: --branches;
+      transform-origin: 0 0;
+      animation: branch linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 42%;
+    }
+
+    /* The number that melts from step to step. Only where a whole step fits on the screen. */
+    @media (width >= 72rem) and (height >= 44rem), (64rem <= width < 72rem) and (height >= 46rem), (width < 64rem) and (height >= 34rem) {
+      .steps {
+        height: calc(100svh + var(--count) * 62svh);
+        padding-block: 0;
+        view-timeline: --steps;
+      }
+
+      .steps-pin {
+        position: sticky;
+        top: var(--header);
+        display: grid;
+        height: calc(100svh - var(--header));
+        overflow: clip;
+      }
+
+      /* Its light fades out before the edge of its picture. */
+      .steps-glass {
+        display: grid;
+        mask: linear-gradient(90deg, transparent, #000 9%, #000 80%, transparent);
+      }
+
+      .steps li {
+        --from: calc(var(--n) * (100% / var(--count)));
+        padding-top: clamp(0.625rem, 1.8vh, 1.25rem);
+
+        & .type-num {
+          display: none;
+        }
+      }
+
+      /* The one the number is on. Nothing comes before the first or after the last. */
+      .steps li :is(h3, p) {
+        --range: contain calc(var(--from) - var(--over, 4%)) contain calc(var(--from) + 100% / var(--count) + var(--over, 4%));
+        animation: step-on linear both;
+        animation-timeline: --steps;
+        animation-range: var(--range);
+      }
+
+      /* The blue line over each one is drawn while the number is on it. */
+      .steps .drawn > li::before {
+        animation-timeline: --steps;
+        animation-range: contain calc(var(--from) - 4%) contain calc(var(--from) + 80% / var(--count));
+      }
+
+      .steps li:first-child :is(h3, p) {
+        animation-name: step-off;
+      }
+
+      .steps li:last-child :is(h3, p) {
+        animation-name: step-in;
+      }
+    }
+
+    @media (width >= 72rem) and (height >= 44rem), (64rem <= width < 72rem) and (height >= 46rem) {
+      .steps-pin {
+        grid-template: auto minmax(0, 1fr) / minmax(0, 6fr) minmax(0, 5fr);
+        align-content: center;
+        gap: clamp(1rem, 6vh - 1.5rem, 3.5rem) clamp(2rem, 6vw, 7rem);
+        padding-block: clamp(1.5rem, 9vh - 2.5rem, 6rem);
+
+        & h2 {
+          grid-area: 1 / 2;
+        }
+      }
+
+      .steps-glass {
+        grid-area: 1 / 1 / span 2;
+      }
+
+      .steps ol {
+        grid-area: 2 / 2;
+        grid-template-columns: none;
+        align-content: start;
+        gap: clamp(0.75rem, 2.2vh, 2rem);
+        margin-top: 0;
+      }
+
+      .steps li p {
+        max-width: none;
+        margin-top: 0.375rem;
+      }
+
+      /* All four have to fit a small laptop's window. */
+      @media (height < 50rem) {
+        .steps li p {
+          font-size: 1rem;
+          line-height: 1.45;
+        }
+      }
+    }
+
+    @media (width < 64rem) and (height >= 34rem) {
+      .steps-pin {
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        padding-block: clamp(1.5rem, 5vh, 4rem) clamp(6rem, 15svh, 8rem);
+      }
+
+      .steps ol {
+        grid-template-columns: none;
+        margin-top: 0;
+      }
+
+      .steps li {
+        --wait: 0;
+        --over: 0%;
+        grid-area: 1 / 1;
+
+        /* They share one place, so they share one line to draw on, and each clears it for the next. */
+        &:not(:first-child) {
+          border-color: transparent;
+        }
+      }
+
+      .steps .drawn > li::before {
+        animation-name: draw, step-on;
+        animation-range:
+          contain calc(var(--from) - 4%) contain calc(var(--from) + 80% / var(--count)),
+          contain calc(var(--from) - var(--over, 4%)) contain calc(var(--from) + 100% / var(--count) + var(--over, 4%));
+      }
+
+      .steps .drawn > li:first-child::before {
+        animation-name: draw, step-off;
+      }
+
+      .steps .drawn > li:last-child::before {
+        animation-name: draw, step-in;
+      }
+    }
+  }
+}
+
+@keyframes grow-across {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes grow-down {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes room-open {
+  from {
+    clip-path: inset(0 clamp(1rem, 5vw, 6rem) 0 round 2.5rem);
+  }
+  to {
+    clip-path: inset(0 0 0 round 0rem);
+  }
+}
+
+@keyframes pen {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* tip-up (scenes.css), with the hinge kept on the bottom edge wherever --level is. */
+@keyframes stand-tall {
+  from {
+    transform: perspective(1400px) translateY(calc(100% - var(--level))) rotateX(38deg)
+      translateY(calc(var(--level) - 100%)) scale(0.94);
+  }
+  99.9% {
+    transform: perspective(1400px) translateY(calc(100% - var(--level))) rotateX(0deg)
+      translateY(calc(var(--level) - 100%)) scale(1);
+  }
+}
+
+@keyframes come-closer {
+  from {
+    transform: scale(0.88);
+  }
+}
+
+@keyframes stand-up {
+  from {
+    transform: perspective(1900px) rotateX(46deg) scale(0.86);
+    filter: brightness(0.55);
+  }
+}
+
+@keyframes open-out {
+  from {
+    transform: perspective(1600px) rotateY(calc(var(--way) * -38deg));
+  }
+}
+
+@keyframes lay {
+  from {
+    opacity: 0;
+    transform: rotateX(57deg) rotateZ(-38deg) translateZ(calc(var(--z) + var(--w) * 0.75));
+  }
+  45% {
+    opacity: 1;
+  }
+}
+
+@keyframes pour {
+  from {
+    background-size: 100% 0;
+  }
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+@keyframes light-up {
+  from {
+    color: var(--tone-quiet);
+  }
+  50% {
+    color: var(--color-blue);
+  }
+}
+
+@keyframes branch {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* Waiting, a step is quiet but still easy to read. On a phone there's only room for one at a time. */
+@keyframes step-on {
+  from {
+    color: var(--tone-quiet);
+    opacity: var(--wait, 1);
+  }
+  7%,
+  93% {
+    color: var(--tone-strong);
+    opacity: 1;
+  }
+  to {
+    color: var(--tone-quiet);
+    opacity: var(--wait, 1);
+  }
+}
+
+@keyframes step-off {
+  from,
+  93% {
+    color: var(--tone-strong);
+    opacity: 1;
+  }
+  to {
+    color: var(--tone-quiet);
+    opacity: var(--wait, 1);
+  }
+}
+
+@keyframes step-in {
+  from {
+    color: var(--tone-quiet);
+    opacity: var(--wait, 1);
+  }
+  7%,
+  to {
+    color: var(--tone-strong);
+    opacity: 1;
+  }
+}

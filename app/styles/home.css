@@ -1,0 +1,525 @@
+/* The homepage's own compositions (app/page.tsx). Its opening is in opening.css, and the device in
+   screens.css. Everything is in place by default; what moves is at the end. */
+
+/* ---------- Four panes of sky (components/home/ServiceList.tsx) ---------- */
+.strata {
+  display: grid;
+  gap: 1.25rem;
+  margin-inline: clamp(0.5rem, 1.25vw, 1.25rem);
+}
+
+.stratum-name {
+  width: fit-content;
+  font-family: var(--font-wide);
+  font-size: clamp(min(2.375rem, 10vw), 5.4vw, 6.75rem);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.038em;
+}
+
+.stratum {
+  position: relative;
+}
+
+.stratum-pane {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 1.75rem;
+  min-height: min(38rem, 80svh);
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  padding: clamp(1.75rem, 3.6vw, 4rem);
+  background: linear-gradient(150deg, var(--from), var(--to));
+  color: var(--on);
+  box-shadow:
+    inset 0 1.5px 0 rgb(255 255 255 / 0.35),
+    0 -18px 40px -22px rgb(9 18 68 / 0.5);
+  transform-origin: 50% 0;
+}
+
+.stratum[data-sky="0"] {
+  --from: #0a1866;
+  --to: #1a37c0;
+  --on: #fff;
+}
+
+.stratum[data-sky="1"] {
+  --from: #1d3fd6;
+  --to: #4a78ff;
+  --on: #fff;
+}
+
+.stratum[data-sky="2"] {
+  --from: #b9ceff;
+  --to: #84a8ff;
+  --on: var(--color-ink);
+}
+
+.stratum[data-sky="3"] {
+  --from: #fff;
+  --to: #dce8ff;
+  --on: var(--color-ink);
+}
+
+.stratum-tell p {
+  max-width: 32em;
+  margin-top: 1.25rem;
+}
+
+.stratum:has(:focus-visible) .stratum-pane {
+  outline: 3px solid var(--color-blue);
+  outline-offset: 4px;
+}
+
+/* The whole pane is a link, and the picture on it lets a press through. */
+.stratum-art {
+  position: relative;
+  pointer-events: none;
+  min-width: 0;
+  min-height: 15rem;
+}
+
+.stratum-new,
+.stratum-redo {
+  position: relative;
+  height: 100%;
+}
+
+.stratum-art img {
+  border-radius: 0.875rem;
+  box-shadow: 0 40px 70px -24px rgb(2 5 32 / 0.6);
+}
+
+.stratum-new img,
+.stratum-redo img {
+  position: absolute;
+  height: auto;
+}
+
+.stratum-new img:first-child {
+  top: 0;
+  left: 0;
+  width: 92%;
+}
+
+.stratum-new img:last-child {
+  right: 0;
+  bottom: 0;
+  width: 21%;
+  border: 0.3125rem solid #0a0d1c;
+  border-radius: 1.125rem;
+}
+
+.stratum-redo img:first-child {
+  top: 0;
+  left: 0;
+  width: 68%;
+  filter: saturate(0.6);
+  rotate: -4deg;
+}
+
+.stratum-redo img:last-child {
+  right: 0;
+  bottom: 0;
+  width: 80%;
+  rotate: 1.5deg;
+}
+
+/* Five things that are on. */
+.stratum-on {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  font-family: var(--font-wide);
+  font-size: clamp(1.625rem, min(4.2vw, 6.4svh), 4.25rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.stratum-on li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 0.34em;
+  border-top: 2px solid rgb(9 18 68 / 0.4);
+}
+
+.stratum-on li::after {
+  content: "";
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffe9d6, #ff9a55 45%, var(--color-sun));
+  box-shadow: 0 0.16em 0.4em rgb(26 60 224 / 0.4);
+}
+
+/* What Google shows for this very page. */
+.stratum-found {
+  position: absolute;
+  inset: auto 0 0;
+  margin: auto;
+  top: 0;
+  height: fit-content;
+  padding: clamp(1.5rem, 2.6vw, 2.75rem);
+  border-radius: var(--radius-lg);
+  background: var(--color-white);
+  box-shadow: var(--tone-lifted);
+}
+
+.stratum-found p:nth-child(1) {
+  color: var(--tone-quiet);
+}
+
+.stratum-found p:nth-child(2) {
+  margin-block: 0.4em 0.5em;
+  color: var(--color-blue);
+  font-size: clamp(1.375rem, 2.2vw, 2.125rem);
+  font-weight: 620;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+@media (width >= 64rem) {
+  .stratum-pane {
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: clamp(2rem, 4vw, 5rem);
+    height: min(54rem, calc(100svh - var(--header) - 5rem));
+    min-height: 0;
+  }
+
+  .stratum-tell {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .stratum-new img:first-child {
+    top: 6%;
+    width: 112%;
+    max-width: none;
+  }
+
+  .stratum-new img:last-child {
+    right: auto;
+    bottom: 0;
+    left: -7%;
+    width: 21%;
+  }
+}
+
+/* They pile up under the bar as you go. */
+@media (height >= 36rem) {
+  .stratum {
+    position: sticky;
+    top: calc(var(--header) + 0.75rem + var(--n) * 0.875rem);
+  }
+}
+
+/* ---------- The rest of the job (components/home/Made.tsx): a tall window of sky behind the stack ---------- */
+.made-deck::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--header) + 0.75rem) 0 1.25rem;
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(120% 70% at 112% 0%, #8fb0ff, transparent 70%),
+    linear-gradient(#10248f, #2c55f2 60%, #6f97ff);
+  box-shadow: var(--tone-lifted);
+}
+
+/* A picture that's done sinks behind the foot of the window, not across the words under it. */
+.made-deck {
+  clip-path: inset(-20rem -50vw 1.25rem 0 round 0 0 0 var(--radius-xl));
+}
+
+@media (width <= 53.75rem) {
+  .made-deck {
+    clip-path: inset(-20rem -50vw 1rem var(--edge) round 0 0 0 var(--radius-lg));
+    background: linear-gradient(var(--color-paper) 92%, transparent);
+  }
+
+  .made-deck::before {
+    inset: 0.5rem var(--edge) 1rem;
+    border-radius: var(--radius-lg);
+  }
+}
+
+/* ---------- Prices (components/PriceList.tsx) ---------- */
+.price-pane {
+  border-radius: var(--radius-xl);
+  background: var(--tone-sheet);
+  box-shadow: var(--tone-depth);
+  padding: clamp(1.5rem, 2.2vw, 2.5rem);
+}
+
+.price-pane.night {
+  background:
+    radial-gradient(100% 7rem at 50% calc(100% + 2.25rem), #6f97ff, transparent) no-repeat,
+    linear-gradient(#0c1a70, #2145e0 80%);
+  box-shadow:
+    inset 0 1.5px 0 rgb(255 255 255 / 0.35),
+    0 50px 80px -34px rgb(20 44 190 / 0.75);
+}
+
+@media (width >= 64rem) {
+  .price-pane.night {
+    margin-block: -1.5rem;
+    padding-block: calc(clamp(1.5rem, 2.2vw, 2.5rem) + 1.5rem);
+  }
+}
+
+/* ---------- The slider, from one side of the window to the other ---------- */
+.grand {
+  margin-inline: calc(var(--edge) * -1 + clamp(0.5rem, 1.25vw, 1.25rem));
+
+  & .compare {
+    border-radius: var(--radius-xl);
+    box-shadow: var(--tone-lifted);
+  }
+
+  @media (width >= 64rem) {
+    & .compare > :last-child {
+      width: 100%;
+      height: clamp(30rem, calc(100svh - var(--header) - 4rem), 58vw);
+    }
+  }
+}
+
+/* ---------- The referral: a bright room with the mountains across the foot of it ---------- */
+.upland {
+  --tone-ground: #a9c4ff;
+  --tone-quiet: var(--color-ink);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  overflow: clip;
+  background: linear-gradient(#7ea2ff, #a9c4ff 45%, #e3ecff);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    z-index: -1;
+    height: max(21.7vw, 18.2rem);
+    background:
+      url("./ridge-near.svg") 64% calc(100% + 1px) / max(100%, 84rem) auto no-repeat,
+      url("./ridge-mid-day.svg") 64% 100% / max(100%, 84rem) auto no-repeat,
+      url("./ridge-far-day.svg") 64% 100% / max(100%, 84rem) auto no-repeat;
+  }
+}
+
+.upland-tell {
+  display: grid;
+  align-content: space-between;
+  gap: clamp(3rem, 10vh, 7rem);
+  min-height: min(118svh, 74rem);
+  padding-block: clamp(5rem, 15vh, 9rem) clamp(13rem, 17vw, 20rem);
+}
+
+/* The same at the end of most pages, with the grade standing in front. The warm thread is back on the far
+   crest, and the words end above it. */
+.upland-low {
+  padding-bottom: clamp(9rem, 12vw, 15rem);
+
+  &::before {
+    height: max(13vw, 10.9rem);
+    background:
+      url("./ridge-mid-day.svg") 64% 0 / max(100%, 84rem) auto no-repeat,
+      url("./ridge-far-warm.svg") 64% 0 / max(100%, 84rem) auto no-repeat;
+  }
+}
+
+/* ---------- Who you'd work with ---------- */
+.founder {
+  position: relative;
+  padding: clamp(4rem, 12vh, 8rem) var(--edge);
+}
+
+.founder-photo {
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--tone-lifted);
+
+  & img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 18%;
+  }
+}
+
+.founder-tell {
+  position: relative;
+  margin-top: 2.5rem;
+}
+
+.founder-says {
+  margin-top: 2rem;
+  padding: clamp(1.5rem, 2.6vw, 2.75rem);
+  box-shadow: var(--tone-lifted);
+}
+
+@media (width < 64rem) {
+  .founder-photo {
+    max-height: 78svh;
+    aspect-ratio: 4 / 5;
+  }
+}
+
+@media (width >= 64rem) {
+  .founder {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
+    align-items: center;
+    column-gap: clamp(2rem, 4.5vw, 5rem);
+    padding-left: 0;
+  }
+
+  .founder-photo {
+    height: min(56rem, 104svh);
+    --frame: 0 36px 36px 0;
+    border-radius: var(--frame);
+  }
+
+  .founder-tell {
+    margin-top: 0;
+  }
+
+  /* It overlaps the portrait, but never the face: less of it on the narrowest of these screens. */
+  .founder-says {
+    margin-left: max(-13rem, -13vw, 15.8rem - 34vw);
+  }
+}
+
+/* ---------- What moves ---------- */
+@supports (animation-timeline: view()) and (animation-range: contain 0% contain 100%) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Each pane settles back as the next one comes over it. */
+    @media (height >= 36rem) {
+      .strata {
+        view-timeline: --strata;
+      }
+
+      .stratum:not(:last-child) .stratum-pane {
+        --rest: calc(var(--count) - 1 - var(--n));
+        animation: settle-back linear both;
+        animation-timeline: --strata;
+        animation-range: contain calc(var(--n) * 100% / var(--count)) contain 100%;
+      }
+    }
+
+    .stratum-art > * {
+      animation: come-up cubic-bezier(0.2, 0.6, 0.3, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+
+    /* What's on a pane swings in from the side of the room. */
+    @media (width >= 64rem) {
+      .stratum-art {
+        perspective: 1400px;
+      }
+
+      .stratum-art > * {
+        transform-origin: 100% 50%;
+        animation-name: swing-in;
+        animation-range: entry 10% cover 52%;
+      }
+    }
+
+    .upland::before {
+      animation: range-climb linear both;
+      animation-timeline: view();
+      animation-range: entry 20% exit 20%;
+    }
+
+    /* The portrait opens out from the middle. */
+    .founder-photo {
+      animation: open-frame cubic-bezier(0.2, 0.6, 0.3, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 42%;
+    }
+
+    /* The portrait drifts behind its frame. */
+    .founder-photo img {
+      animation: drift linear both;
+      animation-timeline: view();
+    }
+
+    .founder-says {
+      animation: come-up cubic-bezier(0.2, 0.6, 0.3, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 34%;
+    }
+
+    /* The ridges come up one behind another, the nearest from furthest down. */
+    .horizon {
+      animation: sunrise linear both;
+      animation-timeline: view();
+      animation-range: contain 60% exit 14%;
+    }
+  }
+}
+
+@keyframes settle-back {
+  to {
+    scale: calc(1 - var(--rest) * 0.05);
+    filter: brightness(calc(1 - var(--rest) * 0.12));
+  }
+}
+
+@keyframes come-up {
+  from {
+    transform: translateY(5rem);
+  }
+}
+
+@keyframes swing-in {
+  from {
+    transform: translate3d(26%, 12%, 0) rotateY(-46deg) rotateZ(4deg);
+  }
+}
+
+@keyframes range-climb {
+  from {
+    transform: translateY(34%);
+  }
+}
+
+@keyframes open-frame {
+  from {
+    clip-path: inset(24% 30% 24% 12% round 36px);
+  }
+  to {
+    clip-path: inset(0 round var(--frame, 36px));
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: scale(1.14) translateY(-4%);
+  }
+  to {
+    transform: scale(1.14) translateY(4%);
+  }
+}
+
+@keyframes sunrise {
+  from {
+    background-position:
+      64% calc(100% + 13rem),
+      64% calc(100% + 8.5rem),
+      64% calc(100% + 4.5rem),
+      0 0;
+  }
+  to {
+    background-position:
+      64% calc(100% + 1px),
+      64% 100%,
+      64% 100%,
+      0 0;
+  }
+}

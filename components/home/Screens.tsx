@@ -91,7 +91,7 @@ export default function Screens({ sites, kinds }: { sites: ExampleSite[]; kinds:
       el.animate(
         [
           { transform: "rotateX(6deg) rotateY(-92deg)" },
-          { transform: "rotateX(var(--rx, 6deg)) rotateY(var(--ry, -13deg))" },
+          { transform: "rotateX(var(--rx, 6deg)) rotateY(var(--ry, -8deg))" },
         ],
         { duration: 620, easing: "cubic-bezier(.12,.8,.2,1)" },
       );
@@ -112,7 +112,7 @@ export default function Screens({ sites, kinds }: { sites: ExampleSite[]; kinds:
       if (box.bottom < 0 || box.top > innerHeight) return false;
       lean.x = mix(lean.x, pointer.x, ease(dt, 5));
       lean.y = mix(lean.y, pointer.y, ease(dt, 5));
-      el.style.setProperty("--ry", `${-13 + lean.x * 12}deg`);
+      el.style.setProperty("--ry", `${-8 + lean.x * 12}deg`);
       el.style.setProperty("--rx", `${4 - lean.y * 7}deg`);
       return Math.abs(lean.x - pointer.x) + Math.abs(lean.y - pointer.y) > 0.003;
     });
@@ -124,12 +124,12 @@ export default function Screens({ sites, kinds }: { sites: ExampleSite[]; kinds:
   };
 
   return (
-    <section id="work" aria-labelledby="work-title" className="screens night">
+    <section id="work" aria-labelledby="work-title" className="screens night horizon">
       <div className="screens-tell">
-        <h2 id="work-title" className="type-1">
+        <h2 id="work-title" className="type-mega grows">
           Every site has to work on every screen.
         </h2>
-        <p className="type-lede mt-[min(1.25rem,2.4vh)] max-w-[34em] text-quiet">
+        <p className="type-lede max-w-[34em] text-quiet">
           Pick a trade, or type in your own name, then see the site on a computer, a tablet and a phone.
         </p>
       </div>
@@ -236,14 +236,14 @@ export default function Screens({ sites, kinds }: { sites: ExampleSite[]; kinds:
       <p className="type-small screens-note text-quiet" aria-live="polite">
         {example ? (
           <>
-            {curly(example.name)} is a company we made up, not a client.{" "}
+            {curly(example.name)} is a company we made up, not a client. The photo is a stock photo.{" "}
             <Link href={`/industries/${example.slug}/`} className="link font-semibold">
               What goes into a site like this
             </Link>
           </>
         ) : (
           <>
-            This one is live, not a picture of a page, with sample words and drawings for now.{" "}
+            This one is live, not a picture of a page, with sample words and a stock photo for now.{" "}
             <Link href="/blueprint/" className="link font-semibold">
               Plan what goes on yours
             </Link>

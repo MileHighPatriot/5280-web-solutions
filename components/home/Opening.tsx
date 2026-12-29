@@ -3,14 +3,15 @@ import LoadTime from "@/components/home/LoadTime";
 import OpeningStarter from "@/components/home/OpeningStarter";
 import Logo from "@/components/Logo";
 import Button, { buttonClass } from "@/components/ui/Button";
-import { ChevronIcon, DownIcon, PhoneIcon } from "@/components/ui/icons";
+import { ChevronIcon, CloseIcon, DownIcon, PhoneIcon } from "@/components/ui/icons";
 import { navItem } from "@/components/ui/navItem";
 import { primaryNav } from "@/data/nav";
 import { site } from "@/data/site";
 
 /** What each layer is for, in the order they come off. */
-const steps: { title: string; body: ReactNode }[] = [
+const steps: { title: string; layer?: string; body: ReactNode }[] = [
   {
+    layer: "Number",
     title: "The part people remember",
     body: (
       <>
@@ -24,18 +25,22 @@ const steps: { title: string; body: ReactNode }[] = [
   },
   {
     title: "The part people tap",
+    layer: "Buttons",
     body: "Your number and your main button, easy to find and one tap away on a phone.",
   },
   {
     title: "The part that answers questions",
+    layer: "Words",
     body: "What you do, where you do it and what to do next, in plain words.",
   },
   {
     title: "The part Google reads",
+    layer: "Google",
     body: "Your name, hours, number and area, written so search engines understand them. This one is the real one for 5280.",
   },
   {
     title: "The part nobody sees",
+    layer: "Hosting",
     body: "Hosting, your domain, security, updates and uptime monitoring. Every monthly plan includes them.",
   },
   {
@@ -166,11 +171,27 @@ export default function Opening({ found }: { found: { title: string; description
             </div>
           ))}
         </div>
-        <div className="op-where" aria-hidden="true">
-          {steps.map((step) => (
-            <i key={step.title} />
-          ))}
+        {/* One for each layer: which one you're on, and a way to open it. The script turns them on. */}
+        <div className="op-where" role="group" aria-label="Open a layer" inert>
+          {steps.map((step) =>
+            step.layer ? (
+              <button key={step.title} type="button" aria-pressed="false">
+                {step.layer}
+              </button>
+            ) : (
+              <i key={step.title} aria-hidden="true" />
+            ),
+          )}
         </div>
+        <p className="op-hint">
+          Drag to turn it. <span className="op-tap">Tap</span>
+          <span className="op-click">Click</span> a layer to open it.
+        </p>
+        <button type="button" className="op-close" inert>
+          <CloseIcon className="h-4 w-4" />
+          Back to the stack
+        </button>
+        <p className="op-said sr-only" role="status" />
       </div>
       <OpeningStarter />
     </section>

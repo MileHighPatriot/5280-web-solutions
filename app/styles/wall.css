@@ -6,7 +6,7 @@
   display: grid;
   overflow: hidden;
   overflow: clip;
-  background: radial-gradient(80% 60% at 50% 70%, #2b2e36, transparent) var(--color-ink);
+  background: radial-gradient(80% 60% at 50% 70%, #1d35ab, transparent) var(--color-ink);
 }
 
 .wall > :not(.wall-stage, .wall-space) {
@@ -138,7 +138,7 @@
 
 .wall-note {
   grid-area: note;
-  color: var(--tone-quiet);
+  color: #cdd7fb;
   font-size: 0.9375rem;
 }
 

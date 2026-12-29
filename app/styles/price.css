@@ -2,33 +2,57 @@
    and the ways to pay in front of it. */
 
 .price-stage {
+  position: relative;
   display: grid;
-  grid-template: auto minmax(min(14rem, 32vh), 1fr) auto / minmax(0, 1fr);
+  grid-template: auto minmax(min(14rem, 32vh), 1fr) auto auto / minmax(0, 1fr);
   min-height: min(100svh, 72rem);
   overflow: hidden;
   overflow: clip;
   background:
     radial-gradient(56% 40% at 50% 66%, rgb(53 72 160 / 0.42), transparent) no-repeat,
-    radial-gradient(90% 64% at 50% 58%, #33363f 0%, #24262c 48%, transparent) no-repeat,
+    radial-gradient(90% 64% at 50% 58%, #2340c4 0%, #15268a 48%, transparent) no-repeat,
     var(--color-ink);
 }
 
-/* It reaches down behind the prices, so its reflection does too. */
+/* It stands at the bottom of its row, and the rest of it reaches down behind the prices, so its
+   reflection does too. */
 .price-glass {
-  margin-bottom: -6.5rem;
+  align-self: start;
+  height: 136%;
+}
+
+/* On the empty floor in front of the glass, where it doesn't stand in front of the price. */
+.price-turner {
+  position: relative;
+  z-index: 1;
+  justify-self: center;
+  margin-block: 0.375rem 0.875rem;
 }
 
 /* On the same floor as the glass (its place is set in the component), so the one turns into the other. */
 .price-glass p {
   align-self: end;
   margin-bottom: 28cqh;
-  font-size: min(25cqw, 74cqh);
+  font-size: min(25cqw, 64cqh);
   line-height: 0.8;
 }
 
 .price-desk {
   position: relative;
   padding: 0 var(--edge) clamp(1.75rem, 4.5vh, 3rem);
+}
+
+/* The reflection sinks into the floor before it reaches the prices. */
+.price-desk::before {
+  content: "";
+  position: absolute;
+  inset: -2.5rem 0 0;
+  background: linear-gradient(transparent, rgb(6 12 58 / 0.78) 3.5rem);
+  pointer-events: none;
+}
+
+.price-desk > * {
+  position: relative;
 }
 
 .price-ways {
@@ -138,7 +162,7 @@
 /* On a small screen the price comes first, and the explaining after it. */
 @media (width < 64rem) {
   .price-stage {
-    grid-template-rows: auto minmax(min(12rem, 34vh), 1fr) auto auto;
+    grid-template-rows: auto minmax(min(9.5rem, 24vh), 1fr) auto auto auto;
   }
 
   .price-head {
@@ -172,10 +196,6 @@
 }
 
 @media (width < 40rem) {
-  .price-glass {
-    margin-bottom: -4rem;
-  }
-
   .price-cost {
     font-size: 1rem;
   }
@@ -210,7 +230,14 @@
   .price-glass {
     grid-area: glass;
     height: calc(100svh - var(--header) - 3.5rem);
-    margin-bottom: 0;
+  }
+
+  .price-turner {
+    position: absolute;
+    grid-area: glass;
+    inset: calc(100svh - var(--header) - 7rem) 0 auto;
+    width: max-content;
+    margin: 0 auto;
   }
 
   .price-desk {

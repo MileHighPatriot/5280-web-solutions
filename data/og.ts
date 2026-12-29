@@ -24,7 +24,12 @@ export const ogCopy: Record<string, { title: string; description: string }> = {
   "/services/": {
     title: "Services for Contractors | 5280 Web Solutions",
     description:
-      "Websites and care, project case studies, and lumber bid comparison for Front Range contractors. Planned next: estimators, 3D, and more.",
+      "Websites and care, estimators, 3D, project marketing, lumber bid comparison, and automation for Front Range contractors.",
+  },
+  "/examples/": {
+    title: "Examples | 5280 Web Solutions",
+    description:
+      "Try a fence estimator, a 3D pavilion, a lumber comparison and more, each for a made-up contractor. Examples, not client work.",
   },
   "/pricing/": {
     title: "Pricing for Contractors | 5280 Web Solutions",

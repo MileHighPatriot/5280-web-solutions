@@ -9,7 +9,13 @@ import type { Project } from "@/data/projects";
  * get two windows you can scroll yourself. lib/rollout borrows the two pictures. Styles:
  * app/styles/work.css.
  */
-export default function Showcase({ project }: { project: Project }) {
+export default function Showcase({
+  project,
+}: {
+  project: Pick<Project, "slug" | "name" | "url"> & {
+    images: Pick<Project["images"], "fullDesktop" | "fullMobile" | "long">;
+  };
+}) {
   const domain = project.url.replace(/^https:\/\/|\/$/g, "");
   return (
     <div className="showcase night">

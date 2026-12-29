@@ -31,6 +31,12 @@
   z-index: 1;
 }
 
+.city-turner {
+  z-index: 1;
+  align-self: end;
+  justify-self: end;
+}
+
 .city-words {
   display: grid;
   gap: 1.5rem;
@@ -78,7 +84,7 @@
     content: "";
     position: absolute;
     inset: 45vh 0 0;
-    background: linear-gradient(90deg, rgb(13 14 16 / 0.88) 31%, transparent 49%);
+    background: linear-gradient(90deg, rgb(8 14 52 / 0.9) 31%, transparent 49%);
     mask-image: linear-gradient(transparent, #000 5vh);
     pointer-events: none;
   }
@@ -87,6 +93,11 @@
     grid-area: 3 / 1;
     align-self: end;
     width: min(25rem, 100%);
+    margin-bottom: 2.5rem;
+  }
+
+  .city-turner {
+    grid-area: 3 / 2;
     margin-bottom: 2.5rem;
   }
 }
@@ -125,6 +136,12 @@
   .city-field {
     grid-row: 3;
     margin-top: -1.75rem;
+  }
+
+  .city-turner {
+    grid-row: 2;
+    grid-column: 1;
+    margin-bottom: 2.75rem;
   }
 
   .city-words {

@@ -51,10 +51,10 @@ export default async function AreaPage({ params }: PageProps<"/areas/[slug]">) {
         </div>
       </CityTop>
 
-      <section aria-labelledby="local" className="bg-stone">
+      <section aria-labelledby="local" className="bay bg-stone">
         <div className="wrap section grid gap-x-16 gap-y-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,32rem)]">
           <div>
-            <h2 id="local" className="type-1">
+            <h2 id="local" className="type-1 grows">
               A local developer for {area.city}
             </h2>
             <p className="type-lede mt-8 max-w-[56ch]">{curly(area.local)}</p>

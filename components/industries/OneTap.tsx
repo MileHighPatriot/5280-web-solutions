@@ -7,6 +7,7 @@ import Sides from "@/components/stage/Sides";
 import { CloseIcon, PhoneIcon } from "@/components/ui/icons";
 import { leanWithMouse } from "@/lib/lean";
 import { isCalm } from "@/lib/motion";
+import { turnByHand } from "@/lib/turn";
 
 type Call = "quiet" | "ringing" | "answered";
 
@@ -43,7 +44,7 @@ function Round({
 /**
  * Two phones: a customer's, with a made-up company's site on it, and yours, dark on the table at 2 AM.
  * Tap the call button on theirs and yours gets up and rings. It shows that once by itself. The call
- * is pretend. Styles: app/styles/phones.css.
+ * is pretend. Dragging turns them both. Styles: app/styles/phones.css.
  */
 export default function OneTap() {
   const stage = useRef<HTMLDivElement>(null);
@@ -65,6 +66,7 @@ export default function OneTap() {
   }
 
   useEffect(() => leanWithMouse(stage.current!), []);
+  useEffect(() => turnByHand(stage.current!, { most: [38, 0], not: "button" }), []);
 
   // Once the phones are in view, and if nobody has tapped, it shows what happens.
   useEffect(() => {
