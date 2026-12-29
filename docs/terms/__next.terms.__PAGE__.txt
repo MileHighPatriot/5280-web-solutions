@@ -1,40 +1,43 @@
 1:"$Sreact.fragment"
-2:I[97367,["/_next/static/chunks/1ybl7dknk__wc.js","/_next/static/chunks/1_mvd294gr9ig.js"],"OutletBoundary"]
-3:"$Sreact.suspense"
-7:I[97367,["/_next/static/chunks/1ybl7dknk__wc.js","/_next/static/chunks/1_mvd294gr9ig.js"],"ViewportBoundary"]
-8:I[97367,["/_next/static/chunks/1ybl7dknk__wc.js","/_next/static/chunks/1_mvd294gr9ig.js"],"MetadataBoundary"]
-6:X
-1f:X
-1f:C
-0:{"buildId":"NUl7jW80CYs_c7i6Yxv4q","data":[{"rsc":["$","$1","c",{"children":[[["$","header",null,{"className":"wrap grid gap-x-16 gap-y-7 pt-12 pb-14 sm:pt-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:pt-24 lg:pb-20 ","children":[["$","h1",null,{"className":"type-hero","children":"Terms of use"}],["$","div",null,{"className":"max-w-[60ch] lg:pb-1.5","children":[["$","div",null,{"className":"type-lede","children":"Last updated December 27, 2026."}],null]}]]}],["$","div",null,{"className":"wrap grid gap-10 pb-[clamp(5rem,13vh,9.5rem)] sm:gap-14","children":[["$","p",null,{"className":"type-lede max-w-[62ch]","children":["By using ","5280webs.com",", you agree to these terms. If you don’t agree, please don’t use the site."]}],[["$","section","Pricing and services",{"className":"grid gap-x-16 gap-y-4 border-t border-rule pt-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]","children":[["$","h2",null,{"className":"type-3","children":"Pricing and services"}],["$","div",null,{"className":"type-body grid max-w-[68ch] gap-4","children":["$","p",null,{"children":"Prices on this website are starting rates and are provided for general information. They are not a binding offer. Every project is confirmed in a written service agreement that sets out the scope, price, term, and payment details before any work begins. If this website and a signed agreement differ, the agreement applies."}]}]]}],["$","section","Examples",{"className":"grid gap-x-16 gap-y-4 border-t border-rule pt-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]","children":[["$","h2",null,{"className":"type-3","children":"Examples"}],["$","div",null,{"className":"type-body grid max-w-[68ch] gap-4","children":["$","p",null,{"children":"The example websites and samples on this site are for businesses we made up, to show our design and development work. The names, people, reviews, prices, and contact details in them aren’t real."}]}]]}],["$","section","Content",{"className":"grid gap-x-16 gap-y-4 border-t border-rule pt-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]","children":[["$","h2",null,{"className":"type-3","children":"Content"}],["$","div",null,{"className":"type-body grid max-w-[68ch] gap-4","children":["$","p",null,{"children":["The design, text, and graphics on this website belong to ","5280 Web Solutions",". Please don’t copy or reuse them without permission."]}]}]]}],["$","section","No warranty",{"className":"grid gap-x-16 gap-y-4 border-t border-rule pt-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]","children":[["$","h2",null,{"className":"type-3","children":"No warranty"}],["$","div",null,{"className":"type-body grid max-w-[68ch] gap-4","children":["$","p",null,{"children":"This website is provided “as is.” We work to keep it accurate and available, but we can’t guarantee it will always be error-free or uninterrupted."}]}]]}],["$","section","Questions",{"className":"grid gap-x-16 gap-y-4 border-t border-rule pt-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]","children":[["$","h2",null,{"className":"type-3","children":"Questions"}],["$","div",null,{"className":"type-body grid max-w-[68ch] gap-4","children":["$","p",null,{"children":["Email"," ",["$","a",null,{"href":"mailto:kohlton@5280webs.com","className":"link","children":"kohlton@5280webs.com"}]," ","or call"," ",["$","a",null,{"href":"tel:+17202606089","className":"link whitespace-nowrap","children":"720-260-6089"}],"."]}]}]]}]]]}]],null,["$","$L2",null,{"children":["$","$3",null,{"name":"Next.MetadataOutlet","children":"$@4"}]}]]}],"isPartial":"$@5","staleTime":"$6","varyParams":null},{"rsc":["$","$1","h",{"children":[null,["$","$L7",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f5f2eb"}]]}],["$","div",null,{"hidden":true,"children":["$","$L8",null,{"children":["$","$3",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Terms of Use | 5280 Web Solutions"}],["$","meta","1",{"name":"description","content":"Terms for using the 5280 Web Solutions website."}],["$","link","2",{"rel":"canonical","href":"https://5280webs.com/terms/"}],"$L9","$La","$Lb","$Lc","$Ld","$Le","$Lf","$L10","$L11","$L12","$L13","$L14","$L15","$L16","$L17","$L18","$L19","$L1a"]}]}]}],"$L1b"]}],"isPartial":"$@1c","staleTime":"$6","varyParams":null},{"rsc":"$L1d","isPartial":"$@1e","staleTime":"$6","varyParams":"$1f"}],"isUpgradeableISRFallback":false,"a":"$@20","rootVaryParams":null,"needsRuntimeRequest":"$@21"}
-22:I[27201,["/_next/static/chunks/1ybl7dknk__wc.js","/_next/static/chunks/1_mvd294gr9ig.js"],"IconMark"]
-23:I[39756,["/_next/static/chunks/1ybl7dknk__wc.js","/_next/static/chunks/1_mvd294gr9ig.js"],"default"]
-24:I[37457,["/_next/static/chunks/1ybl7dknk__wc.js","/_next/static/chunks/1_mvd294gr9ig.js"],"default"]
-4:null
-9:["$","meta","3",{"property":"og:title","content":"Terms of Use | 5280 Web Solutions"}]
-a:["$","meta","4",{"property":"og:description","content":"Terms for using the 5280 Web Solutions website."}]
-b:["$","meta","5",{"property":"og:url","content":"https://5280webs.com/terms/"}]
-c:["$","meta","6",{"property":"og:site_name","content":"5280 Web Solutions"}]
-d:["$","meta","7",{"property":"og:locale","content":"en_US"}]
-e:["$","meta","8",{"property":"og:image","content":"https://5280webs.com/og.png"}]
-f:["$","meta","9",{"property":"og:image:width","content":"1200"}]
-10:["$","meta","10",{"property":"og:image:height","content":"630"}]
-11:["$","meta","11",{"property":"og:image:alt","content":"5280 Web Solutions: websites that elevate your business"}]
-12:["$","meta","12",{"property":"og:type","content":"website"}]
-13:["$","meta","13",{"name":"twitter:card","content":"summary_large_image"}]
-14:["$","meta","14",{"name":"twitter:title","content":"Terms of Use | 5280 Web Solutions"}]
-15:["$","meta","15",{"name":"twitter:description","content":"Terms for using the 5280 Web Solutions website."}]
-16:["$","meta","16",{"name":"twitter:image","content":"https://5280webs.com/og.png"}]
-17:["$","link","17",{"rel":"icon","href":"/favicon.ico?favicon.28ba5ygyw3h4p.ico","sizes":"48x48","type":"image/x-icon"}]
-18:["$","link","18",{"rel":"icon","href":"/icon.svg?icon.18fyh0u3fqii-.svg","sizes":"any","type":"image/svg+xml"}]
-19:["$","link","19",{"rel":"apple-touch-icon","href":"/apple-icon.png?apple-icon.3yx7ghern53th.png","sizes":"180x180","type":"image/png"}]
-1a:["$","$L22","20",{}]
-1b:["$","meta",null,{"name":"next-size-adjust","content":""}]
-1d:["$","$1","c",{"children":[null,["$","$L23",null,{"parallelRouterKey":"children","template":["$","$L24",null,{}]}]]}]
-21:true
-6:300
-6:C
-20:0
-1c:"$undefined"
-1e:"$undefined"
-5:"$undefined"
+2:I[73595,["/_next/static/chunks/19q7ee8g4sr1x.js","/_next/static/chunks/1i7pr74627--y.js","/_next/static/chunks/2jxoblaghoep-.js"],"default"]
+3:I[97367,["/_next/static/chunks/19q7ee8g4sr1x.js","/_next/static/chunks/1i7pr74627--y.js"],"OutletBoundary"]
+4:"$Sreact.suspense"
+8:I[97367,["/_next/static/chunks/19q7ee8g4sr1x.js","/_next/static/chunks/1i7pr74627--y.js"],"ViewportBoundary"]
+9:I[97367,["/_next/static/chunks/19q7ee8g4sr1x.js","/_next/static/chunks/1i7pr74627--y.js"],"MetadataBoundary"]
+7:X
+22:X
+22:C
+0:{"buildId":"I1HQzsvV5u0RNAly_gflC","data":[{"rsc":["$","$1","c",{"children":[[["$","header",null,{"className":"wrap grid gap-x-16 gap-y-7 pt-12 pb-14 sm:pt-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:pt-24 lg:pb-20 ","children":[["$","h1",null,{"className":"type-hero","children":"Terms of use"}],["$","div",null,{"className":"max-w-[60ch] lg:pb-1.5","children":[["$","div",null,{"className":"type-lede","children":"Last updated December 27, 2026."}],null]}]]}],["$","div",null,{"className":"legal wrap","children":[["$","$L2",null,{"parts":[{"id":"pricing-and-services","title":"Pricing and services"},{"id":"examples","title":"Examples"},{"id":"content","title":"Content"},{"id":"no-warranty","title":"No warranty"},{"id":"questions","title":"Questions"}]}],["$","div",null,{"className":"legal-text","children":[["$","p",null,{"className":"type-lede max-w-[62ch]","children":["By using ","5280webs.com",", you agree to these terms. If you don’t agree, please don’t use the site."]}],[["$","section","pricing-and-services",{"id":"pricing-and-services","aria-labelledby":"pricing-and-services-title","className":"fold","children":[["$","h2",null,{"id":"pricing-and-services-title","className":"type-3","children":"Pricing and services"}],["$","div",null,{"className":"type-body grid max-w-[68ch] gap-4","children":["$","p",null,{"children":"Prices on this website are starting rates and are provided for general information. They are not a binding offer. Every project is confirmed in a written service agreement that sets out the scope, price, term, and payment details before any work begins. If this website and a signed agreement differ, the agreement applies."}]}]]}],["$","section","examples",{"id":"examples","aria-labelledby":"examples-title","className":"fold","children":[["$","h2",null,{"id":"examples-title","className":"type-3","children":"Examples"}],["$","div",null,{"className":"type-body grid max-w-[68ch] gap-4","children":["$","p",null,{"children":"The example websites and samples on this site are for businesses we made up, to show our design and development work. The names, people, reviews, prices, and contact details in them aren’t real."}]}]]}],["$","section","content",{"id":"content","aria-labelledby":"content-title","className":"fold","children":[["$","h2",null,{"id":"content-title","className":"type-3","children":"Content"}],["$","div",null,{"className":"type-body grid max-w-[68ch] gap-4","children":["$","p",null,{"children":["The design, text, and graphics on this website belong to ","5280 Web Solutions",". Please don’t copy or reuse them without permission."]}]}]]}],["$","section","no-warranty",{"id":"no-warranty","aria-labelledby":"no-warranty-title","className":"fold","children":[["$","h2",null,{"id":"no-warranty-title","className":"type-3","children":"No warranty"}],["$","div",null,{"className":"type-body grid max-w-[68ch] gap-4","children":["$","p",null,{"children":"This website is provided “as is.” We work to keep it accurate and available, but we can’t guarantee it will always be error-free or uninterrupted."}]}]]}],["$","section","questions",{"id":"questions","aria-labelledby":"questions-title","className":"fold","children":[["$","h2",null,{"id":"questions-title","className":"type-3","children":"Questions"}],["$","div",null,{"className":"type-body grid max-w-[68ch] gap-4","children":["$","p",null,{"children":["Email"," ",["$","a",null,{"href":"mailto:kohlton@5280webs.com","className":"link","children":"kohlton@5280webs.com"}]," ","or call"," ",["$","a",null,{"href":"tel:+17202606089","className":"link whitespace-nowrap","children":"720-260-6089"}],"."]}]}]]}]]]}]]}]],[["$","script","script-0",{"src":"/_next/static/chunks/2jxoblaghoep-.js","async":true}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":"$@6","staleTime":"$7","varyParams":null},{"rsc":["$","$1","h",{"children":[null,["$","$L8",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#edf3ff"}]]}],["$","div",null,{"hidden":true,"children":["$","$L9",null,{"children":["$","$4",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Terms of Use | 5280 Web Solutions"}],"$La","$Lb","$Lc","$Ld","$Le","$Lf","$L10","$L11","$L12","$L13","$L14","$L15","$L16","$L17","$L18","$L19","$L1a","$L1b","$L1c","$L1d"]}]}]}],"$L1e"]}],"isPartial":"$@1f","staleTime":"$7","varyParams":null},{"rsc":"$L20","isPartial":"$@21","staleTime":"$7","varyParams":"$22"}],"isUpgradeableISRFallback":false,"a":"$@23","rootVaryParams":null,"needsRuntimeRequest":"$@24"}
+25:I[27201,["/_next/static/chunks/19q7ee8g4sr1x.js","/_next/static/chunks/1i7pr74627--y.js"],"IconMark"]
+26:I[39756,["/_next/static/chunks/19q7ee8g4sr1x.js","/_next/static/chunks/1i7pr74627--y.js"],"default"]
+27:I[37457,["/_next/static/chunks/19q7ee8g4sr1x.js","/_next/static/chunks/1i7pr74627--y.js"],"default"]
+5:null
+a:["$","meta","1",{"name":"description","content":"Terms for using the 5280 Web Solutions website."}]
+b:["$","link","2",{"rel":"canonical","href":"https://5280webs.com/terms/"}]
+c:["$","meta","3",{"property":"og:title","content":"Terms of Use | 5280 Web Solutions"}]
+d:["$","meta","4",{"property":"og:description","content":"Terms for using the 5280 Web Solutions website."}]
+e:["$","meta","5",{"property":"og:url","content":"https://5280webs.com/terms/"}]
+f:["$","meta","6",{"property":"og:site_name","content":"5280 Web Solutions"}]
+10:["$","meta","7",{"property":"og:locale","content":"en_US"}]
+11:["$","meta","8",{"property":"og:image","content":"https://5280webs.com/og.png"}]
+12:["$","meta","9",{"property":"og:image:width","content":"1200"}]
+13:["$","meta","10",{"property":"og:image:height","content":"630"}]
+14:["$","meta","11",{"property":"og:image:alt","content":"5280 Web Solutions: websites that elevate your business"}]
+15:["$","meta","12",{"property":"og:type","content":"website"}]
+16:["$","meta","13",{"name":"twitter:card","content":"summary_large_image"}]
+17:["$","meta","14",{"name":"twitter:title","content":"Terms of Use | 5280 Web Solutions"}]
+18:["$","meta","15",{"name":"twitter:description","content":"Terms for using the 5280 Web Solutions website."}]
+19:["$","meta","16",{"name":"twitter:image","content":"https://5280webs.com/og.png"}]
+1a:["$","link","17",{"rel":"icon","href":"/favicon.ico?favicon.28ba5ygyw3h4p.ico","sizes":"48x48","type":"image/x-icon"}]
+1b:["$","link","18",{"rel":"icon","href":"/icon.svg?icon.18fyh0u3fqii-.svg","sizes":"any","type":"image/svg+xml"}]
+1c:["$","link","19",{"rel":"apple-touch-icon","href":"/apple-icon.png?apple-icon.3yx7ghern53th.png","sizes":"180x180","type":"image/png"}]
+1d:["$","$L25","20",{}]
+1e:["$","meta",null,{"name":"next-size-adjust","content":""}]
+20:["$","$1","c",{"children":[null,["$","$L26",null,{"parallelRouterKey":"children","template":["$","$L27",null,{}]}]]}]
+24:true
+7:300
+7:C
+23:0
+1f:"$undefined"
+21:"$undefined"
+6:"$undefined"

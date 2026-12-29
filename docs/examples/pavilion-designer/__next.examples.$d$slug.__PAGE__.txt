@@ -1,0 +1,46 @@
+1:"$Sreact.fragment"
+2:I[20379,["/_next/static/chunks/19q7ee8g4sr1x.js","/_next/static/chunks/1i7pr74627--y.js","/_next/static/chunks/3njri8ja41my-.js","/_next/static/chunks/0shw19czrdnpj.js"],"default"]
+3:I[22016,["/_next/static/chunks/19q7ee8g4sr1x.js","/_next/static/chunks/1i7pr74627--y.js","/_next/static/chunks/3njri8ja41my-.js","/_next/static/chunks/0shw19czrdnpj.js"],""]
+4:I[5500,["/_next/static/chunks/19q7ee8g4sr1x.js","/_next/static/chunks/1i7pr74627--y.js","/_next/static/chunks/3njri8ja41my-.js","/_next/static/chunks/0shw19czrdnpj.js"],"Image"]
+5:I[97367,["/_next/static/chunks/19q7ee8g4sr1x.js","/_next/static/chunks/1i7pr74627--y.js"],"OutletBoundary"]
+6:"$Sreact.suspense"
+a:I[97367,["/_next/static/chunks/19q7ee8g4sr1x.js","/_next/static/chunks/1i7pr74627--y.js"],"ViewportBoundary"]
+b:I[97367,["/_next/static/chunks/19q7ee8g4sr1x.js","/_next/static/chunks/1i7pr74627--y.js"],"MetadataBoundary"]
+:HL["/_next/static/chunks/11tqsrx7n0-ys.css","style"]
+9:X
+22:X
+22:C
+0:{"buildId":"I1HQzsvV5u0RNAly_gflC","data":[{"rsc":["$","$1","c",{"children":[[["$","div",null,{"className":"night under-bar","children":["$","header",null,{"className":"wrap grid gap-x-16 gap-y-7 pt-12 pb-14 sm:pt-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:pt-20 lg:pb-16","children":[["$","h1",null,{"className":"type-1","children":"Design it before it’s built."}],["$","div",null,{"className":"max-w-[60ch] lg:pb-1.5","children":[["$","p",null,{"className":"type-lede","children":"Choose a size, a roof and a finish, and see the pavilion change. Turn it around, or look at it in the evening."}],["$","p",null,{"className":"type-body mt-5 text-quiet","children":[["$","strong",null,{"className":"font-semibold text-strong","children":["3D configurator",". ","We offer this now."]}]," ","Fourpost Decks & Pavilions"," is a made-up company, not a client."]}]]}]]}]}],["$","div",null,{"className":"demo","children":["$","$L2",null,{}]}],["$","section",null,{"aria-labelledby":"about-this","className":"bay bg-stone","children":["$","div",null,{"className":"wrap section grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]","children":[["$","h2",null,{"id":"about-this","className":"type-2","children":"What’s real, and what isn’t"}],["$","div",null,{"className":"max-w-[60ch]","children":[["$","p",null,{"className":"type-lede","children":["Fourpost Decks & Pavilions"," doesn’t exist. ","The prices are made up, and the model shows proportions only. It’s not for engineering or permits."]}],[["$","p",null,{"className":"type-body mt-5 text-quiet","children":"The service is real, and you can hire us for it today. Its price and what it covers are on the services page."}],["$","div",null,{"className":"mt-8 flex flex-wrap gap-3","children":[["$","$L3",null,{"href":"/contact/?plan=configurators#request","className":"btn inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-full py-2.5 text-center leading-tight font-semibold min-h-14 px-7 text-[1.0625rem] btn-primary ","children":"Get started"}],["$","$L3",null,{"href":"/services/#configurators","className":"btn inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-full py-2.5 text-center leading-tight font-semibold min-h-14 px-7 text-[1.0625rem] btn-outline ","children":"What it covers"}]]}]]]}]]}]}],["$","nav",null,{"aria-label":"More examples","className":"wrap section grid items-end gap-x-16 gap-y-10 lg:grid-cols-2","children":[["$","p",null,{"className":"type-2","children":[["$","span",null,{"className":"type-lede block pb-2 font-normal tracking-normal text-quiet","children":"Next example"}],["$","$L3",null,{"href":"/examples/project-case-study/","className":"underline-offset-8 hover:underline hover:decoration-3","children":"Project case study"}]]}],["$","$L3",null,{"href":"/examples/project-case-study/","tabIndex":-1,"aria-hidden":"true","className":"next-pic lg:col-start-2 lg:row-span-2 lg:row-start-1","children":["$","$L4",null,{"src":"/examples/cards/project-case-study.webp","alt":"","width":1280,"height":800,"sizes":"(min-width: 64rem) 45vw, 92vw"}]}],["$","$L3",null,{"href":"/examples/","className":"link self-start justify-self-start py-2 font-semibold","children":"All examples"}]]}]],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/11tqsrx7n0-ys.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/3njri8ja41my-.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/0shw19czrdnpj.js","async":true}]],["$","$L5",null,{"children":["$","$6",null,{"name":"Next.MetadataOutlet","children":"$@7"}]}]]}],"isPartial":"$@8","staleTime":"$9","varyParams":null},{"rsc":["$","$1","h",{"children":[null,["$","$La",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#091244"}]]}],["$","div",null,{"hidden":true,"children":["$","$Lb",null,{"children":["$","$6",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"3D configurator Example | 5280 Web Solutions"}],["$","meta","1",{"name":"description","content":"Change a pavilion's size, roof and finish in 3D. A made-up company, with made-up jobs and prices, to show the idea."}],"$Lc","$Ld","$Le","$Lf","$L10","$L11","$L12","$L13","$L14","$L15","$L16","$L17","$L18","$L19","$L1a","$L1b","$L1c","$L1d"]}]}]}],"$L1e"]}],"isPartial":"$@1f","staleTime":"$9","varyParams":null},{"rsc":"$L20","isPartial":"$@21","staleTime":"$9","varyParams":"$22"},{"rsc":"$L23","isPartial":"$@24","staleTime":"$9","varyParams":"$22"}],"isUpgradeableISRFallback":false,"a":"$@25","rootVaryParams":null,"needsRuntimeRequest":"$@26"}
+27:I[27201,["/_next/static/chunks/19q7ee8g4sr1x.js","/_next/static/chunks/1i7pr74627--y.js"],"IconMark"]
+28:I[39756,["/_next/static/chunks/19q7ee8g4sr1x.js","/_next/static/chunks/1i7pr74627--y.js"],"default"]
+29:I[37457,["/_next/static/chunks/19q7ee8g4sr1x.js","/_next/static/chunks/1i7pr74627--y.js"],"default"]
+7:null
+c:["$","link","2",{"rel":"canonical","href":"https://5280webs.com/examples/pavilion-designer/"}]
+d:["$","meta","3",{"property":"og:title","content":"5280 Web Solutions"}]
+e:["$","meta","4",{"property":"og:description","content":"Websites for Front Range contractors, designed, built, and looked after by a local developer. Monthly plans or a one-time build, from Fort Collins to Colorado Springs."}]
+f:["$","meta","5",{"property":"og:site_name","content":"5280 Web Solutions"}]
+10:["$","meta","6",{"property":"og:locale","content":"en_US"}]
+11:["$","meta","7",{"property":"og:image","content":"https://5280webs.com/og.png"}]
+12:["$","meta","8",{"property":"og:image:width","content":"1200"}]
+13:["$","meta","9",{"property":"og:image:height","content":"630"}]
+14:["$","meta","10",{"property":"og:image:alt","content":"5280 Web Solutions: websites that elevate your business"}]
+15:["$","meta","11",{"property":"og:type","content":"website"}]
+16:["$","meta","12",{"name":"twitter:card","content":"summary_large_image"}]
+17:["$","meta","13",{"name":"twitter:title","content":"5280 Web Solutions"}]
+18:["$","meta","14",{"name":"twitter:description","content":"Websites for Front Range contractors, designed, built, and looked after by a local developer. Monthly plans or a one-time build, from Fort Collins to Colorado Springs."}]
+19:["$","meta","15",{"name":"twitter:image","content":"https://5280webs.com/og.png"}]
+1a:["$","link","16",{"rel":"icon","href":"/favicon.ico?favicon.28ba5ygyw3h4p.ico","sizes":"48x48","type":"image/x-icon"}]
+1b:["$","link","17",{"rel":"icon","href":"/icon.svg?icon.18fyh0u3fqii-.svg","sizes":"any","type":"image/svg+xml"}]
+1c:["$","link","18",{"rel":"apple-touch-icon","href":"/apple-icon.png?apple-icon.3yx7ghern53th.png","sizes":"180x180","type":"image/png"}]
+1d:["$","$L27","19",{}]
+1e:["$","meta",null,{"name":"next-size-adjust","content":""}]
+20:["$","$1","c",{"children":[null,["$","$L28",null,{"parallelRouterKey":"children","template":["$","$L29",null,{}]}]]}]
+23:["$","$1","c",{"children":[null,["$","$L28",null,{"parallelRouterKey":"children","template":["$","$L29",null,{}]}]]}]
+26:true
+9:300
+9:C
+25:0
+1f:"$undefined"
+21:"$undefined"
+24:"$undefined"
+8:"$undefined"
